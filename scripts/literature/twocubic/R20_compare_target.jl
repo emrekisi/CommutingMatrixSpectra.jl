@@ -3,20 +3,21 @@
 include(joinpath(@__DIR__, "R20_check.jl"))
 
 """
-    compare_target(A, B, a, b, h, l; corrected=false)
+    compare_target(A, B, a, b, h, l; corrected=false, corrected_index=false)
 
 For two triples of distinct roots and nonzero coefficients, return every
 essential support accepted by the true target test and by each printed
 orientation of Theorem 8. The third root in each triple is the source's
-distinguished root. Set corrected=true only to substitute Eq. (7)'s c2.
+distinguished root. Set corrected=true to substitute Eq. (7)'s c2. Separately,
+corrected_index=true uses r_1 in the last scalar equality of (25).
 """
-function compare_target(A, B, a, b, h, l; corrected=false)
+function compare_target(A, B, a, b, h, l; corrected=false, corrected_index=false)
     length(A) == length(B) == 3 || throw(ArgumentError("two root triples required"))
     length(unique(A)) == length(unique(B)) == 3 || throw(ArgumentError("roots within each triple must be distinct"))
     !iszero(a) && !iszero(b) || throw(ArgumentError("both coefficients must be nonzero"))
     truemask = targetmask(A, B, a, b, h, l)
     valid = submasks(truemask)
-    matches = Dict((k,i) => m for (k,i,m) in clause_masks(A,B,a,b,h,l; corrected))
+    matches = Dict((k,i) => m for (k,i,m) in clause_masks(A,B,a,b,h,l; corrected,corrected_index))
     comparisons = NamedTuple[]
     covered = Set{Int}()
     for k in 1:34, i in 1:2

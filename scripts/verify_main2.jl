@@ -1,4 +1,5 @@
 # julia --project=. scripts/verify_main2.jl [all|four-quadratic|...]
+# julia --project=. scripts/verify_main2.jl --details path/to/main2_verification.tsv
 # Standard-library installation only. Counts go to stdout as TSV and
 # the two independent certificates go to stderr.
 module Main2Verification
@@ -96,34 +97,81 @@ function check_rectangles(problem)
     (; types, feasible, families)
 end
 
+include(joinpath(@__DIR__,"verification","count_details.jl"))
+
 function main(args=ARGS)
     names = first.(CASES)
     usage = "julia --project=. scripts/verify_main2.jl [all|" * join(names, "|") * "]"
+    usage *= "\n       julia --project=. scripts/verify_main2.jl --details OUTPUT.tsv"
     if args in (["--help"], ["-h"])
         println(usage)
+        return 0
+    end
+    if length(args) == 2 && first(args) == "--details"
+        path = abspath(last(args))
+        isdir(path) && throw(ArgumentError("the details destination must be a file: $path"))
+        mkpath(dirname(path))
+        # Publish complete results only after the count and its checks pass.
+        tmp, io = mktemp(dirname(path))
+        try
+            println(io, "problem\tquantity\tindex\tvalue")
+            run_cases("all", io)
+            five_tripotent_details(io)
+            close(io)
+            Base.Filesystem.rename(tmp, path)
+        finally
+            isopen(io) && close(io)
+            isfile(tmp) && rm(tmp)
+        end
         return 0
     end
     if length(args) > 1 || (length(args) == 1 && first(args) != "all" && first(args) ∉ names)
         println(stderr, usage)
         return 2
     end
-    selected = isempty(args) ? "all" : only(args)
+    run_cases(isempty(args) ? "all" : only(args), nothing)
+    0
+end
+
+function run_cases(selected, details)
     println("problem\tfeasible\tclosed\tnonzero_orbits\tg_gt_m\tmax_size")
     for (name, expected) in CASES
         (selected == "all" || selected == name) || continue
         problem = problem_for(name)
-        stats = BC.classify(problem)
+        stats = BC.classify(problem; keep_generators=!isnothing(details))
         counts = (stats.feasible, stats.closed, stats.nonzero_orbits, stats.beyond_m, stats.max_size)
         counts == expected || error("$name: computed $counts, expected $expected")
         println(join((name, counts...), '\t'))
+        if !isnothing(details)
+            write_profile(details, name, problem, stats)
+            name == "three-cubic" && cubic_assignments(details,problem)
+            name == "four-trip" && four_tripotent_details(details,problem,stats)
+        end
         if name == "two-cubic"
             cert = check_two_cubic(problem)
+            if !isnothing(details)
+                count_row(details,name,"admissible_rhs_assignments","rank=2",cert.assignments)
+                count_row(details,name,"third_row_polynomial_tests","all",cert.tests)
+                count_row(details,name,"third_row_matches","all",cert.matches)
+            end
             println(stderr, "two-cubic: assignments=$(cert.assignments), third-row tests=$(cert.tests), matches=$(cert.matches)")
         elseif name == "four-quadratic"
             cert = check_rectangles(problem)
             expected_profile = Dict((1,1)=>16, (2,2)=>120, (3,3)=>560, (4,4)=>1412,
                                     (5,4)=>96, (5,5)=>240, (6,4)=>32, (6,5)=>96, (6,6)=>40)
             stats.profile == expected_profile || error("four-quadratic minimum-generator distribution changed")
+            if !isnothing(details)
+                count_row(details,name,"feasible_supports","sizes=1:4",sum(stats.levels[1:4]))
+                count_row(details,name,"candidate_supports","sizes=1:4",sum(binomial(length(problem.rows),j) for j in 1:4))
+                for ((p,q,families),n) in sort!(collect(cert.types); by=first)
+                    tag = "edge_sizes=$p,$q"
+                    count_row(details,name,"rectangles",tag,n)
+                    count_row(details,name,"feasible_rectangles",tag,iszero(families) ? 0 : n)
+                    count_row(details,name,"affine_families_per_rectangle",tag,families)
+                end
+                count_row(details,name,"feasible_rectangles","all",cert.feasible)
+                count_row(details,name,"rectangle_affine_families","all",cert.families)
+            end
             println(stderr, "four-quadratic: feasible dependent systems=$(cert.feasible), affine families=$(cert.families)")
             println(stderr, "(closure size, minimum size) => labelled count: ", sort!(collect(stats.profile); by=first))
         end

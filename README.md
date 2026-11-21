@@ -1,9 +1,6 @@
 # CommutingMatrixSpectra.jl
 
-Julia code and complete outputs for the characterization of the spectrum of linear combinations
-X = c₁X₁ + ⋯ + c_mX_m of mutually commuting diagonalizable matrices, including the **overdetermined
-systems** (block structures with more than m blocks) that the algorithm of
-Kişi, Sarduvan, Özdemir & Kalaycı, *Spec. Matrices* 9 (2021) 305–320, did not treat.
+Julia code for classifying prescribed spectra of linear combinations of commuting diagonalizable matrices. The 2021 paper by Kişi, Sarduvan, Özdemir and Kalaycı (*Special Matrices* 9, 305–320) tabulated candidate systems with up to `m` rows. Its Remark 3 prescribes intersecting square subsystem solutions when additional rows occur. The programs here compute the resulting closed supports, their symmetry orbits and the minimum number of joint eigenvalue patterns defining each entire coefficient set.
 
 No package dependencies (exact `Rational` arithmetic and a built-in Q(ω) field type); the symbolic
 problems (quadratic / cubic matrices with parameters) use AbstractAlgebra.jl for the closed forms.
@@ -11,9 +8,10 @@ problems (quadratic / cubic matrices with parameters) use AbstractAlgebra.jl for
 ## Layout
 
 ```
-src/        engine.jl (modules TripotentLC, Streamed, Pooled, GroupStream), fields.jl (Q(ω)),
+src/        basis_counts.jl (assigned rows, closures and generators), fields.jl (Q(ω)),
+            engine.jl (TripotentLC, Streamed, Pooled, GroupStream),
             theorems.jl (LaTeX theorem items), groups_writer.jl ("n-th group" listings)
-scripts/    drivers used to produce every file in results/
+scripts/    enumeration, coefficient and verification programs
 results/    complete outputs, one directory per problem (see below)
 test/       regression tests:  julia -t auto test/runtests.jl
 benchmarks/ classical multi-RHS RREF vs. intersection (k ≤ m)
@@ -47,14 +45,16 @@ the five-tripotent feasibility run.
 
 ## Reproducing the manuscript counts
 
-Run the [native Julia verifier](scripts/verify_main2.jl) from a checkout with Julia 1.10 or newer. It uses Base Julia, the package's exact Eisenstein field and its row symmetries. The output table is [available as TSV](results/main2_counts.tsv).
+Run the [native Julia verifier](scripts/verify_main2.jl) from a checkout with Julia. These commands were tested with Julia 1.12.1. It uses Base Julia, the package's exact Eisenstein field and its row symmetries. The output table is [available as TSV](results/main2_counts.tsv).
 
 ```sh
 julia --project=. scripts/verify_main2.jl
 julia --project=. scripts/verify_main2.jl four-quadratic
+julia --startup-file=no --project=. scripts/verify_main2.jl --details results/main2_verification.tsv
+julia --startup-file=no --project=. scripts/verification_generic/verify.jl results/generic_verification
 ```
 
-The first command calculates all nine rows, including the four-tripotent count, from affine coefficient conditions. The second also checks the 76 dependent quadratic systems and their 200 affine families. Counts go to standard output and certificate details to standard error. The original streamed enumeration below remains available for listing individual supports.
+The first command calculates all nine rows, including the four-tripotent count, from affine coefficient conditions. The second also checks the 76 dependent quadratic systems and their 200 affine families. Counts go to standard output and certificate details to standard error. The detailed TSV includes auxiliary counts, the full minimum-generator distributions and point incidences. The generic verifier counts the labelled minor tests and compares the complete modular and Eisenstein mask sets. The earlier streamed enumeration lists individual supports. Its historical timings do not record enough execution metadata to support a thread-scaling comparison.
 
 ## Usage
 
@@ -95,7 +95,7 @@ Use a dedicated output directory. Each problem writes its equations, support mas
 or counts in a separate subdirectory. The scripts use exact rational or
 cyclotomic arithmetic for finite classifications. For two cubic inputs, the verification includes a pointwise solver for arbitrary
 fixed roots and a native Julia polynomial certificate for the item-by-item
-sufficiency test. The finite-grid outputs are provided as numerical examples. Source locators and the detailed
+sufficiency test. For the 2025 theorem the driver tests both definitions of the auxiliary coefficient and both readings of item (25). For the 2021 theorems it tests consistent sign and index changes and the coefficient pairs on each larger four-involution support. The finite-grid outputs are numerical examples. Source locators and the detailed
 concordance are provided with the manuscript.
 
 Author: Emre Kişi (Sakarya University). License: MIT.

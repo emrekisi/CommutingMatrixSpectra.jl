@@ -101,6 +101,35 @@ function printed_27(k,i,U,V,G,d,l,h)
     end
     return z,M
 end
+# The same matrices can have different prescribed annihilating triples.
+# Normalize the second matrix by subtracting its beta root and shift all
+# first-input levels by that root, keeping the two actual output values fixed.
+function check_unused_roots()
+    rows = Vector{Vector{String}}()
+    permutations = [(i,j,k) for i in 1:3 for j in 1:3 for k in 1:3 if length(Set((i,j,k)))==3]
+    for triple in ((1,2,4),(4,3,5)), P in permutations
+        ordered = ntuple(i->triple[P[i]],3)
+        active = only(findall(==(4),ordered))
+        actual = pbit(active,0) | pbit(active,1)
+        for (alpha,beta) in ((1,0),(0,1)), (l,h) in ((4,5),(5,4))
+            U,V,G = ordered .+ beta
+            hits = String[]
+            for (k,i,M) in MAIN
+                scalar,allowed = printed_27(k,i,U,V,G,alpha-beta,l,h)
+                @assert allowed==M
+                scalar && submask(actual,allowed) && push!(hits,"a$k.$i")
+            end
+            if triple==(1,2,4)
+                @assert isempty(hits)
+            elseif ordered==(4,3,5) && alpha==1
+                @assert "a2.1" in hits
+            end
+            push!(rows,[join(ordered,","),"$alpha,$beta","$l,$h",join(hits,",")])
+        end
+    end
+    write_tsv("unused_root_examples.tsv",["ordered_cubic_roots","ordered_quadratic_roots","target_roots","accepted_orientations"],rows)
+end
+
 function parametric()
     pushcase("Theorem 2.1","3374–3375","commuting cubic/quadratic; distinct input roots","P1 projects onto A and B. On its image B1 has levels u=alpha1-gamma1 or v=beta1-gamma1; B2 has d=alpha2-beta2 or 0 on both summands.","equivalent","Joint diagonal sectors, grouped by G versus A/B.")
     pushcase("Theorem 2.2","3376","same","On the A/B block, Z1 selects A and M1 selects column 1. On the G block M2 selects column 1.","equivalent","The three binary row indicators give (2.10)–(2.11).")
@@ -186,12 +215,13 @@ function parametric()
         @assert actual==H
         @assert all(M->!(submask(H,M[3]) && printed_27(M[1],M[2],U,V,G,d,l,h)[1]),MAIN)
     end
-    pushcase("Theorem 2.7, unlisted boundary","3382–3384","ker(P1)=0 or im(P1)=0","For any actual R the full condition is R subset H. Without G rows, retain only the A/B tests; without A/B rows retain only the G tests.","verified omission for fixed root labels","A1=diag(1,2), A2=diag(0,1), roots (1,2,4),(1,0), target {1,3}, a=(1,1). q(4)=3 and q(5)=8. With A1=4I, A2=diag(0,1), target {4,5}, only the two G rows belong to H; every printed template requires two different cubic levels, even after relabelling.")
+    pushcase("Theorem 2.7, unlisted boundary","3382–3384","ker(P1)=0 or im(P1)=0","For any actual R the full condition is R subset H. Without G rows, retain only the A/B tests; without A/B rows retain only the G tests.","verified omission for fixed root labels","A1=diag(1,2), A2=diag(0,1), roots (1,2,4),(1,0), target {1,3}, a=(1,1). q(4)=3 and q(5)=8. With A1=4I, A2=diag(0,1), target {4,5}, only the two G rows belong to H; all orders of these roots fail. Change the unused roots to 3 and 5: the ordering (4,3,5),(1,0) satisfies (a2), i=1; see unused_root_examples.tsv.")
 end
 
 include("r19_characteristics.jl")
 include("r19_specializations.jl")
 parametric()
+check_unused_roots()
 corollaries()
 write_tsv("support_characteristics.tsv",["result","actual_R","labelled_closure_without_common_zero","canonical_characteristic_ID","orbit_representative","coefficient_set_on_R_nonzero_coefficients"],support_rows)
 write_tsv("cases.tsv",["source","locator","page","scope","characteristic","status","evidence"],case_rows)

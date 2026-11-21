@@ -130,10 +130,12 @@ function branch_functions(path)
 end
 aspoly(x::Poly)=x
 aspoly(x::Integer)=Poly(x)
-function check_cell(fn,branch,i,X,Y)
+function check_cell(fn,branch,i,X,Y; corrected_index=false)
     K,D,C,J,V,S,T=variable.(1:N);O=Poly(1);Z=Poly(0)
     x=(O,V,Z)[X];y=(S,T,Z)[Y];left=X!=3;right=Y!=3
-    u=O;v=V;p,q=i==1 ? (O,V) : (V,O);ui=(branch==25 && i==2) ? J : O
+    u=O;v=V;p,q=i==1 ? (O,V) : (V,O)
+    # Only the literal second orientation of (25) can include the independent basepoint difference.
+    ui=(branch==25 && i==2 && !corrected_index) ? J : O
     args=(1+V-D,C,-V,-S*T,K,p,q,S,T,u,v,u-v,S-T,2,ui,x,y,Poly(left),Poly(right))
     eq1,nz1=Base.invokelatest(fn[:scalar,branch],args...);eq2,nz2=Base.invokelatest(fn[:row,branch],args...)
     units=aspoly.([V,V-1,S,T,S-T,nz1...,nz2...]);any(iszero,units)&&return '-'

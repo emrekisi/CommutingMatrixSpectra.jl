@@ -195,13 +195,14 @@ function suborbit_counts(rep, owner, previous)
     hits
 end
 
-"""Count labelled feasible supports and minimum generators on the closure orbits."""
-function classify(problem::PatternProblem)
+"""Count feasible supports on closure orbits. With `keep_generators=true`, retain the masks, orbits and counts `N_j(C)` by orbit."""
+function classify(problem::PatternProblem; keep_generators=false)
     m, nrows = problem.max_rank, length(problem.rows)
     nrows <= 64 || throw(ArgumentError("this counter supports up to 64 reduced rows"))
     masks = coefficient_masks(problem)
     orbits = closed_orbits(masks, problem.actions, nrows)
     exact = Vector{Vector{Int128}}(undef, length(orbits.reps))
+    exact[1] = Int128[]              # the empty closure represents no nonempty generators
     earlier = Tuple{UInt64,Int}[]
     profile = Dict{Tuple{Int,Int},Int}()
     levels = zeros(Int128, nrows)
@@ -231,8 +232,9 @@ function classify(problem::PatternProblem)
         end
         append!(earlier, ((s, id) for s in copies))
     end
-    return (; feasible=sum(levels), closed=length(orbits.owner)-1, nonzero_orbits, beyond_m,
-            max_size=maximum(count_ones, masks), all_orbits=length(orbits.reps)-1, profile, levels)
+    summary = (; feasible=sum(levels), closed=length(orbits.owner)-1, nonzero_orbits, beyond_m,
+               max_size=maximum(count_ones, masks), all_orbits=length(orbits.reps)-1, profile, levels)
+    return keep_generators ? (; summary..., masks, orbits, generators=exact) : summary
 end
 
 end # module BasisCounts

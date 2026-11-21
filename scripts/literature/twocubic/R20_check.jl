@@ -21,7 +21,7 @@ id(mask) = uppercase(string(mask, base=16, pad=3))
 function targetmask(A,B,a,b,h,l)
     return sum(bit(i,j) for i in 1:3 for j in 1:3 if a*A[i]+b*B[j] in (h,l); init=0)
 end
-function clause_masks(A,B,a,b,h,l; corrected=false)
+function clause_masks(A,B,a,b,h,l; corrected=false, corrected_index=false)
     p,q=A[1]-A[3],A[2]-A[3]; s,t=B[1]-B[3],B[2]-B[3]
     z=a*A[3]+b*B[3]; k=2*a*b
     c1=a^2*(p+q)+a*(2*z-h-l)
@@ -31,8 +31,8 @@ function clause_masks(A,B,a,b,h,l; corrected=false)
     matched=Tuple{Int,Int,Int}[]
     for i in 1:2
         u,v=i==1 ? (p,q) : (q,p); dx=u-v; dy=s-t
-        # The indexed r_i in item 25 is retained literally as printed.
-        ui=A[i]-(i==1 ? A[3] : B[3])
+        # The last scalar equation in (25) prints r_i. Reading r_1 throughout makes this factor w_i-r_1 = u.
+        ui=corrected_index ? u : A[i]-(i==1 ? A[3] : B[3])
         for branch in 1:34
             scalar_clause(branch,c1,c2,c3,c4,c5,p,q,s,t,u,v,dx,dy,k,ui) || continue
             mask=0

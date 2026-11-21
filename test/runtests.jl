@@ -28,6 +28,15 @@ end
     counts = CMS.BasisCounts.classify(CMS.BasisCounts.finite_problem(inp))
     @test counts.feasible == length(r.all_systems) && counts.closed == length(r.closed)
     @test counts.nonzero_orbits == nz && counts.beyond_m == 18
+    detailed = CMS.BasisCounts.classify(CMS.BasisCounts.finite_problem(inp); keep_generators=true)
+    @test isempty(detailed.generators[1])     # the empty closure generates no nonempty supports
+    @test length(detailed.orbits.owner) - 1 == length(r.closed)
+    # Every labelled support contributes exactly once at its own size.
+    for j in 1:detailed.max_size
+        from_orbits = sum(length(detailed.orbits.members[i])*ns[j]
+            for (i,ns) in pairs(detailed.generators) if length(ns) >= j)
+        @test from_orbits == count(S -> length(S)==j, keys(r.all_systems))
+    end
 end
 
 @testset "two quadripotents (2021, Problem 2)" begin
