@@ -93,9 +93,9 @@ julia --startup-file=no --project=. scripts/literature/verify.jl /path/to/result
 
 Use a dedicated output directory. Each problem writes its equations, support masks,
 or counts in a separate subdirectory. The scripts use exact rational or
-cyclotomic arithmetic for finite classifications. The two-cubic checks also
-report finite-grid tests explicitly. A positive result on a sampled grid is
-not a proof for arbitrary prescribed roots. Source locators and the detailed
+cyclotomic arithmetic for finite classifications. For two cubic inputs, the verification includes a pointwise solver for arbitrary
+fixed roots and a native Julia polynomial certificate for the item-by-item
+sufficiency test. The finite-grid outputs are provided as numerical examples. Source locators and the detailed
 concordance are provided with the manuscript.
 
 Author: Emre Kişi (Sakarya University). License: MIT.

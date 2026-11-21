@@ -46,8 +46,13 @@ function run_all(destination)
     path = output("cubicquadratic")
     run_case("cubicquadratic","r19_concordance.jl",[path],path)
     path = output("twocubic")
-    for script in ("R20_check.jl","R20_solve.jl","R20_package.jl","R20_remaining.jl")
+    for script in ("R20_check.jl","R20_solve.jl","R20_package.jl","R20_remaining.jl","R20_compare_target.jl")
         run_case("twocubic",script,String[],path;environment=Dict("R20_OUTDIR"=>path))
+    end
+    for (script, table) in (("R20_symbolic.jl","R20_symbolic_julia.tsv"),
+                            ("R20_rejections.jl","R20_rejections.tsv"))
+        run_case("twocubic_symbolic",script,String[],path)
+        cp(joinpath(path,splitext(script)[1] * ".log"),joinpath(path,table);force=true)
     end
     println("Results in ", destination)
 end
