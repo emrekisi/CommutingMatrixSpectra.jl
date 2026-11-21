@@ -1,39 +1,36 @@
-# Comparison of the 2021 DAS (Mathematica) outputs with the complete characterization
+# Comparison with the 2021 Mathematica data
 
-Source: the five notebooks cited in the data availability statement of Kişi–Sarduvan–Özdemir–Kalaycı (2021)
-(figshare 10.6084/m9.figshare.14572713.v1).
-The notebooks were parsed as streams (system number, left-hand-side matrix, RREF, and solution matrix).
-The comparison was performed **at the solution-set level**, using canonical sets of RREF components and exact arithmetic.
-For the symbolic problems, the parameters were specialized at two independent random rational points with values in
-1..3000 (Schwartz–Zippel). Both specializations produced the same structure; the DAS expressions were evaluated
-at the same points and compared for exact equality.
+Kişi, Sarduvan, Özdemir and Kalaycı enumerated systems with at most `m` joint eigenvalue patterns for `m` inputs. Their Remark 3 describes how to intersect subsystem solutions for further patterns. The current comparison asks which full coefficient conditions can already be generated within that search depth. For a closed system `C`, let `g(C)` denote the minimum size of a nonempty support with closure `C`.
 
-| Problem | DAS systems | Solvable in DAS | Solvable in our results (k ≤ m) | Exact matches | Extra / missing in DAS | New in our results (k > m) |
-|---|---|---|---|---|---|---|
-| 3 quadratic (symbolic, 8 parameters) | 92 | 92 | 92 | 92 | — | **6** systems with four equations |
-| 4 quadratic (symbolic, 10 parameters) | 2 516 | 2 492 | 2 416 (+24 empty, as in DAS) | 2 416 | **76 systems (200 columns) are invalid**: the "solutions" printed for rank-deficient systems satisfy none of their equations; the systems are generically inconsistent | **912** systems with five equations + **168** with six equations → 504 new closed characteristics (2 612 total; 2 108 with ≤4 blocks) |
-| 3 cubic (symbolic, 12 parameters) | 3 303 | 3 303 | 3 276 | 3 276 | **27 systems (486 columns) are invalid**: linearly dependent triples (collinear patterns such as (α₁,α₂,x), x∈{α₃,β₃,γ₃}) are generically unsolvable | **162** systems with four equations (3 438 characteristics in total) |
-| 3 quadripotent (Q(ω)) | 41 727 (40 023 printed) | 40 023 | 1 531 (after ω-reduction; 42 have a zero column) | 40 023 → 1 489 distinct canonical systems, all exact matches | 3 276 DAS systems contain a row and its ω-multiple (redundant); 42 systems with a zero column were deleted in DAS step 6 | 13 248 systems (k = 4…9) → 103 characteristics in total (98 with Qᵢ ≠ 0) |
-| 4 tripotent (Q) | 102 090 (97 808 printed) | 96 344 (+1 464 empty) | 99 700 (3 356 have a zero column) | 96 344 exact matches; 1 464 empty in both | 3 356 systems with a zero column were deleted in DAS step 6 | 279 092 324 systems (k = 5…25) → 3 058 characteristics in total |
+## Exact counts on the reduced pattern lists
 
-## Notes
+| Inputs | Candidates through m rows | Feasible through m rows | Feasible above m rows | Nonzero-input orbits with g(C) > m |
+|---|---:|---:|---:|---:|
+| Three generic quadratic | 92 | 92 | 6 | 6 |
+| Four generic quadratic | 2,516 | 2,492 | 1,080 | 376 |
+| Three generic cubic | 3,303 | 3,276 | 162 | 162 |
+| Three quadripotent | 1,561 | 1,531 | 13,248 | 56 |
+| Four tripotent | 102,090 | 99,700 | 279,092,324 | 2,264 |
 
-- For the rational and Q(ω) problems (4 tripotent and 3 quadripotent), there is **complete agreement** with DAS:
-  every solvable system with k ≤ m has the same solution set. The differences arise solely from the systems
-  with a zero column deleted by DAS and from ω-reduction.
-- For the symbolic problems, the solution matrices printed by DAS for rank-deficient systems
-  (linearly dependent left-hand sides) are invalid: 76/2 516 systems for 4 quadratic matrices and
-  27/3 303 systems for 3 cubic matrices. These systems have no solutions for generic parameters
-  (compatibility requires a polynomial equation in the parameters).
-  No such systems occur in the outputs for 2 cubic matrices (Theorem 4) or 3 quadratic matrices;
-  those results are correct.
-- Overdetermined systems (k > m) are outside the scope of DAS, so all characteristics obtained there are new:
-  6 for 3 quadratic matrices, 504 for 4 quadratic matrices, and 162 for 3 cubic matrices.
-  See the corresponding reports for 3 quadripotent and 4 tripotent matrices.
-  Closed forms (rational functions) for the new characteristics of the symbolic problems will be generated
-  with AbstractAlgebra only for these systems, as was done for 2 cubic matrices.
-- For 2 cubic matrices, all 45 systems agree with Theorem 4; there are no overdetermined solutions
-  for generic parameters. For 2 quadripotent matrices, Theorem 5 is complete.
+The [Julia verifier](../../scripts/verify_main2.jl) computes the closures from independent assigned rows. Its stdout reproduces the [nine-problem table](../main2_counts.tsv). The older level enumeration and the generic random-specialization driver are available for comparison. The latter records the structure at particular rational parameters. The verifier uses the binary affine formulation for quadratic inputs and a deterministic monomial-separating substitution for cubic inputs.
 
-Files: `das_summary.json`, `das_*.jsonl` (parsed notebooks), `ours_*.tsv` (our system listings),
-`generic_eval.jl` (random specialization), and `vals_*_1.txt` (the parameter values used).
+## Dependent systems and the quadratic count
+
+For four generic quadratic inputs, 100 dependent four-row systems are rectangles in the binary cube. The two edge directions change disjoint sets of coordinates. Of these systems, 76 are feasible and together they admit 200 affine right-hand-side families. These assignments are counted separately for each system.
+
+| Sizes of the two direction sets | Systems | Feasible systems | Families per feasible system |
+|---|---:|---:|---:|
+| (1, 1) | 24 | 0 | 0 |
+| (1, 2) | 48 | 48 | 2 |
+| (1, 3) | 16 | 16 | 2 |
+| (2, 2) | 12 | 12 | 6 |
+
+Among the 2,612 closed systems, 504 have more than four rows. A four-row generator suffices for 96 of the size-five closures and 32 of the size-six closures. This gives **376** characteristics requiring more than four defining rows, and **2,236** generated by at most four. For three generic cubic inputs, exactly 27 triples form a coordinate line. A nonzero coefficient on its varying coordinate would have to map three independently prescribed roots bijectively to the three target roots by an affine map. The 27 triples are generically infeasible.
+
+The original notebooks are identified by the [2021 data availability record](https://doi.org/10.6084/m9.figshare.14572713.v1). This repository contains [parser summary metadata](das_summary.json) and the [specialization driver](../../scripts/generic_eval.jl). The 200 families above were reconstructed from the defining equations. Comparing them individually with the columns of the archived four-quadratic notebook also requires the labelled echelon matrices and their free-variable convention.
+
+## Finite spectra and the printed theorems
+
+For four tripotent inputs, 4,282 of the 102,090 short candidates have a zero column and 3,356 of these are feasible. The remaining 97,808 candidates include 96,344 feasible and 1,464 infeasible systems. For three quadripotent inputs, scalar row multiples by a cube root of unity give the same coefficient constraint. Before this reduction there are 63 nonzero rows and 41,727 short candidates. After reduction there are 21 rows and 1,531 feasible short supports, of which 42 have a zero column.
+
+For two generic cubic inputs, the nine singleton and 36 pair supports exhaust the feasible cases. In Theorem 4(a4)–(a9) of the [2021 paper](https://doi.org/10.1515/spma-2020-0138), dividing a singleton equation by its first entry gives the target divided by β₁ for (a4)–(a6) and by γ₁ for (a7)–(a9). For the proportional quadripotent pair `Q₁ = ωQ₂` in Theorem 5(b2), the scalar on `Q₂` is `ωc₁ + c₂`. The sign and permutation conventions for the three-tripotent cases are recorded in the [mapping of Theorem 6](../three_tripotent/mapping_thm6.md).

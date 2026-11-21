@@ -25,23 +25,36 @@ Each `groups_*.txt` lists every characteristic (= orbit of closed systems under 
 scalings X_i → uX_i) as a numbered group: the representative system (set of eigenvalue patterns), its
 solution set, and all member systems with their solutions. `thm_*.tex` are the theorem items (block form).
 
-| directory | problem | LHS | solvable systems | closed | groups |
-|---|---|---|---|---|---|
-| results/two_cubic | 2 cubic (symbolic) | 9 | 45 | 45 | 45 |
-| results/two_quadripotent | 2 quadripotent | 5 | 15 | 15 | 5 |
-| results/three_tripotent | 3 tripotent | 13 | 1 899 | 582 | 53 |
-| results/four_involutive | 4 involutive | 8 | 254 | 254 | 14 |
-| results/three_quadratic | 3 quadratic (symbolic) | 8 | 98 | 98 | 98 |
-| results/three_cubic | 3 cubic (symbolic) | 27 | 3 438 | 3 438 | 3 438 |
-| results/three_quadripotent | 3 quadripotent | 21 | 14 779 | 3 367 | 103 |
-| results/four_quadratic | 4 quadratic (symbolic) | 16 | 3 572 | 2 612 | 2 612 |
-| results/four_tripotent | 4 tripotent | 40 | 279 192 024 | 415 916 | 3 058 |
+| Directory | Problem | Reduced rows | Feasible supports | Closed supports | All orbits | Nonzero-input orbits | Of these, g > m |
+|---|---|---:|---:|---:|---:|---:|---:|
+| results/two_cubic | 2 generic cubic | 9 | 45 | 45 | 45 | 45 | 0 |
+| results/two_quadripotent | 2 quadripotent | 5 | 15 | 15 | 5 | 4 | 0 |
+| results/three_tripotent | 3 tripotent | 13 | 1,899 | 582 | 53 | 47 | 18 |
+| results/four_involutive | 4 involutive | 8 | 254 | 254 | 14 | 14 | 5 |
+| results/three_quadratic | 3 generic quadratic | 8 | 98 | 98 | 98 | 98 | 6 |
+| results/three_cubic | 3 generic cubic | 27 | 3,438 | 3,438 | 3,438 | 3,438 | 162 |
+| results/three_quadripotent | 3 quadripotent | 21 | 14,779 | 3,367 | 103 | 98 | 56 |
+| results/four_quadratic | 4 generic quadratic | 16 | 3,572 | 2,612 | 2,612 | 2,612 | 376 |
+| results/four_tripotent | 4 tripotent | 40 | 279,192,024 | 415,916 | 3,058 | 3,005 | 2,264 |
+
+For a closed support `C`, `g(C)` is the fewest rows needed to define its coefficient set. For four generic quadratic inputs, 128 of the 504 closures with more than four rows have a four-row generator. The other 376 require five or six rows. Every displayed direction permits a joint eigenspace of multiplicity zero. For a given matrix tuple, take the closure of the patterns that actually occur.
 
 The [comparison with the 2021 outputs](results/comparison_with_2021_outputs/das_comparison.md)
-compares the paper's Mathematica outputs with these results system by system.
+gives the counts through the 2021 search depth and determines the feasible dependent systems.
 The [benchmark report](results/benchmarks/bench_classical_vs_intersection.md) compares classical
 multiple-right-hand-side RREF with intersection; `results/benchmarks/` also holds timings and
 the five-tripotent feasibility run.
+
+## Reproducing the manuscript counts
+
+Run the [native Julia verifier](scripts/verify_main2.jl) from a checkout with Julia 1.10 or newer. It uses Base Julia, the package's exact Eisenstein field and its row symmetries. The output table is [available as TSV](results/main2_counts.tsv).
+
+```sh
+julia --project=. scripts/verify_main2.jl
+julia --project=. scripts/verify_main2.jl four-quadratic
+```
+
+The first command calculates all nine rows, including the four-tripotent count, from affine coefficient conditions. The second also checks the 76 dependent quadratic systems and their 200 affine families. Counts go to standard output and certificate details to standard error. The original streamed enumeration below remains available for listing individual supports.
 
 ## Usage
 

@@ -34,6 +34,6 @@
 | (d30) | (d25) | (0,1,1); (0,0,1); (1,0,0) | 3 |
 | (d31) | (d26) | (0,0,1); (0,1,0); (1,0,0) | 3 |
 
-New items (minimal generating set has > 3 equations, absent from 2021): (d27), (d30), (d31), (d32), (d33), (d34), (d35), (d36), (d38), (d39), (d40), (d41), (d42), (d43), (d44), (d45), (d46), (d47) — 18 items.
+Items whose full coefficient conditions require four defining rows: (d27), (d30), (d31), (d32), (d33), (d34), (d35), (d36), (d38), (d39), (d40), (d41), (d42), (d43), (d44), (d45), (d46), (d47) — 18 items.
 
-Notes: (d4)≡(d5) and (d7)≡(d9) of 2021 lie in one G-orbit each (listed separately in 2021 because the grouping there was by solution sets); (d10) of 2021 has a four-pattern closure. Hence 31 items → 29 characteristics; 29 + 18 new = 47.
+Notes: (d4)≡(d5) and (d7)≡(d9) of 2021 lie in one G-orbit each (listed separately in 2021 because the grouping there was by solution sets); (d10) of 2021 has a four-pattern closure. Hence 31 items → 29 characteristics; 29 + 18 = 47. All 18 have minimum generator size four. Their closure sizes 4, 5, 6 and 9 occur in 8, 4, 5 and 1 orbits. An individual tuple and coefficient vector can also satisfy a 2021 identity. For example, a signed representative of (d47) with coefficients (1,1,1) satisfies the unsigned identity in 2021 (d31).

@@ -20,4 +20,6 @@ const QUADRIPOTENT = Eis[ω, ω^2, Eis(1), Eis(0)]
 """problem(spectra, target) — convenience constructor, e.g. problem([TRIPOTENT, TRIPOTENT, TRIPOTENT], TRIPOTENT)."""
 problem(spectra, target) = CharacterizationInput(collect(spectra), target)
 
+include("basis_counts.jl")
+
 end # module

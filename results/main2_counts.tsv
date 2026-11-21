@@ -1,0 +1,10 @@
+problem	feasible	closed	nonzero_orbits	g_gt_m	max_size
+two-cubic	45	45	45	0	2
+two-quadpot	15	15	4	0	2
+three-trip	1899	582	47	18	9
+four-invol	254	254	14	5	7
+three-quadratic	98	98	98	6	4
+three-cubic	3438	3438	3438	162	4
+three-quadpot	14779	3367	98	56	9
+four-quadratic	3572	2612	2612	376	6
+four-trip	279192024	415916	3005	2264	25

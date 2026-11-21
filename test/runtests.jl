@@ -25,6 +25,9 @@ end
     nz = count(S -> all(i -> any(s -> !iszero(r.L[s][i]), S), 1:3), keys(r.orbits))
     @test nz == 47
     @test maximum(length, keys(r.all_systems)) == 9
+    counts = CMS.BasisCounts.classify(CMS.BasisCounts.finite_problem(inp))
+    @test counts.feasible == length(r.all_systems) && counts.closed == length(r.closed)
+    @test counts.nonzero_orbits == nz && counts.beyond_m == 18
 end
 
 @testset "two quadripotents (2021, Problem 2)" begin
@@ -33,6 +36,9 @@ end
     @test length(L) == 5 && length(U) == 3
     r = run_characterization(inp; verbose=false)
     @test length(r.all_systems) == 15 && length(r.orbits) == 5
+    counts = CMS.BasisCounts.classify(CMS.BasisCounts.finite_problem(inp))
+    @test counts.feasible == length(r.all_systems) && counts.all_orbits == length(r.orbits)
+    @test counts.nonzero_orbits == 4 && counts.beyond_m == 0
     @test maximum(length, keys(r.all_systems)) == 2      # no overdetermined solutions
 end
 
@@ -52,6 +58,26 @@ end
     @test length(r.all_systems) == 1 && length(r.orbits) == 1
     inp = CMS.problem([Q[1, 1]], Q[1]); r = run_characterization(inp; verbose=false)
     @test length(r.all_systems) == 1; write_report(tempname(), r, inp)
+end
+
+@testset "common units with a homogeneous target" begin
+    inp = CMS.problem([CMS.INVOLUTIVE, CMS.TRIPOTENT], Q[0])
+    L, units = lhs_vectors(inp)
+    @test units == Q[-1, 1] && length(L) == 3
+    hom = CMS.BasisCounts.classify(CMS.BasisCounts.finite_problem(inp))
+    @test hom.feasible == length(run_characterization(inp; verbose=false).all_systems)
+    zero_input = CMS.problem([Q[0], Q[0]], Q[0])
+    rows, effective_units = lhs_vectors(zero_input)
+    @test isempty(rows) && effective_units == Q[1]
+    empty_counts = CMS.BasisCounts.classify(CMS.BasisCounts.finite_problem(zero_input))
+    @test empty_counts.feasible == 0 && empty_counts.closed == 0 && empty_counts.max_size == 0
+end
+
+@testset "four generic quadratic inputs: closure size and minimum generator size" begin
+    counts = CMS.BasisCounts.classify(CMS.BasisCounts.generic_quadratic(4))
+    @test (counts.feasible, counts.closed, counts.nonzero_orbits, counts.beyond_m) == (3572, 2612, 2612, 376)
+    @test sum(counts.levels[1:4]) == 2492
+    @test counts.profile[(5, 4)] + counts.profile[(6, 4)] == 128
 end
 
 @testset "Eis hash is consistent with isequal (review item 9)" begin

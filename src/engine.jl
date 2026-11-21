@@ -35,9 +35,15 @@ function unit_candidates(σ::Vector{T}) where T
 end
 """Global unit group: every u that stabilizes all σ(X_i) and σ(X) (sorted, contains 1)."""
 function unit_group(inp::CharacterizationInput{T}) where T
-    us = [u for u in unit_candidates(inp.target) if stabilizes(u, inp.target) && all(σ -> stabilizes(u, σ), inp.spectra)]
-    isempty(us) && push!(us, one(T))          # e.g. target {0}: only the trivial unit
-    sort!(us)
+    anchor = inp.target
+    if all(iszero, anchor)
+        i = findfirst(σ -> any(!iszero, σ), inp.spectra)
+        # All alphabets are zero: every scalar unit acts identically on the empty row list.
+        isnothing(i) && return T[one(T)]
+        anchor = inp.spectra[i]
+    end
+    sort!([u for u in unit_candidates(anchor)
+           if stabilizes(u, inp.target) && all(σ -> stabilizes(u, σ), inp.spectra)])
 end
 """Per-matrix unit groups: u with u·σ(X_i) = σ(X_i)  (X_i → uX_i keeps the matrix type)."""
 coordinate_unit_groups(inp::CharacterizationInput{T}) where T =
@@ -794,7 +800,7 @@ function run_pooled(inp::CharacterizationInput{T}; outdir="levels", max_level=ty
     end
     npts = count(res.pool.ispoint); ncomp = length(res.pool.comps)
     println(log, "\nnonempty systems: $(sum(res.sizes))   closed systems: $(length(closed))   orbits: $(length(orbits))   finished=$(res.finished)")
-    println(log, "pool: $ncomp components ($npts points);  verified $nver point-memberships;  times: enumeration $(round(t_en;digits=2)) s, closure $(round(t_cl;digits=2)) s, orbits $(round(t_or;digits=2)) s"); flush(log)
+    println(log, "pool: $ncomp components ($npts points);  system–point incidences over all feasible supports: $nver;  times: enumeration $(round(t_en;digits=2)) s, closure $(round(t_cl;digits=2)) s, orbits $(round(t_or;digits=2)) s"); flush(log)
     (; res, closed, orbits, nver, timings=(enumeration=t_en, closure=t_cl, orbits=t_or))
 end
 
@@ -919,7 +925,8 @@ end
 function lam_masks(pool::Pool)
     [begin msk = UInt64(0); for (i, b) in enumerate(bits); b && (msk |= UInt64(1) << (i-1)); end; msk end for bits in pool.lams]
 end
-"""Stream all level files; closure(S) = AND of component masks; keep distinct masks (+ one id list each)."""
+"""Intersect component masks for each feasible S, keep one component list per closure,
+and count (S, c) incidences where c is a point component of the solution of S."""
 function closures_stream(res; log=stdout)
     length(res.L) <= 64 || error("UInt64 closure masks support at most 64 LHS vectors (got $(length(res.L)))")
     masks = lam_masks(res.pool); ispoint = res.pool.ispoint
@@ -1007,7 +1014,7 @@ function run_stream(inp::CharacterizationInput{T}; outdir="levels", max_level=ty
     t_or = @elapsed orbits = orbits_stream(closed, inp, res.L)
     npts = count(res.pool.ispoint)
     println(log, "\nnonempty systems: $(sum(res.sizes))   closed systems: $(length(closed))   orbits: $(length(orbits))   finished=$(res.finished)")
-    println(log, "pool: $(length(res.pool.comps)) components ($npts points);  verified $nver point-memberships;  times: enumeration $(round(t_en;digits=2)) s, closure $(round(t_cl;digits=2)) s, orbits $(round(t_or;digits=2)) s"); flush(log)
+    println(log, "pool: $(length(res.pool.comps)) components ($npts points);  system–point incidences over all feasible supports: $nver;  times: enumeration $(round(t_en;digits=2)) s, closure $(round(t_cl;digits=2)) s, orbits $(round(t_or;digits=2)) s"); flush(log)
     (; res, closed, orbits, nver, timings=(enumeration=t_en, closure=t_cl, orbits=t_or))
 end
 end # module GroupStream
