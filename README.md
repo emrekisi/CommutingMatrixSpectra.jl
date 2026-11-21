@@ -84,4 +84,18 @@ its unit multiples (−λ for tripotent/involutive problems; ωλ, ω²λ for qu
 
 `literature/<year - paper title>/`: the free-target variant of the algorithm (unknowns (a1,a2,p3,q3), `scripts/free_target.jl`) applied to the problems of Petik–Özdemir–Gökmen (2022) and Demirkol–Ünlütürk (2025), with item-by-item comparison (`comparison.md` in each folder; method notes in `literature/README.md`).
 
+The support-by-support comparisons with 20 source articles are in
+`scripts/literature/`. From the repository root, run the complete verification with Julia:
+
+```sh
+julia --startup-file=no --project=. scripts/literature/verify.jl /path/to/results
+```
+
+Use a dedicated output directory. Each problem writes its equations, support masks,
+or counts in a separate subdirectory. The scripts use exact rational or
+cyclotomic arithmetic for finite classifications. The two-cubic checks also
+report finite-grid tests explicitly. A positive result on a sampled grid is
+not a proof for arbitrary prescribed roots. Source locators and the detailed
+concordance are provided with the manuscript.
+
 Author: Emre Kişi (Sakarya University). License: MIT.
