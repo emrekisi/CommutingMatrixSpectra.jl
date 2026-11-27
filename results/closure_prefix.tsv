@@ -1,0 +1,7 @@
+operation	spectrum	inputs	directions	complete	visited_nonempty_closures	oracle_calls	feasible_supports	nonzero_closure_orbits	orbits_beyond_m	maximum_size	elapsed_seconds	julia_threads
+lectic_control	tripotent	2	4	true	12	16	12	5	1	3	0.636827	1
+lectic_control	tripotent	3	13	true	582	1429	1899	47	18	9	1.855197	1
+lectic_control	quadripotent	2	5	true	15	26	15	4	0	2	0.662898	1
+lectic_control	quadripotent	3	21	true	3367	13146	14779	98	56	9	39.93837	1
+lectic_prefix	tripotent	5	121	false	100	126					0.285091	1
+lectic_prefix	tripotent	6	364	false	100	126					0.225117	1

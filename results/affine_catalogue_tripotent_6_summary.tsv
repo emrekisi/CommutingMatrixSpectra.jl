@@ -1,0 +1,7 @@
+spectrum	inputs	rank	affine_dimension	homogeneous_orbits	labelled_affine_flats
+tripotent	6	0	6	1	1
+tripotent	6	1	5	6	1086
+tripotent	6	2	4	55	448868
+tripotent	6	3	3	1066	86795520
+tripotent	6	4	2	35683	7856538256
+tripotent	6	5	1	1001765	292816889792

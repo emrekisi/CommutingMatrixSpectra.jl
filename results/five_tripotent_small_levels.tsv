@@ -1,0 +1,6 @@
+support_size	candidate_support_orbits	feasible_labelled_supports	labelled_closures	full_column_closure_orbits	full_column_feasible_supports	runtime_seconds
+1	5	121	121	1	16	0.204186
+2	39	7260	7260	18	4080	0.100245
+3	451	287960	287080	324	241400	0.219574
+4	7022	8480930	8291485	5962	8040720	2.1546
+5	123914	194567544	171346509	98288	192198084	44.591871

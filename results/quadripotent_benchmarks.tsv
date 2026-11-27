@@ -1,0 +1,6 @@
+inputs	stage	threads	elapsed_seconds	peak_working_set_bytes	temporary_point_spool_bytes
+4	affine_catalogue_ranks_0_to_4	1	4.692326	400314368	0
+4	complete_support_and_closure_census	1	32.440965	567365632	0
+4	complete_generator_recurrence	1	24.041873	1202065408	0
+5	affine_catalogue_ranks_0_to_4	1	79.679774	618364928	0
+5	isolated_catalogue_rank_5	2	56.057409	509255680	2635233440

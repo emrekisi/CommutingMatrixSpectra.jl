@@ -1,0 +1,4 @@
+spectrum	inputs	max_rank	julia	compute_threads	launch_to_exit_seconds	windows_peak_working_set_bytes	samples	catalogue_bytes	catalogue_sha256
+tripotent	5	5	1.12.1	1	5.106	416571392	250	555022	f30bb4d97e594805f898a9e64d220fd23721528c073709f592e4825433ecafaf
+quadripotent	4	4	1.12.1	1	6.144	426422272	301	312039	63b6689dedd08ded274bd19076e931955b940bdb38c4f5351719fdef0ac8240b
+tripotent	6	5	1.12.1	1	57.747	645414912	2834	45095628	aff47d9dc5491ff06f7ba6c31bb90c1ed6bff1bb8745916d928d3a9aef4bd95e

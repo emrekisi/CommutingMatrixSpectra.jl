@@ -1,0 +1,6 @@
+spectrum	inputs	rank	affine_dimension	labelled_orbit_size	augmented_row_codes
+tripotent	2	0	2	1	-
+tripotent	2	1	1	6	4
+tripotent	2	1	1	4	13
+tripotent	2	2	0	4	4,10
+tripotent	2	2	0	12	4,16

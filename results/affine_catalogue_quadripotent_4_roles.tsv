@@ -1,0 +1,6 @@
+spectrum	inputs	rank	affine_dimension	augmented_orbits	labelled_affine_flats	input_symmetry_orbits	input_symmetry_orbits_nonzero_inputs	labelled_affine_flats_nonzero_inputs
+quadripotent	4	0	4	1	1	1	0	0
+quadripotent	4	1	3	4	336	7	2	108
+quadripotent	4	2	2	30	50175	89	59	40527
+quadripotent	4	3	1	506	3231360	2147	1998	3151008
+quadripotent	4	4	0	7701	65478456	36470	36470	65478456

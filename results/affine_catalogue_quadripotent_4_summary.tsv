@@ -1,0 +1,6 @@
+spectrum	inputs	rank	affine_dimension	homogeneous_orbits	labelled_affine_flats
+quadripotent	4	0	4	1	1
+quadripotent	4	1	3	4	336
+quadripotent	4	2	2	30	50175
+quadripotent	4	3	1	506	3231360
+quadripotent	4	4	0	7701	65478456

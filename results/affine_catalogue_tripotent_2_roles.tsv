@@ -1,0 +1,4 @@
+spectrum	inputs	rank	affine_dimension	augmented_orbits	labelled_affine_flats	input_symmetry_orbits	input_symmetry_orbits_nonzero_inputs	labelled_affine_flats_nonzero_inputs
+tripotent	2	0	2	1	1	1	0	0
+tripotent	2	1	1	2	10	3	2	6
+tripotent	2	2	0	2	16	3	3	16

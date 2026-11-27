@@ -1,0 +1,97 @@
+{
+  "format": "Gzip-compressed consecutive slices of the canonical Julia DVAR stream, in listed order",
+  "restored_bytes": 14851773,
+  "restored_sha256": "97c578360164827b858966f7eef389aa0eac53e4da869bb44f14de4df8e17494",
+  "parts": [
+    {
+      "file": "part01.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 318368,
+      "sha256": "b2f6a8dd2bde2826200c3b370d62ddc9651f92752ae34dd565c4717df7c41198"
+    },
+    {
+      "file": "part02.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 482620,
+      "sha256": "95bd001f1e7b986d63194e8f33d1fb32a4d5e4bf71930f2711acde9b8f1d662c"
+    },
+    {
+      "file": "part03.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 507273,
+      "sha256": "7ceb3eb4a1e105ae8fb79caf9e384e5e9ce24a37b552eab9b91b33a5a6bd2d6f"
+    },
+    {
+      "file": "part04.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 440816,
+      "sha256": "184523354674ec87f52a2929c69929e5f355fdf6eb3a4234005df0322fd6050f"
+    },
+    {
+      "file": "part05.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 569265,
+      "sha256": "59783af764a2abef6eb56e67cb75ba8693dc44309e126a62cf8e64f38baaab90"
+    },
+    {
+      "file": "part06.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 488144,
+      "sha256": "25d7c3926892561783822f080456ff151a21947039483253b02f5c2dfe0781fd"
+    },
+    {
+      "file": "part07.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 566120,
+      "sha256": "9ab0a9456b218c53fad5a44a77eb18dbf432905c129f1c90efbd0df6847fdf9f"
+    },
+    {
+      "file": "part08.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 571848,
+      "sha256": "b45388ede97db559c7808416425029164628d88571b6155ff492fc63c7691433"
+    },
+    {
+      "file": "part09.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 579559,
+      "sha256": "52990818a521515541d49bd43ff9301f4328aa34c8b0fe1b06902985c57be652"
+    },
+    {
+      "file": "part10.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 602274,
+      "sha256": "0a0d28bbd0fbcf1a60959d004c152308853ccbbfc4d6132d4d8f7a929c9df96c"
+    },
+    {
+      "file": "part11.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 658000,
+      "sha256": "9d87f1c1bc150eb86b65be86204d1a356db0066ebaad405d4c73236b9d9a9d6f"
+    },
+    {
+      "file": "part12.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 651880,
+      "sha256": "a777d734fd367a24428039ec75344f15b17ecb6d2715de6b5acb0672dd6ddf7d"
+    },
+    {
+      "file": "part13.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 705524,
+      "sha256": "ca32df3dc986c9a21e472329c814adf8cb03163bcd4385ca94fa2495485457af"
+    },
+    {
+      "file": "part14.dvar.gz",
+      "bytes": 1048576,
+      "gzip_bytes": 753203,
+      "sha256": "b4d44f34252be3161796d0b36cfbed1cd2d369f0c6e69cf284dd5b9f358e0c34"
+    },
+    {
+      "file": "part15.dvar.gz",
+      "bytes": 171709,
+      "gzip_bytes": 130596,
+      "sha256": "7e67943838faa1fb834ffc7ff20e5ee54b332063c6d87d862ecf87f3e2c817ae"
+    }
+  ]
+}

@@ -5,6 +5,16 @@ Julia code for classifying prescribed spectra of linear combinations of commutin
 No package dependencies (exact `Rational` arithmetic and a built-in Q(ω) field type); the symbolic
 problems (quadratic / cubic matrices with parameters) use AbstractAlgebra.jl for the closed forms.
 
+## Extended catalogues
+
+| Inputs and target | Exact catalogue |
+|---|---|
+| Five and six tripotents | [Augmented affine spaces and fixed-support query](docs/affine_catalogue.md), [all isolated coefficients](docs/tripotent_isolated.md), [closed supports and five-input generating masks](docs/closed_supports.md) |
+| Four quadripotents | [Complete support and closure census, all minimum generator sizes and coefficient families](docs/quadripotent_catalogues.md) |
+| Five quadripotents | [All positive-dimensional spaces and the partitioned isolated-point census](docs/quadripotent_catalogues.md) |
+
+The cofactor calculation in [coefficient_projections.jl](scripts/coefficient_projections.jl) independently recovers the [isolated coordinate magnitudes](results/tripotent_coordinate_values.tsv). From two through six tripotent inputs the extrema are 2, 4, 10, 30 and 114, with reciprocal minima. The [benchmark data](results/resource_limits.tsv) give machine measurements separately for a prescribed support, an explicit list of supports and computations using symmetry. [Diagonal coefficient families](docs/coefficient_families.pdf), [literature comparisons and counterexamples](docs/literature_comparison.pdf), and the [20-paper concordance](docs/Literature_Concordance.xlsx) accompany the manuscript.
+
 ## Layout
 
 ```

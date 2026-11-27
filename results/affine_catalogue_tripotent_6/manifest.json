@@ -1,0 +1,37 @@
+{
+  "format": "Contiguous byte parts of one gzip stream; concatenate in manifest order, then decompress",
+  "gzip_sha256": "c2d09dad49c5ebdb48887169549eaf7593e40700ad76b3234710d607e917ce48",
+  "expanded_sha256": "aff47d9dc5491ff06f7ba6c31bb90c1ed6bff1bb8745916d928d3a9aef4bd95e",
+  "parts": [
+    {
+      "file": "part01.bin",
+      "bytes": 600000,
+      "sha256": "a3f7248a19c217b728872486356a19bc67acdf4bc0b78c2b83d7b8b72e346122"
+    },
+    {
+      "file": "part02.bin",
+      "bytes": 600000,
+      "sha256": "77e86f03f7c13c58ac099541dd5e9699559f42939dd84127ebb36205fbc78fcd"
+    },
+    {
+      "file": "part03.bin",
+      "bytes": 600000,
+      "sha256": "1366280b583bd9546d1862a7d9c179a800910baf3fdde127fd37a54331190c12"
+    },
+    {
+      "file": "part04.bin",
+      "bytes": 600000,
+      "sha256": "6b8ef0ad72036e60a3e06b0f368c3b0d988ecbb924ec13227f2db8ae509146c9"
+    },
+    {
+      "file": "part05.bin",
+      "bytes": 600000,
+      "sha256": "15a8ae871ee12140d2cd3152d3b4fa2c38e38895dfb56dcfa78169a5c67d4532"
+    },
+    {
+      "file": "part06.bin",
+      "bytes": 115043,
+      "sha256": "38724a71e18814392bb117ae75c076fd56feb7837ca72a846ad2a7739b8306b1"
+    }
+  ]
+}
