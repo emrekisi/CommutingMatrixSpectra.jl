@@ -42,7 +42,9 @@ function local_lattice(masks)
             push!(vals,c)
         end
     end
-    for s in masks
+    # Small masks generate few distinct intersections. Processing them first
+    # keeps the intermediate list short before the large masks are added.
+    for s in sort!(collect(masks);by=count_ones)
         stop=length(vals)
         for i in 1:stop
             prior=vals[i]
@@ -135,7 +137,9 @@ function admissible_canonical(C,anchor,id,ids,stab,bits,weightmasks)
 end
 
 function aggregate(dir,step,orbits)
-    masks=F.read_masks(joinpath(dir,"five_tripotent_masks.tsv"))
+    reduced=joinpath(dir,"five_tripotent_meet_generators.tsv")
+    maskpath=isfile(reduced) ? reduced : joinpath(dir,"five_tripotent_masks.tsv")
+    masks=F.read_masks(maskpath)
     bits,cols=F.family_geometry();inv=L.inverse_actions(bits)
     weightmasks=zeros(Mask,5)
     for row in 1:121
@@ -176,7 +180,7 @@ function aggregate(dir,step,orbits)
     work=get(ENV,"TRIPOTENT_CHECKPOINT","")
     if !isempty(work)
         fingerprint=join(vcat(string.([VERSION,step,orbits]),[bytes2hex(open(sha256,path)) for path in
-                  (@__FILE__,joinpath(@__DIR__,"five_tripotent_masks.jl"),joinpath(@__DIR__,"five_tripotent_levels.jl"),joinpath(dir,"five_tripotent_masks.tsv"))]),"-")
+                  (@__FILE__,joinpath(@__DIR__,"five_tripotent_masks.jl"),joinpath(@__DIR__,"five_tripotent_levels.jl"),maskpath)]),"-")
         work=joinpath(abspath(work),bytes2hex(sha256(fingerprint)))
         mkpath(work)
     end

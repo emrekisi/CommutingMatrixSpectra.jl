@@ -1,0 +1,3 @@
+operation	julia_threads	maximal_mask_discovery_seconds	five_row_index_seconds	mask_incidence_seconds	aggregation_seconds	start_to_exit_seconds	process_peak_rss_bytes	labelled_mask_incidences
+maximal_mask_feasible_union	2	0.42	39.65	12.47	77.04		1733947392	2468845
+complete_five_row_anchor_census	5		36.7	16.6	535.84	608.0582113	4038852608	8838351

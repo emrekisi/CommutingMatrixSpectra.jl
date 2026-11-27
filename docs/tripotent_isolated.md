@@ -63,3 +63,13 @@ The first ASCII line is `tripotent-isolated-v1<TAB>width<TAB>record-count<LF>`. 
 | Delta file | 14,851,773 | `97c578360164827b858966f7eef389aa0eac53e4da869bb44f14de4df8e17494` |
 | Decoded TSV | 192,115,447 | `d5de36d02d66ecedd74a624268c148a3752788963920a5933fe5e05ce3c6c5f7` |
 
+## Seven-input coordinate projection
+
+Each coordinate of an isolated solution is a ratio of nonzero signed ternary products with one primitive normal to the six other basis columns. Shorter normals enter by zero padding. The full six-input catalogue therefore determines the possible value of any one coordinate at seven inputs. It gives **104,729** distinct positive magnitudes, from **1/454** to **454**. Membership of individual coordinates does not determine whether a full vector is a solution. The rank criterion in the manuscript tests the vector.
+
+```sh
+python scripts/restore_tripotent_catalogue.py
+julia --startup-file=no scripts/next_coordinate_projection.jl
+```
+
+[All magnitudes](../results/tripotent_coordinate_values_m7.tsv) and [an exact seven-by-seven basis attaining 454](../results/tripotent_extreme_m7.tsv) are supplied. The script reads every normal in the compressed six-input stream in each of two passes. A square of numerator/denominator pairs already witnessed on a single normal can be skipped when the remaining sum of entries is small enough. The first-pass sampling selects one such square. Every remaining candidate is checked on the complete catalogue.
