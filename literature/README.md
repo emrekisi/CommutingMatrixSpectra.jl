@@ -1,5 +1,7 @@
 # Literature comparison
 
+[Supplementary Appendix B](../docs/literature_comparison.md) indexes the published theorem comparisons, counterexamples and proofs for the manuscript. The two folders below give additional calculations for the cubic–quadratic and cubic–cubic problems.
+
 Each subfolder is devoted to one paper (folder name: year – title). Every folder contains `comparison.md` (item-by-item correspondence and assessment), `solutions.md` (the characterization obtained with our method), the raw outputs `free_*.txt` and, where needed, appendices. Code: `scripts/free_target.jl` (enumeration with a free target), `scripts/literature_compare.py` and `scripts/literature_compare_items.py` (symbolic classification and the tests of the papers' items).
 
 References: **[PÖG22]** T. Petik, H. Özdemir, B. T. Gökmen, Notes on the quadraticity of linear combinations of a cubic matrix and a quadratic matrix that commute, Turk. J. Math. 46 (2022) 3373–3390; **[DÜ25]** T. Demirkol, İ. G. Ünlütürk, On quadraticity of linear combinations of two essentially cubic matrices that commute, Axioms 14 (2025) 848.
