@@ -73,3 +73,36 @@ julia --startup-file=no scripts/next_coordinate_projection.jl
 ```
 
 [All magnitudes](../results/tripotent_coordinate_values_m7.tsv) and [an exact seven-by-seven basis attaining 454](../results/tripotent_extreme_m7.tsv) are supplied. The script reads every normal in the compressed six-input stream in each of two passes. A square of numerator/denominator pairs already witnessed on a single normal can be skipped when the remaining sum of entries is small enough. The first-pass sampling selects one such square. Every remaining candidate is checked on the complete catalogue.
+
+## Reduced denominators and cofactor divisibility
+
+Let $B$ be a nonsingular ternary matrix, $\delta=|\det B|$, and $v$ the $i$th row of $\operatorname{adj}B$. For a ternary right-hand side $b$, Cramer's rule gives $|c_i|=|vb|/\delta$. Its reduced denominator divides $\delta/\gcd(\delta,v_1,\ldots,v_m)$. The table gives the largest reduced denominator for a single coordinate of such a system. Allowing zeros in other coordinates gives an upper bound for isolated vectors with every coordinate nonzero.
+
+| Order | Absolute determinant | Largest reduced denominator |
+|---:|---:|---:|
+| 4 | 12 | 6 |
+| 4 | 16 | 4 |
+| 5 | 32 | 16 |
+| 5 | 36 | 18 |
+| 5 | 40 | 10 |
+| 5 | 48 | 6 |
+
+At order five, the cofactor gcd can vary even at the same determinant magnitude. The following matrix has determinant $-36$ and its cofactors have gcd $3$.
+
+$$
+\begin{pmatrix}
+1&-1&-1&1&-1\\
+-1&-1&1&0&-1\\
+-1&0&-1&1&1\\
+1&-1&1&1&1\\
+0&1&1&1&-1
+\end{pmatrix}
+$$
+
+To reproduce the table, enumerate the maximal minors of each independent set of $m-1$ ternary columns. If $y$ is their signed cofactor vector, adjoining a column $u$ gives $|\det B|=|y^{\mathsf T}u|$. For this column and a right-hand side $b$, the attainable denominator is $\delta/\gcd(\delta,y^{\mathsf T}b)$. Signed permutations permit sorting the absolute entries of $y$. Both $u$ and $b$ range through the same grid, so this step preserves all ratios.
+
+~~~sh
+julia --startup-file=no scripts/tripotent_cofactor_divisors.jl
+~~~
+
+The third column of the data file gives the common divisor obtained over all cofactors of all matrices at each determinant magnitude. The fourth column is computed directly from the attainable ratios. [Exact enumeration (Julia)](../scripts/tripotent_cofactor_divisors.jl) · [All determinant magnitudes (TSV)](../results/tripotent_cofactor_divisors.tsv)

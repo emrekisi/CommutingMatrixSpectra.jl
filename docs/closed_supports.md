@@ -42,6 +42,28 @@ julia --startup-file=no scripts/verify_five_tripotent_census.jl results
 
 The four complete small controls independently match the original mask-based classifier. The five- and six-input lectic runs in `closure_prefix.tsv` deliberately stop after 100 outputs. These timings include method specialization as used by the run and do not estimate full running time.
 
+## Minimum generator size for five inputs
+
+For a nonempty closed support $C$, let $g(C)$ be the smallest number of joint rows that determine its coefficient set. The table counts orbits under signed input permutations, restricted to closures that meet all five columns.
+
+| $g(C)$ | Orbits | $g(C)$ | Orbits | $g(C)$ | Orbits |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 6 | 664,432 | 11 | 161,017 |
+| 2 | 18 | 7 | 1,329,879 | 12 | 43,774 |
+| 3 | 326 | 8 | 1,346,952 | 13 | 7,060 |
+| 4 | 6,107 | 9 | 879,576 | 14 | 543 |
+| 5 | 105,423 | 10 | 427,858 | 15 | 15 |
+
+The first five entries sum to 111,875. The other ten sum to 4,861,106. A generating support with $j$ rows can be placed on a joint diagonal in dimension $j$, and rows can be repeated to reach any larger dimension. Thus 15 is the least matrix order in which each of the 4,972,981 classes has a realization. [Counts for all 70 support sizes (TSV)](../results/five_tripotent_generator_levels.tsv)
+
+The [Julia reproduction archive](../scripts/five_tripotent_generator_reproduction.zip) contains the recursive square-subsystem intersection solver and its driver. From the extracted directory, run
+
+~~~sh
+julia --startup-file=no --threads=auto scripts/run_frontier_fast.jl five-trip 7200 8000000
+~~~
+
+The solver groups closures into signed-permutation orbits and counts their generating subsets by size. It assigns $g(C)$ at the first level with a positive count. A completed run writes `results/frontier/five_trip_levels.tsv` and sets `completed` to `true` in `five_trip_summary.tsv`. The time limit is in seconds.
+
 ## Complete generating masks
 
 `five_tripotent_masks.tsv` records one representative of **every** row set $H(c)$, including the empty set, under permutations and sign changes of the five inputs. The hexadecimal mask has bit $j-1$ set for row $j$ of `ClosedSupports.Problem("tripotent",5).rows`. Orbit sizes are determined from stabilizers in the induced group of order 1,920. Every $H(c)$ is a feasible closed system. All feasible closed supports are precisely intersections of one or more of these masks after independently choosing the labelled orbit images. Different supports may have the same closure.
