@@ -1,0 +1,23 @@
+Source	Printed item or system	Page	Hypotheses and scope	Algorithmic characterization	Verdict	Evidence or witness
+R10	Th. 2.1(a)	198	Nonzero, commuting, T1≠±T2	(±1/2,±1/2) with independent signs; x²=y²	matched	tripotent_details.tsv 10T/a: 36 support–coefficient-pair incidences
+R10	Th. 2.1(b)	198	Nonzero, commuting, T1≠±T2	±(1,−1); x²y=xy²	matched	tripotent_details.tsv 10T/b: 108 support–coefficient-pair incidences
+R10	Th. 2.1(c)	198	Nonzero, commuting, T1≠±T2	±(1,1); x²y=−xy²	matched	tripotent_details.tsv 10T/c: 108 support–coefficient-pair incidences
+R10	Th. 2.1(d)	198	Nonzero, commuting, T1≠±T2	±(1,−2); x²y=y=xy²	matched	tripotent_details.tsv 10T/d: 18 support–coefficient-pair incidences
+R10	Th. 2.1(e)	198	Nonzero, commuting, T1≠±T2	±(1,2); x²y=y=−xy²	matched	tripotent_details.tsv 10T/e: 18 support–coefficient-pair incidences
+R10	Th. 2.1(f)	198	Nonzero, commuting, T1≠±T2	±(2,−1); x²y=x=xy²	matched	tripotent_details.tsv 10T/f: 18 support–coefficient-pair incidences
+R10	Th. 2.1(g)	198	Nonzero, commuting, T1≠±T2	±(2,1); x²y=−x=−xy²	matched	tripotent_details.tsv 10T/g: 18 support–coefficient-pair incidences
+R10	Cor. 2.1(a)	199	Both coordinates contain both signs; T1≠±T2	(±1/2,±1/2) with independent signs; x²=y²	matched	tripotent_details.tsv 10ET/a: 20 support–coefficient-pair incidences
+R10	Cor. 2.1(b)	199	Both coordinates contain both signs; T1≠±T2	±(1,−1); x²y=xy²	matched	tripotent_details.tsv 10ET/b: 48 support–coefficient-pair incidences
+R10	Cor. 2.1(c)	199	Both coordinates contain both signs; T1≠±T2	±(1,1); x²y=−xy²	matched	tripotent_details.tsv 10ET/c: 48 support–coefficient-pair incidences
+R10	Cor. 2.1(d)	199	Both coordinates contain both signs; T1≠±T2	±(1,−2); x²y=y=xy²; both signs also occur in the image c·r	matched	tripotent_details.tsv 10ET/d: 6 support–coefficient-pair incidences
+R10	Cor. 2.1(e)	199	Both coordinates contain both signs; T1≠±T2	±(1,2); x²y=y=−xy²; both signs also occur in the image c·r	matched	tripotent_details.tsv 10ET/e: 6 support–coefficient-pair incidences
+R10	Cor. 2.1(f)	199	Both coordinates contain both signs; T1≠±T2	±(2,−1); x²y=x=xy²; both signs also occur in the image c·r	matched	tripotent_details.tsv 10ET/f: 6 support–coefficient-pair incidences
+R10	Cor. 2.1(g)	199	Both coordinates contain both signs; T1≠±T2	±(2,1); x²y=−x=−xy²; both signs also occur in the image c·r	matched	tripotent_details.tsv 10ET/g: 6 support–coefficient-pair incidences
+R10	Th. 2.2(a)	199	Nonzero, commuting, T1≠±T2	|a|=|b|=1/2 with independent real signs; 2ax+2by−4abxy=x²=y²	matched	tripotent_details.tsv 10I/a: 12 support–coefficient-pair incidences
+R10	Cor. 2.2 / Th. 2.2(a)	200	Both coordinates contain both signs; T1≠±T2	|a|=|b|=1/2 with independent real signs; 2ax+2by−4abxy=x²=y²	matched	tripotent_details.tsv 10EI/a: 4 support–coefficient-pair incidences
+R10	Th. 2.2(b)	199	Nonzero, commuting, T1≠±T2	a,b∈{−1,1}; ax+by−2abxy=x²+y²	matched	tripotent_details.tsv 10I/b: 40 support–coefficient-pair incidences
+R10	Cor. 2.2 / Th. 2.2(b)	200	Both coordinates contain both signs; T1≠±T2	a,b∈{−1,1}; ax+by−2abxy=x²+y²	matched	tripotent_details.tsv 10EI/b: 12 support–coefficient-pair incidences
+R10	Th. 2.2(c)	199	Nonzero, commuting, T1≠±T2	a∈{−1,1}, b∈{−2,2}; ax+by=x²	matched	tripotent_details.tsv 10I/c: 4 support–coefficient-pair incidences
+R10	Cor. 2.2 / Th. 2.2(c)	200	Both coordinates contain both signs; T1≠±T2	a∈{−1,1}, b∈{−2,2}; ax+by=x²	excluded by corollary, verified	tripotent_details.tsv 10EI/c: 0 support–coefficient-pair incidences
+R10	Th. 2.2(d)	199	Nonzero, commuting, T1≠±T2	a∈{−2,2}, b∈{−1,1}; ax+by=y²	matched	tripotent_details.tsv 10I/d: 4 support–coefficient-pair incidences
+R10	Cor. 2.2 / Th. 2.2(d)	200	Both coordinates contain both signs; T1≠±T2	a∈{−2,2}, b∈{−1,1}; ax+by=y²	excluded by corollary, verified	tripotent_details.tsv 10EI/d: 0 support–coefficient-pair incidences

@@ -10,7 +10,7 @@ The package uses exact `Rational` arithmetic and a built-in Q(ω) field type. Th
 |---|---|
 | [benchmarks/](benchmarks/) | Side-by-side Julia timings, process memory, catalogue measurements and commands for reproducing the comparisons. |
 | [docs/](docs/) | Supplementary Appendices A and B, their sources, and guides to the coefficient and support catalogues. |
-| [literature/](literature/) | Item-by-item comparisons and solution listings for the 2022 cubic–quadratic and 2025 cubic–cubic papers with a free target spectrum. |
+| [literature/](literature/) | Paper-by-paper comparison of all 20 publications, with exact agreements, omitted cases, counterexamples and 1,102 item records. |
 | [results/](results/) | Machine-readable counts, coefficient catalogues, group listings, theorem files and raw benchmark outputs. |
 | [scripts/](scripts/) | Enumeration and verification drivers, catalogue restoration tools and checks against published theorems. |
 | [src/](src/) | Julia package sources for exact arithmetic, enumeration, closure and symmetry calculations, and report generation. |
@@ -92,10 +92,7 @@ julia test/runtests.jl
 carry a PARTIAL warning. The pattern matrices in `results/theorems/*.tex` list, with each row λ, also
 its unit multiples (−λ for tripotent/involutive problems; ωλ, ω²λ for quadripotent problems).
 
-`literature/<year - paper title>/`: the free-target variant of the algorithm (unknowns (a1,a2,p3,q3), `scripts/free_target.jl`) applied to the problems of Petik–Özdemir–Gökmen (2022) and Demirkol–Ünlütürk (2025), with item-by-item comparison (`comparison.md` in each folder; method notes in `literature/README.md`).
-
-The support-by-support comparisons with 20 source articles are in
-`scripts/literature/`. From the repository root, run the complete verification with Julia:
+The [literature index](literature/README.md) identifies the result recovered or the precise discrepancy for each of the 20 publications. Each paper page links the item-level evidence and its verification programs. From the repository root, run the complete verification with Julia:
 
 ```sh
 julia --startup-file=no --project=. scripts/literature/verify.jl /path/to/results

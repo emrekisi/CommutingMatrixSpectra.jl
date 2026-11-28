@@ -1,24 +1,60 @@
-# Literature comparison
+# Literature comparisons
 
-[Supplementary Appendix B](../docs/literature_comparison.md) indexes the published theorem comparisons, counterexamples and proofs for the manuscript. The two folders below give additional calculations for the cubic–quadratic and cubic–cubic problems.
+The joint-eigenvalue method was applied to the coefficient classifications in 20 publications from 2000 to 2025. Each paper has a page stating the hypotheses, the published theorem or corollary, the result of the comparison and a link to its item table. A support is the set of joint eigenvalue rows that actually occur. For commuting diagonalizable inputs a coefficient vector works exactly when each occupied row gives a value in the target spectrum. A support–coefficient incidence counts one admissible vector on one particular support.
 
-Each subfolder is devoted to one paper (folder name: year – title). Every folder contains `comparison.md` (item-by-item correspondence and assessment), `solutions.md` (the characterization obtained with our method), the raw outputs `free_*.txt` and, where needed, appendices. Code: `scripts/free_target.jl` (enumeration with a free target), `scripts/literature_compare.py` and `scripts/literature_compare_items.py` (symbolic classification and the tests of the papers' items).
+The six papers in the first table give complete agreement for the stated commuting problems. Two further papers have complete agreement on their main commuting classification and a qualification concerning another field or an introductory reduction. The last table identifies the particular statements for which an admissible solution is missing or a printed condition admits an invalid sum. Corrections already available in the same paper or in later work are credited on the corresponding page.
 
-References: **[PÖG22]** T. Petik, H. Özdemir, B. T. Gökmen, Notes on the quadraticity of linear combinations of a cubic matrix and a quadratic matrix that commute, Turk. J. Math. 46 (2022) 3373–3390; **[DÜ25]** T. Demirkol, İ. G. Ünlütürk, On quadraticity of linear combinations of two essentially cubic matrices that commute, Axioms 14 (2025) 848.
+The 1,102 item records include theorem clauses, index orientations, table rows and notes on scope. Statements concerning noncommuting inputs, arbitrary operators or additional geometric hypotheses are identified at the item level. [Source concordance and PDF identifiers (Excel)](../docs/Literature_Concordance.xlsx) · [Selected counterexamples and proofs in Supplementary Appendix B](../docs/literature_comparison.md)
 
-## How the problems of these papers differ from ours, and how the method was adapted
+## Complete agreement in the commuting cases examined
 
-In our problems (the 2021 paper and the present article) the target spectrum σ is **prescribed**. In the two papers below the target {p3,q3} (resp. {α3,β3}) is **free**: "quadratic for some p3,q3" means that the spectrum of the combination has at most two elements. This fits into the same framework after a small generalization:
+| Paper | Published result examined | Outcome |
+|---|---|---|
+| [R03 · Coll & Thome (2003)](2003-coll-thome/) | Theorem 1(a), pp. 518–519 | The ten commuting alternatives recover all 14 support–coefficient incidences. |
+| [R04 · Baksalary, Baksalary & Özdemir (2004)](2004-baksalary-baksalary-ozdemir/) | Main theorem (a)–(g), p. 47 | All seven cases reproduce 16 coefficient pairs and all 324 incidences on 108 supports. |
+| [R05 · O. M. Baksalary (2004)](2004-baksalary-disjoint/) | Theorem 1(a1)–(a10) | All ten commuting alternatives cover 19 target assignments on 12 feasible supports. |
+| [R06 · Baksalary & Baksalary (2006)](2006-baksalary-baksalary/) | Main theorem (a1)–(a9), p. 430 | The eight distinct-input cases recover all 14 incidences. The coincident-input case gives three coefficient lines. |
+| [R07 · Baksalary & Benítez (2007)](2007-baksalary-benitez/) | Theorem 1, cases (a)–(k) with the prescribed permutations | All 13 schemes reproduce 97 assignments across 63 feasible supports. |
+| [R10 · Özdemir, Sarduvan, Özban & Güler (2009)](2009-ozdemir-sarduvan-ozban-guler/) | Theorems 2.1 and 2.2 | The tripotent and idempotent targets give all 324 and 60 support–coefficient incidences, respectively. |
 
-- Unknown vector **u = (a1, a2, p3, q3) ∈ C⁴** (homogeneous). A pattern λ=(ξ1,ξ2) imposes ξ1a1+ξ2a2 ∈ {p3,q3}, i.e. the **union of two hyperplanes** (ξ1,ξ2,−1,0)·u=0 ∪ (ξ1,ξ2,0,−1)·u=0. The step "pattern → union of hyperplanes over the right-hand sides" of our engine becomes "pattern → two rows"; intersection (Lemma 2), pruning (Lemma 3), closures and the echelon-form representation of the components are used unchanged. The nonzero condition applies to a1,a2 only; since p3,q3 are unknowns a component may be contained in another one, so a **containment pruning** of the component list was added (not needed in the prescribed-target problems).
-- All components are linear subspaces; scaling a scales {p3,q3} as well (in these papers the scalar multiple of a is free).
-- The structure (which systems are solvable, how many components) was computed with the Julia engine at two different random rational specializations; the **exact symbolic** classification (generic, or solvable only when the parameters satisfy a polynomial relation) was done with sympy: a component is a partition of the pattern set into a p3-group and a q3-group; equalities inside a group are conditions on the ratio a2/a1, and two different ratio conditions force a **parameter relation** (a 2×2 determinant).
-- Consequently, for generic parameters only systems with **at most 3 patterns** are solvable (two unknowns a and at most one ratio condition). Structures with 4 or more patterns are solvable only when the parameters satisfy special relations (e.g. tripotent matrices: 1+(−1)=2·0). This is why most of the 4–5-block items of both papers are **void for generic parameters** (see below).
+## Main classification reproduced with a separate qualification
 
-Counts (Julia, both seeds agree): [PÖG22] 6 patterns → 39 solvable systems (1→6, 2→15, 3→18), all 39 closed, k_max=3. [DÜ25] 9 patterns → 123 solvable (1→9, 2→36, 3→78), all closed, k_max=3. The symbolic classification gives the same numbers and, in addition, the structures solvable on relation loci: [PÖG22] 4 patterns 11, 5 patterns 4, 6 patterns 1; [DÜ25] 4→105, 5→90, 6→51, 7→18, 8→3 (labelled structures, before the framework/realizability filters applied below).
+| Paper | Published result examined | Outcome |
+|---|---|---|
+| [R01 · Baksalary & Baksalary (2000)](2000-baksalary-baksalary/) | Main theorem (a)(i)–(iii), p. 4 | Each of the three complex supports gives exactly the published coefficient pair. Characteristic two has an additional support. |
+| [R02 · Baksalary, Baksalary & Styan (2002)](2002-baksalary-baksalary-styan/) | Theorem 1(a), p. 23, and introductory reduction, p. 22 | The six commuting cases give all eight target assignments on five supports. Coincident inputs add families to the introductory reduction. |
 
-## General conclusions for the method
+## Omissions or counterexamples in particular published statements
 
-1. A free target is handled by **the same algorithm** after adding p3,q3 to the unknowns and turning each pattern into a union of two hyperplanes; the only addition is the containment pruning of components. For two matrices the enumeration takes a fraction of a second.
-2. For generic parameters k_max = m+1 = 3 (one ratio condition); larger blocks exist only on **parameter relations** — the same phenomenon as the exceptional set in our remark on two cubic matrices. This explains why the 4–5-block items in the literature are generically void.
-3. Relabelling symmetry (p↔q↔r): for symbolic parameters the group G is trivial, but the problem is invariant under **renaming** the parameters; a theorem can be complete only if the set of block structures it covers is closed under this symmetry — it is closed in [PÖG22] and it is not in [DÜ25].
+| Paper | Published result examined | Outcome |
+|---|---|---|
+| [R08 · Baksalary & Benítez (2008)](2008-baksalary-benitez/) | Theorem 3(i)–(vi) | The six alternatives cover all 90 incidences in the joint orthogonal calculation. An invertible nonnormal pair gives an omitted solution. |
+| [R09 · Sarduvan & Özdemir (2008)](2008-sarduvan-ozdemir/) | Theorem 2.5(a), p. 405 | The eight full-rank incidences are covered. Equal inputs in the printed hypotheses give two additional lines. |
+| [R11 · Deng, Cvetković-Ilić & Wei (2012)](2012-deng-cvetkovic-ilic-wei/) | Theorems 2.2–2.4, especially pp. 208–209 | Theorem 2.3 omits a disjoint sum already covered by 2.2(ii). The printed union in 2.4 also misses commuting cases. |
+| [R12 · C. Xu & R. Xu (2012)](2012-xu-xu/) | Lemma 2.1 and Theorems 2.2–2.3 | The lemma is recovered. Equal involutions yield a cancellation family missing from the 2012 statement and documented in later work. |
+| [R13 · Tošić (2014)](2014-tosic/) | Theorems 3.3–3.5 and the final remark, pp. 107–108 | Complementary idempotents give four coefficient families in 3.5(ii) and an involution excluded by the final remark. |
+| [R14 · Petik, Uç & Özdemir (2015)](2015-petik-uc-ozdemir/) | Theorem 2.1(i) and Corollary 2.5(i) | The normalized commuting blocks in Theorem 2.1 agree. Corollary 2.5(i) admits coincident scalar inputs with extra solutions. |
+| [R15 · C. Xu (2015)](2015-xu/) | Theorem 2.4, pp. 1670–1671 | The 11 alternatives miss 12 isolated target assignments in the commuting comparison. |
+| [R16 · Uç, Özdemir & Özban (2015)](2015-uc-ozdemir-ozban/) | Theorem 2.3(2), Corollaries 2.8(1) and 2.9(1) | For opposite nonscalar involutions the two corollaries miss coefficient lines already implied by the parent theorem. |
+| [R17 · Kişi & Özdemir (2018)](2018-kisi-ozdemir/) | Theorems 1–3 and Table 3, especially Theorem 3(j″), pp. 70–71 | Theorem 1 is recovered. One of the two coefficient triples in 3(j″) gives a nontripotent sum. |
+| [R18 · Kişi, Sarduvan, Özdemir & Kalaycı (2021)](2021-kisi-sarduvan-ozdemir-kalayci/) | Theorems 4–7, Remark 3 and Table 3 | Four-row class (d30) has 14 admissible triples omitted by Theorem 6. Remark 3 recovers all 14. |
+| [R19 · Petik, Özdemir & Gökmen (2022)](2022%20-%20Notes%20on%20the%20quadraticity%20of%20linear%20combinations%20of%20a%20cubic%20matrix%20and%20a%20quadratic%20matrix%20that%20commute/) | Theorem 2.7 and Corollary 2.11 | All 28 indexed templates cover the attained-block problem. Fixed allowed roots can leave a valid quadratic sum unlisted. |
+| [R20 · Demirkol & Ünlütürk (2025)](2025%20-%20On%20Quadraticity%20of%20Linear%20Combinations%20of%20Two%20Essentially%20Cubic%20Matrices%20That%20Commute/) | Theorem 8, items (9), (11), (20), (25), (30), Table 5 and Examples 1–2 | All four pairs in Example 1 and the pair in Example 2 are recovered. A printed coefficient misses solutions, and several alternatives accept three eigenvalues. |
+
+## Free quadratic targets
+
+For the 2022 cubic–quadratic and 2025 cubic–cubic problems the two output roots are unknown. Write them as $u,v$. Each occupied pair $(x,y)$ requires either $ax+by=u$ or $ax+by=v$. The system in $(a,b,u,v)$ imposes constraints only at the attained pairs, even when the annihilating polynomials allow additional roots. The two paper pages link the original fixed-label experiments, the exact comparison across root orderings and the coefficient families. [Free-target Julia implementation](../scripts/free_target.jl)
+
+## Reproduce the comparisons
+
+From the repository root, give Julia an output directory. The subdirectory and filenames for each check appear on the corresponding paper page.
+
+~~~sh
+julia --startup-file=no --project=. scripts/literature/verify.jl OUTPUT_DIRECTORY
+~~~
+
+The per-paper TSV files are extracts of the published workbook. With Python and openpyxl installed, the following command compares every header and item against the workbook. [Export script](../scripts/literature/export_concordance.py)
+
+~~~sh
+python scripts/literature/export_concordance.py --check
+~~~

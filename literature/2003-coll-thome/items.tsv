@@ -1,0 +1,17 @@
+Source	Printed item or system	Page	Hypotheses and scope	Algorithmic characterization	Verdict	Evidence or witness
+R03	Lemma 1	518	Two idempotents; commuting restriction	If PQ=QP then PQ=-QP, PQP+QPQ=0 and tripotency of P+Q are each equivalent to excluding (1,1).	commuting restriction	The omitted 00 row always gives 0; the common 11 row gives 2.
+R03	Theorem 1(a)(I)(i)	518–519	Distinct nonzero commuting idempotents; PQ=0	Only (1,0),(0,1) are required. Coefficients (a,b)=(1,1).	matched	T1 a.I.1; 1 reduced support/coefficient incidence.
+R03	Theorem 1(a)(I)(ii)	518–519	Distinct nonzero commuting idempotents; PQ=0	Only (1,0),(0,1) are required. Coefficients (a,b)=(1,-1).	matched	T1 a.I.2; 1 reduced support/coefficient incidence.
+R03	Theorem 1(a)(I)(iii)	518–519	Distinct nonzero commuting idempotents; PQ=0	Only (1,0),(0,1) are required. Coefficients (a,b)=(-1,1).	matched	T1 a.I.3; 1 reduced support/coefficient incidence.
+R03	Theorem 1(a)(I)(iv)	518–519	Distinct nonzero commuting idempotents; PQ=0	Only (1,0),(0,1) are required. Coefficients (a,b)=(-1,-1).	matched	T1 a.I.4; 1 reduced support/coefficient incidence.
+R03	Theorem 1(a)(II)(i)	519	Distinct nonzero commuting idempotents; PQ nonzero	(a,b)=(1,-1); occupied (1,1) plus (1,0) or (0,1) or both.	matched	T1 a.II.1; 3 reduced incidence(s).
+R03	Theorem 1(a)(II)(ii)	519	Distinct nonzero commuting idempotents; PQ nonzero	(a,b)=(-1,1); occupied (1,1) plus (1,0) or (0,1) or both.	matched	T1 a.II.2; 3 reduced incidence(s).
+R03	Theorem 1(a)(II)(iii)	519	Distinct nonzero commuting idempotents; PQ nonzero	(a,b)=(-1,2); occupied (1,1) plus (1,0) only.	matched	T1 a.II.3; 1 reduced incidence(s).
+R03	Theorem 1(a)(II)(iv)	519	Distinct nonzero commuting idempotents; PQ nonzero	(a,b)=(2,-1); occupied (1,1) plus (0,1) only.	matched	T1 a.II.4; 1 reduced incidence(s).
+R03	Theorem 1(a)(II)(v)	519	Distinct nonzero commuting idempotents; PQ nonzero	(a,b)=(1,-2); occupied (1,1) plus (1,0) only.	matched	T1 a.II.5; 1 reduced incidence(s).
+R03	Theorem 1(a)(II)(vi)	519	Distinct nonzero commuting idempotents; PQ nonzero	(a,b)=(-2,1); occupied (1,1) plus (0,1) only.	matched	T1 a.II.6; 1 reduced incidence(s).
+R03	Theorem 1(b)(I)(i)	519	PQ≠QP, PQP=QPQ	(a,b)=(1,-1); no joint diagonal support.	outside joint-support algorithm	Equivalent to R06(b1); R06(c1),(c2) further address unequal triple products.
+R03	Theorem 1(b)(I)(ii)	519	PQ≠QP, PQP=QPQ	(a,b)=(-1,1); no joint diagonal support.	outside joint-support algorithm	Equivalent to R06(b2); R06(c1),(c2) further address unequal triple products.
+R03	Problem 1, solution (a)	521	Commuting projector pair in canonical coordinates	(a,b)=(1,-1); all rows of (E~,B~F~) yield -1,0,1.	matched on canonical pair	The feedback factorization and two-sided equivalences are separate hypotheses.
+R03	Problem 1, solution (b)	521	Noncommuting canonical projector pair with equal triple products	No joint support; verify (E~-B~F~)^3=E~-B~F~ using the products.	outside joint-support algorithm	This is an operator application of Theorem 1(b)(I).
+R03	Example 1	522	Commuting exhibited 3x3 canonical pair	S={(1,0),(0,1),(0,0)}, (a,b)=(1,-1), output diag(1,-1,0).	matched	Direct diagonal substitution of the published E and BF.

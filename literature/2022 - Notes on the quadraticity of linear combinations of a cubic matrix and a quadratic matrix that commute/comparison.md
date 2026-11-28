@@ -1,6 +1,8 @@
 # Petik, Özdemir, Gökmen (2022), Turk. J. Math. 46, 3373–3390 — comparison with Theorem 2.7
 
-Problem: A1 {α1,β1,γ1}-cubic, A2 {α2,β2}-quadratic, A1A2=A2A1; when is a1A1+a2A2 (a1a2≠0) {α3,β3}-quadratic for **some** α3,β3? Main result: Theorem 2.7 (15 items; with the options i=1,2 / (i,j) they describe 28 block structures). Method and notation: `../README.md`. Files: `solutions.md` (our characterization), `free_cubic_quadratic_seed1.txt` (generic specialization), `free_tripotent_idempotent.txt`, `free_tripotent_involutive.txt` (the special cases of Corollaries 2.8 and 2.11).
+[Paper overview and verified boundary cases](README.md) · [All 154 concordance records](items.tsv)
+
+Problem: A1 {α1,β1,γ1}-cubic, A2 {α2,β2}-quadratic, A1A2=A2A1; when is a1A1+a2A2 (a1a2≠0) {α3,β3}-quadratic for **some** α3,β3? Main result: Theorem 2.7 (15 items; with the options i=1,2 / (i,j) they describe 28 block structures). [Free-target method](../README.md#free-quadratic-targets). Files: `solutions.md` (our characterization), `free_cubic_quadratic_seed1.txt` (generic specialization), `free_tripotent_idempotent.txt`, `free_tripotent_involutive.txt` (the special cases of Corollaries 2.8 and 2.11).
 
 ## Framework
 
@@ -47,7 +49,7 @@ Each row is one block structure; "component" = one line/plane of our solution se
 
 ## Conclusion
 
-Theorem 2.7 is **complete and correct**: there is no solution in the paper that our method misses, and none in ours that the paper misses. Remarks:
+The 28 templates reproduce the coefficient conditions when the distinguished cubic root and at least one other cubic root are attained. In the original polynomial definition the cubic input can also attain a single root. The example with $A_1=4I_2$ on the [paper overview](README.md) shows why the attained-root hypothesis matters.
 - Items (a4), (a10), (a15) (4-block structures) are **void for generic parameters**; they are non-void only when **one of α1,β1,γ1 is the arithmetic mean of the other two** (relations in the table above; for tripotent matrices 0=(1+(−1))/2 holds — the items of type (a4),(b4) of Corollary 2.8 come from here). The paper does not state this.
 - The option "i=1 or 2" is the renaming α1↔β1 (our group G is trivial for symbolic parameters; this is a label symmetry, not a matrix symmetry).
-- The 17 structures outside the framework (A1 has only γ1, or no γ1 at all: 6 one-pattern, 7 two-pattern, 4 three-pattern) are outside the scope of Theorem 2.7; they are the cases where A1 is in fact quadratic or scalar and fall under the results on two quadratic matrices cited there as [22,23]. All of them are in our list (`free_cubic_quadratic_seed1.txt`).
+- In the recorded specialization, 17 feasible structures lack one of the two blocks used in the case analysis. Their coefficients are in [the Julia output](free_cubic_quadratic_seed1.txt). The original polynomial hypotheses permit such inputs.

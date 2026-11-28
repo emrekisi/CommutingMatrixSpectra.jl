@@ -50,4 +50,4 @@ From the repository root, run the following command with Julia. The argument nam
 julia --project=. scripts/literature/verify.jl OUTPUT_DIRECTORY
 ~~~
 
-[Verification program](../scripts/literature/verify.jl) · [Additional case files for the 2022 and 2025 papers](../literature/README.md) · [Agreements with earlier two- and three-input classifications](literature_comparison.tex#L36-L81)
+[Verification program](../scripts/literature/verify.jl) · [Paper-by-paper comparisons for all 20 publications](../literature/README.md) · [Agreements with earlier two- and three-input classifications](literature_comparison.tex#L36-L81)
