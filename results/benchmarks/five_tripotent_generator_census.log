@@ -1,0 +1,55 @@
+=== Multi-Threaded FrontierSolver128Fast (threads=16) ===
+
+=== Frontier Problem 2: five-trip (m=5, |L|=121, |G_eff|=1920, threads=16) ===
+  Built problem in 0.895s
+  [five-trip] depth=1 | exp_lvl=1 | next_q=5 | total_orb=5 | leaves_skip=0 | s1=5 | hm=0 | rss=616.5MB | t=0.93s
+  [five-trip] depth=2 | exp_lvl=5 | next_q=39 | total_orb=44 | leaves_skip=0 | s1=44 | hm=0 | rss=616.5MB | t=0.94s
+  [five-trip] depth=3 | exp_lvl=39 | next_q=446 | total_orb=490 | leaves_skip=0 | s1=495 | hm=0 | rss=616.5MB | t=0.97s
+  [five-trip] depth=4 | exp_lvl=446 | next_q=6756 | total_orb=7246 | leaves_skip=0 | s1=7658 | hm=0 | rss=682.7MB | t=1.14s
+  [five-trip] depth=5 | exp_lvl=6756 | next_q=106830 | total_orb=114081 | leaves_skip=5 | s1=141280 | hm=0 | rss=1153.0MB | t=4.84s
+    [five-trip] depth=6 progress 106830/106830 | total_orb=779198 | next_q=665061 | leaves_skip=61 | rss=2527.4MB | t=59.6s
+  [five-trip] depth=6 | exp_lvl=106830 | next_q=665061 | total_orb=779198 | leaves_skip=61 | s1=1609173 | hm=9806057 | rss=2527.4MB | t=59.63s
+    [five-trip] depth=7 progress 163840/665061 | total_orb=1234943 | next_q=455742 | leaves_skip=64 | rss=3099.0MB | t=108.5s
+    [five-trip] depth=7 progress 327680/665061 | total_orb=1622808 | next_q=843603 | leaves_skip=68 | rss=3820.7MB | t=157.2s
+    [five-trip] depth=7 progress 491520/665061 | total_orb=1903684 | next_q=1124465 | leaves_skip=82 | rss=4175.6MB | t=202.6s
+    [five-trip] depth=7 progress 655360/665061 | total_orb=2100694 | next_q=1321466 | leaves_skip=91 | rss=4547.8MB | t=245.2s
+    [five-trip] depth=7 progress 665061/665061 | total_orb=2109217 | next_q=1329989 | leaves_skip=91 | rss=4547.8MB | t=247.7s
+  [five-trip] depth=7 | exp_lvl=665061 | next_q=1329989 | total_orb=2109217 | leaves_skip=91 | s1=2795019 | hm=79793927 | rss=4547.8MB | t=247.69s
+    [five-trip] depth=8 progress 163840/1329989 | total_orb=2351340 | next_q=242123 | leaves_skip=91 | rss=4547.8MB | t=291.6s
+    [five-trip] depth=8 progress 327680/1329989 | total_orb=2558548 | next_q=449331 | leaves_skip=91 | rss=4562.2MB | t=331.2s
+    [five-trip] depth=8 progress 491520/1329989 | total_orb=2685702 | next_q=576484 | leaves_skip=92 | rss=4974.1MB | t=370.2s
+    [five-trip] depth=8 progress 655360/1329989 | total_orb=2901062 | next_q=791844 | leaves_skip=92 | rss=4974.1MB | t=413.3s
+    [five-trip] depth=8 progress 819200/1329989 | total_orb=3077672 | next_q=968448 | leaves_skip=98 | rss=5200.0MB | t=452.9s
+    [five-trip] depth=8 progress 983040/1329989 | total_orb=3223070 | next_q=1113844 | leaves_skip=100 | rss=5978.7MB | t=493.5s
+    [five-trip] depth=8 progress 1146880/1329989 | total_orb=3318156 | next_q=1208920 | leaves_skip=110 | rss=5978.7MB | t=527.9s
+    [five-trip] depth=8 progress 1310720/1329989 | total_orb=3443280 | next_q=1334032 | leaves_skip=122 | rss=5978.7MB | t=565.8s
+    [five-trip] depth=8 progress 1329989/1329989 | total_orb=3456195 | next_q=1346946 | leaves_skip=123 | rss=5978.7MB | t=570.4s
+  [five-trip] depth=8 | exp_lvl=1329989 | next_q=1346946 | total_orb=3456195 | leaves_skip=123 | s1=3278124 | hm=223365682 | rss=5978.7MB | t=570.36s
+    [five-trip] depth=9 progress 163840/1346946 | total_orb=3615894 | next_q=159699 | leaves_skip=123 | rss=5978.7MB | t=609.5s
+    [five-trip] depth=9 progress 327680/1346946 | total_orb=3754031 | next_q=297836 | leaves_skip=123 | rss=5978.7MB | t=647.8s
+    [five-trip] depth=9 progress 491520/1346946 | total_orb=3844144 | next_q=387948 | leaves_skip=124 | rss=5978.7MB | t=682.5s
+    [five-trip] depth=9 progress 655360/1346946 | total_orb=3930029 | next_q=473832 | leaves_skip=125 | rss=6058.4MB | t=720.2s
+    [five-trip] depth=9 progress 819200/1346946 | total_orb=4068256 | next_q=612059 | leaves_skip=125 | rss=6058.4MB | t=753.2s
+    [five-trip] depth=9 progress 983040/1346946 | total_orb=4155901 | next_q=699702 | leaves_skip=127 | rss=6229.5MB | t=785.6s
+    [five-trip] depth=9 progress 1146880/1346946 | total_orb=4222536 | next_q=766336 | leaves_skip=128 | rss=6229.5MB | t=818.5s
+    [five-trip] depth=9 progress 1310720/1346946 | total_orb=4313795 | next_q=857591 | leaves_skip=132 | rss=6280.8MB | t=855.3s
+    [five-trip] depth=9 progress 1346946/1346946 | total_orb=4335772 | next_q=879566 | leaves_skip=134 | rss=6280.8MB | t=863.5s
+  [five-trip] depth=9 | exp_lvl=1346946 | next_q=879566 | total_orb=4335772 | leaves_skip=134 | s1=3413667 | hm=369234896 | rss=6280.8MB | t=863.49s
+    [five-trip] depth=10 progress 163840/879566 | total_orb=4443926 | next_q=108154 | leaves_skip=134 | rss=6280.8MB | t=899.4s
+    [five-trip] depth=10 progress 327680/879566 | total_orb=4528394 | next_q=192620 | leaves_skip=136 | rss=6775.0MB | t=931.4s
+    [five-trip] depth=10 progress 491520/879566 | total_orb=4588659 | next_q=252885 | leaves_skip=136 | rss=6775.0MB | t=961.4s
+    [five-trip] depth=10 progress 655360/879566 | total_orb=4673420 | next_q=337643 | leaves_skip=139 | rss=6775.0MB | t=989.2s
+    [five-trip] depth=10 progress 819200/879566 | total_orb=4729851 | next_q=394072 | leaves_skip=141 | rss=6775.0MB | t=1019.3s
+    [five-trip] depth=10 progress 879566/879566 | total_orb=4763630 | next_q=427846 | leaves_skip=146 | rss=6775.0MB | t=1031.4s
+  [five-trip] depth=10 | exp_lvl=879566 | next_q=427846 | total_orb=4763630 | leaves_skip=146 | s1=3441985 | hm=463959458 | rss=6775.0MB | t=1031.38s
+    [five-trip] depth=11 progress 163840/427846 | total_orb=4832362 | next_q=68732 | leaves_skip=146 | rss=6775.0MB | t=1060.2s
+    [five-trip] depth=11 progress 327680/427846 | total_orb=4890338 | next_q=126706 | leaves_skip=148 | rss=6775.0MB | t=1085.2s
+    [five-trip] depth=11 progress 427846/427846 | total_orb=4924647 | next_q=161012 | leaves_skip=151 | rss=6775.0MB | t=1102.6s
+  [five-trip] depth=11 | exp_lvl=427846 | next_q=161012 | total_orb=4924647 | leaves_skip=151 | s1=3446758 | hm=509676182 | rss=6775.0MB | t=1102.63s
+    [five-trip] depth=12 progress 161012/161012 | total_orb=4968421 | next_q=43772 | leaves_skip=153 | rss=6775.0MB | t=1126.9s
+  [five-trip] depth=12 | exp_lvl=161012 | next_q=43772 | total_orb=4968421 | leaves_skip=153 | s1=3447242 | hm=526701139 | rss=6775.0MB | t=1126.86s
+  [five-trip] depth=13 | exp_lvl=43772 | next_q=7060 | total_orb=4975481 | leaves_skip=153 | s1=3447291 | hm=531270761 | rss=6775.0MB | t=1132.64s
+  [five-trip] depth=14 | exp_lvl=7060 | next_q=543 | total_orb=4976024 | leaves_skip=153 | s1=3447291 | hm=531995329 | rss=6775.0MB | t=1133.54s
+  [five-trip] depth=15 | exp_lvl=543 | next_q=15 | total_orb=4976039 | leaves_skip=153 | s1=3447291 | hm=532049298 | rss=6775.0MB | t=1133.68s
+  [five-trip] depth=16 | exp_lvl=15 | next_q=0 | total_orb=4976039 | leaves_skip=153 | s1=3447291 | hm=532050667 | rss=6775.0MB | t=1133.68s
+  DONE five-trip: completed=true, f=18892714736370551799757, h=9087905006, all_orb=4976039, nz_orb=4972981, o>m=4861106, kmax=70, max_g=15 | bfs=1133.681s dp=10.822s total=1144.505s

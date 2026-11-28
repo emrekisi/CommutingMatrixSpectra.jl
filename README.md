@@ -2,8 +2,19 @@
 
 Julia code for classifying prescribed spectra of linear combinations of commuting diagonalizable matrices. The 2021 paper by Kişi, Sarduvan, Özdemir and Kalaycı (*Special Matrices* 9, 305–320) tabulated candidate systems with up to `m` rows. Its Remark 3 prescribes intersecting square subsystem solutions when additional rows occur. The programs here compute the resulting closed supports, their symmetry orbits and the minimum number of joint eigenvalue patterns defining each entire coefficient set.
 
-No package dependencies (exact `Rational` arithmetic and a built-in Q(ω) field type); the symbolic
-problems (quadratic / cubic matrices with parameters) use AbstractAlgebra.jl for the closed forms.
+The package uses exact `Rational` arithmetic and a built-in Q(ω) field type. The optional symbolic scripts for quadratic and cubic matrices with parameters use AbstractAlgebra.jl.
+
+## Directory guide
+
+| Folder | What it contains |
+|---|---|
+| [benchmarks/](benchmarks/) | Side-by-side Julia timings, process memory, catalogue measurements and commands for reproducing the comparisons. |
+| [docs/](docs/) | Supplementary Appendices A and B, their sources, and guides to the coefficient and support catalogues. |
+| [literature/](literature/) | Item-by-item comparisons and solution listings for the 2022 cubic–quadratic and 2025 cubic–cubic papers with a free target spectrum. |
+| [results/](results/) | Machine-readable counts, coefficient catalogues, group listings, theorem files and raw benchmark outputs. |
+| [scripts/](scripts/) | Enumeration and verification drivers, catalogue restoration tools and checks against published theorems. |
+| [src/](src/) | Julia package sources for exact arithmetic, enumeration, closure and symmetry calculations, and report generation. |
+| [test/](test/) | Regression tests for the package, including the enumeration, exact field arithmetic and report writers. |
 
 ## Extended catalogues
 
@@ -15,28 +26,16 @@ problems (quadratic / cubic matrices with parameters) use AbstractAlgebra.jl for
 
 The [five-tripotent support census](results/five_tripotent_census.tsv) counts 18,892,714,736,370,551,799,757 nonempty feasible supports and 9,087,905,006 nonempty labelled closures. Under signed permutations, the full-column closures have 4,972,981 orbits. In 4,861,106 of these, more than five rows are necessary. For four quadripotents the corresponding counts are 7,257,071,937 feasible supports, 20,068,500 closures, 33,841 full-column orbits and 30,351 orbits requiring more than four rows.
 
-The cofactor calculation in [coefficient_projections.jl](scripts/coefficient_projections.jl) independently recovers the [isolated coordinate magnitudes](results/tripotent_coordinate_values.tsv). From two through six tripotent inputs the extrema are 2, 4, 10, 30 and 114, with reciprocal minima. For seven inputs the [one-coordinate projection](results/tripotent_coordinate_values_m7.tsv) gives 104,729 possible positive magnitudes, from 1/454 to 454. The [benchmark data](results/resource_limits.tsv) give machine measurements separately for a prescribed support, an explicit list of supports and computations using symmetry.
+The cofactor calculation in [coefficient_projections.jl](scripts/coefficient_projections.jl) independently recovers the [isolated coordinate magnitudes](results/tripotent_coordinate_values.tsv). From two through six tripotent inputs the extrema are 2, 4, 10, 30 and 114, with reciprocal minima. For seven inputs the [one-coordinate projection](results/tripotent_coordinate_values_m7.tsv) gives 104,729 possible positive magnitudes, from 1/454 to 454. The [benchmark guide](benchmarks/README.md) links each measured stage to its output. The [resource table](results/resource_limits.tsv) records fixed-support timings, sampled scan rates and lower bounds for writing explicit lists.
 
 ## Manuscript supplements
 
 - [Supplementary Appendix A (PDF)](docs/coefficient_families.pdf) lists the coefficient families for three tripotents and four involutions.
 - [Supplementary Appendix B](docs/literature_comparison.md) gives the published theorem numbers, counterexamples and corrected conditions. The [proofs (PDF)](docs/literature_comparison.pdf) and the [20-paper concordance (Excel)](docs/Literature_Concordance.xlsx) accompany the index.
 
-## Layout
+## Group listings for the nine reference problems
 
-```
-src/        basis_counts.jl (assigned rows, closures and generators), fields.jl (Q(ω)),
-            engine.jl (TripotentLC, Streamed, Pooled, GroupStream),
-            theorems.jl (LaTeX theorem items), groups_writer.jl ("n-th group" listings)
-scripts/    enumeration, coefficient and verification programs
-results/    complete outputs, one directory per problem (see below)
-test/       regression tests:  julia -t auto test/runtests.jl
-benchmarks/ classical multi-RHS RREF vs. intersection (k ≤ m)
-```
-
-## Results (one file per problem, "n-th group" format)
-
-Each `groups_*.txt` lists every characteristic (= orbit of closed systems under permutations and unit
+The [results index](results/README.md) also covers the larger catalogues. Each group listing identifies every characteristic (= orbit of closed systems under permutations and unit
 scalings X_i → uX_i) as a numbered group: the representative system (set of eigenvalue patterns), its
 solution set, and all member systems with their solutions. `thm_*.tex` are the theorem items (block form).
 
@@ -56,9 +55,7 @@ For a closed support `C`, `g(C)` is the fewest rows needed to define its coeffic
 
 The [comparison with the 2021 outputs](results/comparison_with_2021_outputs/das_comparison.md)
 gives the counts through the 2021 search depth and determines the feasible dependent systems.
-The [benchmark report](results/benchmarks/bench_classical_vs_intersection.md) compares classical
-multiple-right-hand-side RREF with intersection; `results/benchmarks/` also holds timings and
-the five-tripotent feasibility run.
+The [benchmark comparison](benchmarks/README.md) reports timings for the two methods and the results of their equality checks.
 
 ## Reproducing the manuscript counts
 
@@ -82,11 +79,7 @@ inp = CMS.problem([CMS.TRIPOTENT, CMS.TRIPOTENT, CMS.TRIPOTENT], CMS.TRIPOTENT)
 r = run_characterization(inp)            # start Julia with  -t auto
 write_report("three_tripotent.md", r, inp; title = "Three commuting tripotent matrices")
 ```
-See `scripts/` for the group listings (`gen_groups.jl`), the theorem items (`gen_theorems.jl`),
-the streamed four-tripotent run (`gen_groups4.jl`), the count of new four-tripotent characteristics
-(`count_new_4tripotent.jl`) and the symbolic problems (`symbolic_closed_forms.jl`, `gen_cubic_thm.jl`,
-`run_3quadratic.jl`, `run_4quadratic.jl`, `cubic.jl`). Every script loads the sources through
-`scripts/common.jl` (paths relative to the repository), so it can be run from any directory:
+The [script guide](scripts/README.md) lists the entry points for group listings, theorem files, literature checks and catalogue generation. Run these examples from the repository root. The symbolic scripts use their own Julia environment.
 
 ```
 julia -t 12 scripts/run3.jl

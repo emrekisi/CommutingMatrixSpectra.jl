@@ -1,6 +1,6 @@
 
-# bench_classical.jl — classical multi-RHS RREF (2021 algorithm, every k-subset, k ≤ m)
-# versus the intersection method (TripotentLC.enumerate_systems) — Julia, exact Rational{Int64}.
+# Compare multi-RHS RREF and level-wise intersection for tripotent supports with k ≤ m.
+# Arithmetic is exact over Rational{Int64}.
 include(joinpath(@__DIR__, "..", "scripts", "common.jl"))
 using .TripotentLC: CharacterizationInput, lhs_vectors, Affine, nonzero_ok, enumerate_systems
 const Q = Rational{Int64}
@@ -83,11 +83,10 @@ function classical_all(inp, maxk)
     return res, nsys, ncols
 end
 
-# ---- intersection method: level-wise joins (uses the library; its rref_aug is not instrumented,
-#      so ops are counted by an identical instrumented re-run of each pairwise stacked RREF)
+# The timed solver uses the library. Replay elimination for joins whose child is
+# present in all_systems. Candidate joins with empty results are missing from
+# this counter. See benchmarks/README.md for the scope of the archived metric.
 function intersection_ops(all_systems, L, inp, m)
-    # recount: for each system of size k≥2 the pairs actually intersected are
-    # (S[1:end-1], S[1:end-2] ∪ S[end]) component-wise; we replay those joins to count ops.
     ops = 0
     for (S, _) in all_systems
         k = length(S); k == 1 && continue
