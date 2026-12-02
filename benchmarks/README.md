@@ -24,6 +24,8 @@ The classical timer includes its elimination counter. Intersection is timed befo
 
 ## Larger catalogue computations
 
+The resource supplement gives the fixed-support complexity, measured catalogue stages and proofs of the output-size bounds for labelled supports and closures. [Time and memory requirements](time_and_memory.md)
+
 Different stages produce different mathematical objects. The six-tripotent affine atlas in the table covers ranks 0–5. Its rank-six isolated vectors come from a separate enumeration. For five quadripotents the final stage counts isolated points by partition.
 
 | Problem | Output or stage | Julia threads | Elapsed (s) | Peak process memory (MiB) | Record |
