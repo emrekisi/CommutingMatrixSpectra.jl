@@ -4,9 +4,16 @@ T. Petik, H. Özdemir, B. T. Gökmen. *Turk. J. Math. 46, 3373–3390* (2022). [
 
 ## Theorem 2.7 and Corollary 2.11
 
-The 15 alternatives of Theorem 2.7 yield 28 indexed templates for a commuting cubic and quadratic input. They cover the coefficient conditions when the distinguished cubic root and at least one other cubic root are actually attained. Corollary 2.11 has separate cases admitting invalid coefficients, recorded individually in the item table.
+The 15 alternatives of Theorem 2.7 give 28 choices when the permitted indices are counted. Suppose first that the cubic matrix has three distinct eigenvalues. Let cell $(i,j)$ stand for a nonzero common eigenspace for the $i$th cubic root and the $j$th quadratic root. Every row contains a cell. Each column contains at most two cells, since a third would give a third eigenvalue of the sum. The following two cases cover all admissible coefficients after relabelling the roots.
 
-Let $A=4I_2$, $B=\operatorname{diag}(0,1)$ and $a=b=1$. The polynomial with allowed roots $1,2,4$ annihilates $A$. The sum has spectrum $\{4,5\}$, yet no ordering of those cubic roots satisfies a printed alternative. Changing the unused roots to give the ordering $(4,3,5)$ allows cases (a2) and (a4) for the same matrices. The permitted roots and the attained roots play different roles.
+| Occupied cells in one ordering | Item of Theorem 2.7 | Choice of cubic root labels |
+|---|---|---|
+| $(1,1),(2,1),(3,2)$ | (a6) | Take the cubic eigenvalue in the column containing a single cell as $\gamma_1$. |
+| $(1,2),(2,1),(3,1),(3,2)$ | (a15) | Take the cubic eigenvalue occurring in both columns as $\gamma_1$. |
+
+The paper also permits a matrix annihilated by a cubic polynomial with three prescribed roots even if only one is an eigenvalue. For $A=4I_2$, $B=\operatorname{diag}(0,1)$ and target $\{4,5\}$, the conditions $4a,4a+b\in\{4,5\}$ with $ab\ne0$ give exactly $(1,1)$ and $(5/4,-1)$. With the prescribed cubic roots $\{1,2,4\}$, only the root 4 can yield a target value for either pair. Each printed alternative requires at least two such cubic roots. Replacing the unused roots by 3 and 5 gives items (a2) and (a4) for the same matrices and $(1,1)$.
+
+In Corollary 2.11, taking the tripotent and the involution both equal to $I$ gives an idempotent exactly when $a+b\in\{0,1\}$. For instance, $(3,-2)$ is absent from the printed list. The item table below also records cases that admit an invalid sum.
 
 ## Published items and calculated results
 

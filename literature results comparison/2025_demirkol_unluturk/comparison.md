@@ -4,9 +4,22 @@ T. Demirkol, İ. G. Ünlütürk. *Axioms 14, 848* (2025). [Published paper](http
 
 ## Theorem 8, items (9), (11), (20), (25), (30), Table 5 and Examples 1–2
 
-The 34 items in Theorem 8 give 65 index orientations. The auxiliary coefficient from the printed header can miss a quadratic sum under all 36 root orderings. With $c_2$ from equation (7), the printed index $r_i$ in (25) gives 54 sufficient, two inconsistent and nine orientations with counterexamples. Using $r_1$ there gives 55, two and eight, respectively. These counts concern indexed alternatives. The workbook separately identifies all 69 Table 5 rows.
+Both input matrices have three distinct eigenvalues. Take $A=\operatorname{diag}(1,2,4)$, $B=\operatorname{diag}(8,6,5)$ and target $\{14,17\}$. The conditions $a+8b,2a+6b,4a+5b\in\{14,17\}$ give exactly $(a,b)=(1,2)$, for which $A+2B=\operatorname{diag}(17,14,14)$. With $c_2$ as printed in Theorem 8, all 34 items fail under all $6\cdot6=36$ root orderings. The last term of $c_2$ has the factor $a_1$ in the theorem and $a_2$ in equation (7). In the root orders $(1,2,4)$ and $(5,6,8)$, this changes $c_2$ from $-11$ to $-2$ and gives item (28) with $i=2$.
 
-In item (11), set $A=\operatorname{diag}(-3,-2,0)$, $B=\operatorname{diag}(2,-3,0)$ and take both coefficients equal to one. The two displayed identities hold, but $A+B$ has the three eigenvalues $-1,-5,0$. For the two published numerical examples the row equations recover four pairs and one pair, respectively.
+With $c_2$ from (7), four items cover all admissible solutions after independent relabelling of the roots. To see this, join $\lambda_i$ to $\mu_j$ when the corresponding common eigenspace is nonzero. Edges sharing a vertex have different sums $a\lambda_i+b\mu_j$. Thus each vertex has degree at most two. On a cycle of length $2k$ two distinct target values $h,\ell$ would alternate. The alternating sum of the edge values is zero by cancellation at every vertex, whereas the target values give $k(h-\ell)\ne0$. Since all six vertices occur, the components are paths of positive length. The table gives the four possible arrangements. A root order such as $231$ assigns $(p,q,r)$ to eigenvalues numbered $2,3,1$ in the displayed arrangement.
+
+| Occupied cells $(i,j)$ | Root order for $A$ | Root order for $B$ | Item of Theorem 8 |
+|---|---|---|---|
+| $(1,1),(2,2),(3,3)$ | $123$ | $231$ | (2), $i=1$ |
+| $(1,1),(2,1),(2,2),(3,3)$ | $213$ | $231$ | (1), $i=1$ |
+| $(1,1),(1,2),(2,3),(3,3)$ | $231$ | $312$ | (5) |
+| $(1,1),(2,1),(2,2),(3,2),(3,3)$ | $213$ | $132$ | (8), $i=1$ |
+
+On each path, choose one value $a\lambda_i$ freely and use the edge sums to determine the remaining values $a\lambda_i$ and $b\mu_j$. The four rows then give $8,4,4,2$ assignments of the two target values. Substitution in the indicated items gives identities for every assignment. Conversely, the scalar and matrix equalities in each of the four items imply $(aA+bB-hI)(aA+bB-\ell I)=0$ by equation (7).
+
+Item (11) has a separate failure of sufficiency. Take $A=\operatorname{diag}(-3,-2,0)$, $B=\operatorname{diag}(2,-3,0)$ and $a=b=1$. For target $\{-6,0\}$ and root orders $(-3,-2,0)$ and $(-3,2,0)$, all conditions of (11) hold with $i=1$. Yet $A+B$ has three eigenvalues $-1,-5,0$. The two expressions for $c_2$ agree in this example. For the paper's own numerical examples, the equations recover the four pairs $(\pm1,\pm1)$ with independent signs and the single pair $(-1/2,1/2)$, respectively.
+
+The 34 items give 65 choices when the permitted indices are counted. With $c_2$ from (7) and $r_i$ as printed in (25), 54 choices are sufficient, two are inconsistent and nine admit counterexamples. Replacing $r_i$ by $r_1$ in (25) gives 55 sufficient, two inconsistent and eight admitting counterexamples. The table below also records the 69 rows of the paper's Table 5.
 
 ## Published items and calculated results
 
