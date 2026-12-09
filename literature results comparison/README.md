@@ -2,6 +2,8 @@
 
 We compare the published coefficient conditions with the solutions for the commuting matrices covered by each statement. A link on a publication opens its theorem and case comparisons, including the hypotheses and the supporting calculation.
 
+Each table gives the published item, page and hypotheses in its first column. The middle column identifies the corresponding system, group or coefficient condition. For symbolic roots it gives the occupied joint-eigenvalue cells or the scalar conditions on their coefficients. A group may appear in several rows. The last column records agreement, an omitted solution or a counterexample to sufficiency under the stated hypotheses.
+
 ## Published characterizations recovered
 
 The published and computed coefficient sets agree for the following statements under the hypotheses indicated.
