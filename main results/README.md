@@ -2,6 +2,13 @@
 
 Each problem has one Markdown file. It gives the statistics, the numbered one-row equations, the sets ZMC and NS, and the solution groups, in that order. All numbers in a file refer to that problem.
 
+## Catalogues
+
+- [Two cubic matrices](2_cubic/2_cubic.md)
+- [Two quadripotent matrices](2_quadripotent/2_quadripotent.md)
+- [Three tripotent matrices](3_tripotent/3_tripotent.md)
+- [Four involutions](4_involutive/4_involutive.md)
+
 ## System numbers
 
 Suppose the file lists $N$ one-row equations. Each nonempty subset of these equations defines a system. Number all $2^N-1$ systems starting at 1, first by the number of equations and then in lexicographic order of their increasing equation indices. Every system keeps its number, including those ruled out before an intersection is computed.

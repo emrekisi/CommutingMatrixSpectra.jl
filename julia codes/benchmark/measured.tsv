@@ -1,0 +1,5 @@
+problem	public_groups	elapsed_s	peak_process_bytes	threads	julia
+2_cubic	47	4.5877477	467775488	4	1.12.1
+2_quadripotent	4	4.4385692	469254144	4	1.12.1
+3_tripotent	47	6.4359488	531206144	4	1.12.1
+4_involutive	14	6.3297852	549253120	4	1.12.1
