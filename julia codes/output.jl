@@ -101,7 +101,7 @@ function writecatalogue(io, y; name="example", pilot=false)
     println(io,"# ",get(titles,name,name),"\n")
     n,m=length(y.rows),length(y.alph)
     good=filter(g -> !g.zmc,y.groups)
-    feasible=sort!([v.num for g in y.groups for v in g.members])
+    nfeasible=sum(s.feasible for s in y.counts;init=big(0))
     depth=pilot && !y.complete ? last(y.counts).k : n
     total=sum(binomial(big(n),k) for k in 1:depth;init=big(0))
     depth<n && println(io,"Partial timing run through level ",depth,". Counts and index sets below apply only to this prefix.\n")
@@ -113,7 +113,7 @@ function writecatalogue(io, y; name="example", pilot=false)
     end
     println(io,"| Quantity | Count |\n|---|---:|")
     for (label,val) in (("One-row equations",n),("Systems",total),("Direct RREF",direct),
-        ("Intersections",examined-direct),("Systems with admissible solutions",length(feasible)),
+        ("Intersections",examined-direct),("Systems with admissible solutions",nfeasible),
         ("Systems listed in the groups",sum(length(g.members) for g in good;init=0)),("Groups",length(good)))
         println(io,"| ",label," | ",val," |")
     end
@@ -133,22 +133,13 @@ function writecatalogue(io, y; name="example", pilot=false)
         end
     end
     println(io,"\n## ZMC\n\n",length(zmc)," zero-column systems. Ranges include both endpoints.\n\n",intervals(sort!(collect(zmc))),".")
-    println(io,"\n## NS\n\n",total-length(feasible)," systems have no admissible solution. Ranges include both endpoints.\n")
-    lo=big(1); wrote=false
-    for x in feasible
-        if lo<x
-            wrote && print(io,", ")
-            print(io,x==lo+1 ? string(lo) : string(lo,"–",x-1))
-            wrote=true
-        end
-        lo=x+1
+    println(io,"\n## NS\n\n",total-nfeasible," systems have no admissible solution. Ranges include both endpoints.\n")
+    for (i,r) in enumerate(y.ns.ranges)
+        i > 1 && print(io,", ")
+        a,b = first(r),last(r)
+        print(io,a == b ? string(a) : string(a,"–",b))
     end
-    if lo<=total
-        wrote && print(io,", ")
-        print(io,lo==total ? string(lo) : string(lo,"–",total))
-        wrote=true
-    end
-    println(io,wrote ? "." : "Empty.")
+    println(io,isempty(y.ns.ranges) ? "Empty." : ".")
     println(io,"\n## Groups\n\nFor each member, ",mathwrap("\\tau(c)_j=u_j c_{\\pi(j)}"),". An entry gives the permutation and the component multipliers in that order.\n")
     for (num,g) in enumerate(good)
         r=first(g.members)

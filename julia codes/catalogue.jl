@@ -118,7 +118,7 @@ end
 # Store a short order-independent lookup key per transformed group. Every hit
 # is verified in full before accepting the representative-to-member action.
 fingerprint(R,rhs) = (hash(R),sum((hash(x) for x in rhs);init=UInt(0)))
-function register!(groups, index, acts, f, zmc, memberids, n)
+function register!(groups, index, acts, f, zmc, memberids, number)
     sig = fingerprint(f.R,f.rhs)
     positions = get(index,sig,nothing)
     if !isnothing(positions)
@@ -127,12 +127,12 @@ function register!(groups, index, acts, f, zmc, memberids, n)
             groups[g].zmc==zmc || continue
             A,_,vals = transported(groups[g].full,acts[a])
             if A==f.R && length(groups[g].full.rhs)==length(rhs) && all(in(rhs),vals)
-                push!(groups[g].members,Member(memberids,system_number(n,memberids),a))
+                push!(groups[g].members,Member(memberids,number,a))
                 return (g,a)
             end
         end
     end
-    push!(groups,Group(f,[Member(memberids,system_number(n,memberids),1)],zmc))
+    push!(groups,Group(f,[Member(memberids,number,1)],zmc))
     g = length(groups)
     for (a,action) in enumerate(acts)
         A,_,vals = transported(f,action)
@@ -140,6 +140,80 @@ function register!(groups, index, acts, f, zmc, memberids, n)
         push!(get!(Vector{Tuple{Int,Int}},index,sig),(g,a))
     end
     (g,1)
+end
+
+include("ns.jl")
+
+function enumerate_levels(rows, target::Vector{T}, acts, m, total::I, maxlevel, batchsize) where {T,I}
+    n = length(rows)
+    groups = Group{T}[]
+    index = Dict{Tuple{UInt,UInt},Vector{Tuple{Int,Int}}}()
+    ns = NoSolutionIndex(UnitRange{I}[])
+    columns = Vector{I}[]
+    counts = NamedTuple[]
+    upper = zero(I)
+    for k in 1:min(n,maxlevel)
+        k > m && counts[end].feasible < k && break
+        next_number = upper + 1
+        upper += I(binomial(big(n),k))
+        evaluated = 0
+        feasible = 0
+        queue = Candidate[]
+        function flush_batch!()
+            isempty(queue) && return
+            solutions = Vector{Families{T}}(undef,length(queue))
+            Threads.@threads for h in eachindex(queue)
+                item = queue[h]
+                if k <= m
+                    A = [rows[i][j] for i in item.ids, j in 1:m]
+                    solutions[h] = multiple_rhs(A,target)
+                else
+                    g,a = item.left
+                    v,b = item.right
+                    solutions[h] = intersect_members(groups[g].full,acts[a],groups[v].full,acts[b])
+                end
+            end
+            # Results are committed in system-number order. Every skipped
+            # number before an evaluated candidate was ruled out by a parent.
+            for (item,f) in zip(queue,solutions)
+                num = k <= m ? next_number : candidate_number(columns,upper,item.ids)
+                if isempty(f.rhs)
+                    record_ns!(ns,next_number,num)
+                else
+                    record_ns!(ns,next_number,num-1)
+                    zmc = any(j -> all(i -> iszero(rows[i][j]),item.ids),1:m)
+                    register!(groups,index,acts,f,zmc,item.ids,num)
+                    feasible += 1
+                end
+                next_number = num+1
+            end
+            empty!(queue)
+        end
+        function enqueue(item)
+            push!(queue,item)
+            evaluated += 1
+            length(queue) >= batchsize && flush_batch!()
+        end
+        if k <= m
+            each_subset(n,k) do ids
+                enqueue(Candidate(Tuple(ids),(0,0),(0,0)))
+                true
+            end
+        else
+            while length(columns) < k
+                extend_ranks!(columns,n)
+            end
+            each_intersection_candidate(enqueue,groups,k,ns,columns)
+        end
+        flush_batch!()
+        record_ns!(ns,next_number,upper)
+        push!(counts,(; k,evaluated,feasible))
+        k > m && evaluated == 0 && break
+    end
+    complete = length(counts) == n || counts[end].feasible == 0 ||
+               (length(counts) >= m && counts[end].feasible < length(counts)+1)
+    complete && record_ns!(ns,upper+1,total)
+    (; groups,counts,ns,complete)
 end
 
 """Enumerate all row systems. maxlevel is only for a labelled partial run."""
@@ -156,72 +230,9 @@ function catalogue(spectra, target; maxlevel=typemax(Int), batchsize=96)
     acts = actions(alph,U)
     identity = findfirst(a -> a.perm==collect(1:m) && all(isone,a.units),acts)
     acts[1],acts[identity] = acts[identity],acts[1]
-    groups = Group{T}[]
-    index = Dict{Tuple{UInt,UInt},Vector{Tuple{Int,Int}}}()
-    Key = Tuple{Vararg{Int}}
-    prev = Dict{Key,Tuple{Int,Int}}()
-    counts = NamedTuple[]
-    for k in 1:min(n,maxlevel)
-        k>m && length(prev)<k && break
-        curr = Dict{Key,Tuple{Int,Int}}()
-        active = Set(keys(prev))
-        queue = Key[]
-        evaluated = 0
-        function flush_batch!()
-            isempty(queue) && return
-            result = Vector{Families{T}}(undef,length(queue))
-            Threads.@threads for h in eachindex(queue)
-                ids = queue[h]
-                if k<=m
-                    A = [rows[i][j] for i in ids, j in 1:m]
-                    result[h] = multiple_rhs(A,D)
-                else
-                    g,a = prev[ids[1:end-1]]
-                    v,b = prev[(ids[1:end-2]...,ids[end])]
-                    result[h] = intersect_members(groups[g].full,acts[a],groups[v].full,acts[b])
-                end
-            end
-            for (ids,f) in zip(queue,result)
-                isempty(f.rhs) && continue
-                zmc = any(j -> all(i -> iszero(rows[i][j]),ids),1:m)
-                curr[ids] = register!(groups,index,acts,f,zmc,ids,n)
-            end
-            empty!(queue)
-        end
-        function enqueue(ids)
-            push!(queue,ids)
-            evaluated += 1
-            length(queue)>=batchsize && flush_batch!()
-        end
-        if k<=m
-            each_subset(n,k) do ids
-                enqueue(Tuple(ids))
-                true
-            end
-        else
-            ordered = sort!(collect(active))
-            first = 1
-            while first<=length(ordered)
-                prefix = ordered[first][1:end-1]
-                last = first
-                while last<length(ordered) && ordered[last+1][1:end-1]==prefix
-                    last += 1
-                end
-                for i in first:last-1, j in i+1:last
-                    ids = (ordered[i]...,ordered[j][end])
-                    all(h -> (ids[1:h-1]...,ids[h+1:end]...) in active,1:k-2) || continue
-                    enqueue(ids)
-                end
-                first = last+1
-            end
-        end
-        flush_batch!()
-        push!(counts,(; k,evaluated,feasible=length(curr)))
-        prev = curr
-        k>m && evaluated==0 && break
-    end
-    (; rows, target=D, alph, units=U, acts, groups, counts,
-       complete=maxlevel>=n || isempty(prev) || (length(counts)>=m && length(prev)<length(counts)+1))
+    total = n < 8*sizeof(Int)-1 ? (one(Int) << n)-1 : (big(1) << n)-1
+    levels = enumerate_levels(rows,D,acts,m,total,maxlevel,batchsize)
+    (; rows, target=D, alph, units=U, acts, levels...)
 end
 
 function problem(name)

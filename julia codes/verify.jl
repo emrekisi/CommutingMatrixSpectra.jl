@@ -18,6 +18,7 @@ function check(y)
             expected=Set(v for v in f.rhs if all(in(y.target),C.apply_rows(cells,v)))
             rec=get(lookup,Tuple(ids),nothing)
             @assert isempty(expected)==isnothing(rec)
+            @assert (system_number(n,ids) in y.ns) == isempty(expected)
             if !isnothing(rec)
                 g,v=rec
                 R,_,rhs=C.transported(g.full,y.acts[v.action])
@@ -39,6 +40,14 @@ function main()
         total=check(y)
         println("$name: $total support checks, $countgroups public groups")
         if name=="3_tripotent"
+            # An interrupted prefix may report only its completed levels.
+            prefix=catalogue(spectra,target;maxlevel=4,batchsize=1)
+            limit=sum(binomial(length(y.rows),i) for i in 1:4)
+            @assert !prefix.complete
+            @assert all(id -> (id in prefix.ns) == (id in y.ns),1:limit)
+            @assert all(r -> last(r)<=limit,prefix.ns.ranges)
+            @assert prefix.counts==y.counts[1:4]
+            @assert sum(length,prefix.ns.ranges)==236
             g=filter(g->!g.zmc,y.groups)[44]
             @assert g.members[1].num==551 && length(g.full.rhs)==14
             for ids in ((1,6,8),(1,6,12))
@@ -46,6 +55,26 @@ function main()
                 @assert length(group.full.rhs)==18
             end
         end
+    end
+    # If the one-row level is infeasible, the suffix is already decided.
+    stopped=catalogue([[1,2]],[0];maxlevel=1)
+    @assert stopped.complete && stopped.ns.ranges==[1:3]
+    emptyrows=catalogue([[0]],[0])
+    @assert emptyrows.complete && isempty(emptyrows.ns.ranges)
+    # Check numeric membership and row deletion beyond machine-size identifiers.
+    rows=Tuple(3:24)
+    columns=Vector{BigInt}[]
+    for _ in rows
+        C.extend_ranks!(columns,85)
+    end
+    upper=sum(binomial(big(85),j) for j in 1:length(rows))
+    @assert C.candidate_number(columns,upper,rows)==system_number(85,rows)>typemax(Int)
+    right=system_number(85,(rows[1:end-2]...,rows[end]))
+    ns=C.NoSolutionIndex(UnitRange{BigInt}[])
+    @assert !C.rejected_parent(ns,columns,rows,right)
+    for h in 1:length(rows)-2
+        id=system_number(85,(rows[1:h-1]...,rows[h+1:end]...))
+        @assert C.rejected_parent(C.NoSolutionIndex([id:id]),columns,rows,right)
     end
 end
 abspath(PROGRAM_FILE)==(@__FILE__) && main()

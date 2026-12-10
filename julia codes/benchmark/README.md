@@ -1,6 +1,6 @@
 # Solve-through-output measurements
 
-The four [measured runs](measured.tsv) use one fresh Julia 1.12.1 process per problem, Windows x64, Intel Core i9-11900KF and four computation threads. Available physical RAM was 34,239,016,960 bytes. The timer starts before row construction and stops after closing the output file. It includes compilation of the solver on its first call. The process high-water working set is reported in bytes. The elapsed interval excludes launching Julia and parsing the included source files. The three-tripotent verification compares the regenerated member solutions with the separately typeset public catalogue.
+The four [measured runs](measured.tsv) use one fresh Julia 1.12.1 process per problem, Windows x64, Intel Core i9-11900KF and four computation threads. Available physical RAM was 34,239,016,960 bytes. The timer starts before row construction and stops after closing the output file. It includes compilation of the solver on its first call. The process high-water working set is reported in bytes. The elapsed interval excludes launching Julia and parsing the included source files. The NS implementation writes the same four Markdown catalogues, byte for byte, as the preceding implementation when both are run with the same inputs. The separate row-basis check compares every system, including its NS status.
 
 Run from the directory containing run.jl, substituting each of the four problem names from measured.tsv.
 
@@ -19,10 +19,14 @@ julia --startup-file=no --history-file=no -t 4,0 forecast.jl 4_quadripotent 3 qu
 
 In each pilot a small one-row instance is run before the timer. Processing through level three includes solving, grouping and writing the prefix, with the as-yet untested suffix excluded from NS.
 
-Let f and F be the pilot and total feasible counts, t the pilot seconds, h the retained member heap in the pilot, R the pilot process peak, q the measured index bytes per active record, J the largest total number of records on two successive full levels, and k₀ and k₁ the pilot and full mean numbers of rows. The time estimate is tF/f. The peak-byte estimate is
+The pilots record the retained member bytes and the size and number of NS intervals. If the pilot took t seconds for f feasible systems and the full workload contains F feasible systems, the time projection is tF/f.
+
+The RAM projection starts with the measured pilot process peak P. Let h denote the pilot member bytes, and k₀ and k₁ the pilot and full mean numbers of rows. The first scenario allows the size of the NS record to stay near its pilot value. Its projected peak, in bytes, is
 
 ~~~text
-R + F (h/f + 8 (k₁ − k₀)) + max(16 F, q J).
+P + F (h/f + 8 (k₁ − k₀)) − h.
 ~~~
 
-The 8-byte term models each additional 64-bit row index. The 16-byte term allows two pointer arrays for sorting. The measured index footprint includes the feasible keys, both dictionaries and their sorted predecessor list. The records remain available for the final report. This is a capacity projection using pilot member sizes and indexing overhead. It has no fitted confidence interval. Growth of the group index and collector, different ratios of rejected joins, and storage throughput at larger depths can change both estimates.
+The second scenario allows the NS record to fragment. At level k, at most min(binomial(N,k) − nₖ, nₖ + 1) separate intervals can occur, where nₖ counts feasible systems. Summing these bounds gives H. If the pilot stored r intervals in b bytes, add (H − r)b/r to the first projection. When r is zero the pilot cannot supply a per-interval cost. The formulae are evaluated by [forecast.jl](../forecast.jl) from the measured pilot and the full level counts.
+
+Only H is a combinatorial bound. Both RAM figures are modelled scenarios. Wider integer endpoints, the group index, output of zero-column systems, allocation and garbage collection can change the actual peak. The level-three timing covers direct RREF. Larger intersections and output throughput can change the time per member. The full four-input catalogues were not written in these pilot runs.

@@ -23,11 +23,14 @@ open("idempotents.md", "w") do io
 end
 ~~~
 
-The direct phase computes RREF once per system, including singular square systems. It generates target assignments lazily. Above the number of unknowns, viable siblings share their row prefix. A set of feasible predecessor keys tests the remaining immediate parents. Both parents are restored to their original coordinates as the intersection consumes them. Feasible zero-column records remain available at every level. A hash selects candidate group matches; exact set comparison certifies each transformation. Input rationals are widened to arbitrary precision. Quadripotent computations use an exact pair of checked machine rationals in the Eisenstein field; a machine-rational overflow raises an error.
+The direct phase computes RREF once per system, including singular square systems. It generates target assignments lazily. At the intersection levels, candidates are generated from the group members already stored for the preceding level. Members with the same row prefix are paired in system-number order. The solver discards a candidate when the number of any remaining immediate subsystem is in NS. The two generating systems are restored to their original coordinates as the intersection consumes them. Feasible zero-column records remain available at every level. A hash selects candidate group matches, and an exact set comparison verifies each transformation. Input rationals are widened to arbitrary precision. Quadripotent computations use an exact pair of checked machine rationals in the Eisenstein field; a machine-rational overflow raises an error.
+
+The result `s.ns` stores no-solution system numbers as disjoint inclusive intervals. Test a number with `number in s.ns`; the compact list is `s.ns.ranges`. During a level, empty solutions and gaps proved infeasible by their subsystems are recorded in numerical order. Early termination records the entire suffix when the stopping criterion proves it infeasible. With `maxlevel`, an untested suffix remains undecided unless that criterion applies. The Markdown catalogue reads the recorded intervals directly.
 
 | File or directory | Purpose |
 |---|---|
 | [catalogue.jl](catalogue.jl) | Row construction, transformations, representative storage and level traversal. |
+| [ns.jl](ns.jl) | No-solution intervals, subsystem numbers and ordered traversal of the stored group members. |
 | [affine.jl](affine.jl) and [fields.jl](fields.jl) | RREF, right-hand sides, affine families and exact Eisenstein arithmetic. |
 | [output.jl](output.jl) and [run.jl](run.jl) | Formatted groups, explicit system indices and reconstruction commands. |
 | [verify.jl](verify.jl) | Independent row-basis checks of every system, every group member and every stored transformation for the four instances. |
