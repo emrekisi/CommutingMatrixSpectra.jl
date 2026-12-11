@@ -7,8 +7,7 @@ function main(args)
     # A fresh process measures one solve through closing the finished output.
     # Julia startup is outside the clock; first-use compilation is included.
     t=time_ns()
-    s,d=problem(name)
-    y=catalogue(s,d)
+    y=catalogue(name)
     mkpath(dirname(abspath(destination)))
     open(destination,"w") do io
         writecatalogue(io,y;name)

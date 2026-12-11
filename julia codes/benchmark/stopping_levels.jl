@@ -15,7 +15,7 @@ function generic_instance(m, d)
     # the monomials and the base exceeds the sum of their coefficient magnitudes.
     base = big(nextpow(2, factorial(m + 1) + 2))
     alphabets = [[base^(t * (d + 1)^j) for t in 1:d] for j in 0:m]
-    return alphabets[1:m], alphabets[end]
+    return alphabets[1:m], alphabets[end], [1]
 end
 
 function reported_counts(name, N)
@@ -170,23 +170,23 @@ end
 
 function main()
     println("problem\tN\tk\tn_k\tfirst_omitted_size\tlast_omitted_size\tsystems_omitted\tlargest_feasible_size\tfeasible_at_largest_size\tevidence")
-    emit("2_cubic_numerical", direct(problem("2_cubic")))
+    emit("2_cubic_numerical", direct(problem("2_cubic"; with_units=true)))
     emit("2_cubic_generic", direct(generic_instance(2,3), "two-cubic"))
     emit("3_cubic_generic", direct(generic_instance(3,3), "three-cubic"))
     emit("3_quadratic_generic", direct(generic_instance(3,2), "three-quadratic"))
     emit("4_quadratic_generic", direct(generic_instance(4,2), "four-quadratic"))
     workload = joinpath(@__DIR__, "workload.tsv")
-    emit("2_quadripotent", direct(problem("2_quadripotent"), "two-quadpot"))
-    emit("3_quadripotent", direct(problem("3_quadripotent"), "three-quadpot"))
+    emit("2_quadripotent", direct(problem("2_quadripotent"; with_units=true), "two-quadpot"))
+    emit("3_quadripotent", direct(problem("3_quadripotent"; with_units=true), "three-quadpot"))
     emit("4_quadripotent", census(85, workload, 3))
     emit("5_quadripotent", extremal_supports(D, ntuple(_ -> SIGNED_UNITS, 5), quadripotent_bound(), 3))
-    emit("2_tripotent", direct((fill([1,0,-1],2), [1,0,-1])))
-    emit("3_tripotent", direct(problem("3_tripotent"), "three-trip"))
+    emit("2_tripotent", direct((fill([1,0,-1],2), [1,0,-1], [1,-1])))
+    emit("3_tripotent", direct(problem("3_tripotent"; with_units=true), "three-trip"))
     emit("4_tripotent", census(40, workload, 2; reference="four-trip"))
     emit("5_tripotent", census(121, joinpath(ARCHIVE, "five_tripotent_feasible.tsv"), 2))
     T = (-1,0,1)
     emit("6_tripotent", extremal_supports(T, ntuple(_ -> (-1,1), 6), ternary_bound(), 2))
-    emit("4_involutive", direct(problem("4_involutive"), "four-invol"))
+    emit("4_involutive", direct(problem("4_involutive"; with_units=true), "four-invol"))
 end
 
 abspath(PROGRAM_FILE) == (@__FILE__) && main()

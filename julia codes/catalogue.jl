@@ -5,17 +5,26 @@ include("affine.jl")
 
 export catalogue, problem, writecatalogue, Eis, ω, system_number
 
-"""Rows are ordered lexicographically by the order of each supplied alphabet."""
-function directions(alphabets, target)
+function checked_multipliers(values, alphabets, target)
     T = eltype(target)
-    spectra = [alphabets; [target]]
-    sets = Set.(spectra)
-    anchor = findfirst(s -> any(!iszero, s), spectra)
-    isnothing(anchor) && return Tuple[], T[one(T)]
-    nonzero_entries = Iterators.filter(!iszero, spectra[anchor])
-    a = first(nonzero_entries)
-    candidates = Iterators.map(Base.Fix2(/, a), nonzero_entries)
-    units = unique!(T[u for u in candidates if all(S -> all(z -> u * z in S, S), sets)])
+    units = unique!(T[u for u in values])
+    elements = Set(units)
+    (one(T) in elements && !(zero(T) in elements)) ||
+        throw(ArgumentError("the multiplier group must contain 1 and exclude 0"))
+    length(units) == 1 && return units
+    all(u -> all(v -> u * v in elements, units), units) ||
+        throw(ArgumentError("the supplied multipliers must be closed under multiplication"))
+    for alphabet in (alphabets..., target)
+        allowed = Set(alphabet)
+        all(u -> all(z -> u * z in allowed, alphabet), units) ||
+            throw(ArgumentError("the supplied group must preserve every input set and the target"))
+    end
+    return units
+end
+
+"""Rows are ordered lexicographically by the order of each supplied alphabet."""
+function directions(alphabets, target, units)
+    T = eltype(target)
     order = [Dict(v=>i for (i,v) in enumerate(s)) for s in alphabets]
     key(r) = ntuple(j -> order[j][r[j]], length(r))
     reps = Set{NTuple{length(alphabets),T}}()
@@ -218,7 +227,7 @@ function enumerate_levels(rows, target::Vector{T}, acts, m, total::I, maxlevel, 
 end
 
 """Enumerate all row systems. maxlevel is only for a labelled partial run."""
-function catalogue(spectra, target; maxlevel=typemax(Int), batchsize=96)
+function catalogue(spectra, target, multipliers=nothing; maxlevel=typemax(Int), batchsize=96)
     isempty(spectra) && throw(ArgumentError("provide at least one input alphabet"))
     (isempty(target) || any(isempty,spectra)) && throw(ArgumentError("empty alphabet"))
     maxlevel>=1 && batchsize>=1 || throw(ArgumentError("positive maxlevel and batchsize required"))
@@ -226,7 +235,9 @@ function catalogue(spectra, target; maxlevel=typemax(Int), batchsize=96)
     T = fieldtype(F)
     alph = [unique(T.(s)) for s in spectra]
     D = unique(T.(target))
-    rows,U = directions(alph,D)
+    U = isnothing(multipliers) ? legacy_multipliers(alph, D) :
+        checked_multipliers(multipliers, alph, D)
+    rows, _ = directions(alph, D, U)
     n,m = length(rows),length(alph)
     acts = actions(alph,U)
     identity = findfirst(a -> a.perm==collect(1:m) && all(isone,a.units),acts)
@@ -236,20 +247,53 @@ function catalogue(spectra, target; maxlevel=typemax(Int), batchsize=96)
     (; rows, target=D, alph, units=U, acts, levels...)
 end
 
-function problem(name)
+# Keep the original (spectra, target) interface. Manuscript runs request all
+# three entries so the declared group goes directly to the solver.
+function problem(name; with_units=false)
     T = Rational{Int}[1,0,-1]
     I = Rational{Int}[1,-1]
     D = Eis[ω,ω^2,one(Eis),zero(Eis)]
-    name=="3_tripotent" && return fill(T,3),T
-    name=="4_involutive" && return fill(I,4),T
-    name=="2_quadripotent" && return fill(D,2),D
-    name=="2_cubic" && return [[1,2,4],[7,11,16]],[8,13,20]
-    name=="3_quadripotent" && return fill(D,3),D
-    name=="5_involutive" && return fill(I,5),T
-    name=="4_tripotent" && return fill(T,4),T
-    name=="4_quadripotent" && return fill(D,4),D
-    throw(ArgumentError("unknown example: $name"))
+    phases = Eis[one(Eis),ω,ω^2]
+    data = if name == "3_tripotent"
+        (fill(T,3), T, I)
+    elseif name == "4_involutive"
+        (fill(I,4), T, I)
+    elseif name == "2_quadripotent"
+        (fill(D,2), D, phases)
+    elseif name == "2_cubic"
+        ([[1,2,4],[7,11,16]], [8,13,20], [1])
+    elseif name == "3_quadripotent"
+        (fill(D,3), D, phases)
+    elseif name == "5_involutive"
+        (fill(I,5), T, I)
+    elseif name == "4_tripotent"
+        (fill(T,4), T, I)
+    elseif name == "4_quadripotent"
+        (fill(D,4), D, phases)
+    else
+        throw(ArgumentError("unknown example: $name"))
+    end
+    return with_units ? data : (data[1], data[2])
 end
+
+catalogue(name::AbstractString; options...) = catalogue(problem(name; with_units=true)...; options...)
+# Compatibility for callers that supplied only the spectra before the group
+# became a problem parameter. The manuscript cases all supply their group.
+function legacy_multipliers(alphabets, target)
+    T = eltype(target)
+    spectra = [alphabets; [target]]
+    sets = Set.(spectra)
+    anchor = findfirst(s -> any(!iszero, s), spectra)
+    isnothing(anchor) && return T[one(T)]
+    nonzero_entries = Iterators.filter(!iszero, spectra[anchor])
+    a = first(nonzero_entries)
+    candidates = Iterators.map(Base.Fix2(/, a), nonzero_entries)
+    return unique!(T[u for u in candidates if all(S -> all(z -> u * z in S, S), sets)])
+end
+
+# Preserve the two-argument helper for older callers with unlabelled spectra.
+directions(alphabets, target) = directions(alphabets, target, legacy_multipliers(alphabets, target))
+
 include("output.jl")
 end
 

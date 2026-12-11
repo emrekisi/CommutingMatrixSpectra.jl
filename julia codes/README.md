@@ -12,16 +12,18 @@ julia --startup-file=no --history-file=no -t 4,0 verify.jl
 
 The three-tripotent download retains the earlier presentation with common signs and compact affine parameters. The generated Markdown gives the same mathematical sets in expanded form. The cubic file contains both the chosen numerical instance and a conditional index for general roots.
 
-For other exact inputs, call the same entry point with one alphabet per input and a finite target. Alphabet order fixes row numbering. Each result group contains a representative RREF, its pivots and reduced right-hand sides, and the row indices and transformation for every member.
+Each named problem specifies its input sets, target and common multiplier group. For example, `catalogue("2_quadripotent")` uses the three cube roots of unity. For custom problems, pass the full common group as the third argument. Alphabet order fixes row numbering. Each result group contains a representative RREF, its pivots and reduced right-hand sides, and the row indices and transformation for every member.
 
 ~~~julia
 include("catalogue.jl")
 using .SpectralCatalogue
-s = catalogue([[0,1],[0,1]], [0,1])
+s = catalogue([[0,1],[0,1]], [0,1], [1])
 open("idempotents.md", "w") do io
     writecatalogue(io, s)
 end
 ~~~
+
+The two-argument form for unlabelled spectra remains available for older callers and computes the common multipliers. All manuscript computations use a declared group.
 
 The direct phase computes RREF once per system, including singular square systems. It generates target assignments lazily. At the intersection levels, candidates are generated from the group members already stored for the preceding level. Members with the same row prefix are paired in system-number order. The solver discards a candidate when the number of any remaining immediate subsystem is in NS. The two generating systems are restored to their original coordinates as the intersection consumes them. Feasible zero-column records remain available at every level. A hash selects candidate group matches, and an exact set comparison verifies each transformation. Input rationals are widened to arbitrary precision. Quadripotent computations use an exact pair of checked machine rationals in the Eisenstein field; a machine-rational overflow raises an error.
 

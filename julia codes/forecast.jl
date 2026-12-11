@@ -24,13 +24,15 @@ end
 # Warm up on small instances, then measure the solve, grouping and Markdown
 # output of a strict level prefix. Each problem runs in a separate process.
 function pilot(name, level, out)
-    s,d=problem(name)
-    warm=map(x->x[1:min(length(x),2)],s)
-    y=catalogue(warm,d;maxlevel=1)
+    s,d,units = problem(name; with_units=true)
+    warm = map(x -> x[1:min(length(x), 2)], s)
+    # Only the involutive warm-up keeps its full input alphabets and sign group.
+    warm_units = warm == s ? units : [one(eltype(d))]
+    y = catalogue(warm, d, warm_units; maxlevel=1)
     writecatalogue(devnull,y;name="warmup",pilot=true)
     GC.gc(true)
     start=time_ns()
-    y=catalogue(s,d;maxlevel=level)
+    y=catalogue(s,d,units;maxlevel=level)
     open(out,"w") do io
         writecatalogue(io,y;name,pilot=true)
     end
