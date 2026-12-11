@@ -33,7 +33,7 @@ Only H is a combinatorial bound. Both RAM figures are modelled scenarios. Wider 
 
 ## Stopping levels
 
-The [table data](stopping_levels.tsv) give the exact integers for Lemma 2.2. The column `systems_omitted` counts the systems at sizes above $k$. Rows marked `level_run` report the last level reached by the current solver. Rows marked `level_counts` apply the same test to the [four-input level counts](workload.tsv) and the [five-tripotent counts](../../backup/results/five_tripotent_feasible.tsv). The two `extremal_count` rows use the largest feasible supports. The columns `largest_feasible_size` and `feasible_at_largest_size` give the largest feasible size and the number of systems of that size.
+The [table data](stopping_levels.tsv) give the exact integers for the stopping criterion (Lemma 2.3). The column `systems_omitted` counts the systems at sizes above $k$. Rows marked `level_run` report the last level reached by the current solver. Rows marked `level_counts` apply the same test to the [four-input level counts](workload.tsv) and the [five-tripotent counts](../../backup/results/five_tripotent_feasible.tsv). The two `extremal_count` rows use the largest feasible supports. The columns `largest_feasible_size` and `feasible_at_largest_size` give the largest feasible size and the number of systems of that size.
 
 Run the [verification](stopping_levels.jl) from the repository root with Julia and its standard library.
 
