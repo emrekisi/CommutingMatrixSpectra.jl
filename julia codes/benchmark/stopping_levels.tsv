@@ -1,0 +1,16 @@
+problem	N	k	n_k	first_omitted_size	last_omitted_size	systems_omitted	largest_feasible_size	feasible_at_largest_size	evidence
+2_cubic_numerical	9	3	2	4	9	382	3	2	level_run
+2_cubic_generic	9	3	0	4	9	382	2	36	level_run
+3_cubic_generic	27	5	0	6	27	134116144	4	162	level_run
+3_quadratic_generic	8	5	0	6	8	37	4	6	level_run
+4_quadratic_generic	16	7	0	8	16	39203	6	168	level_run
+2_quadripotent	5	3	0	4	5	6	2	10	level_run
+3_quadripotent	21	10	0	11	21	1048576	9	27	level_run
+4_quadripotent	85	25	0	26	85	38682013002068915315214160	24	135	level_counts
+5_quadripotent	341	90	0	91	341	4479489484355608418880609865239181008395580967265336993187055110160448962071628226417556452308544734720	89	810	extremal_count
+2_tripotent	4	3	2	4	4	1	3	2	level_run
+3_tripotent	13	9	4	10	13	378	9	4	level_run
+4_tripotent	40	25	8	26	40	44360053772	25	8	level_counts
+5_tripotent	121	70	16	71	121	91176584122660059314858166142702666	70	16	level_counts
+6_tripotent	364	196	32	197	364	2412294234444442185185743153969537641702399254308574858605144982653282436828958319932991118884620793397332724	196	32	extremal_count
+4_involutive	8	8	0	-	-	0	7	8	level_run

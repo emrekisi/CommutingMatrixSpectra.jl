@@ -30,3 +30,19 @@ P + F (h/f + 8 (k₁ − k₀)) − h.
 The second scenario allows the NS record to fragment. At level k, at most min(binomial(N,k) − nₖ, nₖ + 1) separate intervals can occur, where nₖ counts feasible systems. Summing these bounds gives H. If the pilot stored r intervals in b bytes, add (H − r)b/r to the first projection. When r is zero the pilot cannot supply a per-interval cost. The formulae are evaluated by [forecast.jl](../forecast.jl) from the measured pilot and the full level counts.
 
 Only H is a combinatorial bound. Both RAM figures are modelled scenarios. Wider integer endpoints, the group index, output of zero-column systems, allocation and garbage collection can change the actual peak. The level-three timing covers direct RREF. Larger intersections and output throughput can change the time per member. The full four-input catalogues were not written in these pilot runs.
+
+## Stopping levels
+
+The [table data](stopping_levels.tsv) give the exact integers for Lemma 2.2. The column `systems_omitted` counts the systems at sizes above $k$. Rows marked `level_run` report the last level reached by the current solver. Rows marked `level_counts` apply the same test to the [four-input level counts](workload.tsv) and the [five-tripotent counts](../../backup/results/five_tripotent_feasible.tsv). The two `extremal_count` rows use the largest feasible supports. The columns `largest_feasible_size` and `feasible_at_largest_size` give the largest feasible size and the number of systems of that size.
+
+Run the [verification](stopping_levels.jl) from the repository root with Julia and its standard library.
+
+~~~sh
+julia --startup-file=no -t 4 "julia codes/benchmark/stopping_levels.jl"
+~~~
+
+For the two ungrouped cases, append the target coefficient $-1$ to the input coefficients. If a vector admits $h$ numbered rows, there are $1+2h$ augmented rows with zero sum for tripotents and $1+3h$ for quadripotents.
+
+For six tripotents, seven weights equal up to sign give 393 zero sums. If two weights are unequal even after a change of sign, conditioning on these two bounds the count by $3^5+2\cdot51=345$. The 64 coefficient sign choices yield 32 distinct supports of size 196.
+
+For five quadripotents, split the six weights into two triples and count the multiplicities of the sums of each triple. The verification enumerates the possible relations among differences of alphabet elements. For every triple the sum of squared multiplicities is at most 268. Equality requires all weight ratios within the triple to be signed cube roots of unity. Cauchy–Schwarz gives the same bound for the number of zero sums of six weights. Since any triple can be chosen to contain the target coefficient, testing the signed cube roots gives every support attaining the bound. There are 810 distinct supports of size 89 and none of size 90.
