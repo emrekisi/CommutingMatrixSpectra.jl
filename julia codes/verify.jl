@@ -56,6 +56,11 @@ function main()
             end
         end
     end
+    # Common multipliers can lie outside the input alphabet.
+    scaled = [-2, 0, 2]
+    @assert catalogue([scaled], scaled).units == [1, -1]
+    @assert catalogue([scaled], [0, 1]).units == [1]
+    @assert catalogue([scaled, [0, 2]], scaled).units == [1]
     # If the one-row level is infeasible, the suffix is already decided.
     stopped=catalogue([[1,2]],[0];maxlevel=1)
     @assert stopped.complete && stopped.ns.ranges==[1:3]

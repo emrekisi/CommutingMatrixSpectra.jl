@@ -8,13 +8,14 @@ export catalogue, problem, writecatalogue, Eis, ω, system_number
 """Rows are ordered lexicographically by the order of each supplied alphabet."""
 function directions(alphabets, target)
     T = eltype(target)
-    sets = [Set(s) for s in [alphabets; [target]]]
-    anchor = findfirst(s -> any(!iszero, s), [alphabets; [target]])
+    spectra = [alphabets; [target]]
+    sets = Set.(spectra)
+    anchor = findfirst(s -> any(!iszero, s), spectra)
     isnothing(anchor) && return Tuple[], T[one(T)]
-    seeds = [alphabets; [target]][anchor]
-    x = first(filter(!iszero, seeds))
-    units = unique(T[v/x for v in seeds if !iszero(v) &&
-        all(S -> all(z -> (v/x)*z in S, S), sets)])
+    nonzero_entries = Iterators.filter(!iszero, spectra[anchor])
+    a = first(nonzero_entries)
+    candidates = Iterators.map(Base.Fix2(/, a), nonzero_entries)
+    units = unique!(T[u for u in candidates if all(S -> all(z -> u * z in S, S), sets)])
     order = [Dict(v=>i for (i,v) in enumerate(s)) for s in alphabets]
     key(r) = ntuple(j -> order[j][r[j]], length(r))
     reps = Set{NTuple{length(alphabets),T}}()
