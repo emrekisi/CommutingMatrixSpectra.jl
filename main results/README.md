@@ -1,13 +1,37 @@
 # Main results
 
-Each problem has one Markdown file. It gives the statistics, the numbered one-row equations, the sets ZMC and NS, and the solution groups, in that order. All numbers in a file refer to that problem.
+Choose a problem below. All row numbers and system numbers refer to the selected file. The first four entries follow Theorems 4–7 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138). The remaining entries cover the other cases in the [stopping table](../julia%20codes/benchmark/stopping_levels.tsv).
 
 ## Catalogues
 
-- [Two cubic matrices](2_cubic/2_cubic.md)
-- [Two quadripotent matrices](2_quadripotent/2_quadripotent.md)
-- [Three tripotent matrices](3_tripotent/3_tripotent.md)
-- [Four involutions](4_involutive/4_involutive.md)
+| Problem | Result |
+|---|---|
+| [Two cubic matrices](2_cubic/2_cubic.md) | 47 groups for the specified numerical roots and a conditional rule for all 511 labelled supports. |
+| [Two quadripotents](2_quadripotent/2_quadripotent.md) | 4 groups. |
+| [Three tripotents](3_tripotent/3_tripotent.md) | 47 groups. System 551 is the representative of group 44. |
+| [Four involutions](4_involutive/4_involutive.md) | 14 groups with tripotent target. |
+| [Two cubic matrices, generic roots](2_cubic_generic/2_cubic_generic.md) | 45 groups. |
+| [Three cubic matrices, generic roots](3_cubic/3_cubic.md) | 3,438 groups. |
+| [Three quadratic matrices, generic roots](3_quadratic/3_quadratic.md) | 98 groups. |
+| [Four quadratic matrices, generic roots](4_quadratic/4_quadratic.md) | 2,612 groups for 3,572 feasible systems. |
+| [Two tripotents](2_tripotent/2_tripotent.md) | 5 groups. |
+| [Three quadripotents](3_quadripotent/3_quadripotent.md) | 98 groups for 14,737 feasible systems with no zero column. |
+
+Each catalogue gives the one-row equations, ZMC, NS and the coefficient sets. The generic tables give the full families by an inverse submatrix formula and lists of admissible right-hand sides. Their counts assume algebraic independence of the input and target roots.
+
+## Solutions by row number
+
+The files below list each one-row equation once. Use the [Julia query](../julia%20codes/query.jl) to recover all solutions of any specified system. The [checks](../julia%20codes/verify_queries.jl) compare the solutions with direct enumeration on a row basis.
+
+| Problem | Equations | Output |
+|---|---:|---|
+| [Four tripotents](4_tripotent/4_tripotent.md) | 40 | Individual solutions or groups within a requested collection. |
+| [Five tripotents](5_tripotent/5_tripotent.md) | 121 | Individual solutions or groups within a requested collection. |
+| [Four quadripotents](4_quadripotent/4_quadripotent.md) | 85 | Individual solutions or groups within a requested collection. |
+| [Six tripotents](6_tripotent/6_tripotent.md) | 364 | All vectors or parametric families for the supplied rows. |
+| [Five quadripotents](5_quadripotent/5_quadripotent.md) | 341 | All vectors or parametric families for the supplied rows. |
+
+For the three problems with a collection option, the group numbering is local to the requested collection. The individual system numbers always refer to the full list. The last two files supply solutions without grouping.
 
 ## System numbers
 

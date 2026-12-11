@@ -10,6 +10,22 @@ julia --startup-file=no --history-file=no -t 4,0 run.jl 4_involutive four-involu
 julia --startup-file=no --history-file=no -t 4,0 verify.jl
 ~~~
 
+## Solutions by row number
+
+The [results index](../main%20results/README.md) links the numbered rows for each problem. Run the following commands in this directory.
+
+~~~sh
+julia --startup-file=no query.jl 6_tripotent 1 2 3
+julia --startup-file=no query.jl 5_quadripotent 1 2 3
+julia --startup-file=no verify_queries.jl
+~~~
+
+For a request with sorted indices $s_1,\ldots,s_k$ and $k>m$, the [query](query.jl) needs only systems with indices $(s_1,\ldots,s_{h-1},s_j)$ for $h\le j\le k$ at level $h$. Start with $h=m$ and solve these systems by RREF. At each level intersect the first solution set with each of the others. The next level then has the required common prefix of length $h$. The last step gives the intersection after deleting rows $k$ and $k-1$ separately. An empty intermediate solution set rules out the requested system. For $k\le m$ one RREF suffices.
+
+The [verification script](verify_queries.jl) selects independent rows and tests the resulting families against all remaining equations. It includes singular systems, full input lists and the 14 triples of group 44. For each of the three large cases with a collection option, use `group_queries` to group a specified set of systems. This operation numbers the groups within the request.
+
+## Full catalogues
+
 The three-tripotent download retains the earlier presentation with common signs and compact affine parameters. The generated Markdown gives the same mathematical sets in expanded form. The cubic file contains both the chosen numerical instance and a conditional index for general roots.
 
 Each named problem specifies its input sets, target and common multiplier group. For example, `catalogue("2_quadripotent")` uses the three cube roots of unity. For custom problems, pass the full common group as the third argument. Alphabet order fixes row numbering. Each result group contains a representative RREF, its pivots and reduced right-hand sides, and the row indices and transformation for every member.

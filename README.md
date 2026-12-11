@@ -5,10 +5,10 @@ Exact coefficient sets for linear combinations of commuting diagonalizable compl
 | Directory | Contents |
 |---|---|
 | [julia codes](julia%20codes/README.md) | The RREF and two-parent intersection algorithm, catalogue generation, benchmark data and independent checks. |
-| [main results](main%20results/README.md) | Four catalogues with numbered equations, zero-column and infeasible systems, complete representative solutions and member transformations. |
+| [main results](main%20results/README.md) | Numbered equations and coefficient sets for all 15 cases, with catalogues and exact Julia queries. |
 | [literature results comparison](literature%20results%20comparison/README.md) | Twenty publications with theorem and item comparisons under the original hypotheses. |
 
-## Main results
+## Four principal problems
 
 | Inputs and target | Result |
 |---|---|
@@ -17,4 +17,6 @@ Exact coefficient sets for linear combinations of commuting diagonalizable compl
 | [Three tripotent inputs, tripotent target](main%20results/3_tripotent/3_tripotent.md) | 47 groups. Group 44 gives the 14 triples in the intersection for system 551. |
 | [Four involutions, tripotent target](main%20results/4_involutive/4_involutive.md) | 14 groups. A support is feasible exactly when it misses at least one of the eight sign directions. |
 
-Remark 3 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138) proposed intersecting square-subsystem solutions. The present implementation completes the enumeration level by level. Its two parents omit the final and penultimate row, respectively. Singular and feasible zero-column systems participate in the intermediate calculations.
+The [full results index](main%20results/README.md) also covers the generic cubic and quadratic cases, two, four, five and six tripotents, and three, four and five quadripotents. The [Julia query](julia%20codes/query.jl) returns the full coefficient set for specified row numbers, including parameter restrictions. The [six-tripotent](main%20results/6_tripotent/6_tripotent.md) and [five-quadripotent](main%20results/5_quadripotent/5_quadripotent.md) files give one list of equations each.
+
+Remark 3 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138) proposed intersecting square-subsystem solutions. The present implementation completes the enumeration level by level. In a system with $k$ equations the two subsystems omit rows $k$ and $k-1$, respectively. Singular and feasible zero-column systems participate in the intermediate calculations.
