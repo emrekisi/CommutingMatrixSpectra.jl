@@ -1,6 +1,10 @@
 # CommutingMatrixSpectra.jl
 
-Exact coefficient sets for linear combinations of commuting diagonalizable complex matrices with prescribed spectral alphabets. This branch accompanies *Prescribed spectra of linear combinations of commuting diagonalizable matrices*.
+**[Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)** · [Julia Implementation](julia%20codes/README.md) · [Main Results](main%20results/README.md) · [Benchmarks](julia%20codes/benchmark/README.md)
+
+Find exact coefficients for a prescribed spectrum or target matrix in your browser. No installation or GitHub account is required.
+
+Exact coefficient sets for linear combinations of commuting diagonalizable complex matrices with prescribed spectral alphabets. This repository accompanies *Prescribed spectra of linear combinations of commuting diagonalizable matrices*.
 
 | Directory | Contents |
 |---|---|
