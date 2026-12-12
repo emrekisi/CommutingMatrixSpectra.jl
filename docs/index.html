@@ -25,6 +25,10 @@ h1{font-size:36px;letter-spacing:-1px}
 .intro i,.intro sub,.hint i{font-family:var(--serif);font-size:1.1em}
 .intro sub{font-size:.82em;line-height:0;font-style:italic}
 form{display:grid;gap:21px;grid-template-columns:minmax(0,1fr);margin-top:25px}
+.leftHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#align{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:14px;font-weight:550;color:var(--teal);background:white;border:1px solid var(--line)}
+#align svg{height:16px;width:16px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#align:hover{background:#eff6f5;border-color:#94b4ad}
 label{display:block;font-size:16px;font-weight:600;letter-spacing:-.15px}
 label i,.math{font:19px/1 var(--serif);margin-left:2px;color:var(--teal)}
 label i{font-style:italic}
@@ -108,7 +112,12 @@ sub{font-size:.76em;vertical-align:-.22em}
     <p class="intro" id="intro">Find all vectors <i>c</i> such that every entry of <i>Ac</i> belongs to Γ and <i>c</i><sub>j</sub> ≠ 0 for every <i>j</i>.</p>
     <form id="solver" autocomplete="off" novalidate>
       <div>
-        <label for="input">Left-hand side <i id="leftSymbol" aria-hidden="true">A</i></label>
+        <div class="leftHead">
+          <label for="input">Left-hand side <i id="leftSymbol" aria-hidden="true">A</i></label>
+          <button type="button" id="align" title="Align columns" aria-controls="input">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h4m-2 5h2m-4 5h4m4-10h6m-4 5h4m-6 5h6"/></svg>Align
+          </button>
+        </div>
         <p class="hint" id="leftHelp">Enter one joint eigenvalue row per line. Separate entries with spaces or commas.</p>
         <div class="matrix">
           <textarea id="input" rows="4" wrap="off" autocapitalize="off" spellcheck="false" required
@@ -120,7 +129,7 @@ sub{font-size:.76em;vertical-align:-.22em}
         <label for="target">Target <span class="math" id="targetSymbol" aria-hidden="true">Γ</span></label>
         <p class="hint" id="targetHelp">List the allowed eigenvalues, separated by commas. They need not all occur.</p>
         <textarea id="target" rows="1" autocapitalize="off" spellcheck="false" required
-          aria-describedby="targetHelp notation matrixHelp" placeholder="{0, 1, -1}" enterkeyhint="go"></textarea>
+          aria-describedby="targetHelp notation matrixHelp" placeholder="0, 1, -1" enterkeyhint="go"></textarea>
         <p class="hint" id="matrixHelp">To match a specific matrix, paste it here and separate the input matrices above with a blank line.</p>
       </div>
       <button id="go" type="submit">Solve</button>
@@ -577,6 +586,43 @@ function rowsOf(raw){
   return s.split(/[;\r\n]+/).filter(x=>x.trim()).map(splitEntries);
 }
 
+function blocksOf(left){
+  return left.split(/\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*/).map(rowsOf);
+}
+
+function alignColumns(){
+  const left=input.value.trim();
+  if(!left){input.focus();return}
+  if(left.length>131072){report({key:'size',field:input});return}
+  const blocks=blocksOf(left);
+  const rows=blocks.flat();
+  const m=rows[0]?.length;
+  if(!m||m>64||blocks.some(b=>!b.length)){
+    report({key:'shape',field:input});return;
+  }
+  const widths=Array(m).fill(0);
+  for(const [i,row] of rows.entries()){
+    if(row.length!==m){report({key:'width',field:input,i:i+1,width:m});return}
+    for(const [j,value] of row.entries()){
+      if(!value){report({key:'entry',field:input,i:i+1,j:j+1});return}
+      widths[j]=Math.max(widths[j],value.length);
+    }
+  }
+  // Preserve commas for expressions with spaces and blank lines between matrices.
+  const separator=/[,\t]/.test(left)?',  ':'   ';
+  const length=widths.reduce((a,b)=>a+b,0)+separator.length*(m-1);
+  if((length+1)*rows.length+blocks.length-2>131072){report({key:'size',field:input});return}
+  const paint=row=>row.map((value,j)=>value.padStart(widths[j])).join(separator);
+  const formatted=blocks.map(block=>block.map(paint).join('\n')).join('\n\n');
+  if(formatted!==input.value){
+    const top=input.scrollTop;
+    input.setRangeText(formatted,0,input.value.length,'end');
+    input.scrollTop=top;
+    input.scrollLeft=0;
+  }
+}
+$('align').addEventListener('click',alignColumns);
+
 // A list denotes allowed eigenvalues. A square array in Target instead
 // specifies the entries of Y in the same order as the blocks on the left.
 function targetValues(right){
@@ -617,7 +663,7 @@ function request(){
   if(matrix){
     const n=g.length;
     if(n>22||g.some(row=>row.length!==n))throw {key:'mismatch',field:target};
-    const blocks=left.split(/\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*/).map(rowsOf);
+    const blocks=blocksOf(left);
     if(blocks.length>64||blocks.some(b=>b.length!==n||b.some(row=>row.length!==n)))
       throw {key:'mismatch',field:input};
     const cols=blocks.map(b=>b.flat());
