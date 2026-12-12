@@ -5,36 +5,67 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Exact coefficient vectors and affine families for a specified set of joint eigenvalue rows.">
-<title>Coefficient solver · CommutingMatrixSpectra</title>
+<title>Coefficient solver · CommutingMatrixSpectra.jl</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309625c'/%3E%3Cpath d='M11 7H7v18h4M21 7h4v18h-4' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--ink:#182c2a;--teal:#07675e;--line:#c4cfcd;--muted:#50615f}
+:root{color-scheme:light;--ink:#172f30;--teal:#006961;--line:#c3d2cf;--muted:#506665;--paper:#f6f8f6;--serif:Georgia,"Times New Roman",serif;--mono:Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-main{max-width:632px;margin:0 auto;padding:clamp(44px,calc(39vh - 164px),208px) 24px 64px}
-form{display:grid;gap:24px}
-label{display:block;margin-bottom:9px;font-size:16px;font-weight:600;letter-spacing:-.012em}
-textarea{display:block;width:100%;min-width:0;margin:0;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:14px 17px;font:17px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;tab-size:4;caret-color:var(--teal);transition:border-color .14s,box-shadow .14s}
-textarea::placeholder{color:#81908f;opacity:1}
-textarea:hover{border-color:#95a8a5}
-textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #07675e18}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:772px;margin:0 auto;padding:0 24px 64px}
+header{padding:27px 1px 21px;display:flex}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-size:18px;letter-spacing:-.45px;font-weight:650}
+.brand svg{width:33px;height:33px;stroke-linecap:round;stroke-linejoin:round}
+.brand em{color:var(--teal);font-style:normal}
+.paper{border:1px solid #dce6e2;border-radius:16px;background:white;padding:29px 34px 33px;box-shadow:0 3px 12px #133b3205}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.18}
+h1{font-size:36px;letter-spacing:-1px}
+.intro{color:var(--muted);margin-top:7px}
+.intro i,.intro sub,.hint i{font-family:var(--serif);font-size:1.1em}
+.intro sub{font-size:.82em;line-height:0;font-style:italic}
+form{display:grid;gap:21px;grid-template-columns:minmax(0,1fr);margin-top:25px}
+label{display:block;font-size:16px;font-weight:600;letter-spacing:-.15px}
+label i,.math{font:19px/1 var(--serif);margin-left:2px;color:var(--teal)}
+label i{font-style:italic}
+.hint{font-size:14px;line-height:1.55;color:var(--muted);margin:3px 0 9px}
+.hint.syntax,#matrixHelp{margin:8px 0 0}
+code{font: .97em var(--mono);color:#065950;background:#eff5f2;border-radius:4px;white-space:nowrap;padding:2px 4px}
+.matrix{position:relative}
+.matrix::before,.matrix::after{content:"";position:absolute;top:16px;bottom:16px;left:15px;width:7px;border:1.5px solid #97b1ac;border-right:0;pointer-events:none}
+.matrix::after{left:auto;right:15px;transform:rotate(180deg)}
+textarea{display:block;min-width:0;width:100%;margin:0;border:1px solid var(--line);border-radius:8px;background:#fbfcfb;color:var(--ink);padding:11px 16px;font:17px/1.6 var(--mono);tab-size:4;caret-color:var(--teal);transition:box-shadow .12s,border-color .12s}
+textarea::placeholder{color:#758885;opacity:1}
+textarea:hover{border-color:#8fa7a2}
+textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #07675e18;background:white}
 textarea[aria-invalid=true]{border-color:#ae3c31}
-#input{min-height:9em;max-height:55vh;resize:vertical}
+#input{min-height:8em;max-height:55vh;padding:13px 31px;resize:vertical}
 #target{resize:none;max-height:38vh;overflow:auto}
-button{border:0;border-radius:9px;font:inherit;cursor:pointer;touch-action:manipulation}
-button:focus-visible,.table:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-#go{width:100%;min-height:49px;background:var(--teal);color:white;font-weight:600;transition:background .15s}
+button{border:0;border-radius:8px;font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.table:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#go{width:100%;min-height:47px;background:var(--teal);color:white;font-size:16px;font-weight:600;transition:background .15s}
 #go:hover{background:#06574f}
 #go:active{background:#054b44}
 #go[aria-busy=true]{background:var(--muted)}
-#result{margin-top:32px;scroll-margin:24px}
-#title{font-size:17px;font-weight:600;margin:0 0 12px;overflow-wrap:anywhere}
-#title.error{font-size:15px;color:#a33427;font-weight:500}
-.table{overflow:auto;max-width:100%;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:center;font:18px/1.5 "Cambria Math",Cambria,Georgia,serif}
-td,th{padding:7px 14px;border-bottom:1px solid #e2e9e8;font-weight:400}
-th{background:#f4f8f7;color:var(--teal)}
+#result{margin-top:29px;border-top:1px solid #dce6e1;padding-top:23px;scroll-margin-top:12px}
+.resultHead,#exports,#exports button{display:flex;align-items:center}
+.resultHead{flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:10px}
+#title{font-size:26px;letter-spacing:-.5px;overflow-wrap:anywhere}
+#title.error,#exportStatus.error{font:500 15px/1.55 "Segoe UI",system-ui,sans-serif;letter-spacing:normal;color:#a33427}
+#exports{gap:8px}
+#exports button{gap:6px;font-size:14px;font-weight:550;color:var(--teal);padding:7px 12px;border:1px solid var(--line);background:#fff}
+#exports svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#exports button:hover{background:#eff6f5;border-color:#94b4ad}
+#exports button:disabled{opacity:.6;cursor:wait}
+#body:not(:empty){margin-top:14px}
+#exportStatus{color:var(--teal)}
+.table{overflow:auto;max-width:100%;font-variant-numeric:tabular-nums;border:1px solid #dfe8e5;border-radius:8px}
+table{width:100%;border-spacing:0;white-space:nowrap;text-align:center;font:18px/1.4 "Cambria Math",Cambria,Georgia,serif}
+td,th{padding:7px 14px;font-weight:400}
+th{background:#eff6f3;color:var(--teal)}
+td{border-top:1px solid #e2e9e8}
+tr:nth-child(even){background:#fafcfb}
+tbody tr:hover{background:#f1f9f6}
 sub{font-size:.76em;vertical-align:-.22em}
 .family{padding:12px 0;border-top:1px solid #dae3e1;font:18px/1.65 "Cambria Math",Cambria,Georgia,serif;overflow-wrap:anywhere}
 .family .line{display:grid;grid-template-columns:max-content 1fr;gap:12px}
@@ -44,37 +75,78 @@ sub{font-size:.76em;vertical-align:-.22em}
 #paging button:enabled:hover{background:#eff6f5}
 #paging button:disabled{color:#bfd0ce;cursor:default}
 #range{padding:0 6px;text-align:center}
-@media(max-width:560px){main{padding:clamp(30px,11vh,92px) 20px 40px}form{gap:21px}textarea{font-size:16px;padding:13px 14px}#paging{gap:0}#range{font-size:13px;padding:0 3px}}
+
+@media(max-width:600px){
+ main{padding:0 18px 38px}
+ body{background:white}
+ header{padding:20px 0;border-bottom:1px solid #dce6e2}
+ .brand{font-size:16px;gap:8px}
+ .brand svg{width:28px;height:28px}
+ .paper{padding:21px 0 0;background:none;border:none;box-shadow:none}
+ h1{font-size:30px}
+ form{gap:19px;margin-top:21px}
+ textarea{font-size:16px}
+ .hint{font-size:14px}
+ #title{font-size:23px}
+ #paging{gap:0}
+ #range{font-size:13px;padding:0 3px}
+ #exports button{padding:8px 10px}
+}
 </style>
 </head>
 <body>
-<main aria-label="Coefficient solver">
-  <form id="solver" autocomplete="off" novalidate>
-    <div>
-      <label for="input">Left-hand side</label>
-      <textarea id="input" rows="5" wrap="off" autocapitalize="off" spellcheck="false" required
-        placeholder="1   1   1&#10;1   0  -1&#10;1  -1   0&#10;0   1  -1"></textarea>
-    </div>
-    <div>
-      <label for="target">Target</label>
-      <textarea id="target" rows="1" autocapitalize="off" spellcheck="false" required
-        placeholder="{0, 1, -1}" enterkeyhint="go"></textarea>
-    </div>
-    <button id="go" type="submit">Solve</button>
-  </form>
-  <section id="result" aria-labelledby="title" hidden>
-    <h2 id="title" role="status"></h2>
-    <div id="body"></div>
-    <nav id="paging" aria-label="Solutions" hidden>
-      <button id="first" aria-label="First page">«</button>
-      <button id="prev" aria-label="Previous page">‹</button>
-      <span id="range" aria-live="polite"></span>
-      <button id="next" aria-label="Next page">›</button>
-      <button id="last" aria-label="Last page">»</button>
-    </nav>
-  </section>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol></svg>
+<main>
+  <header>
+    <a class="brand" href="https://github.com/emrekisi/CommutingMatrixSpectra.jl" aria-label="CommutingMatrixSpectra.jl on GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" stroke="none" fill="#006961"/><path stroke="white" stroke-width="1.6" d="M10 7H6v18h4M22 7h4v18h-4"/><g fill="white" stroke="none"><circle cx="12" cy="12" r="1.7"/><circle cx="20" cy="12" r="1.7"/><circle cx="12" cy="20" r="1.7"/><circle cx="20" cy="20" r="1.7"/></g><circle cx="16" cy="16" r="1.8" fill="#95ead1" stroke="none"/></svg>
+      <span>CommutingMatrix<em>Spectra.jl</em></span>
+    </a>
+  </header>
+  <div class="paper">
+    <h1>Coefficient solver</h1>
+    <p class="intro" id="intro">Find all vectors <i>c</i> such that every entry of <i>Ac</i> belongs to Γ and <i>c</i><sub>j</sub> ≠ 0 for every <i>j</i>.</p>
+    <form id="solver" autocomplete="off" novalidate>
+      <div>
+        <label for="input">Left-hand side <i id="leftSymbol" aria-hidden="true">A</i></label>
+        <p class="hint" id="leftHelp">Enter one joint eigenvalue row per line. Separate entries with spaces or commas.</p>
+        <div class="matrix">
+          <textarea id="input" rows="4" wrap="off" autocapitalize="off" spellcheck="false" required
+            aria-describedby="leftHelp notation" placeholder="1   1   1&#10;1   0  -1&#10;1  -1   0&#10;0   1  -1"></textarea>
+        </div>
+        <p class="hint syntax" id="notation">Use <code>i</code> for the imaginary unit, <code>sqrt(11)</code> for √11 and <code>w</code> for ω = (−1 + i√3)/2. Both fields accept expressions such as <code>2+3i</code>, <code>7/9</code> and <code>1/sqrt(11)</code>.</p>
+      </div>
+      <div>
+        <label for="target">Target <span class="math" id="targetSymbol" aria-hidden="true">Γ</span></label>
+        <p class="hint" id="targetHelp">List the allowed eigenvalues, separated by commas. They need not all occur.</p>
+        <textarea id="target" rows="1" autocapitalize="off" spellcheck="false" required
+          aria-describedby="targetHelp notation matrixHelp" placeholder="{0, 1, -1}" enterkeyhint="go"></textarea>
+        <p class="hint" id="matrixHelp">To match a specific matrix, paste it here and separate the input matrices above with a blank line.</p>
+      </div>
+      <button id="go" type="submit">Solve</button>
+    </form>
+    <section id="result" aria-labelledby="title" hidden>
+      <div class="resultHead">
+        <h2 id="title" role="status"></h2>
+        <div id="exports" hidden>
+          <button type="button" id="csv" aria-label="Download CSV"><svg aria-hidden="true"><use href="#down"/></svg><span>CSV</span></button>
+          <button type="button" id="json" aria-label="Download JSON"><svg aria-hidden="true"><use href="#down"/></svg><span>JSON</span></button>
+        </div>
+      </div>
+      <p class="hint" id="meaning" hidden></p>
+      <p class="hint" id="exportNote" hidden></p>
+      <p class="hint" id="exportStatus" role="status" hidden></p>
+      <div id="body"></div>
+      <nav id="paging" aria-label="Solutions" hidden>
+        <button id="first" aria-label="First page">«</button>
+        <button id="prev" aria-label="Previous page">‹</button>
+        <span id="range" aria-live="polite"></span>
+        <button id="next" aria-label="Next page">›</button>
+        <button id="last" aria-label="Last page">»</button>
+      </nav>
+    </section>
+  </div>
 </main>
-
 <script id="core">
 "use strict";
 // An element [a,b,d] denotes (a+bω)/d. Reduction uses arbitrary-size integers.
@@ -507,17 +579,40 @@ function rowsOf(raw){
 
 // A list denotes allowed eigenvalues. A square array in Target instead
 // specifies the entries of Y in the same order as the blocks on the left.
+function targetValues(right){
+  const braced=right.startsWith('{')&&right.endsWith('}');
+  const g=rowsOf(braced?right.slice(1,-1).trim():right);
+  const matrix=!braced&&(/^\[\s*\[/.test(right)||(g.length>1&&g.some(row=>row.length>1)));
+  return {g,matrix};
+}
+
+const matrixText={
+  intro:'Find all vectors <i>c</i> satisfying ∑ <i>c</i><sub>j</sub> <i>X</i><sub>j</sub> = <i>Y</i> with <i>c</i><sub>j</sub> ≠ 0 for every <i>j</i>.',
+  leftSymbol:'Xⱼ',
+  leftHelp:'Enter square matrices of the same size. Leave one blank line between matrices.',
+  targetSymbol:'Y',
+  targetHelp:'Each entry of the linear combination must equal the corresponding entry of this matrix.',
+  matrixHelp:'Use Shift+Enter for a new row. For a set of eigenvalues, enter a single comma-separated list.'
+};
+const setText=Object.fromEntries(Object.keys(matrixText).map(id=>[id,$(id).innerHTML]));
+let showingMatrix=false;
+function updateHints(){
+  const {matrix}=targetValues(target.value.trim());
+  if(matrix===showingMatrix)return;
+  showingMatrix=matrix;
+  for(const [id,html] of Object.entries(matrix?matrixText:setText))$(id).innerHTML=html;
+  input.placeholder=matrix?'1  2\n0  1\n\n0  1\n1  0':'1   1   1\n1   0  -1\n1  -1   0\n0   1  -1';
+  input.rows=matrix?5:4;
+}
+
 function request(){
   const left=input.value.trim(),right=target.value.trim();
   if(!left)throw {key:'left',field:input};
   if(!right)throw {key:'target',field:target};
   if(left.length>131072||right.length>65536)throw {key:'size'};
 
-  const braced=right.startsWith('{')&&right.endsWith('}');
-  const set=braced?right.slice(1,-1).trim():right;
-  const g=rowsOf(set);
+  const {g,matrix}=targetValues(right);
   if(!g.length||g.some(r=>!r.length))throw {key:'target',field:target};
-  const matrix=!braced&&(/^\[\s*\[/.test(right)||(g.length>1&&g.some(row=>row.length>1)));
   let rows;
   if(matrix){
     const n=g.length;
@@ -538,11 +633,12 @@ function request(){
     try{return postfix(v)}
     catch{throw {key:'entry',i,j,field:i==='g'?target:input}}
   }
-  return {
+  const req={
     mode:matrix?'aligned':'allowed',nonzero:true,
     rows:rows.map((r,i)=>r.map((v,j)=>token(v,i+1,j+1))),
     target:g.flat().map((v,j)=>token(v,'g',j+1))
   };
+  return {rows,req};
 }
 const labels=n=>n===3?['0','1','-1']:['0','1','ω','ω²'];
 // Dispatch only after checking the complete target and the input alphabet.
@@ -561,10 +657,11 @@ function fastInput(req){
 
 
 const tag=(v,i)=>'<i>'+v+'</i><sub>'+i+'</sub>';
-function family(s,d){
+function coefficientRow(s,d,variable){
+  if(s.p.length===s.m)return {coefficients:d.map(valueText),restrictions:[]};
   const free=Array.from({length:s.m},(_,j)=>j+1).filter(j=>!s.p.includes(j));
-  const params=free.map((_,j)=>tag('t',j+1));
-  const conditions=[],lines=[];
+  const params=free.map((_,j)=>variable('t',j+1));
+  const conditions=[],coefficients=[];
   const op=s.general?genAlg:alg;
   for(let j=1;j<=s.m;j++){
     const i=s.p.indexOf(j);
@@ -572,7 +669,7 @@ function family(s,d){
     if(i<0)expr=params[free.indexOf(j)];
     else{
       expr=op.zero(d[i])?'':valueText(d[i]);
-      let variable=false;
+      let hasParam=false;
       for(let h=0;h<free.length;h++){
         const v=s.R[i][free[h]-1];
         const x=op.neg(s.general?genAlg.unpack(v):v);
@@ -583,19 +680,27 @@ function family(s,d){
         const w=valueText(a);
         const factor=op.one(a)?'':(grouped?'('+w+')':w)+'·';
         expr+=(minus?(expr?' − ':'−'):(expr?' + ':''))+factor+params[h];
-        variable=true;
+        hasParam=true;
       }
-      if(variable)conditions.push(tag('c',j)+' ≠ 0');
+      if(hasParam)conditions.push(variable('c',j)+' ≠ 0');
     }
-    lines.push('<div class="line"><span>'+tag('c',j)+' =</span><span>'+expr+'</span></div>');
+    coefficients.push(expr);
   }
-  const limits=[params.join(', ')+' ∈ ℂ ∖ {0}',...conditions].join(', &nbsp;');
-  return '<div class="family">'+lines.join('')+'<div class="restrictions">'+limits+'</div></div>';
+  return {coefficients,restrictions:[params.join(', ')+' ∈ ℂ ∖ {0}',...conditions]};
 }
+
+function family(s,d){
+  const {coefficients,restrictions}=coefficientRow(s,d,tag);
+  const lines=coefficients.map((expr,j)=>
+    '<div class="line"><span>'+tag('c',j+1)+' =</span><span>'+expr+'</span></div>');
+  return '<div class="family">'+lines.join('')+'<div class="restrictions">'+restrictions.join(', &nbsp;')+'</div></div>';
+}
+
+const pageSize=s=>s.m>s.p.length?Math.max(1,Math.floor(12/s.m)):16;
 
 function showPage(n){
   const s=data,affine=s.m>s.p.length;
-  const size=affine?Math.max(1,Math.floor(12/s.m)):16;
+  const size=pageSize(s);
   const pages=Math.ceil(s.total/size);
   page=Math.min(pages-1,Math.max(0,n));
   const start=page*size,end=Math.min(s.total,start+size);
@@ -628,6 +733,7 @@ function stop(){
 function clearResult(){
   stop();
   data=lookup=null;
+  resetDownloads();
   result.hidden=true;
   $('body').replaceChildren();
   $('paging').hidden=true;
@@ -657,11 +763,191 @@ function display(s){
   result.hidden=false;
   $('title').textContent=!s.total?'No solution':s.total===1?'1 '+name:
     fmt(s.total)+(name==='family'?' families':' solutions');
-  if(s.total)showPage(0);
-  if($('title').getBoundingClientRect().bottom>window.innerHeight-24)
-    result.scrollIntoView({block:'start'});
+  const meaning=$('meaning');
+  meaning.hidden=false;
+  meaning.textContent=!s.total?'No choice of nonzero coefficients satisfies every row.':
+    name==='family'?'Each family describes infinitely many solutions. The parameters are complex and must satisfy the restrictions shown.':
+    s.total===1?'The entries below are the coefficients in input order.':'Each row gives one coefficient vector in input order.';
+  if(s.total){showPage(0);configureDownloads()}
+  // Keep the inputs in view when the first few rows fit below them.
+  const box=result.getBoundingClientRect();
+  const bottom=Math.min(box.bottom,$('body').getBoundingClientRect().top+162);
+  const delta=Math.min(box.top-12,bottom+24-window.innerHeight);
+  if(delta>0)window.scrollBy(0,delta);
 }
 
+
+
+// Rows are formatted by the same function for the screen and both downloads.
+const csvButton=$('csv'),jsonButton=$('json');
+const csvLabel=csvButton.querySelector('span'),jsonLabel=jsonButton.querySelector('span');
+const supportsFileSave=typeof window.showSaveFilePicker==='function';
+const largeOutput=s=>s.total*s.m>100000;
+let writing=null;
+
+function configureDownloads(){
+  const large=largeOutput(data),partial=large&&!supportsFileSave;
+  $('exports').hidden=false;
+  csvLabel.textContent=partial?'Page CSV':'CSV';
+  jsonLabel.textContent=large?'Full JSON':'JSON';
+  csvButton.setAttribute('aria-label',partial?'Download this page as CSV':'Download CSV');
+  jsonButton.setAttribute('aria-label','Download JSON');
+  $('exportNote').hidden=!large;
+  $('exportNote').textContent=!large?'':partial?
+    'CSV includes the current page. JSON stores the complete solution set in compact form.':
+    'The full CSV may take time and disk space. JSON stores the same set in compact form.';
+}
+function resetDownloads(){
+  if(writing)writing.cancelled=true;
+  writing=null;
+  csvButton.disabled=jsonButton.disabled=false;
+  for(const name of ['exports','exportStatus','exportNote','meaning'])$(name).hidden=true;
+}
+function notice(text,error=false){
+  const status=$('exportStatus');
+  status.hidden=!text;
+  status.classList.toggle('error',error);
+  status.textContent=text;
+}
+function download(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;a.hidden=true;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+const columnNames=s=>Array.from({length:s.m},(_,j)=>'c'+(j+1));
+const filename=s=>'coefficients-'+s.k+'x'+s.m;
+function record(s,i){
+  const row=coefficientRow(s,lookup(i),(v,n)=>v+n);
+  return {index:i+1,coefficients:row.coefficients.map(t=>t.replaceAll('−','-')),restrictions:row.restrictions};
+}
+function csvLine(items){
+  return items.map(x=>/[",\r\n]/.test(x)?'"'+String(x).replaceAll('"','""')+'"':x).join(',')+'\r\n';
+}
+function checkWrite(task){
+  if(task.cancelled||task!==writing)throw new DOMException('Cancelled','AbortError');
+}
+function updateProgress(task,i,total){
+  checkWrite(task);
+  notice('Preparing '+task.type+'… '+fmt(i)+' of '+fmt(total));
+}
+const yieldUI=()=>new Promise(resolve=>setTimeout(resolve,0));
+
+async function saveCSV(s,task){
+  const stream=largeOutput(s)&&supportsFileSave,partial=largeOutput(s)&&!stream;
+  const start=partial?page*pageSize(s):0,end=partial?Math.min(start+pageSize(s),s.total):s.total;
+  const name=filename(s)+(partial?'-page-'+(page+1):'')+'.csv';
+  let dest;
+  try{
+    if(stream){
+      // Direct writes keep even multi-gigabyte result sets out of browser memory.
+      const handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:'CSV',accept:{'text/csv':['.csv']}}]});
+      checkWrite(task);
+      dest=await handle.createWritable();
+    }
+    checkWrite(task);
+    let csv='\ufeff'+csvLine(['index',...columnNames(s),'restrictions']);
+    let tick=performance.now();
+    for(let i=start;i<end;i++){
+      const r=record(s,i);
+      csv+=csvLine([r.index,...r.coefficients,r.restrictions.join(', ')]);
+      if(dest&&csv.length>=262144){await dest.write(csv);csv='';checkWrite(task)}
+      if(performance.now()-tick>90){
+        updateProgress(task,i-start+1,end-start);
+        await yieldUI();checkWrite(task);tick=performance.now();
+      }
+    }
+    if(dest){
+      if(csv)await dest.write(csv);
+      checkWrite(task);await dest.close();
+    }else download(new Blob([csv],{type:'text/csv;charset=utf-8'}),name);
+  }catch(e){
+    if(dest)await dest.abort().catch(()=>{});
+    throw e;
+  }
+}
+
+function compactData(s){
+  let text='';
+  for(let j=0;j<s.bits.length;j+=16384)
+    text+=String.fromCharCode(...s.bits.subarray(j,j+16384));
+  const out={...s,bits:btoa(text),nonzero:true};
+  const shared=[
+    'A contains the entered expressions. For matrix equality, its columns are the input matrices flattened in row order.',
+    'Pivot columns p and independent rows basis are one-based. Decode bits from Base64, least significant bit first in each byte.',
+    'For each set bit at zero-based position n, read n as p.length base-q digits, most significant first. Use zero-based indices.',
+  ];
+  if(s.general){
+    out.format='CMS-general-1';
+    out.instructions=[...shared,
+      'Each scalar of R, E and target is a sum of triples [k,a,b] representing (a/b)*sqrt(k). Negative k means i*sqrt(abs(k)). An empty sum is zero.',
+      'For mode allowed the digits select entries of target to form b. For mode aligned (q=1) use the entries of target indexed by basis in order, ignoring digits.',
+      'Solve R*c=E*b with arbitrary complex free parameters, excluding c_j=0 for every j.'
+    ];
+  }else{
+    out.format='CMS-exact-1';out.alphabet=labels(s.q);
+    out.instructions=[...shared,
+      'Each scalar [a,b,d] of R and E means (a+b*omega)/d, with omega=(-1+i*sqrt(3))/2.',
+      'The digits index alphabet to form b. For every nonzero u in alphabet, solve R*c=u*E*b. For b=0 use u=1 only.',
+      'The free coordinates are arbitrary complex numbers subject to c_j != 0 for every j.'
+    ];
+  }
+  return out;
+}
+
+async function saveJSON(s,task){
+  const meta={
+    total:s.total,kind:s.p.length===s.m?'vectors':'families',
+    rank:s.p.length,columns:columnNames(s),nonzero:true,
+    input:{leftHandSide:input.value.trim(),target:target.value.trim(),condition:s.source==='matrices'?'matrix equality':'allowed eigenvalues'}
+  };
+  let doc;
+  if(largeOutput(s)){
+    doc={...meta,...compactData(s)};
+  }else{
+    doc={format:'CMS-solutions-1',...meta,solutions:[]};
+    let tick=performance.now();
+    for(let i=0;i<s.total;i++){
+      doc.solutions.push(record(s,i));
+      if(performance.now()-tick>90){
+        updateProgress(task,i+1,s.total);
+        await yieldUI();checkWrite(task);tick=performance.now();
+      }
+    }
+  }
+  checkWrite(task);
+  const json=JSON.stringify(doc,(_,v)=>typeof v==='bigint'?String(v):v,s.total<=500?2:0);
+  download(new Blob([json],{type:'application/json;charset=utf-8'}),filename(s)+'.json');
+}
+
+async function exportData(type){
+  if(writing){if(writing.type===type)writing.cancelled=true;return}
+  if(!data||!data.total)return;
+  const task=writing={type,cancelled:false};
+  const csv=type==='CSV',trigger=csv?csvButton:jsonButton;
+  const label=csv?csvLabel:jsonLabel;
+  const previous=label.textContent,aria=trigger.getAttribute('aria-label');
+  (csv?jsonButton:csvButton).disabled=true;
+  label.textContent='Cancel';trigger.setAttribute('aria-label','Cancel '+type+' download');
+  notice('');
+  try{
+    await (csv?saveCSV:saveJSON)(data,task);
+    if(writing===task)notice('');
+  }catch(e){
+    if(writing===task){
+      if(e.name==='AbortError')notice('');
+      else notice(type+' could not be saved. Try again or choose the other format.',true);
+    }
+  }finally{
+    if(writing===task){
+      writing=null;label.textContent=previous;trigger.setAttribute('aria-label',aria);
+      csvButton.disabled=jsonButton.disabled=false;
+    }
+  }
+}
+csvButton.onclick=()=>exportData('CSV');
+jsonButton.onclick=()=>exportData('JSON');
 
 const workerCode=$('core').textContent+'\n'+
   'onmessage=({data})=>{'+
@@ -675,8 +961,8 @@ function solve(){
   if(busy){clearResult();return}
   clearResult();
   const id=job;
-  let req,fast;
-  try{req=request();fast=fastInput(req)}
+  let rows,req,fast;
+  try{({rows,req}=request());fast=fastInput(req)}
   catch(e){report(e);return}
   busy=true;go.textContent='Cancel';go.setAttribute('aria-busy','true');
 
@@ -687,6 +973,8 @@ function solve(){
   }
   function finish(s){
     if(id!==job)return;
+    s.A=rows;s.source=req.mode==='aligned'?'matrices':'joint';
+    if(s.source==='matrices')s.order=Math.sqrt(s.k);
     try{display(s)}catch{report({key:'invalid'})}
   }
   if(julia){
@@ -724,7 +1012,7 @@ $('solver').addEventListener('submit',e=>{e.preventDefault();solve()});
 for(const field of [input,target]){
   field.addEventListener('input',()=>{
     if(!result.hidden||busy||field.hasAttribute('aria-invalid'))clearResult();
-    if(field===target)fitTarget();
+    if(field===target){updateHints();fitTarget()}
   });
   field.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&!e.isComposing&&(e.ctrlKey||e.metaKey||field===target&&!e.shiftKey)){
@@ -734,6 +1022,7 @@ for(const field of [input,target]){
   });
 }
 window.addEventListener('resize',fitTarget);
+window.addEventListener('pageshow',()=>{updateHints();fitTarget()});
 $('first').onclick=()=>showPage(0);
 $('prev').onclick=()=>showPage(page-1);
 $('next').onclick=()=>showPage(page+1);
