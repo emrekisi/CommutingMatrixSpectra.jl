@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en" data-engine="browser">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Exact coefficient vectors and affine families for a specified set of joint eigenvalue rows.">
+<title>Coefficient solver · CommutingMatrixSpectra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309625c'/%3E%3Cpath d='M11 7H7v18h4M21 7h4v18h-4' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f6f7f4;--ink:#172d30;--soft:#516665;--teal:#006961;--green:#e6f4ee;--line:#d9e2df;--hint:#f5f8f7;--serif:Georgia,"Times New Roman",serif;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.52 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;line-height:1.3;font-size:14px;font-weight:550;border:1px solid var(--line);border-radius:7px;background:#fff;transition:color .12s,background .12s,border-color .12s}button:hover:not(:disabled){border-color:#77a69e;background:var(--hint);color:var(--teal)}button:active:not(:disabled){transform:translateY(1px)}:focus-visible{outline:3px solid #72c2b0;outline-offset:3px}button:disabled{opacity:.4;cursor:default}button svg{width:16px;height:16px;stroke-width:1.8}svg{flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}h1,h2,.equation{font-family:var(--serif);font-weight:400}h1{font-size:clamp(35px,3.35vw,52px);letter-spacing:-1.6px;line-height:1.1}h2{font-size:28px;line-height:1.24;letter-spacing:-.55px}a{color:var(--teal)}sub,sup{line-height:0}[hidden]{display:none!important}
+.wrap{width:min(1200px,92%);margin:auto}.row,.spread,nav,.brand,.actions,.cluster{display:flex;align-items:center;gap:10px}.spread,nav{justify-content:space-between}.cluster{flex-wrap:wrap;gap:8px}header{border-bottom:1px solid var(--line);background:#fff}nav{height:67px}.brand{font-size:17px;font-weight:650;letter-spacing:-.45px;gap:12px}.brand svg{width:32px;height:32px}.brand em{font-style:normal;color:var(--teal)}.tools{gap:24px}.engine{font-size:13px;color:var(--soft);gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#008472;box-shadow:0 0 0 3px #e2f4ee}
+
+.intro{padding:35px 0 24px;gap:25px}.intro p{margin-top:9px;max-width:675px;color:var(--soft)}.equation{font-size:22px;line-height:1.6;padding:0 0 0 24px;border-left:2px solid #b4d3ca;white-space:nowrap}.equation span{font-size:19px;color:var(--teal)}.samples{gap:9px;margin:0 0 21px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--soft);margin-right:6px}.samples button{font-size:13px;padding:7px 13px;border-radius:20px;background:transparent;border-color:#cbd9d5}.samples button[aria-pressed=true]{background:#deeee8;color:#075c53;border-color:#accebf}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:22px;align-items:start}.panel{min-width:0;background:#fff;border:1px solid var(--line);padding:25px;border-radius:14px;box-shadow:0 2px 5px #143e3404}.top{min-height:36px;flex-wrap:wrap}.size{background:var(--hint);color:var(--soft);font:14px var(--mono);padding:6px 10px;border-radius:6px}
+.hint{font-size:13px;color:var(--soft)}.editor{margin:11px 0 10px;position:relative;border:1px solid #becfca;border-radius:8px;background:#fafcfb;padding:15px 11px}.editor:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #c0e6da70}.editor:before,.editor:after{content:"";width:7px;position:absolute;top:18px;bottom:18px;border:solid #91aba2;border-width:1.5px 0 1.5px 1.5px;left:14px;pointer-events:none}.editor:after{left:auto;right:14px;transform:rotate(180deg)}
+textarea{display:block;background:transparent;font:17px/1.74 var(--mono);border:0;min-height:144px;padding:2px 18px;width:100%;height:151px;overflow:auto;resize:vertical;tab-size:4;white-space:pre;word-break:normal;outline:0!important;color:#133535}
+.keyrow{min-height:30px;flex-wrap:wrap;gap:8px}.keyrow button{font:15px var(--mono);padding:4px 10px}.link{font-size:13px;background:none;border:0;color:var(--teal);padding:6px 3px}.primary{background:var(--teal);color:white;border:1px solid var(--teal);justify-content:space-between;width:100%;font-size:15px;padding:13px 17px;margin-top:18px}.primary:hover:not(:disabled){color:white;background:#00564e}.primary svg{width:20px;height:20px}.actions{gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:13px}.actions button svg{width:14px;height:14px}.note{font-size:13px;margin-top:14px;color:var(--soft);line-height:1.6}.note strong{color:var(--ink)}
+#result{min-height:438px}#title{font-variant-numeric:tabular-nums}.info{gap:8px 14px;font-size:13px;color:var(--soft);margin:12px 0 16px}.info span:first-child{color:var(--teal);padding:3px 10px;background:var(--green);border-radius:5px;font-weight:600}.info b{font-weight:600;color:var(--ink)}
+.viewport{overflow:auto;width:100%;border-radius:8px;border:1px solid var(--line);max-height:435px}table{width:100%;border-spacing:0;text-align:center;font:17px/1.2 var(--serif);font-variant-numeric:tabular-nums}th,td{padding:8px 15px;white-space:nowrap;min-width:65px}th{font-weight:400;background:#edf4f1;color:var(--teal);position:sticky;top:0;z-index:1}td{border-top:1px solid #e4eae8}tr:nth-child(even){background:#fafbfa}tr:hover td{background:#edf8f4}tr>:first-child{font:12px var(--mono);color:var(--soft);width:57px;min-width:50px;border-right:1px solid #dce6e1;background:var(--hint);position:sticky;left:0}tr>th:first-child{background:#edf4f1;z-index:2}.expr{padding:13px 16px 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 11px;font:18px/1.35 var(--serif);background:#fbfcfb;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.expr i{color:#005d56}.expr .condition{border-top:1px solid var(--line);grid-column:span 2;padding-top:10px;font:13px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--soft);margin-top:6px}.expr .condition b{font-weight:600;color:var(--ink)}.cond{margin-top:6px;color:#164c45;line-height:1.55;font-size:17px;overflow-wrap:anywhere}.familytitle{font-weight:600;color:var(--soft);font-size:13px;margin:14px 0 8px}
+#paging{margin-top:14px;gap:7px;flex-wrap:wrap;font-size:13px;color:var(--soft)}#paging .row{gap:7px}#paging button{width:31px;height:31px;padding:0}#page{border:1px solid #c8d6d1;border-radius:5px;height:31px;text-align:center;width:44px;background:white;appearance:textfield;-moz-appearance:textfield}#page::-webkit-inner-spin-button{appearance:none}#pages{white-space:nowrap}
+#message{font-size:15px;color:var(--soft);padding:25px 0;max-width:500px;overflow-wrap:anywhere}#message.err{color:#9b392b}progress{display:block;width:100%;margin:20px 0 10px;accent-color:var(--teal);height:9px}#tips{margin:17px 0 34px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--soft);font-size:14px}summary{padding:15px 20px;font-weight:600;color:var(--ink)}#tips>div{padding:0 24px 16px}#tips p{margin:.45em 0}.legend{margin-top:17px}.legend span{font-family:var(--serif);font-size:16px}.muted{color:var(--soft)}
+@media(max-width:1040px){.grid{gap:16px;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}.panel{padding:19px}.intro{gap:15px}.equation{padding-left:17px}.top{align-items:start}.tools{gap:14px}.wrap{width:94%}.brand{font-size:16px}}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.wrap{width:min(92%,620px)}.intro{display:block;padding:23px 0 19px}.intro p{font-size:14px}.equation{white-space:normal;display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:13px;font-size:18px;padding-left:12px;align-items:baseline}.equation span{font-size:17px}.brand{font-size:15px;gap:7px}.brand svg{width:25px}.engine{display:none}.samples{margin-bottom:16px;gap:7px}.eyebrow{width:100%;font-size:10px}.samples button{font-size:12px;padding:6px 10px}h2{font-size:25px}#result{min-height:0}.editor{margin-top:9px}.panel{padding:18px}.primary{margin-top:12px}nav{height:56px}#result{scroll-margin-top:10px}#smallEngine{display:block!important;font-size:12px}.legend{margin-top:10px}textarea{min-height:120px;height:126px;line-height:1.6}.keyrow .row{gap:5px}}
+@media(max-width:400px){.wrap{width:94%}.brand{font-size:13px}.brand svg{width:22px}.panel{padding:15px}.actions button{font-size:12px;padding:6px 8px}.expr{font-size:16px}#paging .row{gap:5px}.keyrow button{padding:4px 7px}}
+
+.keyrow .link{font:550 13px "Segoe UI",system-ui,sans-serif;letter-spacing:0;padding:4px 2px}
+#byid{margin-top:16px;border-top:1px solid var(--line)}
+#byid summary{padding:13px 0 0;font-size:14px;color:var(--teal);font-weight:550}
+#byid p{margin:9px 0}#byid select,#byid input{font:14px "Segoe UI",system-ui,sans-serif;border:1px solid #c1d3ce;background:white;border-radius:6px;padding:8px;color:var(--ink);height:38px}
+#byid select{flex:1 1 115px}#byid input{min-width:70px;width:100px;flex:2 1 70px}#byid button{color:white;background:var(--teal);border-color:var(--teal);height:38px;font-size:13px;padding:6px 10px}
+#byid button:hover{background:#075953}#iderror{color:#9b392b}#byid #iderror:empty{display:none}
+#input.big{font-size:14px;line-height:1.48;height:334px}
+.viewport.vectors{max-height:480px}.vectors tr>:nth-child(2){white-space:normal;line-height:1.5;text-align:left;word-spacing:2px;padding:8px 12px;overflow-wrap:anywhere}.vectors td:nth-child(2){font-size:16px;letter-spacing:.05px}.vectors .term{display:inline-block}
+@media(max-width:790px){#input.big{height:245px}#byid summary{font-size:13px}.vectors tr>:first-child{padding:7px 6px}}
+
+#generalForm{margin:0 0 10px}.gfield{display:flex;flex-direction:column;gap:5px;margin:0 0 12px;min-width:0}.gfield label,.glabel{font-size:13px;font-weight:600}.gfield select,#target{background:#fafcfb;color:var(--ink);font-size:14px;border:1px solid #bdcec9;border-radius:7px;min-width:0;width:100%;padding:8px 10px;height:39px}#target{font:16px var(--mono);background:#fff}#target:focus{outline-width:2px}.tick{display:flex;align-items:center;font-size:13px;gap:7px;cursor:pointer}.tick input{height:16px;width:16px;accent-color:var(--teal);margin:0}.gmode .editor{margin:7px 0;padding:9px 11px}.gmode .editor:before,.gmode .editor:after{top:12px;bottom:12px}.gmode textarea:not(.big){font-size:16px;min-height:106px;height:113px;line-height:1.65}.gmode .primary{margin-top:12px}.gmode #notation{margin-top:8px}.gmode #keys button{font-size:13px;padding:5px 7px}.gmode .keyrow{gap:6px}.gmode .keyrow .row{gap:6px}.gmode .equation{max-width:44%;white-space:normal;overflow-wrap:anywhere}.gmode #gamma{display:block;max-width:345px;max-height:95px;overflow:auto;line-height:1.28;margin-top:2px}.gmode td{white-space:normal;min-width:82px;overflow-wrap:anywhere}.gmode #info{margin-bottom:13px}
+#targetSummary{padding:11px 14px;font-size:14px;background:#f6f9f7;border-left:3px solid #64a294;border-radius:3px;color:var(--soft);margin:14px 0;overflow-wrap:anywhere}
+#targetSummary strong{display:block;color:var(--ink);font:18px/1.5 var(--serif);max-height:105px;overflow:auto}
+#genHint{margin:6px 0 0;color:var(--soft)}#genHint strong{font-weight:600;color:var(--teal)}#genHint div{margin-top:4px}
+#targetHelp{font-size:13px;color:var(--soft);margin:3px 0 9px}.guideG{margin-top:16px}.gmode #result{min-height:340px}.gmode .samples{gap:8px}
+@media(max-width:790px){.gmode .equation{max-width:none}.gmode #gamma{max-width:100%}.gmode #keys button{font-size:12px}.gmode .keyrow .row{gap:5px}.gmode .gfield select{font-size:13px}.gmode .gfield select,#target{padding:7px}}
+
+
+#Y{background:#fafcfb;font-size:15px;line-height:1.5;padding:9px 12px;min-height:68px;height:76px;border:1px solid #bdcec9;border-radius:7px}
+#Y:focus{border-color:var(--teal);box-shadow:0 0 0 3px #c0e6da70}
+#preset{height:27px;font-size:12px;padding:2px 7px;background:#f6f9f7;color:var(--teal);width:128px}
+#input.matrixBlocks{height:165px!important;line-height:1.48}
+#targetSummary strong{white-space:pre-wrap}
+.gmode .gfield{margin-bottom:8px}.gmode #targetHelp{margin-bottom:7px}.gmode .tick{margin-bottom:8px}
+@media(max-width:790px){.samples{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}.samples>*{flex:none;white-space:nowrap}.samples .eyebrow{width:auto}.gmode td{min-width:0;white-space:normal}.gmode .viewport th,.gmode .viewport td{min-width:0;width:auto;padding:8px 6px;font-size:15px;white-space:normal}.gmode .viewport tr>:first-child{min-width:27px;width:27px;font-size:12px}.gmode .viewport:not(.vectors) table{table-layout:auto}}
+@media(max-width:790px){#samples{display:none}}
+.examplesRow{display:flex;gap:12px;align-items:center;margin-bottom:17px}.examplesRow select{padding:8px 10px;border:1px solid #b7cdc6;border-radius:8px;color:var(--teal);background:#fff;font:550 14px "Segoe UI",system-ui,sans-serif;max-width:100%;min-width:0}.repo{font-weight:600;font-size:14px;text-decoration:none}.repo:hover{text-decoration:underline}#generalForm{margin-top:14px}.gmode .intro{padding:26px 0 19px}.gmode .intro p{max-width:690px}.gmode .info{margin-bottom:8px}.gmode #targetSummary{margin:12px 0}#byid{margin-top:14px}.gmode .primary{margin-top:9px}@media(max-width:790px){.examplesRow{gap:6px}.examplesRow select{flex:1}.repo{font-size:12px}.examplesRow .eyebrow{width:auto}.gmode .intro{padding-top:20px}}
+</style>
+</head>
+<body class="gmode">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol></svg>
+<header><nav class="wrap">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" stroke="none" fill="#006961"/><path stroke="white" stroke-width="1.6" d="M10 7H6v18h4M22 7h4v18h-4"/><g fill="white" stroke="none"><circle cx="12" cy="12" r="1.7"/><circle cx="20" cy="12" r="1.7"/><circle cx="12" cy="20" r="1.7"/><circle cx="20" cy="20" r="1.7"/></g><circle cx="16" cy="16" r="1.8" fill="#95ead1" stroke="none"/></svg><span>CommutingMatrix<em>Spectra</em></span></div>
+<div class="row tools"><div class="row engine"><i class="dot"></i><span id="engine"></span></div><a class="repo" href="https://github.com/emrekisi/CommutingMatrixSpectra.jl" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</nav></header>
+<main class="wrap">
+<div class="spread intro"><div><h1 data-i="head"></h1><p data-i="sub"></p></div>
+<div class="equation"><div><b id="constraint" style="font-weight:400"></b><b style="font-weight:400" id="nzFormula">, &nbsp;<i>c</i><sub><i>j</i></sub> ≠ 0</b></div><span id="gamma"></span></div></div>
+<div class="examplesRow"><label class="eyebrow" for="exampleMenu">Example</label><select id="exampleMenu"><option value="">Choose an example…</option><option value="roots">Fractions and square roots</option><option value="complex">Complex eigenvalues</option><option value="matrix">Prescribed target matrix</option><option value="t3">Three tripotents · System 551</option><option value="t6">Six tripotents · Parametric families</option><option value="q5">Five quadripotents · Parametric families</option><option value="t16">16 tripotents · J − I</option><option value="i16">16 tripotents · I</option></select></div>
+<div class="grid">
+<section class="panel"><div class="spread top"><h2><label for="input" id="matrixLabel"></label> <i id="matrixLetter">A</i></h2><span class="size" id="shape"></span></div>
+<div id="generalForm">
+<div class="gfield"><label for="sourceMode" data-i="sourceLabel"></label>
+<select id="sourceMode"><option value="joint" data-i="joint"></option><option value="product" data-i="product"></option><option value="matrices" data-i="matrices"></option></select></div>
+<div class="gfield" id="ruleGroup"><label for="rule" data-i="ruleLabel"></label>
+<select id="rule"><option value="allowed" data-i="allowed"></option><option value="exact" data-i="exact"></option><option value="aligned" data-i="aligned"></option></select></div>
+<div class="gfield" id="targetGroup"><div class="spread"><label id="targetLabel" for="target"></label>
+<select id="preset"><option value="" data-i="shortcuts"></option><option value="0, 1">Idempotent</option><option value="-1, 1" data-i="invTarget"></option><option value="0, 1, -1">Tripotent</option><option value="0, 1, w, w2">Quadripotent</option><option value="0" data-i="zeroTarget"></option></select></div>
+<input id="target" autocomplete="off" spellcheck="false" value="1" maxlength="8192" aria-describedby="targetHelp">
+</div>
+
+<div class="gfield" id="yGroup" hidden>
+<label for="Y" data-i="targetY"></label>
+<textarea id="Y" spellcheck="false" wrap="off" maxlength="65536" aria-describedby="targetHelp"></textarea>
+</div><p id="targetHelp"></p>
+<label for="nonzero" class="tick"><input type="checkbox" id="nonzero" checked><span data-i="require"></span></label>
+</div>
+<p class="hint" data-i="format" id="format"></p>
+<div class="editor"><textarea id="input" aria-describedby="format keys" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="131072"></textarea></div>
+<div class="spread keyrow"><div class="row" id="keys"></div><div class="row"><button class="link" id="align" data-i="align"></button><button class="link" id="clear" data-i="clear"></button></div></div>
+<button class="primary" id="go"><span data-i="solve"></span><svg><use href="#arrow"/></svg></button>
+<p class="note" id="notation"></p>
+<details id="byid"><summary data-i="byid"></summary><p class="hint" data-i="idhelp"></p><div class="cluster">
+<select id="problem"><option value="36">6 tripotent</option><option value="45">5 quadripotent</option><option value="35">5 tripotent</option><option value="34">4 tripotent</option><option value="44">4 quadripotent</option></select>
+<input id="ids" value="1, 2, 3" maxlength="3072" spellcheck="false" autocomplete="off"><button id="fromrows" data-i="load"></button>
+</div><p id="idlimit" class="hint"></p><p id="iderror" class="hint" role="alert"></p></details><p id="smallEngine" hidden class="muted legend"></p>
+</section>
+<section class="panel" id="result" aria-live="polite" aria-busy="false">
+<div class="spread top"><h2 id="title"></h2><div id="exports" class="actions" hidden><button id="csv"><svg><use href="#down"/></svg><span></span></button><button id="json"><svg><use href="#down"/></svg><span></span></button></div></div>
+<div class="cluster info" id="info" hidden></div>
+<div id="targetSummary" hidden></div><div id="message"></div><progress id="progress" max="1" hidden></progress><button id="cancel" data-i="cancel" hidden></button>
+<div id="body"></div>
+<div id="paging" class="spread" hidden><span id="range"></span><div class="row"><button id="prev"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><label for="page" data-i="page"></label><input id="page" inputmode="numeric" type="number" min="1" step="1"><span id="pages"></span><button id="next"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+<div class="note" id="warn" hidden></div></section>
+</div>
+<details id="tips"><summary data-i="guide"></summary><div><p data-i="guide1"></p><p id="specialGuide" data-i="guide2"></p><p id="generalSearch" data-i="generalSearch"></p><p data-i="generalGuide"></p><p data-i="numbersGuide"></p><p data-i="matGuide"></p><p data-i="guide3"></p><p data-i="guide4"></p><p id="privacy"></p></div></details>
+</main>
+
+<script id="core">
+"use strict";
+// An element [a,b,d] denotes (a+bω)/d. Reduction uses arbitrary-size integers.
+  function reduceExact(A,n,cap,{Z,zero,one,inv,mul,plus,neg}){
+    const p=[];
+    for(let j=0;j<n && p.length<A.length;j++){
+      const i=p.length;
+      let h=i;
+      while(h<A.length && zero(A[h][j])) h++;
+      if(h===A.length)continue;
+      p.push(j);
+      if(p.length>cap)throw Error('rank');
+      [A[i],A[h]]=[A[h],A[i]];
+      if(!one(A[i][j])){
+        const a=inv(A[i][j]);
+        A[i]=A[i].map(t=>zero(t)?Z:mul(t,a));
+      }
+      for(let l=0;l<A.length;l++){
+        if(i===l||zero(A[l][j]))continue;
+        const a=neg(A[l][j]);A[l][j]=Z;
+        for(let z=j+1;z<A[i].length;z++)if(!zero(A[i][z]))A[l][z]=plus(A[l][z],mul(a,A[i][z]));
+      }
+    }
+    return p;
+  }
+
+// Safe expression grammar. Only these tokens go to the arithmetic engine.
+// The Julia route consumes the same postfix expressions as the browser worker.
+function postfix(raw){
+  const fail=()=>{throw Error('entry')};
+  let s=String(raw).toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/[×·]/g,'*')
+    .replace(/\\sqrt|√/g,'sqrt').replace(/{/g,'(').replace(/}/g,')').replace(/ω/g,'w')
+    .replace(/²/g,'^2').replaceAll('w2','w^2').replace(/^\/(?=sqrt)/,'1/');
+  if(!s||s.length>240)fail();
+  const tok=s.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|sqrt|[iw()+*^\/-]/g)||[];
+  if(tok.join('')!==s||tok.length>120)fail();
+  const ops=[];
+  let n=0;
+  function atom(){
+    const t=tok[n++];
+    if(t==='('){expr();if(tok[n++]!==')')fail()}
+    else if(t==='sqrt'){
+      if(tok[n]==='(')atom();
+      else if(/^[.\d]/.test(tok[n]))ops.push(tok[n++]);
+      else fail();
+      ops.push('sqrt');
+    }else if(t==='i'||t==='w'||/^[.\d]/.test(t))ops.push(t);
+    else fail();
+    if(tok[n]==='^'){
+      n++;const sign=tok[n]==='-'?(n++,-1):1;
+      if(!/^\d+$/.test(tok[n])||+tok[n]>32)fail();
+      ops.push('p'+sign*Number(tok[n++]));
+    }
+  }
+  function unary(){
+    if(tok[n]==='+'||tok[n]==='-'){const t=tok[n++];unary();if(t==='-')ops.push('neg')}
+    else atom();
+  }
+  function prod(){
+    unary();
+    while(n<tok.length){
+      const t=tok[n];
+      if(t==='*'||t==='/'){n++;unary();ops.push(t)}
+      else if(['i','w','(','sqrt'].includes(t)){unary();ops.push('*')}
+      else break;
+    }
+  }
+  function expr(){prod();while(tok[n]==='+'||tok[n]==='-'){const t=tok[n++];prod();ops.push(t)}}
+  expr();if(n!==tok.length)fail();
+  return ops.join(' ');
+}
+
+// A value is a sparse sum of rational multiples of sqrt(k). Negative k
+// denotes i*sqrt(-k), and each absolute radicand is square-free.
+function multiquadratic(){
+ const abs=x=>x<0n?-x:x, gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b]}return a};
+ const Z=new Map(), scalar=(x,d=1n)=>x?new Map([[1n,rat(x,d)]]):Z;
+ const fail=code=>{throw Error(code)};
+ const bound=2n**8192n;
+ function rat(a,b){
+   if(!b)fail('zerodiv');
+   const g=gcd(a,b)*(b<0n?-1n:1n);a/=g;b/=g;
+   if(abs(a)>=bound||b>=bound)fail('complexity');
+   return [a,b];
+ }
+ const O=scalar(1n),I=new Map([[-1n,[1n,1n]]]);
+ const zero=x=>x.size===0,one=x=>x.size===1&&x.get(1n)?.[0]===1n&&x.get(1n)[1]===1n;
+ const neg=x=>new Map([...x].map(([k,[a,b]])=>[k,[-a,b]]));
+ function add(z,k,a,b){
+   if(z.has(k)){const [x,y]=z.get(k);a=a*y+b*x;b*=y}
+   if(!a)z.delete(k);
+   else z.set(k,rat(a,b));
+   if(z.size>128)fail('complexity');
+ }
+ function plus(x,y){
+   if(!x.size)return y;if(!y.size)return x;
+   const z=new Map(x);
+   for(const [k,[a,b]] of y)add(z,k,a,b);
+   return z;
+ }
+ function mul(x,y){
+   if(!x.size||!y.size)return Z;
+   if(one(x))return y;if(one(y))return x;
+   const z=new Map();
+   for(const [k,[a,b]] of x)for(const [l,[c,d]] of y){
+     const g=gcd(k,l);
+     add(z,k/g*(l/g),a*c*(k<0n&&l<0n?-g:g),b*d);
+   }
+   return z;
+ }
+ const factors=new Map();
+ function prime(t){
+   if(factors.has(t))return factors.get(t);
+   let p=2n;
+   while(p*p<=t&&t%p){p=p===2n?3n:p+2n;if(p>100001n)fail('complexity')}
+   if(p*p>t)p=t;
+   factors.set(t,p);return p;
+ }
+ function inv(x,depth=0){
+   if(!x.size)fail('zerodiv');
+   if(x.size===1){
+     const [k,[a,b]]=x.entries().next().value;
+     return new Map([[k,rat(b,a*k)]]);
+   }
+   if(depth>=20)fail('complexity');
+   const keys=[...x.keys()],p=keys.some(t=>t<0n)?-1n:prime(keys.find(t=>t>1n));
+   const y=new Map([...x].map(([k,[a,b]])=>[k,[(p===-1n?k<0n:k%p===0n)?-a:a,b]]));
+   return mul(y,inv(mul(x,y),depth+1));
+ }
+ function root(x){
+   if(!x.size)return Z;
+   if(x.size!==1||!x.has(1n))fail('radical');
+   const [a,b]=x.get(1n);
+   let n=abs(a)*b,k=a<0n?-1n:1n,h=1n;
+   if(n>10000200001n){
+     let u=n,v=(n+1n)/2n;
+     while(v<u){u=v;v=(u+n/u)/2n}
+     if(u*u===n){h=u;n=1n}
+   }
+   while(n>1n){
+     const p=prime(n);n/=p;
+     if(n%p===0n){h*=p;n/=p}else k*=p;
+   }
+   return new Map([[k,rat(h,b)]]);
+ }
+ const W=mul(plus(scalar(-1n),root(scalar(-3n))),scalar(1n,2n));
+ function power(x,t){
+   if(t<0){x=inv(x);t=-t}let y=O;
+   while(t){if(t&1)y=mul(y,x);t>>=1;if(t)x=mul(x,x)}
+   return y;
+ }
+ function read(rpn){
+   const a=[];
+   for(const t of rpn.split(' ')){
+     if(t==='i'||t==='w')a.push(t==='i'?I:W);
+     else if(t==='neg')a.push(neg(a.pop()));
+     else if(t==='sqrt')a.push(root(a.pop()));
+     else if(t[0]==='p')a.push(power(a.pop(),Number(t.slice(1))));
+     else if(['+','-','*','/'].includes(t)){
+       const y=a.pop(),x=a.pop();a.push(t==='+'?plus(x,y):t==='-'?plus(x,neg(y)):t==='*'?mul(x,y):mul(x,inv(y)));
+     }else{
+       const [s,e='0']=t.split('e'),n=Number(e)-(s.split('.')[1]||'').length;
+       if(Math.abs(n)>1000)fail('complexity');
+       const v=BigInt(s.replace('.',''));
+       a.push(n<0?scalar(v,10n**BigInt(-n)):scalar(v*10n**BigInt(n)));
+     }
+   }
+   if(a.length!==1)fail('entry');return a[0];
+ }
+ const ordered=x=>[...x].sort(([a],[b])=>a<0n&&b>0n?1:a>0n&&b<0n?-1:abs(a)<abs(b)?-1:abs(a)>abs(b)?1:0);
+ const wire=x=>ordered(x).map(([k,[a,b]])=>[String(k),String(a),String(b)]);
+ const unpack=x=>new Map(x.map(([k,a,b])=>[BigInt(k),[BigInt(a),BigInt(b)]]));
+ const key=x=>ordered(x).map(([k,[a,b]])=>k+':'+a+'/'+b).join(',');
+ function show(x){
+   if(!x.size)return '0';
+   let s='';
+   for(const [k,[a,b]] of ordered(x)){
+     const root=(k<0n?'i':'')+(abs(k)>1n?'√'+abs(k):'');
+     s+=(a<0n?'−':s?'+':'')+(abs(a)===1n&&root?'':String(abs(a)))+root+(b===1n?'':'/'+b);
+   }
+   return s;
+ }
+ const vec=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ const dot=(a,b)=>a.reduce((v,t,j)=>zero(t)||zero(b[j])?v:plus(v,mul(t,b[j])),Z);
+
+ function solve(req,progress){
+   const {mode,nonzero}=req;
+   const start=Date.now(),cache=new Map();
+   const get=(s,where)=>{
+     if(!cache.has(s))try{cache.set(s,read(s))}catch(e){throw Error(e.message+'@'+where)}
+     return cache.get(s);
+   };
+   const A=req.rows.map((row,i)=>row.map((s,j)=>get(s,(i+1)+','+(j+1))));
+   const k=A.length,m=A[0].length,aligned=mode==='aligned',cover=mode==='exact';
+   let G=req.target.map((s,j)=>get(s,'g,'+(j+1)));
+   if(!aligned)G=[...new Map(G.map(v=>[key(v),v])).values()];
+   if(!G.length||aligned&&k!==G.length)fail('length');
+   const q=aligned?1:G.length;
+   const ids=new Map(G.map((x,j)=>[key(x),j]));
+   const ops={Z,zero,one,inv,mul,plus,neg};
+   const B=reduceExact(vec(m,j=>A.map(a=>a[j])),k,Infinity,ops),r=B.length;
+   const mat=B.map((a,i)=>A[a].concat(vec(r,j=>i===j?O:Z)));
+   const p=reduceExact(mat,m,Infinity,ops),R=mat.map(a=>a.slice(0,m)),E=mat.map(a=>a.slice(m));
+   const zcols=vec(m,i=>i+1).filter(j=>A.every(row=>zero(row[j-1])));
+   const tests=vec(r+1,()=>[]);
+   function check(v,i){
+     const terms=[];
+     for(let j=0;j<r;j++)if(!zero(v[j]))terms.push([j,v[j]]);
+     tests[terms.length?terms.at(-1)[0]+1:0].push({i,terms});
+   }
+   if(nonzero)for(let i=0;i<r;i++)if(R[i].every((x,j)=>j===p[i]||zero(x)))check(E[i],-1);
+   for(let i=0;i<k;i++)if(!B.includes(i)){
+     const a=p.map(j=>A[i][j]);
+     check(vec(r,j=>dot(a,E.map(row=>row[j]))),i);
+   }
+   const b=Array(r).fill(Z),values=Array(k),gkeys=G.map(key);
+   const n=q**r;
+   const possible=!(cover&&G.length>k);
+   if(possible&&n>67108864)fail('space');
+   const bits=new Uint8Array(possible?Math.ceil(n/8):1);
+   let total=0,steps=0;
+   function visit(level,code){
+     if(!(++steps%8192)){
+       if(Date.now()-start>45000)fail('work');
+       if(progress)progress(code/q**level);
+     }
+     for(const t of tests[level]){
+       let v=Z;
+       for(const [j,c] of t.terms)if(!zero(b[j]))v=plus(v,mul(c,b[j]));
+       if(t.i<0){if(zero(v))return}
+       else if(aligned){if(key(v)!==gkeys[t.i])return}
+       else {const pos=ids.get(key(v));if(pos===undefined)return;values[t.i]=pos}
+     }
+     if(level===r){
+       if(cover&&new Set(values).size!==G.length)return;
+       bits[code>>3]|=1<<(code&7);total++;return;
+     }
+     const row=B[level];
+     for(let j=0;j<q;j++){
+       b[level]=G[aligned?row:j];values[row]=j;
+       visit(level+1,code*q+j);
+     }
+   }
+   if(possible)visit(0,0);
+   const enc=M=>M.map(row=>row.map(wire));
+   return {general:true,k,m,q,mode,nonzero,zcols,basis:B.map(i=>i+1),p:p.map(j=>j+1),R:enc(R),E:enc(E),target:G.map(wire),total,bits};
+ }
+ function index(s){
+   const G=s.target.map(unpack),E=s.E.map(row=>row.map(unpack)),r=s.p.length;
+   const bits=s.bits,counts=vec(256,i=>i.toString(2).split('1').length-1),prefix=[];
+   let n=0;for(let i=0;i<bits.length;i++){if(i%512===0)prefix.push(n);n+=counts[bits[i]]}
+   if(n!==s.total)fail('invalid');
+   return pos=>{
+     if(pos<0||pos>=s.total)fail('invalid');
+     let lo=0,hi=prefix.length;
+     while(lo+1<hi){const mid=(lo+hi)>>1;if(prefix[mid]<=pos)lo=mid;else hi=mid}
+     let i=lo*512,a=pos-prefix[lo];while(a>=counts[bits[i]])a-=counts[bits[i++]];
+     let code=i*8,z=bits[i];while(!(z&1)||a){if(z&1)a--;z>>=1;code++}
+     const b=Array(r);
+     for(let j=r-1;j>=0;j--){b[j]=G[s.mode==='aligned'?s.basis[j]-1:code%s.q];code=Math.floor(code/s.q)}
+     return E.map(row=>dot(row,b));
+   };
+ }
+ return {solve,index,read,wire,unpack,zero,one,neg,show,plus,mul,inv,key};
+}
+
+function algebra(){
+  const Z=[0n,0n,1n], O=[1n,0n,1n], M=[-1n,0n,1n], W=[0n,1n,1n], V=[-1n,-1n,1n];
+  const abs=n=>n<0n?-n:n, gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t}return abs(a)};
+  const zero=x=>x[0]===0n&&x[1]===0n, one=x=>x[0]===1n&&x[1]===0n&&x[2]===1n;
+  const pack=(a,b,d)=>{if(!a&&!b)return Z;const g=gcd(gcd(a,b),d);return [a/g,b/g,d/g]};
+  const neg=([a,b,d])=>[-a,-b,d];
+  const plus=([a,b,d],[x,y,f])=>pack(a*f+x*d,b*f+y*d,d*f);
+  const mul=([a,b,d],[x,y,f])=>pack(a*x-b*y,a*y+b*x-b*y,d*f);
+  const inv=([a,b,d])=>{if(!a&&!b)throw Error('zero');return pack(d*(a-b),-d*b,a*a-a*b+b*b)};
+  const group=q=>q===3?[Z,O,M]:[Z,O,W,V];
+  const vec=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+  const reduce=(A,n,cap=Infinity)=>reduceExact(A,n,cap,{Z,zero,one,inv,mul,plus,neg});
+  // Store both components of each cleared partial sum in adjacent slots.
+  function table(v,q){
+    const x=new Float64Array(2*q**v.length);
+    let n=2;
+    for(let t=v.length-1;t>=0;t--){
+      const [a,b]=v[t];
+      for(let j=0;j<n;j+=2){
+        const u=x[j],w=x[j+1];
+        x[n+j]=u+a; x[n+j+1]=w+b;
+        if(q===3){x[2*n+j]=u-a;x[2*n+j+1]=w-b}
+        else{x[2*n+j]=u-b;x[2*n+j+1]=w+a-b;x[3*n+j]=u+b-a;x[3*n+j+1]=w-a}
+      }
+      n*=q;
+    }
+    return x;
+  }
+  function test(v,q,h,fixed){
+    const d=v.reduce((t,x)=>t/gcd(t,x[2])*x[2],1n);
+    const w=v.map(([a,b,f])=>[a*(d/f),b*(d/f)]);
+    // IEEE doubles represent every integer in this checked interval exactly.
+    if(w.reduce((s,[a,b])=>s+abs(a)+abs(b),d)>=2n**52n)throw Error('range');
+    const z=w.map(row=>row.map(Number));
+    return {fixed,d:Number(d),left:table(z.slice(0,h),q),right:table(z.slice(h),q)};
+  }
+  const rep=(n,q)=>{while(n>=q)n=Math.floor(n/q);return n<2};
+  function search(checks,r,q,progress){
+    const n=q**Math.floor(r/2),m=q**Math.ceil(r/2);
+    const bits=new Uint8Array(Math.ceil(n*m/8));
+    let total=0;
+    for(let i=0;i<n;i++){
+      if(i%64===0 && progress)progress(i/n);
+      if(!rep(i,q))continue;
+      next:for(let j=0;j<m;j++){
+        if(!i&&!rep(j,q))continue;
+        for(let t=0;t<checks.length;t++){
+          const f=checks[t],a=f.left[i*2]+f.right[j*2],b=f.left[i*2+1]+f.right[j*2+1],d=f.d;
+          if(f.fixed){if(a===0&&b===0)continue next}
+          else if(b===0){if(a!==0 && a!==d && (q!==3 || a!==-d)) continue next}
+          else if(q!==4 || !((a===0&&b===d)||(a===-d&&b===-d)))continue next;
+        }
+        const c=i*m+j; bits[c>>3]|=1<<(c&7);total+=c===0?1:q-1;
+      }
+    }
+    return {bits,total};
+  }
+  function solve(rows,q,progress){
+    const g=group(q),k=rows.length,m=rows[0].length, A=rows.map(row=>row.map(x=>g[x]));
+    const B=reduce(vec(m,j=>A.map(a=>a[j])),k,q===3?16:13),r=B.length;
+    const mat=B.map((a,i)=>A[a].concat(vec(r,j=>i===j?O:Z)));
+    const p=reduce(mat,m),R=mat.map(a=>a.slice(0,m)),E=mat.map(a=>a.slice(m));
+    const h=Math.floor(r/2), checks=[],seen=new Set();
+    for(let i=0;i<r;i++)if(R[i].every((a,j)=>j===p[i]||zero(a)))checks.push(test(E[i],q,h,true));
+    for(let i=0;i<k;i++){
+      if(B.includes(i))continue;
+      const a=p.map(j=>A[i][j]),key=a.join(';');
+      if(a.every(zero)||seen.has(key))continue;
+      seen.add(key);
+      const v=vec(r,j=>a.reduce((s,x,l)=>zero(x)||zero(E[l][j])?s:plus(s,mul(x,E[l][j])),Z));
+      const nz=v.filter(x=>!zero(x));
+      if(nz.length===1&&g.some(z=>String(z)===String(nz[0])))continue;
+      checks.push(test(v,q,h,false));
+    }
+    const out=search(checks,r,q,progress);
+    return {q,k,m,basis:B.map(i=>i+1),p:p.map(i=>i+1),R,E,...out};
+  }
+  function valueText([a,b,d]){
+    if(a===-1n&&b===-1n&&d===1n)return 'ω²';
+    let s=a||!b?String(a):'';
+    if(b)s+=(b<0n?'−':a?'+':'')+(abs(b)===1n?'':String(abs(b)))+'ω';
+    s=s.replaceAll('-','−');
+    return d===1n?s:(a&&b?'('+s+')':s)+'/'+d;
+  }
+  function decode(s,code,u){
+    const g=group(s.q),r=s.p.length,d=Array(r).fill(Z);
+    for(let j=r-1;j>=0;j--){
+      let v=code%s.q;code=Math.floor(code/s.q);
+      if(!v)continue;
+      const z=mul(g[v],g[u]);
+      for(let i=0;i<r;i++)if(!zero(s.E[i][j]))d[i]=plus(d[i],mul(s.E[i][j],z));
+    }
+    return d;
+  }
+  // A prefix count every 512 bytes permits random access to any solution page.
+  function index(s){
+    const bitcount=vec(256,i=>i.toString(2).split('1').length-1),b=s.bits;
+    const prefix=[];
+    let n=0;
+    for(let i=0;i<b.length;i++){
+      if(!(i%512))prefix.push(n);
+      n+=bitcount[b[i]];
+    }
+    const first=b[0]&1;
+    if(first+(n-first)*(s.q-1)!==s.total)throw Error('invalid');
+    return function at(pos){
+      if(pos<0||pos>=s.total)throw Error('position');
+      if(first&&pos===0)return decode(s,0,1);
+      const u=1+(pos-first)%(s.q-1);
+      let target=first+Math.floor((pos-first)/(s.q-1)),lo=0,hi=prefix.length;
+      while(lo+1<hi){const mid=(lo+hi)>>1;if(prefix[mid]<=target)lo=mid;else hi=mid}
+      target-=prefix[lo];
+      let i=lo*512;
+      while(target>=bitcount[b[i]])target-=bitcount[b[i++]];
+      let c=i*8,z=b[i];
+      while(!(z&1)||target){if(z&1)target--; c++; z>>=1}
+      return decode(s,c,u);
+    };
+  }
+  return {solve,valueText,zero,one,neg,index,decode};
+}
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const julia=document.documentElement.dataset.engine==='julia';
+const alg=algebra(),genAlg=multiquadratic(), {zero,one,neg}=alg;
+const valueText=x=>x instanceof Map?genAlg.show(x):alg.valueText(x);
+const dict={
+matrices:'Full input matrices · Prescribed matrix Y',
+targetY:'Target matrix Y',fullX:'Input matrices',
+targetYhelp:'The solver matches each entry of Y. All matrices must be square and have the same size.',
+Xhelp:'Enter X₁, X₂, … in order, leaving one blank line between matrices.',
+mismatch:'Use square matrices of the same size, up to 22 × 22. Leave one blank line between input matrices.',
+sampleMatrix:'Prescribed matrix',shortcuts:'Presets',invTarget:'Involutory',zeroTarget:'Zero',
+matGuide:'To obtain a specified matrix Y, select Full input matrices. The columns of the linear system are the entries of each Xⱼ read row by row, and the ordered right-hand side is Y read in the same order. This mode needs no diagonalizability or commutativity assumption. It accepts at most 64 square input matrices of order up to 22.',
+
+custom:'General',sampleRoot:'Fractions & roots',sampleComplex:'Complex values',
+sourceLabel:'Input format',joint:'Joint eigenvalue rows',product:'One spectrum per matrix · All combinations',
+ruleLabel:'Target condition',allowed:'Only values in Γ are allowed',exact:'Every value in Γ must occur, with no others',aligned:'Match a prescribed vector  Ac = b',
+target:'Target eigenvalues Γ',rhs:'One value of b per joint row, in order',
+allowedHelp:'Separate values with commas. Some target values may be absent.',
+exactHelp:'The set must match exactly. Multiplicities are ignored.',
+alignedHelp:'Use the same row order as A. Repeated values are allowed.',
+require:'Require every coefficient to be nonzero',
+rowHelp:'Enter one joint row per line. Separate entries with spaces or commas.',
+productHelp:'One input matrix per line. Every possible tuple must pass, even if it need not occur in a given joint spectrum.',
+genNote:'Use 7/9, sqrt(11), 1/sqrt(11), i, 2+3i or w. Use a decimal point. Separate expressions containing spaces with commas.',
+genMatrix:'Input matrix',spectra:'Input spectra',
+targetSeen:'Target used in the calculation',ordered:'Ordered right-hand side',
+allowZeros:'Zero coefficients allowed',unrestricted:'All complex values are allowed for the parameters.',
+emptyGen:'No coefficient vector satisfies all the selected conditions.',
+solutionOne:'1 solution',badTarget:'Invalid target expression',
+badGeneral:'Check the expression. Use parentheses, sqrt(11), i or rational numbers.',
+zerodiv:'Division by zero is undefined.',
+radical:'The argument of each square root must simplify to a rational number.',
+complexity:'This exact expression exceeds the available arithmetic limits. No approximation was made.',
+space:'The number of candidate right-hand sides exceeds 67,108,864. Use a smaller target or prescribe b.',
+work:'The general search reached its time budget. No partial solution is reported.',
+length:'Provide a nonempty target. For Ac = b, give exactly one value per row.',
+cartLimit:'The Cartesian product exceeds 512 joint rows. Supply the actual joint rows if known.',
+grecip:'A leading slash denotes a reciprocal, as in /sqrt(11) = 1/sqrt(11).',
+generalGuide:'For commuting diagonalizable inputs, each joint eigenspace supplies one row. Separate spectra alone do not determine which tuples occur. The all-combinations option requires the target condition on the entire Cartesian product. Specifying b prescribes one eigenvalue on each joint row, in input order. This does not reconstruct a target matrix from its spectrum.',
+numbersGuide:'General mode accepts integers, exact decimals, fractions, i, ω, square roots of rationals, sums, products, quotients and integer powers up to 32 in absolute value. Examples include (1+i)/2, sqrt(-3), 1/sqrt(11) and √2+√3. Use 1/sqrt(11) for the reciprocal. The input /sqrt(11) is shorthand for it.',
+generalSearch:'For arbitrary targets we test assignments on independent rows and verify all remaining equations exactly. No symmetry is assumed. The general search accepts up to 67,108,864 assignments and checks its 45-second search budget periodically. Arithmetic size limits also apply.',
+
+byid:'Use numbered rows from the paper',
+idhelp:'Choose a problem and enter distinct row IDs. You can edit the resulting matrix.',
+idlimit:'Valid row numbers',iderror:'Enter distinct integers in the stated range.',
+load:'Load & solve',problem:'Problem',ids:'Row numbers',
+head:'Coefficient solver',
+sub:'Find the coefficients of a linear combination from eigenvalues or matrices.',
+examples:'Examples', matrix:'Input matrix',
+format:'Use one row per equation. Separate entries with spaces or commas.',
+solve:'Solve system', cancel:'Cancel', align:'Align', clear:'Clear',
+trip:'Use 0, 1 and −1. The solver determines all admissible right-hand sides.',
+quad:'Use 0, 1, ω and ω². You can type w and w2. Here ω = (−1 + i√3)/2.',
+local:'Browser · Exact arithmetic', server:'Julia · Exact arithmetic',
+guide:'How to read the results',
+guide1:'A has k rows and m columns. Enter the left-hand side only. In the default target mode every entry of Ac must belong to Γ. The nonzero option excludes zero coefficients. The 16-column example J − I uses the all-ones matrix J and the identity I.',
+guide2:'For compatible tripotent and quadripotent inputs, the solver automatically uses unit multiples to reduce the number of right-hand sides. The result includes all admissible multiples. Both methods test the homogeneous case when zero is an allowed target.',
+guide3:'If the rank is less than m, each row of the results describes a family. Choose the free parameters in ℂ subject to all displayed exclusions. A zero column denotes a zero input matrix in the spectral interpretation. The corresponding coefficient remains free in the linear system.',
+guide4:'Each request accepts up to 512 rows and 64 columns. CSV contains the entire result up to 100,000 coefficient entries and the displayed page above that limit. JSON always includes the complete set in a compact exact representation.',
+localInfo:'This page runs entirely in your browser. Your matrix stays on this device.',
+serverInfo:'This page sends your matrix to the Julia service at the same address. The solver does not save the matrix.',
+solutions:'solutions',families:'families',familyOne:'1 family',results:'Solution set',
+ready:'Enter a matrix and select “Solve system”.',
+running:'Checking right-hand sides…',cancelled:'Calculation cancelled.',
+empty:'The solution set is empty. No vector with all coefficients nonzero meets every row condition.',
+rankLabel:'Rank',params:'Free parameters',count:'Vectors',
+any:'All parameters belong to ℂ.',cond:'Restrictions',case:'Family',page:'Page',prev:'Previous page',next:'Next page',of:'of',
+all:'CSV',part:'Page CSV',json:'Full JSON',zeroCol:'Zero input column(s)',
+large:'Jump to any page or download the complete solution set as JSON.',
+size:'The input is too large.', shape:'Use 1–512 rows and 1–64 columns of equal length.',
+entry:'Invalid entry',row:'Row',column:'column',width:'Expected entries per row',
+rank:'Rank exceeds the exact web solver limit',range:'The integer bound was exceeded. No partial answer is shown.',busy:'The Julia service is busy. Please try again.',
+failure:'Calculation failed. No result was returned.',link:'Cannot reach the Julia service. Check that it is running.',
+invalid:'The result failed its consistency check.',worker:'This browser could not start the computation. Try opening the downloaded HTML file in a recent browser.'
+};
+let data=null,lookup=null,elapsed=0,page=1,busy=false,job=0,worker=null,controller=null,lastError=null;
+const L=id=>dict[id], fmt=n=>n.toLocaleString('en-US');
+const rows16=same=>Array.from({length:16},(_,i)=>Array.from({length:16},(_,j)=>+((i===j)===same)));
+const samples={t3:[3,[[1,1,1],[1,0,2],[1,2,0],[0,1,2]]],t6:[3,[1,0,2].map(v=>[1,1,1,1,1,v])],q5:[4,[2,3,1].map(v=>[1,2,2,2,v])],t16:[3,rows16(false)],i16:[3,rows16(true)]};
+
+
+const matExample={x:'1  2\n0  1\n\n0  1\n1  0',y:'3  -1\n-7  3'};
+let oldInput=null,lastMatrix=matExample.x;
+const isMatrices=()=>$('sourceMode').value==='matrices';
+function squareValues(text,n=0){
+  const a=text.trim().replace(/^\[\s*\[([\s\S]*)\]\s*\]$/,'[$1]').replace(/\]\s*,\s*\[/g,'];[').split(/[;\r\n]+/).filter(v=>v.trim()).map(splitEntries);
+  if(!a.length||a.length>22||(n&&a.length!==n)||a.some(row=>row.length!==a.length))throw {key:'mismatch'};
+  return a.flat();
+}
+function byMatrices(){
+  const blocks=$('input').value.trim().split(/\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*/);
+  if(!blocks.length||blocks.length>64)throw {key:'mismatch'};
+  const cols=blocks.map(t=>squareValues(t)),n=cols[0].length;
+  if(cols.some(col=>col.length!==n))throw {key:'mismatch'};
+  return Array.from({length:n},(_,i)=>cols.map(col=>col[i]));
+}
+function changeSource(){
+  if(isMatrices()){
+    oldInput={value:$('input').value,rule:$('rule').value};
+    $('input').value=lastMatrix;
+    $('rule').value='aligned';
+  }else if(oldInput){
+    lastMatrix=$('input').value;
+    $('input').value=oldInput.value;$('rule').value=oldInput.rule;oldInput=null;
+  }
+  if($('sourceMode').value==='product'&&$('rule').value==='aligned')$('rule').value='allowed';
+  edited();
+}
+
+function splitEntries(s){
+  s=s.trim();if((s.startsWith('[')&&s.endsWith(']'))||(s.startsWith('{')&&s.endsWith('}')))s=s.slice(1,-1).trim();
+  if(!s)return [];
+  if(s.includes(',')||s.includes('\t'))return s.split(/,|\t/).map(t=>t.trim());
+  return s.replace(/\s+(?=\/(?:sqrt|√))/gi,' 1').replace(/\s*([*/^])\s*/g,'$1').split(/\s+/);
+}
+function readGeneralRows(){
+  if(isMatrices())return byMatrices();
+  const raw=$('input').value.trim().replace(/^\[\s*\[([\s\S]*)\]\s*\]$/,'[$1]').replace(/\]\s*,\s*\[/g,'];[');
+  const rows=raw.split(/[;\r\n]+/).filter(v=>v.trim()).map(splitEntries);
+  if(!rows.length||rows.some(r=>!r.length))throw {key:'shape'};
+  if($('sourceMode').value==='product'){
+    if(rows.length>64)throw {key:'shape'};
+    let a=[[]];
+    for(const rawset of rows){
+      const set=[...new Set(rawset)];
+      if(a.length*set.length>512)throw {key:'cartLimit'};
+      a=a.flatMap(row=>set.map(v=>row.concat(v)));
+    }
+    return a;
+  }
+  if(rows.length>512||rows[0].length>64)throw {key:'shape'};
+  rows.forEach((row,j)=>{if(row.length!==rows[0].length)throw {key:'width',i:j+1,v:rows[0].length}});
+  return rows;
+}
+function generalRequest(rows){
+  const mode=$('rule').value;
+  const t=isMatrices()?squareValues($('Y').value,Math.sqrt(rows.length)):splitEntries($('target').value.replaceAll(';',','));
+  if(!t.length||mode==='aligned'&&t.length!==rows.length)throw {key:'length'};
+  const col=(s,i,j)=>{try{return postfix(s)}catch{throw {key:i==='g'?'badTarget':'entry',i,j,v:s.slice(0,24)}}};
+  return {mode,nonzero:$('nonzero').checked,target:t.map((v,j)=>col(v,'g',j+1)),
+    rows:rows.map((row,i)=>row.map((s,j)=>col(s,i+1,j+1)))};
+}
+function modeText(){
+  const mode=$('rule').value,product=$('sourceMode').value==='product',nz=$('nonzero').checked;
+  $('targetLabel').textContent=L(mode==='aligned'?'rhs':'target');
+  $('targetHelp').textContent=L(mode+'Help');
+  $('matrixLabel').textContent=product?L('spectra'):L('genMatrix');
+  $('matrixLetter').hidden=product;
+  $('constraint').innerHTML=mode==='aligned'?'<i>Ac</i> = <i>b</i>':mode==='exact'?'{(<i>Ac</i>)<sub><i>s</i></sub>}<sub><i>s</i>=1</sub><sup><i>k</i></sup> = Γ':'<i>Ac</i> ∈ Γ<sup><i>k</i></sup>';
+  $('nzFormula').hidden=!nz;
+  $('format').textContent=L(product?'productHelp':'rowHelp');
+  $('gamma').textContent=(mode==='aligned'?'b = (':'Γ = {')+($('target').value.trim()||'…')+(mode==='aligned'?')':'}');
+  $('notation').textContent=L('genNote')+(/(^|[\s,;])\/(?:sqrt|√)/i.test($('input').value+' '+$('target').value)?' '+L('grecip'):'');
+  $('align').hidden=product;
+  $('byid').hidden=$('sourceMode').value!=='joint';
+  const mat=isMatrices();
+  $('targetGroup').hidden=mat;$('ruleGroup').hidden=mat;$('yGroup').hidden=!mat;
+  $('rule').querySelector('[value="aligned"]').disabled=product;
+  $('preset').hidden=mode==='aligned';$('preset').setAttribute('aria-label',L('shortcuts'));
+  $('input').classList.toggle('matrixBlocks',mat);
+  if(mat){
+    $('targetHelp').textContent=L('targetYhelp');$('matrixLabel').textContent=L('fullX');
+    $('matrixLetter').hidden=true;$('format').textContent=L('Xhelp');$('align').hidden=true;
+    $('constraint').innerHTML='∑ <i>c</i><sub><i>j</i></sub><i>X</i><sub><i>j</i></sub> = <i>Y</i>';
+    $('gamma').textContent='Xⱼ, Y ∈ ℂⁿˣⁿ';
+  }
+}
+function genExpressions(s,d,html){
+  const row=[],conditions=[],varname=(v,i)=>html?tag(v,i):v+i;
+  const free=Array.from({length:s.m},(_,j)=>j+1).filter(j=>!s.p.includes(j));
+  const terms=free.map((_,i)=>varname('t',i+1));
+  if(s.nonzero)conditions.push(...terms);
+  for(let j=1;j<=s.m;j++){
+    const i=s.p.indexOf(j);
+    if(i<0){row.push(terms[free.indexOf(j)]);continue}
+    let formula=genAlg.zero(d[i])?'':genAlg.show(d[i]),variable=false;
+    for(let h=0;h<free.length;h++){
+      const x=genAlg.neg(genAlg.unpack(s.R[i][free[h]-1]));
+      if(genAlg.zero(x))continue;
+      const minus=genAlg.show(x).startsWith('−'),a=minus?genAlg.neg(x):x;
+      const w=genAlg.show(a);
+      const factor=genAlg.one(a)?'':(a.size>1?'('+w+')':w)+'·';
+      formula+=(minus?(formula?' − ':'−'):(formula?' + ':''))+factor+terms[h];variable=true;
+    }
+    row.push(formula||'0');
+    if(variable&&s.nonzero)conditions.push(varname('c',j));
+  }
+  return {row,conditions};
+}
+function setCustom(id,scroll){
+  oldInput=null;
+  if(id==='matrix'){
+    $('exampleMenu').value=id;$('sourceMode').value='matrices';$('rule').value='aligned';$('nonzero').checked=true;
+    $('Y').value=matExample.y;$('input').value=matExample.x;
+    oldInput={value:'1 0\n0 1',rule:'allowed'};setMatrix();solve(scroll);return;
+  }
+  const roots=id==='roots';
+  $('exampleMenu').value=id;
+  $('target').value=roots?'1':'1/2, i, 1+i';
+  $('input').value=roots?'3     0     0     0\n0    -7     0     0\n0     0    7/9    0\n0     0     0    sqrt(11)':'1    i\n0    1';
+  $('rule').value='allowed';$('sourceMode').value='joint';$('nonzero').checked=true;
+  setMatrix();solve(scroll);
+}
+function generalJSON(s){
+  let str='';
+  for(let j=0;j<s.bits.length;j+=16384)str+=String.fromCharCode(...s.bits.subarray(j,j+16384));
+  const doc={...s,format:'CMS-general-1',bits:btoa(str),instructions:[
+    'For source matrices, A contains the input matrices flattened by rows as its columns, and target is Y in that same order.',
+    'A contains the entered expressions for the joint rows. Each scalar in target, R and E is a sum of [k,a,b] terms (a/b)*sqrt(k). Negative k denotes i*sqrt(abs(k)). Empty sums are zero.',
+    'Indices in p (pivot columns) and basis (independent rows) start at 1. For mode aligned take b from target in basis order. For allowed or exact use every set bit of the Base64 bitset, least significant bit first in each byte.',
+    'Read the bit index as exactly rank=p.length base-q digits, most significant first. The digits are zero-based indices into target and give b on the basis. There is no orbit expansion. A code is present only for accepted assignments.',
+    'For each such b solve R*c=E*b with complex free parameters, excluding c_j=0 for all j only when nonzero is true. A rank-zero system has no pivot equations. If total=0 the solution set is empty.'
+  ]};
+  save(JSON.stringify(doc),'json');
+}
+
+const labels=n=>n===3?['0','1','-1']:['0','1','ω','ω²'];
+const parse=readGeneralRows;
+function paint(rows){
+ const widths=rows[0].map((_,j)=>Math.max(...rows.map(row=>row[j].length)));
+ return rows.map(row=>row.map((t,j)=>t.padStart(widths[j])).join(',  ')).join('\n');
+}
+function paintCodes(rows,q,spaced=true){
+ const s=labels(q),width=rows[0].map((_,j)=>Math.max(...rows.map(row=>s[row[j]].length)));
+ return rows.map(a=>a.map((n,j)=>spaced?s[n].padStart(a.length>8?width[j]:2,' '):s[n]).join(spaced?(a.length>8?' ':'   '):' ')).join('\n');
+}
+// Dispatch only after checking the complete target and the input alphabet.
+// Exact coverage, fixed b and unrestricted coefficients always use the general solver.
+function fastInput(rows,req){
+ if(req.mode!=='allowed'||!req.nonzero)return null;
+ const target=new Set(req.target),q=target.size;
+ if(q!==3&&q!==4)return null;
+ if(Math.min(rows.length,rows[0].length)>(q===3?16:13))return null;
+ const alphabet=labels(q).map(postfix);
+ if(!alphabet.every(x=>target.has(x)))return null;
+ const ids=req.rows.map(row=>row.map(t=>alphabet.indexOf(t)));
+ if(ids.some(row=>row.includes(-1)))return null;
+ return {q,rows:ids};
+}
+
+function shape(){
+ $('input').classList.toggle('big',$('input').value.trim().split(/[;\n]+/).length>6);
+ try{const a=parse();$('shape').textContent=isMatrices()?a[0].length+' × ('+Math.sqrt(a.length)+' × '+Math.sqrt(a.length)+')':a.length+' × '+a[0].length}
+ catch{$('shape').textContent='— × —'}
+}
+function setMatrix(){
+ shape();
+ modeText();
+ $('keys').replaceChildren();
+ for(const t of ['0','1','i','ω','ω²','sqrt()']){
+   const b=document.createElement('button');b.textContent=t.replace('-','−');
+   b.onclick=()=>{
+     const a=$('input'),s=a.selectionStart,e=a.selectionEnd;
+     a.setRangeText((s&&!/[\s,;]/.test(a.value[s-1])?' ':'')+t+(e<a.value.length&&!/[\s,;]/.test(a.value[e])?' ':''),s,e,'end');
+     if(t==='sqrt()'){const k=s+(s&&!/[\s,;]/.test(a.value[s-1])?1:0)+5;a.setSelectionRange(k,k)}
+     a.focus();a.dispatchEvent(new Event('input'));
+   };
+   $('keys').append(b);
+ }
+}
+function initialize(){
+ document.title=L('head')+' · CommutingMatrixSpectra';
+ document.querySelectorAll('[data-i]').forEach(n=>n.textContent=L(n.dataset.i));
+ $('engine').textContent=$('smallEngine').textContent=L(julia?'server':'local');
+ $('privacy').textContent=L(julia?'serverInfo':'localInfo');
+ for(const id of ['prev','next'])$(id).setAttribute('aria-label',L(id));
+ $('problem').setAttribute('aria-label',L('problem'));$('ids').setAttribute('aria-label',L('ids'));showLimit();
+ setMatrix();render();
+}
+
+const pageSize=()=>data.m>data.p.length?1:8;
+const tag=(name,n)=>'<i>'+name+'</i><sub>'+n+'</sub>';
+function expressions(s,d,html=true){
+ if(s.general)return genExpressions(s,d,html);
+ const row=[],conditions=[];
+ const varname=(v,i)=>html?tag(v,i):v+i;
+ let free=[];
+ for(let j=1;j<=s.m;j++)if(!s.p.includes(j))free.push(j);
+ const terms=free.map((_,z)=>varname('t',z+1));conditions.push(...terms);
+ for(let j=1;j<=s.m;j++){
+   const i=s.p.indexOf(j);
+   if(i<0){row.push(terms[free.indexOf(j)]);continue}
+   let formula=zero(d[i])?'':valueText(d[i]),hasParam=false;
+   for(let z=0;z<free.length;z++){
+     const x=neg(s.R[i][free[z]-1]);
+     if(zero(x))continue;
+     const minus=x[0]<0n||(!x[0]&&x[1]<0n),a=minus?neg(x):x;
+     const w=valueText(a);
+     const factor=one(a)?'':(a[0]&&a[1]&&a[2]===1n?'('+w+')':w)+'·';
+     formula+=(minus?(formula?' − ':'−'):(formula?' + ':''))+factor+terms[z];
+     hasParam=true;
+   }
+   row.push(formula||'0');
+   if(hasParam)conditions.push(varname('c',j));
+ }
+ return {row,conditions};
+}
+function showPage(){
+ const s=data, sz=pageSize(),np=Math.ceil(s.total/sz);
+ page=Math.min(np,Math.max(1,Math.floor(page)||1));
+ const start=(page-1)*sz,end=Math.min(s.total,start+sz),root=$('body');
+ if(sz===1){
+   const {row,conditions}=expressions(s,lookup(start));
+   root.innerHTML='<p class="familytitle">'+L('case')+' '+fmt(page)+'</p><div class="expr">'+row.map((x,j)=>'<div>'+tag('c',j+1)+' =</div><div>'+x+'</div>').join('')+'<div class="condition"><b>'+L('cond')+'</b> · '+L(s.general&&!s.nonzero?'unrestricted':'any')+'<div class="cond">'+conditions.map(x=>x+' ≠ 0').join(', &nbsp; ')+'</div></div></div>';
+ }else if(s.m>8){
+   let html='<div class="viewport vectors" tabindex="0"><table><thead><tr><th scope="col">#</th><th scope="col"><i>c</i> = ('+tag('c',1)+', …, '+tag('c',s.m)+')</th></tr></thead><tbody>';
+   for(let i=start;i<end;i++){
+     const terms=lookup(i).map((x,j)=>'<span class="term">'+(j===0?'(':'')+valueText(x)+(j===s.m-1?')':',')+'</span>').join(' ');
+     html+='<tr><td>'+fmt(i+1)+'</td><td>'+terms+'</td></tr>';
+   }
+   root.innerHTML=html+'</tbody></table></div>';
+ }else{
+   let html='<div class="viewport" tabindex="0"><table><thead><tr><th scope="col">#</th>';
+   for(let j=1;j<=s.m;j++)html+='<th scope="col">'+tag('c',j)+'</th>';
+   html+='</tr></thead><tbody>';
+   for(let i=start;i<end;i++)html+='<tr><td>'+fmt(i+1)+'</td>'+lookup(i).map(x=>'<td>'+valueText(x)+'</td>').join('')+'</tr>';
+   const scroll=root.querySelector('.viewport')?.scrollLeft||0;
+   root.innerHTML=html+'</tbody></table></div>';root.querySelector('.viewport').scrollLeft=scroll;
+ }
+ $('range').textContent=(sz===1?L('case')+' '+fmt(page):fmt(start+1)+'–'+fmt(end))+' '+L('of')+' '+fmt(s.total);
+ $('paging').hidden=np<=1;
+ $('prev').disabled=page<=1;$('next').disabled=page>=np;
+ $('page').max=np;$('page').value=page;$('page').style.width=Math.max(44,20+String(np).length*8)+'px';
+ $('pages').textContent='/ '+fmt(np);
+}
+function render(){
+ const s=data;
+ $('result').setAttribute('aria-busy',String(busy));
+ for(const id of ['paging','exports','warn','info','cancel','progress','targetSummary'])$(id).hidden=true;
+ $('go').disabled=busy;$('message').className='';
+ $('body').replaceChildren();$('message').hidden=false;$('title').textContent=L('results');
+ if(busy){
+   $('message').textContent=L('running');$('progress').hidden=false;$('cancel').hidden=false;return;
+ }
+ if(lastError){
+   const e=lastError,id=dict[e.key]?e.key:'failure';
+   $('message').className=id==='cancelled'?'':'err';
+   let text=L(id);
+   if(e.i==='g')text=L('badTarget')+' '+e.j+' · '+text;
+   else if(id==='entry')text=L('row')+' '+e.i+', '+L('column')+' '+e.j+' · '+text+' “'+e.v+'”. '+L('badGeneral');
+   else if(e.i&&e.j)text=L('row')+' '+e.i+', '+L('column')+' '+e.j+' · '+text;
+   if(id==='width')text=L('row')+' '+e.i+' · '+text+' '+e.v+'.';
+
+   $('message').textContent=text;return;
+ }
+ if(!s){$('message').textContent=L('ready');return}
+ const r=s.p.length,f=s.m-r,large=s.total*s.m>100000;
+ $('info').hidden=false;
+ $('info').innerHTML='<span>'+L('rankLabel')+' '+r+'</span><span>'+L('params')+' <b>'+f+'</b></span><span>'+(julia?'Julia':'JS')+' · '+fmt(Math.round(elapsed*10)/10)+' ms</span>';
+ const notes=[];
+ if(s.general){
+   const box=$('targetSummary'),t=document.createElement('strong'),v=s.target.map(x=>genAlg.show(genAlg.unpack(x))).join(', ');
+   box.hidden=false;box.textContent=L(s.mode==='aligned'?'ordered':'targetSeen');
+   t.textContent=s.mode==='aligned'?'b = ('+v+')':'Γ = {'+v+'}';box.append(t);
+   if(s.source==='matrices'){
+     box.textContent=L('targetY');
+     t.textContent=Array.from({length:s.order},(_,i)=>'[ '+s.target.slice(i*s.order,(i+1)*s.order).map(x=>genAlg.show(genAlg.unpack(x))).join('   ')+' ]').join('\n');box.append(t)
+   }
+   if(!s.nonzero)notes.push(L('allowZeros')+'.');
+ }
+ if(s.zcols.length)notes.push(L('zeroCol')+' · '+s.zcols.join(', ')+'.');
+ if(large)notes.push(L('large'));
+ $('warn').hidden=!notes.length;$('warn').textContent=notes.join(' ');
+ if(!s.total){$('title').textContent=L('results')+' ∅';$('message').textContent=L(s.general?'emptyGen':'empty');return}
+ $('message').hidden=true;$('message').textContent='';
+ $('title').textContent=s.total===1?L(f?'familyOne':'solutionOne'):fmt(s.total)+' '+L(f?'families':'solutions');
+ $('exports').hidden=false;
+ $('csv').querySelector('span').textContent=L(large?'part':'all');
+ $('json').querySelector('span').textContent=L('json');
+ showPage();
+}
+function stop(){
+ job++;worker?.terminate();worker=null;controller?.abort();controller=null;busy=false;
+}
+function invalidate(){stop();data=lookup=lastError=null;page=1;render();shape()}
+function reveal(){
+ if(matchMedia('(max-width:790px)').matches)$('result').scrollIntoView({behavior:'instant',block:'start'});
+}
+function solve(scroll=true){
+ invalidate();const id=job,t=performance.now();let rows,req=null,q=0;
+ try{rows=parse();req=generalRequest(rows);const fast=fastInput(rows,req);if(fast){q=fast.q;rows=fast.rows;req=null}}catch(e){lastError=e;render();if(scroll)reveal();return}
+ busy=true;$('progress').removeAttribute('value');render();
+ if(scroll)reveal();
+ const fail=code=>{
+  if(id!==job)return;
+  stop();data=null;
+  const [idCode,location]=String(code).split('@'),[i,j]=(location||'').split(',');
+  lastError={key:idCode,i,j,v:i&&j&&i!=='g'?rows[Number(i)-1]?.[Number(j)-1]:''};render();
+ };
+ const finish=s=>{
+  if(id!==job)return;
+  try{
+   lookup=s.general?genAlg.index(s):alg.index(s);s.A=rows;
+   if(s.general){s.source=$('sourceMode').value;if(isMatrices())s.order=Math.sqrt(s.k)}if(!s.general)s.zcols=rows[0].map((_,j)=>j+1).filter(j=>rows.every(a=>a[j-1]===0));
+   elapsed=performance.now()-t;data=s;busy=false;worker?.terminate();worker=null;controller=null;render();
+  }catch{fail('invalid')}
+ };
+ if(julia){
+   controller=new AbortController();
+   fetch('/solve',{method:'POST',headers:{'X-Direct-System':'1','Content-Type':'text/plain;charset=utf-8'},body:req?'G\n'+JSON.stringify(req):(q===3?'T':'Q')+'\n'+paintCodes(rows,q,false),signal:controller.signal})
+   .then(async res=>{
+     if(!res.ok){fail(await res.text());return}
+     const s=await res.json();
+     s.bits=Uint8Array.from(atob(s.bits),x=>x.charCodeAt(0));
+     if(!s.general)for(const k of ['E','R'])s[k]=s[k].map(a=>a.map(x=>x.map(BigInt)));
+     finish(s);
+   }).catch(()=>fail('link'));
+ }else{
+   try{
+     const source=$('core').textContent+'\nonmessage=e=>{try{const send=p=>postMessage({progress:p});const s=e.data.req?multiquadratic().solve(e.data.req,send):algebra().solve(e.data.rows,e.data.q,send);postMessage({s},[s.bits.buffer])}catch(x){postMessage({error:x.message})}}';
+     const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+     try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+     worker.onmessage=({data:o})=>{
+       if(id!==job)return;
+       if(o.s)finish(o.s);else if(o.error)fail(o.error);else $('progress').value=o.progress;
+     };
+     worker.onerror=()=>fail('worker');worker.postMessage({rows,q,req});
+   }catch{fail('worker')}
+ }
+}
+function save(text,ext){
+ const url=URL.createObjectURL(new Blob([text],{type:ext==='csv'?'text/csv;charset=utf-8':'application/json'}));
+ const a=document.createElement('a');a.href=url;
+ a.download=(data.general?'general':data.q===3?'tripotent':'quadripotent')+'-'+data.k+'x'+data.m+(ext==='csv'&&data.m*data.total>100000?'-p'+page:'')+'.'+ext;
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('csv').onclick=()=>{
+ const s=data,part=s.total*s.m>100000,start=part?(page-1)*pageSize():0,end=part?Math.min(s.total,start+pageSize()):s.total;
+ const lines=[['index',...Array.from({length:s.m},(_,i)=>'c'+(i+1)),'restrictions'].join(',')];
+ for(let i=start;i<end;i++){
+  const {row,conditions}=expressions(s,lookup(i),false);
+  const c=conditions.length?'t in C | '+conditions.map(t=>t+' != 0').join(' & '):'';
+  lines.push([i+1,...row.map(x=>x.replaceAll('−','-')),c].join(','));
+ }
+ save('\ufeff'+lines.join('\r\n'),'csv');
+};
+$('json').onclick=()=>{
+ if(data.general)return generalJSON(data);
+ const {A,bits,...s}=data,q=s.q;
+ let str='';
+ for(let j=0;j<bits.length;j+=16384)str+=String.fromCharCode(...bits.subarray(j,j+16384));
+ const doc={format:'CMS-exact-1',...s,alphabet:labels(q),A:A.map(row=>row.map(x=>labels(q)[x])),bits:btoa(str),
+  instructions:['Scalar [a,b,d] means (a + b*omega)/d, omega^2 + omega + 1 = 0. Indices in p and basis start at 1.',
+  'Decode bits from Base64. Bit (n mod 8) of byte floor(n/8), least significant bit first, selects the base-q code n.',
+  'For each selected n read exactly rank = p.length digits, most significant first, as zero-based indices in alphabet to form b.',
+  'For every nonzero u in alphabet solve R*c = u*E*b, retaining c_j != 0 for all j. For b = 0 use u = 1 only.',
+  'The free coordinates are arbitrary complex numbers subject to the nonzero restrictions. A zero-row R imposes no equations.']};
+ save(JSON.stringify(doc,(_,v)=>typeof v==='bigint'?String(v):v),'json');
+};
+function loadRows(q,rows,id,scroll){
+ oldInput=null;
+ $('sourceMode').value='joint';$('rule').value='allowed';$('nonzero').checked=true;
+ $('target').value=labels(q).join(', ');
+ $('input').value=paintCodes(rows,q);
+ $('input').scrollTop=$('input').scrollLeft=0;
+ $('exampleMenu').value=id;
+ setMatrix();solve(scroll);
+}
+function example(id,scroll=true){
+ if(['roots','complex','matrix'].includes(id))return setCustom(id,scroll);
+ if(samples[id])loadRows(samples[id][0],samples[id][1],id,scroll);
+}
+$('exampleMenu').onchange=()=>example($('exampleMenu').value);
+
+function edited(){
+   $('exampleMenu').value='';invalidate();modeText();
+}
+$('input').oninput=edited;
+$('target').oninput=edited;
+$('target').onkeydown=e=>{if(e.key==='Enter')solve()};
+$('Y').value=matExample.y;
+$('Y').oninput=edited;
+$('sourceMode').onchange=changeSource;
+$('preset').onchange=()=>{if($('preset').value){$('target').value=$('preset').value;$('preset').value='';edited()}};
+for(const id of ['rule','nonzero'])$(id).onchange=()=>{
+  $('rule').querySelector('[value="aligned"]').disabled=$('sourceMode').value==='product';
+  if($('sourceMode').value==='product'&&$('rule').value==='aligned')$('rule').value='allowed';
+  edited();
+};
+$('input').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();solve()}};
+$('clear').onclick=()=>{$('input').value='';$('input').oninput();$('input').focus()};
+$('align').onclick=()=>{try{$('input').value=paint(parse());shape()}catch(e){invalidate();lastError=e;render()}};
+$('go').onclick=()=>solve();$('cancel').onclick=()=>{invalidate();lastError={key:'cancelled'};render()};
+$('prev').onclick=()=>{page--;showPage()};$('next').onclick=()=>{page++;showPage()};
+$('page').onchange=()=>{page=Number($('page').value)||1;showPage()};
+$('page').onkeydown=e=>{if(e.key==='Enter')$('page').blur()};
+function numberedRow(id,m,q){
+  if(!Number.isInteger(id)||id<1||id>(q**m-1)/(q-1))throw Error('rowid');
+  const a=Array(m).fill(0),order=q===3?[1,0,2]:[2,3,1,0];
+  let j=0,block=q**(m-1),ix=id-1;
+  while(ix>=block){ix-=block;block/=q;j++}
+  a[j]=1;
+  for(let t=m-1;t>j;t--){a[t]=order[ix%q];ix=Math.floor(ix/q)}
+  return a;
+}
+function showLimit(){
+ const [z,m]=Array.from($('problem').value,Number);
+ $('idlimit').textContent=L('idlimit')+' · 1–'+(z**m-1)/(z-1);
+ $('iderror').textContent='';
+}
+$('problem').onchange=showLimit;
+$('ids').oninput=showLimit;
+$('ids').onkeydown=e=>{if(e.key==='Enter')$('fromrows').click()};
+$('fromrows').onclick=()=>{
+ const [z,m]=Array.from($('problem').value,Number);
+ const ids=$('ids').value.trim().split(/[\s,;]+/);
+ const nums=ids.map(Number);
+ if(!ids.every(v=>/^\d+$/.test(v)) || new Set(nums).size!==nums.length || nums.some(v=>v<1||v>(z**m-1)/(z-1))){
+   $('iderror').textContent=L('iderror');return;
+ }
+ const a=nums.sort((a,b)=>a-b).map(id=>numberedRow(id,m,z));
+ showLimit();loadRows(z,a,'',true);
+};
+initialize();example('roots',false);
+
+</script>
+</body></html>
