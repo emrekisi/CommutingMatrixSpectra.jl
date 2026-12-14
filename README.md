@@ -16,7 +16,7 @@ Exact coefficient sets for linear combinations of commuting diagonalizable compl
 
 | Inputs and target | Result |
 |---|---|
-| [Two cubic inputs, cubic target](main%20results/2_cubic/2_cubic.md) | Rank-one and rank-two tests for arbitrary prescribed roots. All 511 labelled supports are indexed. The numerical specialization has 47 feasible groups. |
+| [Two cubic inputs, cubic target](main%20results/2_cubic/2_cubic.md) | Rank-one and rank-two tests for arbitrary prescribed roots. All 511 labelled supports are indexed. For the roots in Example 3.5, 155 feasible systems form 59 groups. |
 | [Two quadripotent inputs, quadripotent target](main%20results/2_quadripotent/2_quadripotent.md) | Four groups, including the one-row affine family. |
 | [Three tripotent inputs, tripotent target](main%20results/3_tripotent/3_tripotent.md) | 47 groups. Group 44 gives the 14 triples in the intersection for system 551. |
 | [Four involutions, tripotent target](main%20results/4_involutive/4_involutive.md) | 14 groups. A support is feasible exactly when it misses at least one of the eight sign directions. |

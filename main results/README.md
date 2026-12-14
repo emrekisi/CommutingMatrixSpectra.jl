@@ -6,7 +6,7 @@ Choose a problem below. All row numbers and system numbers refer to the selected
 
 | Problem | Result |
 |---|---|
-| [Two cubic matrices](2_cubic/2_cubic.md) | 47 groups for the specified numerical roots and a conditional rule for all 511 labelled supports. |
+| [Two cubic matrices](2_cubic/2_cubic.md) | For Example 3.5, 155 feasible systems form 59 groups. Of these groups, 14 contain only overdetermined systems. The index covers all 511 supports for arbitrary roots. |
 | [Two quadripotents](2_quadripotent/2_quadripotent.md) | 4 groups. |
 | [Three tripotents](3_tripotent/3_tripotent.md) | 47 groups. System 551 is the representative of group 44. |
 | [Four involutions](4_involutive/4_involutive.md) | 14 groups with tripotent target. |

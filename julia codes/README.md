@@ -26,7 +26,9 @@ The [verification script](verify_queries.jl) selects independent rows and tests 
 
 ## Full catalogues
 
-The three-tripotent download retains the earlier presentation with common signs and compact affine parameters. The generated Markdown gives the same mathematical sets in expanded form. The cubic file contains both the chosen numerical instance and a conditional index for general roots.
+The three-tripotent download retains the earlier presentation with common signs and compact affine parameters. The generated Markdown gives the same mathematical sets in expanded form.
+
+The [catalogue for Example 3.5](../main%20results/2_cubic/2_cubic.md) uses the roots $\{1,2,3\}$, $\{10,11,12\}$ and $\{12,13,14\}$. To reproduce its 59 groups, run `julia --startup-file=no --history-file=no "../main results/2_cubic/example_3_5.jl"` from this directory. The command `run.jl 2_cubic two-cubic.md` above reproduces the 47 groups for the separate numerical example in the [stopping table](benchmark/stopping_levels.tsv).
 
 Each named problem specifies its input sets, target and common multiplier group. For example, `catalogue("2_quadripotent")` uses the three cube roots of unity. For custom problems, pass the full common group as the third argument. Alphabet order fixes row numbering. Each result group contains a representative RREF, its pivots and reduced right-hand sides, and the row indices and transformation for every member.
 
