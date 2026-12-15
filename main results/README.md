@@ -12,6 +12,8 @@ Choose a problem below. All row numbers and system numbers refer to the selected
 | [Four involutions](4_involutive/4_involutive.md) | 14 groups with tripotent target. |
 | [Two cubic matrices, generic roots](2_cubic_generic/2_cubic_generic.md) | 45 groups. |
 | [Three cubic matrices, generic roots](3_cubic/3_cubic.md) | 3,438 groups. |
+| [Three cubic matrices, Example 3.12, first case](3_cubic/example_3_12_a.md) | 549,392 feasible systems form 6,011 groups. Of these, 2,783 contain only overdetermined systems. |
+| [Three cubic matrices, Example 3.12, second case](3_cubic/example_3_12_b.md) | 551,240 feasible systems form 5,942 groups. Of these, 2,672 contain only overdetermined systems. |
 | [Three quadratic matrices, generic roots](3_quadratic/3_quadratic.md) | 98 groups. |
 | [Four quadratic matrices, generic roots](4_quadratic/4_quadratic.md) | 2,612 groups for 3,572 feasible systems. |
 | [Two tripotents](2_tripotent/2_tripotent.md) | 5 groups. |

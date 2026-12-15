@@ -1,5 +1,7 @@
 # Three cubic inputs with generic roots
 
+For the prescribed roots in Example 3.12, see the [first case](example_3_12_a.md) and the [second case](example_3_12_b.md).
+
 The input roots $x_{j,a}$ and target roots $g_a$ are algebraically independent over $\mathbb Q$. Here $1\le j\le 3$ and $1\le a\le 3$. Each coefficient is nonzero. For specialized roots the rank, compatibility tests and groups may change.
 
 ## Statistics
