@@ -7,11 +7,15 @@
 | One-row equations | 13 |
 | Systems | 8,191 |
 | Systems solved by RREF or intersection | 2,078 |
-| Systems with admissible solutions | 1,899 |
 | Systems with a zero column | 42 |
 | Systems without admissible solutions | 6,292 |
-| Systems listed in the groups | 1,866 |
+| Feasible systems | 1,899 |
+| Feasible systems with a zero column | 33 |
+| Feasible systems with no zero column | 1,866 |
 | Groups | 47 |
+| Groups consisting entirely of overdetermined systems | 18 |
+
+Algorithm 1 groups the 1,866 feasible systems with no zero column according to their solution sets. In Groups 30–47, every system has more than three rows. These 18 groups account for 38.30% of the 47 groups.
 
 RREF was applied to 377 systems. Intersections were computed for 1,701 more. The remaining 6,113 systems were ruled out by their subsystems or the stopping criterion.
 
