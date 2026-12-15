@@ -1,6 +1,18 @@
 # Tripotency for four commuting tripotents
 
-Of the $2^{40}-1$ systems, 279,192,024 have admissible solutions, including systems with a zero column. The [counts by size](../../julia%20codes/benchmark/README.md#stopping-levels) give the totals used here. The system numbers follow the [common convention](../README.md#system-numbers).
+## Statistics
+
+There are $2^{40}-1$ candidate systems. The [counts by size](../../julia%20codes/benchmark/README.md#stopping-levels) include all feasible systems. Algorithm 2 groups only those with no zero column.
+
+| Quantity | Count |
+|:---|---:|
+| Feasible systems | 279,192,024 |
+| Feasible systems with a zero column | 7,528 |
+| Feasible systems with no zero column | 279,184,496 |
+| Groups | 3,005 |
+| Groups consisting entirely of overdetermined systems | 2,264 |
+
+In 2,264 of the 3,005 groups (75.34%), every system has more than four rows. The system numbers follow the [common convention](../README.md#system-numbers).
 
 ## One-row equations
 
