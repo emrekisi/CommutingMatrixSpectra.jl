@@ -1,16 +1,44 @@
 # Quadripotency for three commuting quadripotents
 
+[Group counts](#groups-by-minimum-number-of-rows) · [Systems by size](#feasible-systems-by-size) · [Row indices](#one-row-equations) · [All 98 groups](#groups) · [Four quadripotents](../4_quadripotent/4_quadripotent.md) · [Main results](../README.md)
+
 ## Statistics
 
-| Quantity | Count |
-|---|---:|
-| One-row equations | 21 |
-| Systems | 2097151 |
-| Direct RREF | 1561 |
-| Intersections | 16185 |
-| Systems with admissible solutions | 14779 |
-| Systems listed in the groups | 14737 |
-| Groups | 98 |
+For three commuting quadripotent matrices, the 21 row representatives give $2^{21}-1=2,097,151$ systems. Algorithm 1 uses 1,561 direct row reductions and 16,185 intersections. Algorithm 2 gives the same 98 groups for nonzero input matrices and the same counts by size within each group.
+
+## Groups by minimum number of rows
+
+Of the **14,779 feasible systems**, 42 have a zero column. For nonzero input matrices the remaining **14,737 systems form 98 groups**. Exactly **56 groups (57.14%)** consist entirely of overdetermined systems.
+
+For a group $G$, let $k_{\min}(G)$ be the least number of rows in any of its systems. The group contains only overdetermined systems if and only if $k_{\min}(G)>3$. The row count refers to the system after reduction by the cube roots of unity.
+
+| Minimum rows | Group numbers | Groups | All systems overdetermined |
+|---:|---:|---:|:---:|
+| 1 | 1 | 1 | No |
+| 2 | 2–8 | 7 | No |
+| 3 | 9–42 | 34 | No |
+| 4 | 43–90 | 48 | Yes |
+| 5 | 91–98 | 8 | Yes |
+| **Total** | | **98** | **56 groups** |
+
+## Feasible systems by size
+
+The last column counts each feasible system with no zero column once. Of these, 13,248 have more than 3 rows. A system of this size can belong to a group that also contains smaller systems.
+
+| Rows | All feasible | With a zero column | With no zero column |
+|---:|---:|---:|---:|
+| 1 | 21 | 12 | 9 |
+| 2 | 210 | 30 | 180 |
+| 3 | 1,300 | 0 | 1,300 |
+| 4 | 3,996 | 0 | 3,996 |
+| 5 | 4,833 | 0 | 4,833 |
+| 6 | 2,988 | 0 | 2,988 |
+| 7 | 1,152 | 0 | 1,152 |
+| 8 | 252 | 0 | 252 |
+| 9 | 27 | 0 | 27 |
+| **Total** | **14,779** | **42** | **14,737** |
+
+No system with more than 9 rows is feasible.
 
 ## One-row equations
 

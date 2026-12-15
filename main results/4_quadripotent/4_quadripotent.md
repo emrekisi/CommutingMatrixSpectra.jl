@@ -1,6 +1,129 @@
 # Quadripotency for four commuting quadripotents
 
-Of the $2^{85}-1$ systems, 7,257,071,937 have admissible solutions, including systems with a zero column. The [counts by size](../../julia%20codes/benchmark/README.md#stopping-levels) give the totals used here. The system numbers follow the [common convention](../README.md#system-numbers).
+[Complete catalogue](#complete-catalogue) · [Find a system](#find-a-system) · [Group counts](#groups-by-minimum-number-of-rows) · [Systems by size](#feasible-systems-by-size) · [Row indices](#one-row-equations) · [Three quadripotents](../3_quadripotent/3_quadripotent.md) · [Main results](../README.md)
+
+Let $A_1,\ldots,A_4$ be nonzero pairwise commuting quadripotent matrices. We determine all $c\in(\mathbb C^\times)^4$ for which $\sum_{i=1}^4c_i A_i$ is quadripotent. The 85 row representatives give $2^{85}-1$ possible systems. The [numbering convention](../README.md#system-numbers) orders systems by size and then by their row indices. Algorithm 2 gives the groups and the number of systems of each size in every group. The [counts by size](../../julia%20codes/benchmark/workload.tsv) include systems with a zero column.
+
+## Groups by minimum number of rows
+
+Of the **7,257,071,937 feasible systems**, 59,030 have a zero column. For nonzero input matrices the remaining **7,257,012,907 systems form 33,841 groups**. Exactly **30,351 groups (89.69%)** consist entirely of overdetermined systems.
+
+For a group $G$, let $k_{\min}(G)$ be the least number of rows in any of its systems. The group contains only overdetermined systems if and only if $k_{\min}(G)>4$. The row count refers to the system after reduction by the cube roots of unity.
+
+| Minimum rows | Group numbers | Groups | All systems overdetermined |
+|---:|---:|---:|:---:|
+| 1 | 1 | 1 | No |
+| 2 | 2–16 | 15 | No |
+| 3 | 17–230 | 214 | No |
+| 4 | 231–3490 | 3,260 | No |
+| 5 | 3491–20246 | 16,756 | Yes |
+| 6 | 20247–32701 | 12,455 | Yes |
+| 7 | 32702–33811 | 1,110 | Yes |
+| 8 | 33812–33841 | 30 | Yes |
+| **Total** | | **33,841** | **30,351 groups** |
+
+## Feasible systems by size
+
+The last column counts each feasible system with no zero column once. Of these, 7,254,944,181 have more than 4 rows. A system of this size can belong to a group that also contains smaller systems.
+
+| Rows | All feasible | With a zero column | With no zero column |
+|---:|---:|---:|---:|
+| 1 | 85 | 58 | 27 |
+| 2 | 3,570 | 780 | 2,790 |
+| 3 | 98,710 | 5,200 | 93,510 |
+| 4 | 1,988,383 | 15,984 | 1,972,399 |
+| 5 | 19,801,206 | 19,332 | 19,781,874 |
+| 6 | 98,321,985 | 11,952 | 98,310,033 |
+| 7 | 275,308,002 | 4,608 | 275,303,394 |
+| 8 | 538,191,945 | 1,008 | 538,190,937 |
+| 9 | 832,189,140 | 108 | 832,189,032 |
+| 10 | 1,069,805,610 | 0 | 1,069,805,610 |
+| 11 | 1,167,954,228 | 0 | 1,167,954,228 |
+| 12 | 1,093,340,619 | 0 | 1,093,340,619 |
+| 13 | 881,055,819 | 0 | 881,055,819 |
+| 14 | 611,321,850 | 0 | 611,321,850 |
+| 15 | 364,138,452 | 0 | 364,138,452 |
+| 16 | 185,052,681 | 0 | 185,052,681 |
+| 17 | 79,452,900 | 0 | 79,452,900 |
+| 18 | 28,420,740 | 0 | 28,420,740 |
+| 19 | 8,306,550 | 0 | 8,306,550 |
+| 20 | 1,929,987 | 0 | 1,929,987 |
+| 21 | 342,360 | 0 | 342,360 |
+| 22 | 43,470 | 0 | 43,470 |
+| 23 | 3,510 | 0 | 3,510 |
+| 24 | 135 | 0 | 135 |
+| **Total** | **7,257,071,937** | **59,030** | **7,257,012,907** |
+
+No system with more than 24 rows is feasible.
+
+## Complete catalogue
+
+The nine tab-separated files give one record for each of the 33,841 groups, in increasing order of the smallest system number in the group. Read row lists and right-hand sides as text to retain leading zeros.
+
+| Group numbers | Minimum rows | Data |
+|---:|---:|---|
+| 1–1900 | 1, 2, 3, 4 | [groups_00001_01900.tsv](groups/groups_00001_01900.tsv) |
+| 1901–3490 | 4 | [groups_01901_03490.tsv](groups/groups_01901_03490.tsv) |
+| 3491–7500 | 5 | [groups_03491_07500.tsv](groups/groups_03491_07500.tsv) |
+| 7501–11750 | 5 | [groups_07501_11750.tsv](groups/groups_07501_11750.tsv) |
+| 11751–16000 | 5 | [groups_11751_16000.tsv](groups/groups_11751_16000.tsv) |
+| 16001–20246 | 5 | [groups_16001_20246.tsv](groups/groups_16001_20246.tsv) |
+| 20247–25000 | 6 | [groups_20247_25000.tsv](groups/groups_20247_25000.tsv) |
+| 25001–29500 | 6 | [groups_25001_29500.tsv](groups/groups_25001_29500.tsv) |
+| 29501–33841 | 6, 7, 8 | [groups_29501_33841.tsv](groups/groups_29501_33841.tsv) |
+
+| Field | Meaning |
+|---|---|
+| `group` | Global group number |
+| `representative`, `rows` | Smallest system number in the group and the ordered row indices of this system $H$ |
+| `k_min`, `members` | Minimum system size and number of systems in the group |
+| `closure` | Indices of all rows satisfied by every admissible solution of $H$ |
+| `orbit` | Number of distinct closures in the group |
+| `per_k` | Numbers of systems in the group with 1, 2, … rows, including all closures in its orbit |
+| `B`, `P` | Positions of independent rows in `rows` and indices of pivot columns |
+| `words` | Right-hand sides for these independent rows, up to a common cube root of unity |
+
+### Coefficient sets
+
+Let $A_H$ be the matrix of the representative. Read the digits of $B$ and $P$ separately, so that `124` selects positions 1, 2 and 4. Let $J$ list the remaining columns in increasing order. Put $D=\{0,1,\omega,\omega^2\}$ and $U=\{1,\omega,\omega^2\}$, where $\omega=e^{2\pi i/3}$.
+
+Each space-separated word gives a column $b$ in the order of $B$. Its digits `0`, `1`, `2` and `3` denote $0,1,\omega$ and $\omega^2$, respectively. For every listed word and each $u\in U$, take
+
+$$
+c_J=t,\qquad c_P=\big((A_H)_{B,P}\big)^{-1}\big(ub-(A_H)_{B,J}t\big).
+$$
+
+Allow all complex parameters for which **every entry of $c$ is nonzero**. If $J$ is empty the word gives individual vectors. The zero word, when present, has just one distinct multiple. The union of these sets is the full solution set of $H$.
+
+For example, group 1 has representative 1 and words `0 1`. They give the four possible values of $c_1+\omega(c_2+c_3+c_4)$.
+
+### A group with 24-row systems
+
+[Group 4029](groups/groups_03491_07500.tsv) has representative 2135528 with rows 1, 2, 5, 32 and 60. Its only word is `1232`. The solutions of the representative are
+
+$$
+u(-1,-1,-\omega,\omega^2),\qquad u\in U.
+$$
+
+This group contains 1,733,398,596 systems, of which 108 have 24 rows. System 536911137099194819346 consists of all the rows in the closure of the representative and has precisely the same solutions.
+
+## Find a system
+
+Run [lookup.jl](lookup.jl) from a checkout of the repository with the nine data files and the [Julia solver](../../julia%20codes/query.jl) in their original directories. The following calls select a system by number, the corresponding representative by row indices, and the group with all its distinct closures.
+
+~~~sh
+julia "main results/4_quadripotent/lookup.jl" system 536911137099194819346
+julia "main results/4_quadripotent/lookup.jl" rows 1 2 5 32 60
+julia "main results/4_quadripotent/lookup.jl" group 4029 --orbit
+~~~
+
+For each feasible system with no zero column, the query reports the group, representative, closure, counts by size, transformation and exact solution set. If the output gives a permutation $\pi$ and exponents $e_j$, the solutions are obtained from those of the representative by
+
+$$
+\tau(c)_j=\omega^{e_j}c_{\pi(j)},\qquad j=1,\ldots,4.
+$$
+
+The option `--orbit` gives one such transformation for each distinct closure. The query also identifies systems with a zero column (ZMC) and systems with no admissible solution (NS).
 
 ## One-row equations
 
@@ -129,4 +252,4 @@ for g in batch.groups
 end
 ~~~
 
-The first member of each group has the lowest system number in that group within the request. Apply $\tau(c)_j=u_jc_{\pi(j)}$ with the printed permutation and multipliers to its solution. Group numbers refer to this request. The full list of all members is not materialized.
+The first member of each group has the lowest system number in that group within the request. Apply $\tau(c)_j=u_jc_{\pi(j)}$ with the printed permutation and multipliers to its solution. The numbers returned by `group_queries` refer to this request. Use [lookup.jl](lookup.jl) for the global group number, the smallest representative in the full catalogue and the corresponding transformation.

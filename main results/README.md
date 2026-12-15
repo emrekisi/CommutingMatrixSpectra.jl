@@ -17,7 +17,8 @@ Choose a problem below. All row numbers and system numbers refer to the selected
 | [Three quadratic matrices, generic roots](3_quadratic/3_quadratic.md) | 98 groups. |
 | [Four quadratic matrices, generic roots](4_quadratic/4_quadratic.md) | 2,612 groups for 3,572 feasible systems. |
 | [Two tripotents](2_tripotent/2_tripotent.md) | 5 groups. |
-| [Three quadripotents](3_quadripotent/3_quadripotent.md) | 98 groups for 14,737 feasible systems with no zero column. |
+| [Three quadripotents](3_quadripotent/3_quadripotent.md) | 14,737 feasible systems with no zero column form 98 groups. Of these, 56 contain only overdetermined systems. |
+| [Four quadripotents](4_quadripotent/4_quadripotent.md) | 7,257,012,907 feasible systems with no zero column form 33,841 groups. Of these, 30,351 contain only overdetermined systems. |
 
 Each catalogue gives the one-row equations, ZMC, NS and the coefficient sets. The generic tables give the full families by an inverse submatrix formula and lists of admissible right-hand sides. Their counts assume algebraic independence of the input and target roots.
 
@@ -29,11 +30,11 @@ The files below list each one-row equation once. Use the [Julia query](../julia%
 |---|---:|---|
 | [Four tripotents](4_tripotent/4_tripotent.md) | 40 | Individual solutions or groups within a requested collection. |
 | [Five tripotents](5_tripotent/5_tripotent.md) | 121 | Individual solutions or groups within a requested collection. |
-| [Four quadripotents](4_quadripotent/4_quadripotent.md) | 85 | Individual solutions or groups within a requested collection. |
+| [Four quadripotents](4_quadripotent/4_quadripotent.md) | 85 | [Global group lookup](4_quadripotent/4_quadripotent.md#find-a-system) and solutions by system number or row indices. |
 | [Six tripotents](6_tripotent/6_tripotent.md) | 364 | All vectors or parametric families for the supplied rows. |
 | [Five quadripotents](5_quadripotent/5_quadripotent.md) | 341 | All vectors or parametric families for the supplied rows. |
 
-For the three problems with a collection option, the group numbering is local to the requested collection. The individual system numbers always refer to the full list. The last two files supply solutions without grouping.
+For the three problems with a collection option, `group_queries` numbers groups within the requested collection. For four quadripotents, `lookup.jl` also gives the global group number. The individual system numbers always refer to the full list. The last two files supply solutions without grouping.
 
 ## System numbers
 
