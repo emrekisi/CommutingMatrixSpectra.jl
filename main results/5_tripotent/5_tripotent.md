@@ -1,6 +1,18 @@
 # Tripotency for five commuting tripotents
 
-Of the $2^{121}-1$ systems, 18,892,714,736,370,551,799,757 have admissible solutions, including systems with a zero column. The [counts by size](../../julia%20codes/benchmark/README.md#stopping-levels) give the totals used here. The system numbers follow the [common convention](../README.md#system-numbers).
+## Statistics
+
+There are $2^{121}-1$ candidate systems. The [counts by size](../../julia%20codes/benchmark/README.md#stopping-levels) include all feasible systems. Algorithm 2 groups only those with no zero column.
+
+| Quantity | Count |
+|:---|---:|
+| Feasible systems | 18,892,714,736,370,551,799,757 |
+| Feasible systems with a zero column | 1,395,941,245 |
+| Feasible systems with no zero column | 18,892,714,736,369,155,858,512 |
+| Groups | 4,972,981 |
+| Groups consisting entirely of overdetermined systems | 4,861,106 |
+
+In 4,861,106 of the 4,972,981 groups (97.75%), every system has more than five rows. The system numbers follow the [common convention](../README.md#system-numbers).
 
 ## One-row equations
 
