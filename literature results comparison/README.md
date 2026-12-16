@@ -1,42 +1,48 @@
 # Comparison with published results
 
-We compare the published coefficient conditions with the solutions for the commuting matrices covered by each statement. A link on a publication opens its theorem and case comparisons, including the hypotheses and the supporting calculation.
+Each page gives our solution first. The next table matches the published items to the groups and systems. The verification then checks the converse and gives counterexamples where an implication fails.
 
-Each table gives the published item, page and hypotheses in its first column. The middle column identifies the corresponding system, group or coefficient condition. For symbolic roots it gives the occupied joint-eigenvalue cells or the scalar conditions on their coefficients. A group may appear in several rows. The last column records agreement, an omitted solution or a counterexample to sufficiency under the stated hypotheses.
+The comparison concerns commuting inputs. Some papers also treat noncommuting matrices, approximate commutation or general operators. Such results are identified separately. A paper in the first list can have a condition that admits spurious solutions. The second list requires an additional valid solution, family or support relative to the specific statement indicated.
 
-## Published characterizations recovered
+## All valid commuting solutions recovered (7)
 
-The published and computed coefficient sets agree for the following statements under the hypotheses indicated.
+| Year | Paper | Scope |
+| --- | --- | --- |
+| 2003 | [Oblique projectors and group involutory matrices](2003%2C%20Oblique%20projectors%20and%20group%20involutory%20matrices.md) | Theorem 1(a). |
+| 2004 | [A note on linear combinations of commuting tripotent matrices](2004%2C%20A%20note%20on%20linear%20combinations%20of%20commuting%20tripotent%20matrices.md) | Theorem and both corollaries. |
+| 2004 | [Idempotency of linear combinations of three idempotent matrices, two of which are disjoint](2004%2C%20Idempotency%20of%20linear%20combinations%20of%20three%20idempotent%20matrices%2C%20two%20of%20which%20are%20disjoint.md) | Theorems 1–3 on the commuting supports. |
+| 2006 | [When is a linear combination of two idempotent matrices the group involutory matrix?](2006%2C%20When%20is%20a%20linear%20combination%20of%20two%20idempotent%20matrices%20the%20group%20involutory%20matrix.md) | Theorem (a1)–(a9), including equal matrices. |
+| 2007 | [Idempotency of linear combinations of three idempotent matrices, two of which are commuting](2007%2C%20Idempotency%20of%20linear%20combinations%20of%20three%20idempotent%20matrices%2C%20two%20of%20which%20are%20commuting.md) | Theorem 1. Theorems 2–5 require noncommuting inputs. |
+| 2009 | [On idempotency and tripotency of linear combinations of two commuting tripotent matrices](2009%2C%20On%20idempotency%20and%20tripotency%20of%20linear%20combinations%20of%20two%20commuting%20tripotent%20matrices.md) | Theorems 2.1, 2.2 and their corollaries. |
+| 2016 | [The generalized quadraticity of linear combinations of two commuting quadratic matrices](2016%2C%20The%20generalized%20quadraticity%20of%20linear%20combinations%20of%20two%20commuting%20quadratic%20matrices.md) | Theorems 2.1, 2.2 and Corollary 2.3. In 2.2(iv.c) a missing condition admits spurious pairs. |
 
-| Publication | Published statement | Agreement |
-|---|---|---|
-| [Baksalary and Baksalary (2000)](2000_baksalary_baksalary/comparison.md) | Main theorem (a)(i)–(iii), over $\mathbb C$ | For distinct nonzero commuting idempotents, the three alternatives give exactly $(1,1)$, $(1,-1)$ and $(-1,1)$, respectively. |
-| [Baksalary, Baksalary and Styan (2002)](2002_baksalary_baksalary_styan/comparison.md) | Theorem 1(a) | All six commuting alternatives are recovered for an idempotent and an essentially tripotent input. The introductory reduction has a separate entry below. |
-| [Coll and Thome (2003)](2003_coll_thome/comparison.md) | Theorem 1(a) | All ten alternatives give the same coefficient pairs on the four admissible commuting supports. |
-| [Baksalary, Baksalary and Özdemir (2004)](2004_baksalary_baksalary_ozdemir/comparison.md) | Main theorem (a)–(g) | For two commuting nonzero tripotents with $T_1\ne\pm T_2$, we recover all 16 ordered coefficient pairs. |
-| [O. M. Baksalary (2004)](2004_baksalary/comparison.md) | Theorem 1(a1)–(a10) | The ten commuting alternatives cover all admissible target assignments for three idempotents with $P_2P_3=0$. |
-| [Baksalary and Baksalary (2006)](2006_baksalary_baksalary/comparison.md) | Main theorem (a1)–(a9) | We recover the eight distinct-input cases and the three coefficient lines for coincident inputs. |
-| [Baksalary and Benítez (2007)](2007_baksalary_benitez/comparison.md) | Theorem 1(a)–(k) | The published alternatives and their permitted index permutations cover all 97 assignments on 63 supports. |
-| [Özdemir, Sarduvan, Özban and Güler (2009)](2009_ozdemir_sarduvan_ozban_guler/comparison.md) | Theorems 2.1 and 2.2 | The published coefficient pairs agree for both the tripotent and the idempotent targets. |
-| [Petik, Özdemir and Gökmen (2022)](2022_petik_ozdemir_gokmen/comparison.md) | Theorem 2.7, when the cubic input has three eigenvalues | All admissible solutions are recovered. After relabelling the roots, (a6) covers the three occupied joint eigenvalue pairs and (a15) covers the four-pair case. |
-| [Demirkol and Ünlütürk (2025)](2025_demirkol_unluturk/comparison.md) | Section 3, both numerical examples | We recover all four sign pairs for the involutive target and the unique pair $(-1/2,1/2)$ for the idempotent target. |
+## Additional solutions or supports (14)
 
-## Additional solutions for particular published statements
+A dagger † identifies the affected output. Its explanation specifies which published list omits it. This is a comparison with that list only. A double dagger ‡ denotes a complete solution set requiring more rows than unknowns. Its individual coefficients can already occur on smaller supports.
 
-Each entry identifies a coefficient pair, triple or family allowed by the stated hypotheses and omitted by the indicated list. The comparisons identify cases already covered elsewhere in the same paper or in subsequent work. They also give separate examples of sufficient conditions that admit an invalid sum.
+| Year | Paper | Where the solutions differ |
+| --- | --- | --- |
+| 2000 | [Idempotency of linear combinations of two idempotent matrices](2000%2C%20Idempotency%20of%20linear%20combinations%20of%20two%20idempotent%20matrices.md) | Theorem (a). Full agreement over the complex numbers. An extra support occurs only in characteristic two, allowed by the paper. |
+| 2002 | [Idempotency of linear combinations of an idempotent matrix and a tripotent matrix](2002%2C%20Idempotency%20of%20linear%20combinations%20of%20an%20idempotent%20matrix%20and%20a%20tripotent%20matrix.md) | Introductory reduction, p. 22. Equal inputs up to sign. |
+| 2008 | [On linear combinations of two commuting hypergeneralized projectors](2008%2C%20On%20linear%20combinations%20of%20two%20commuting%20hypergeneralized%20projectors.md) | Theorem 3(vi). Both slope values nonzero with a nonnormal product. |
+| 2008 | [On linear combinations of two tripotent, idempotent, and involutive matrices](2008%2C%20On%20linear%20combinations%20of%20two%20tripotent%2C%20idempotent%2C%20and%20involutive%20matrices.md) | Theorem 2.5(a). Coincident identities, allowed in 2.5. |
+| 2012 | [Properties of the combinations of commutative idempotents](2012%2C%20Properties%20of%20the%20combinations%20of%20commutative%20idempotents.md) | Theorems 2.3 and 2.4. Disjoint inputs and an ordered triple. The ordered branches of 2.4 are compared separately. |
+| 2012 | [Tripotency of a linear combination of two involutory matrices and a tripotent matrix that mutually commute](2012%2C%20Tripotency%20of%20a%20linear%20combination%20of%20two%20involutory%20matrices%20and%20a%20tripotent%20matrix%20that%20mutually%20commute.md) | Theorem 2.3, including the 2015 corrigendum. Cancellation and additional supports. |
+| 2014 | [On some linear combinations of commuting involutive and idempotent matrices](2014%2C%20On%20some%20linear%20combinations%20of%20commuting%20involutive%20and%20idempotent%20matrices.md) | Theorems 3.3–3.5. Absent spectral blocks, including complementary idempotents. |
+| 2015 | [Generalized quadraticity of linear combination of two generalized quadratic matrices](2015%2C%20Generalized%20quadraticity%20of%20linear%20combination%20of%20two%20generalized%20quadratic%20matrices.md) | Corollary 2.5. Equal idempotents and zero inputs. |
+| 2015 | [On the idempotency, involution and nilpotency of a linear combination of two matrices](2015%2C%20On%20the%20idempotency%2C%20involution%20and%20nilpotency%20of%20a%20linear%20combination%20of%20two%20matrices.md) | Theorem 2.4. Half coefficients when the tripotent is invertible. |
+| 2015 | [On the quadraticity of linear combinations of quadratic matrices](2015%2C%20On%20the%20quadraticity%20of%20linear%20combinations%20of%20quadratic%20matrices.md) | Corollaries 2.8 and 2.9. Distinct opposite involutions. |
+| 2018 | [A combinatorial method for determining the spectrum of linear combinations of finitely many diagonalizable matrices that mutually commute](2018%2C%20A%20combinatorial%20method%20for%20determining%20the%20spectrum%20of%20linear%20combinations%20of%20finitely%20many%20diagonalizable%20matrices%20that%20mutually%20commute.md) | Theorems 2 and 3. Further branches and complete solution sets on larger supports. |
+| 2021 | [On the spectrum of linear combinations of finitely many diagonalizable matrices that mutually commute](2021%2C%20On%20the%20spectrum%20of%20linear%20combinations%20of%20finitely%20many%20diagonalizable%20matrices%20that%20mutually%20commute.md) | Theorems 4–7. Missing branches in the printed alternatives. Larger supports also follow by Remark 3. |
+| 2022 | [Notes on the quadraticity of linear combinations of a cubic matrix and a quadratic matrix that commute](2022%2C%20Notes%20on%20the%20quadraticity%20of%20linear%20combinations%20of%20a%20cubic%20matrix%20and%20a%20quadratic%20matrix%20that%20commute.md) | Theorem 2.7 and Corollary 2.11. Absent levels and scalar families. |
+| 2025 | [On quadraticity of linear combinations of two essentially cubic matrices that commute](2025%2C%20On%20quadraticity%20of%20linear%20combinations%20of%20two%20essentially%20cubic%20matrices%20that%20commute.md) | Theorem 8. Ordered and reordered tests with the printed coefficient, and a counterexample to (11). |
 
-| Publication | Published statement | Additional solution or family |
-|---|---|---|
-| [Baksalary, Baksalary and Styan (2002)](2002_baksalary_baksalary_styan/comparison.md) | Introductory reduction, p. 22 | For inputs $P$ and $\pm P$, idempotency gives $a\pm b\in\{0,1\}$ with $ab\ne0$. Theorem 1(a) assumes an essentially tripotent second input. |
-| [Baksalary and Benítez (2008)](2008_baksalary_benitez/comparison.md) | Theorem 3 | The six alternatives cover the orthogonal cases examined. For an invertible nonnormal pair, direct matrix calculation gives the additional coefficients $(1+\omega,-1)$, where $\omega=e^{2\pi i/3}$. |
-| [Sarduvan and Özdemir (2008)](2008_sarduvan_ozdemir/comparison.md) | Theorem 2.5(a) | Coincident identity matrices give the two lines $a+b=1$ and $a+b=-1$. |
-| [Deng, Cvetković-Ilić and Wei (2012)](2012_deng_cvetkovic_ilic_wei/comparison.md) | Theorems 2.3 and 2.4 | Theorem 2.3 omits a disjoint sum covered by Theorem 2.2(ii). Theorem 2.4 also omits admissible cases for three commuting idempotents. |
-| [C. Xu and R. Xu (2012)](2012_xu_xu/comparison.md) | Theorem 2.3 | Equal involutions give $(u,-u,\pm1)$ for $u\ne0$. Later work already records this cancellation family. |
-| [Tošić (2014)](2014_tosic/comparison.md) | Theorem 3.5(ii) | Complementary idempotents give four families $(t,\varepsilon-t,\delta-t)$ for independent signs and nonzero coefficients. |
-| [Petik, Uç and Özdemir (2015)](2015_petik_uc_ozdemir/comparison.md) | Corollary 2.5(i) | For $Q_1=Q_2=I$, the involutive sums satisfy $a+b=\pm1$. The normalized commuting cases in Theorem 2.1(i) agree. |
-| [C. Xu (2015)](2015_xu/comparison.md) | Theorem 2.4 | The eleven alternatives omit twelve isolated target assignments. One gives an idempotent with $a=b=1/2$. |
-| [Uç, Özdemir and Özban (2015)](2015_uc_ozdemir_ozban/comparison.md) | Corollaries 2.8(1) and 2.9(1) | Opposite nonscalar involutions give $a=b$ for idempotency and $a-b=\pm1$ for involutivity. Both follow from Theorem 2.3(2) of the same paper. |
-| [Kişi and Özdemir (2018)](2018_kisi_ozdemir/comparison.md) | Individual cases of Theorems 2 and 3 | Further coefficient families occur on systems assigned to individual cases. The comparison also gives a counterexample to a printed sufficient condition in 3(j″). |
-| [Kişi, Sarduvan, Özdemir and Kalaycı (2021)](2021_kisi_sarduvan_ozdemir_kalayci/comparison.md) | Theorem 6 | A four-equation system admits 14 triples absent from the printed cases. Intersecting two square subsystems as prescribed in Remark 3 of the same paper recovers all 14. |
-| [Petik, Özdemir and Gökmen (2022)](2022_petik_ozdemir_gokmen/comparison.md) | Theorem 2.7 with prescribed annihilating roots and Corollary 2.11 | With prescribed cubic roots $\{1,2,4\}$, $A=4I_2$ and $B=\operatorname{diag}(0,1)$ give the target $\{4,5\}$ for $(1,1)$ and $(5/4,-1)$. The printed list misses both pairs. Corollary 2.11 also omits coefficient families when only one joint eigenvalue pair occurs. |
-| [Demirkol and Ünlütürk (2025)](2025_demirkol_unluturk/comparison.md) | Theorem 8 as printed | The printed $c_2$ misses the admissible pair $(1,2)$ in all 36 root orderings of the example. With $c_2$ from equation (7), item (28) recovers this pair and items (1), (2), (5) and (8) cover every valid solution up to relabelling. Item (11) separately admits a sum with three distinct eigenvalues. |
+## Reading the tables
+
+Unless stated otherwise the coefficients are nonzero complex numbers. A row $x$ is a joint eigenvalue tuple on a nonzero simultaneous eigenspace. The support consists of the rows that actually occur. Each row requires $\sum_j x_j c_j\in\Gamma$ for the specified target $\Gamma$. If zero belongs to the target the all-zero row imposes no condition. Otherwise its presence precludes a solution. An essential input must attain the levels required in the source.
+
+For fixed spectra we use the row order given on the page. Proportional rows are identified only under the specified common scalar symmetries. Number nonempty subsets by size and then lexicographically. For instance $4_{(1,2)}$ is system 4 with rows 1 and 2. The group number refers to the complete solution set, up to the admissible symmetries, before imposing the restrictions of an individual paper. A zero input is handled separately. Letter prefixes distinguish different problems. With variable roots the labels identify the support types defined on that page.
+
+Algorithm 1 solves the row systems by elimination and intersections. Algorithm 2 uses the closure, consisting of all rows satisfied by every solution of the system. In each comparison we impose the original matrix conditions on the actual support. A match of one coefficient tuple need not give equality of the two solution sets.
+
+In particular, the orientation and sign conventions in the 2018 and 2021 papers and the interpretation of simultaneous blocks in Theorems 4–7 of the 2025 paper have the limitations stated on the respective pages. Page numbers follow the copies examined, including the separately paginated versions of two 2015 papers.
