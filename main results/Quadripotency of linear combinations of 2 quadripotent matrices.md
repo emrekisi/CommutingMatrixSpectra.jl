@@ -1,80 +1,111 @@
-# Quadripotency for two commuting quadripotents
+# Quadripotency of linear combinations of two commuting quadripotent matrices
+
+## Problem
+
+Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting quadripotent matrices. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $c_1A_1+c_2A_2$ is quadripotent. For this purpose, we take $\Lambda_1=\Lambda_2=\Gamma=\{\omega,\omega^2,1,0\}$, where $\omega=e^{2\pi i/3}$.
 
 ## Statistics
 
 | Quantity | Count |
-|---|---:|
+| :--- | ---: |
 | One-row equations | 5 |
-| Systems | 31 |
-| Direct RREF | 15 |
+| All systems | 31 |
+| Systems solved by RREF | 15 |
 | Intersections | 10 |
-| Systems with admissible solutions | 15 |
-| Systems listed in the groups | 13 |
+| Feasible systems | 15 |
 | Groups | 4 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) |
+| Groups containing at least one overdetermined system | 0 (0.00%) |
+
+Both percentages refer to all groups. The last count includes the preceding one.
 
 ## One-row equations
 
-The target is $\Gamma=\{\omega,-1-\omega,1,0\}$. Each row acts on the coefficient vector in the displayed coordinate order. Every coefficient must be nonzero.
+Put $U=\{1,\omega,\omega^2\}$. Since $u\Gamma=\Gamma$ for every $u\in U$, the rows $r,\omega r,\omega^2r$ yield the same condition on the coefficients. The zero row imposes no restriction. We take the 5 rows whose first nonzero entry is 1 as representatives.
 
-| ID | Row | 
-|---:|---|
-| 1 | $(1,\omega)$ |
-| 2 | $(1,-1-\omega)$ |
-| 3 | $(1,1)$ |
-| 4 | $(1,0)$ |
-| 5 | $(0,1)$ |
+| $j$ | $r_j$ | Equation |
+|---:|:---:|:---|
+| 1 | $(1,\omega)$ | $c_1+\omegac_2\in\Gamma$ |
+| 2 | $(1,\omega^2)$ | $c_1+\omega^2c_2\in\Gamma$ |
+| 3 | $(1,1)$ | $c_1+c_2\in\Gamma$ |
+| 4 | $(1,0)$ | $c_1\in\Gamma$ |
+| 5 | $(0,1)$ | $c_2\in\Gamma$ |
+
+Let $S$ be the set of indices $j$ for which $ur_j$ belongs to the joint support for some $u\in U$. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
 ## ZMC
 
-2 zero-column systems. Ranges include both endpoints.
-
-4–5.
+The systems with a zero column are $4_{(4)}$ and $5_{(5)}$. Both are feasible, but they require $A_2=0$ and $A_1=0$, respectively.
 
 ## NS
 
-16 systems have no admissible solution. Ranges include both endpoints.
-
-16–31.
+Systems 16–31 have no admissible solution.
 
 ## Groups
 
-For each member, $\tau(c)_j=u_j c_{\pi(j)}$. An entry gives the permutation and the component multipliers in that order.
+The 13 feasible systems with no zero column form four groups.
 
-### 1. Group
+See the [results index](README.md#groups-and-transformations) for the notation.
 
-$1_{(1)}$. 
-The representative consists of the following affine families.
+### Group 1
+
+**Representative** $1_{(1)}$
+
+The solution set is the union of the following families.
 
 - $(-1-\omega+(-\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1-\omega+(-\omega)t_{1}\ne0$.
 - $(\omega+(-\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
 - $((-\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
 - $(1+(-\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
 
-- $2_{(2)}\quad \pi=(1,2),\ u=(\omega,1)$.
-- $3_{(3)}\quad \pi=(1,2),\ u=(-1-\omega,1)$.
+| Member | $\tau$ |
+|:---|:---:|
+| $2_{(2)}$ | $(12,10)$ |
+| $3_{(3)}$ | $(12,20)$ |
 
-### 2. Group
+### Group 2
 
-$6_{(1,2)}$. 
-$(-1,-1)$, $(-2/3-1/3\omega,-1/3+1/3\omega)$, $(-1/3+1/3\omega,-2/3-1/3\omega)$, $(-1/3-2/3\omega,1/3-1/3\omega)$, $(1/3+2/3\omega,2/3+1/3\omega)$, $(-\omega,-\omega)$, $(1/3-1/3\omega,-1/3-2/3\omega)$, $(2/3+1/3\omega,1/3+2/3\omega)$, $(1+\omega,1+\omega)$.
+**Representative** $6_{(1,2)}$
 
-- $7_{(1,3)}\quad \pi=(1,2),\ u=(-1-\omega,1)$.
-- $10_{(2,3)}\quad \pi=(1,2),\ u=(\omega,1)$.
+The admissible coefficient vectors are
 
-### 3. Group
+- $(-1,-1)$, $(-2/3-1/3\omega,-1/3+1/3\omega)$, $(-1/3+1/3\omega,-2/3-1/3\omega)$,
+- $(-1/3-2/3\omega,1/3-1/3\omega)$, $(1/3+2/3\omega,2/3+1/3\omega)$, $(-\omega,-\omega)$,
+- $(1/3-1/3\omega,-1/3-2/3\omega)$, $(2/3+1/3\omega,1/3+2/3\omega)$, $(1+\omega,1+\omega)$.
 
-$8_{(1,4)}$. 
-$(-1-\omega,-1-2\omega)$, $(-1-\omega,-\omega)$, $(-1-\omega,1-\omega)$, $(\omega,-2-\omega)$, $(\omega,-1+\omega)$, $(\omega,-1)$, $(1,1+2\omega)$, $(1,1+\omega)$, $(1,2+\omega)$.
+| Member | $\tau$ |
+|:---|:---:|
+| $7_{(1,3)}$ | $(12,20)$ |
+| $10_{(2,3)}$ | $(12,10)$ |
 
-- $9_{(1,5)}\quad \pi=(2,1),\ u=(-1-\omega,1)$.
-- $11_{(2,4)}\quad \pi=(1,2),\ u=(\omega,1)$.
-- $12_{(2,5)}\quad \pi=(2,1),\ u=(1,1)$.
-- $13_{(3,4)}\quad \pi=(1,2),\ u=(-1-\omega,1)$.
-- $14_{(3,5)}\quad \pi=(2,1),\ u=(\omega,1)$.
+### Group 3
 
-### 4. Group
+**Representative** $8_{(1,4)}$
 
-$15_{(4,5)}$. 
-$(-1-\omega,-1-\omega)$, $(-1-\omega,\omega)$, $(-1-\omega,1)$, $(\omega,-1-\omega)$, $(\omega,\omega)$, $(\omega,1)$, $(1,-1-\omega)$, $(1,\omega)$, $(1,1)$.
+The admissible coefficient vectors are
 
+- $(-1-\omega,-1-2\omega)$, $(-1-\omega,-\omega)$, $(-1-\omega,1-\omega)$,
+- $(\omega,-2-\omega)$, $(\omega,-1+\omega)$, $(\omega,-1)$,
+- $(1,1+2\omega)$, $(1,1+\omega)$, $(1,2+\omega)$.
 
+| Member | $\tau$ |
+|:---|:---:|
+| $9_{(1,5)}$ | $(21,20)$ |
+| $11_{(2,4)}$ | $(12,10)$ |
+| $12_{(2,5)}$ | $(21,00)$ |
+| $13_{(3,4)}$ | $(12,20)$ |
+| $14_{(3,5)}$ | $(21,10)$ |
+
+### Group 4
+
+**Representative** $15_{(4,5)}$
+
+The admissible coefficient vectors are
+
+- $(-1-\omega,-1-\omega)$, $(-1-\omega,\omega)$, $(-1-\omega,1)$,
+- $(\omega,-1-\omega)$, $(\omega,\omega)$, $(\omega,1)$,
+- $(1,-1-\omega)$, $(1,\omega)$, $(1,1)$.
+
+## Julia
+
+[catalogue.jl](../julia%20codes/catalogue.jl)

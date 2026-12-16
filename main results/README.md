@@ -25,12 +25,12 @@ The files below list each one-row equation once. Use the [Julia query](../julia%
 
 | Problem | Equations | Output |
 |---|---:|---|
-| [Four tripotents](Tripotency%20of%20linear%20combinations%20of%204%20tripotent%20matrices.md) | 40 | Individual solutions or groups within a requested collection. |
+| [Four tripotents](Tripotency%20of%20linear%20combinations%20of%204%20tripotent%20matrices.md) | 40 | [All 3,005 representatives](Tripotency%20of%20linear%20combinations%20of%204%20tripotent%20matrices.md#groups), their coefficient sets and solutions by row number. |
 | [Five tripotents](Tripotency%20of%20linear%20combinations%20of%205%20tripotent%20matrices.md) | 121 | Individual solutions or groups within a requested collection. |
 | [Six tripotents](Tripotency%20of%20linear%20combinations%20of%206%20tripotent%20matrices.md) | 364 | All vectors or parametric families for the supplied rows. |
 | [Five quadripotents](Quadripotency%20of%20linear%20combinations%20of%205%20quadripotent%20matrices.md) | 341 | All vectors or parametric families for the supplied rows. |
 
-For four or five tripotents and for four quadripotents, `group_queries` numbers groups within the requested collection. For four quadripotents, `lookup.jl` also gives the global group number. The individual system numbers always refer to the full list. The last two files supply solutions without grouping.
+For four or five tripotents and for four quadripotents, `group_queries` numbers groups within the requested collection. For four quadripotents, `lookup.jl` also gives the global group number. The individual system numbers always refer to the full list. The last two files give the one-row families and provide individual solutions by row number.
 
 ## System numbers
 
@@ -153,7 +153,7 @@ The two sets may overlap. The first entry in NS for three tripotents is $179_{(2
 
 ## Groups and transformations
 
-Groups are ordered by the system number of their first representative. The representative is printed first with its entire solution set, including any parameter restrictions. Each subsequent line gives the member system and a transformation $\tau$ from the representative to that member.
+Groups are ordered by the system number of their first representative. The representative is printed first with its entire solution set, including any parameter restrictions. Each member table gives the system and a transformation $\tau$ from the representative to that member.
 
 In group 19 of the three-tripotent example, the representative is $127_{(1,5,11)}$. One member is printed as
 
@@ -164,3 +164,5 @@ $$
 The three entries give the positions to read from each representative solution. Here $(c_1,c_2,c_3)$ becomes $(c_1,c_3,c_2)$. For instance, the solution $(1,1,-3)$ of system 127 gives $(1,-3,1)$ for system 129. Apply the same transformation to every solution of system 127 to obtain the full solution set of system 129.
 
 For tripotents a negative index changes the sign of that coordinate. For example, $(3,-1,2)$ gives $(c_3,-c_1,c_2)$. In general, a transformation permutes inputs with the same allowed spectrum and multiplies coordinates by the indicated units. For quadripotents these units are $1,\omega,\omega^2$, where $\omega=e^{2\pi i/3}$. A displayed $\pm$ in front of a coefficient tuple changes all its signs together.
+
+In the quadripotent catalogues we write $\tau=(p,e)$, where the digits of $p$ give the permutation $\pi$ and those of $e$ give the exponents $e_j$. Thus $\tau(c)_j=\omega^{e_j}c_{\pi(j)}$. For example, $\tau=(312,120)$ gives $(\omega c_3,\omega^2c_1,c_2)$. Leading zeros in the second string are retained.

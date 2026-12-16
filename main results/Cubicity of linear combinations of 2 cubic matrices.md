@@ -1,16 +1,385 @@
-# Cubicity of a linear combination of two commuting cubic matrices
+# Cubicity of linear combinations of two commuting cubic matrices
 
-[Example 3.5](#example-35) · [Solution sets](#solution-sets) · [All 511 systems](#index-of-all-511-systems) · [Arbitrary roots](#arbitrary-roots) · [Julia](#reproducing-the-catalogue)
+## Problem
 
-## Example 3.5
+Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting diagonalizable matrices with $\sigma(A_i)\subseteq\Lambda_i=\{x_{i,1},x_{i,2},x_{i,3}\}$ for $1\le i\le 2$. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $\sigma(c_1A_1+c_2A_2)\subseteq\Gamma=\{g_1,g_2,g_3\}$. The prescribed sets may properly contain the corresponding spectra.
 
-Fix $\Lambda_1=\{1,2,3\}$, $\Lambda_2=\{10,11,12\}$ and $\Gamma=\{12,13,14\}$. For each joint support $\mathcal R\subseteq\Lambda_1\times\Lambda_2$, we determine all pairs $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $xc_1+yc_2\in\Gamma$ for every $(x,y)\in\mathcal R$. We allow each input spectrum to be a subset of its prescribed set.
+In the generic case, the input and target roots are algebraically independent over $\mathbb Q$. In [Example 3.5](#example-35), we take $\Lambda_1=\{1,2,3\}$, $\Lambda_2=\{10,11,12\}$ and $\Gamma=\{12,13,14\}$. The [rank conditions](#arbitrary-roots) apply to arbitrary prescribed roots.
 
-Of the 511 possible nonempty supports, **155 are feasible and form 59 groups**. Of the 155 feasible systems, 110 are overdetermined. Exactly 14 groups consist entirely of overdetermined systems. For [algebraically independent roots](#generic-roots), there are 45 groups.
+## Statistics
+
+| Quantity | Generic roots | Example 3.5 |
+| :--- | ---: | ---: |
+| One-row equations | 9 | 9 |
+| All systems | 511 | 511 |
+| Systems solved by RREF | 45 | 45 |
+| Intersections | 84 | 149 |
+| Feasible systems | 45 | 155 |
+| Groups | 45 | 59 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) | 14 (23.73%) |
+| Groups containing at least one overdetermined system | 0 (0.00%) | 14 (23.73%) |
+
+Both percentages refer to all groups in the corresponding column. The last count includes the preceding one.
+
+## One-row equations
+
+The following table gives the rows in the prescribed order. For Example 3.5, we substitute the corresponding roots in this table.
+
+| $j$ | $r_j$ | Equation |
+|---:|:---:|:---|
+| 1 | $(x_{1,1},x_{2,1})$ | $x_{1,1}c_1+x_{2,1}c_2\in\Gamma$ |
+| 2 | $(x_{1,1},x_{2,2})$ | $x_{1,1}c_1+x_{2,2}c_2\in\Gamma$ |
+| 3 | $(x_{1,1},x_{2,3})$ | $x_{1,1}c_1+x_{2,3}c_2\in\Gamma$ |
+| 4 | $(x_{1,2},x_{2,1})$ | $x_{1,2}c_1+x_{2,1}c_2\in\Gamma$ |
+| 5 | $(x_{1,2},x_{2,2})$ | $x_{1,2}c_1+x_{2,2}c_2\in\Gamma$ |
+| 6 | $(x_{1,2},x_{2,3})$ | $x_{1,2}c_1+x_{2,3}c_2\in\Gamma$ |
+| 7 | $(x_{1,3},x_{2,1})$ | $x_{1,3}c_1+x_{2,1}c_2\in\Gamma$ |
+| 8 | $(x_{1,3},x_{2,2})$ | $x_{1,3}c_1+x_{2,2}c_2\in\Gamma$ |
+| 9 | $(x_{1,3},x_{2,3})$ | $x_{1,3}c_1+x_{2,3}c_2\in\Gamma$ |
+
+Let $S$ be the set of indices $j$ for which $r_j$ belongs to the joint support. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
+
+<details>
+<summary>Rows for Example 3.5</summary>
+
+| Row | Pair | Row | Pair | Row | Pair |
+|---:|---|---:|---|---:|---|
+| 1 | $(1,10)$ | 4 | $(2,10)$ | 7 | $(3,10)$ |
+| 2 | $(1,11)$ | 5 | $(2,11)$ | 8 | $(3,11)$ |
+| 3 | $(1,12)$ | 6 | $(2,12)$ | 9 | $(3,12)$ |
+
+</details>
+
+## ZMC
+
+All input roots are nonzero in the cases tabulated above. Hence $\mathrm{ZMC}=\varnothing$. For arbitrary roots, the [rank conditions](#arbitrary-roots) include the zero-column test.
+
+## NS
+
+**Generic roots**
+
+Inclusive ranges of system numbers. The total is 466.
+
+46–511.
+
+**Example 3.5**
+
+There are 356 systems with no admissible pair. Ranges include both endpoints.
+
+48–52, 54–60, 62–66, 68–69, 71–73, 79, 88, 91, 93–94, 99, 103, 108–109, 116, 118–119, 122, 124–125, 127–128, 131–185, 190, 194, 197, 199–200, 204, 207, 209–210, 213, 215–216, 218–220, 224, 227, 229–230, 233, 235–236, 238–240, 243, 245–246, 248–250, 252–325, 329, 332, 334–335, 338, 340–341, 343–345, 348, 350–351, 353–355, 357–360, 363, 365–366, 368–370, 372–375, 377–437, 440, 442–443, 445–447, 449–452, 454–458, 460–493, 495–511.
+
+## Groups
+
+An asterisk indicates that every system in the group is overdetermined. Group numbers refer to the specified roots.
+
+### Generic roots
+
+For a representative with row index set $S$, let $A$ be the matrix with rows $r_j$, $j\in S$, in increasing order of $j$. The digits of $B$ select independent rows of $A$, and those of $P$ select pivot columns. Thus, `13` selects the first and third positions. Let $J$ consist of the remaining columns in increasing order.
+
+For each word $w$ in list $L$, put
+
+$$
+c_J=t,\qquad c_P=(A_{B,P})^{-1}\big((g_{w_1},\ldots,g_{w_r})^{\mathsf T}-A_{B,J}t\big),\qquad r=|B|.
+$$
+
+The union of these families over the words in $L$ gives $F(S)$. The parameters range over all complex values for which every entry of $c$ is nonzero. If $J$ is empty, each word gives a single coefficient vector. The transformation for any other member of the group is the identity.
+
+<details>
+<summary>Right-hand sides for the representatives</summary>
+
+A digit $a$ stands for $g_a$. Read each word in the order of $B$.
+
+| List | Words |
+|---:|---|
+| 1 | 1, 2, 3 |
+| 2 | 12, 13, 21, 23, 31, 32 |
+| 3 | 11, 12, 13, 21, 22, 23, 31, 32, 33 |
+
+</details>
+
+<details>
+<summary>Verification for algebraically independent roots</summary>
+
+The calculation uses a distinct power of an integer base for each root. For input or target column $j$, starting at zero, the exponent is $a(d+1)^j$ for choice $a$ among $d$ roots. In any minor of an augmented system, a product takes at most one root from each column. The exponent identifies that monomial, and the base exceeds the sum of the absolute coefficients in the determinant. This preserves the zero tests for ranks, consistency, forced zero coordinates and equality of the corresponding affine components. The formula above uses the original indeterminates.
+
+</details>
+
+#### Group 1
+
+**Representative** $1_{(1)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 2
+
+**Representative** $2_{(2)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 3
+
+**Representative** $3_{(3)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 4
+
+**Representative** $4_{(4)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 5
+
+**Representative** $5_{(5)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 6
+
+**Representative** $6_{(6)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 7
+
+**Representative** $7_{(7)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 8
+
+**Representative** $8_{(8)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 9
+
+**Representative** $9_{(9)}$
+
+$B=1,\quad P=1,\quad L=1$.
+
+#### Group 10
+
+**Representative** $10_{(1,2)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 11
+
+**Representative** $11_{(1,3)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 12
+
+**Representative** $12_{(1,4)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 13
+
+**Representative** $13_{(1,5)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 14
+
+**Representative** $14_{(1,6)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 15
+
+**Representative** $15_{(1,7)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 16
+
+**Representative** $16_{(1,8)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 17
+
+**Representative** $17_{(1,9)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 18
+
+**Representative** $18_{(2,3)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 19
+
+**Representative** $19_{(2,4)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 20
+
+**Representative** $20_{(2,5)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 21
+
+**Representative** $21_{(2,6)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 22
+
+**Representative** $22_{(2,7)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 23
+
+**Representative** $23_{(2,8)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 24
+
+**Representative** $24_{(2,9)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 25
+
+**Representative** $25_{(3,4)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 26
+
+**Representative** $26_{(3,5)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 27
+
+**Representative** $27_{(3,6)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 28
+
+**Representative** $28_{(3,7)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 29
+
+**Representative** $29_{(3,8)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 30
+
+**Representative** $30_{(3,9)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 31
+
+**Representative** $31_{(4,5)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 32
+
+**Representative** $32_{(4,6)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 33
+
+**Representative** $33_{(4,7)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 34
+
+**Representative** $34_{(4,8)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 35
+
+**Representative** $35_{(4,9)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 36
+
+**Representative** $36_{(5,6)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 37
+
+**Representative** $37_{(5,7)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 38
+
+**Representative** $38_{(5,8)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 39
+
+**Representative** $39_{(5,9)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 40
+
+**Representative** $40_{(6,7)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 41
+
+**Representative** $41_{(6,8)}$
+
+$B=12,\quad P=12,\quad L=3$.
+
+#### Group 42
+
+**Representative** $42_{(6,9)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 43
+
+**Representative** $43_{(7,8)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 44
+
+**Representative** $44_{(7,9)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+#### Group 45
+
+**Representative** $45_{(8,9)}$
+
+$B=12,\quad P=12,\quad L=2$.
+
+### Example 3.5
 
 The matrices in Example 3.5 have all pairs except $(1,10)$ and $(3,12)$ in their joint support. Thus, the corresponding system is $494_{(2,3,4,5,6,7,8)}$. Its only admissible pair is $(1,1)$. The same solution set occurs for 94 other systems in [group 52](#groups-with-several-systems). Its representative is $75_{(2,3,5)}$.
 
-## Counts by number of equations
+<details>
+<summary>Counts by number of equations</summary>
 
 Algorithm 1 solves the one- and two-row systems directly and intersects the solution sets of subsystems at subsequent levels. The column headed *First appearances* counts groups whose smallest system has exactly $k$ rows. Algorithm 2 gives the same groups and the same counts for each group at each level.
 
@@ -29,99 +398,590 @@ Algorithm 1 solves the one- and two-row systems directly and intersects the solu
 
 Pruning and the stopping criterion exclude 317 systems without a separate solution.
 
-## One-row equations
+</details>
 
-Row $i$ stands for $xc_1+yc_2\in\Gamma$ with the pair $(x,y)$ in position $i$. A system is numbered first by its size and then lexicographically by its increasing list of row indices.
+For these roots, all the members of a group have the same solution set. In the following tables, $\tau=(1,2)$ denotes the identity.
 
-| Row | Pair | Row | Pair | Row | Pair |
-|---:|---|---:|---|---:|---|
-| 1 | $(1,10)$ | 4 | $(2,10)$ | 7 | $(3,10)$ |
-| 2 | $(1,11)$ | 5 | $(2,11)$ | 8 | $(3,11)$ |
-| 3 | $(1,12)$ | 6 | $(2,12)$ | 9 | $(3,12)$ |
+#### Group 1
 
-**ZMC** is empty since both entries in each row are nonzero.
-
-**NS** consists of the 356 systems with no admissible pair. Ranges include both endpoints.
-
-48–52, 54–60, 62–66, 68–69, 71–73, 79, 88, 91, 93–94, 99, 103, 108–109, 116, 118–119, 122, 124–125, 127–128, 131–185, 190, 194, 197, 199–200, 204, 207, 209–210, 213, 215–216, 218–220, 224, 227, 229–230, 233, 235–236, 238–240, 243, 245–246, 248–250, 252–325, 329, 332, 334–335, 338, 340–341, 343–345, 348, 350–351, 353–355, 357–360, 363, 365–366, 368–370, 372–375, 377–437, 440, 442–443, 445–447, 449–452, 454–458, 460–493, 495–511.
-
-## Solution sets
-
-For these roots the only transformation is the identity. Two systems are in the same group precisely when their complete solution sets coincide. A representative is the member with the smallest system number. The subscript specifies its row indices.
-
-### Groups 1 to 9
-
-Group $i$ consists of the single system $i_{(i)}$. If the pair in row $i$ is $(x,y)$, its solution set is
+**Representative** $1_{(1)}$
 
 $$
-\left\{\left(\frac{h-yt}{x},t\right)\,\middle|\,h\in\{12,13,14\},\quad t\in\mathbb C^\times,\quad t\ne h/y\right\}.
+F(\{1\})=\left\{\left(h-10t,t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/10\}\right\}.
 $$
 
-### Groups 10 to 45
+#### Group 2
 
-Each group in this table consists of one two-row system.
+**Representative** $2_{(2)}$
 
-| Group | Representative | Members | All admissible pairs |
-|---:|---|---:|---|
-| 10 | $10_{(1,2)}$ | 1 | $(-8,2)$, $(2,1)$, $(3,1)$, $(23,-1)$, $(24,-1)$, $(34,-2)$ |
-| 11 | $11_{(1,3)}$ | 1 | $(2,1)$, $(7,1/2)$, $(8,1/2)$, $(18,-1/2)$, $(19,-1/2)$, $(24,-1)$ |
-| 12 | $12_{(1,4)}$ | 1 | $(-2,8/5)$, $(-1,7/5)$, $(-1,3/2)$, $(1,11/10)$, $(1,6/5)$, $(2,1)$ |
-| 13 | $13_{(1,5)}$ | 1 | $(-34/9,16/9)$, $(-8/3,5/3)$, $(-23/9,14/9)$, $(-14/9,14/9)$, $(-13/9,13/9)$, $(-4/3,4/3)$, $(-1/3,4/3)$, $(-2/9,11/9)$, $(8/9,10/9)$ |
-| 14 | $14_{(1,6)}$ | 1 | $(-6,2)$, $(-19/4,15/8)$, $(-9/2,7/4)$, $(-7/2,7/4)$, $(-13/4,13/8)$, $(-3,3/2)$, $(-2,3/2)$, $(-7/4,11/8)$, $(-1/2,5/4)$ |
-| 15 | $15_{(1,7)}$ | 1 | $(-1,3/2)$, $(-1/2,27/20)$, $(-1/2,29/20)$, $(1/2,23/20)$, $(1/2,5/4)$, $(1,11/10)$ |
-| 16 | $16_{(1,8)}$ | 1 | $(-34/19,30/19)$, $(-24/19,29/19)$, $(-23/19,27/19)$, $(-14/19,28/19)$, $(-13/19,26/19)$, $(-12/19,24/19)$, $(-3/19,25/19)$, $(-2/19,23/19)$, $(8/19,22/19)$ |
-| 17 | $17_{(1,9)}$ | 1 | $(-8/3,5/3)$, $(-19/9,29/18)$, $(-2,3/2)$, $(-14/9,14/9)$, $(-13/9,13/9)$, $(-4/3,4/3)$, $(-8/9,25/18)$, $(-7/9,23/18)$, $(-2/9,11/9)$ |
-| 18 | $18_{(2,3)}$ | 1 | $(-10,2)$, $(1,1)$, $(2,1)$, $(24,-1)$, $(25,-1)$, $(36,-2)$ |
-| 19 | $19_{(2,4)}$ | 1 | $(-2/3,4/3)$, $(1/6,7/6)$, $(1/4,5/4)$, $(1,1)$, $(13/12,13/12)$, $(7/6,7/6)$, $(23/12,11/12)$, $(2,1)$, $(17/6,5/6)$ |
-| 20 | $20_{(2,5)}$ | 1 | $(-2,16/11)$, $(-1,14/11)$, $(-1,15/11)$, $(1,1)$, $(1,12/11)$, $(2,10/11)$ |
-| 21 | $21_{(2,6)}$ | 1 | $(-18/5,8/5)$, $(-5/2,3/2)$, $(-12/5,7/5)$, $(-7/5,7/5)$, $(-13/10,13/10)$, $(-6/5,6/5)$, $(-1/5,6/5)$, $(-1/10,11/10)$, $(1,1)$ |
-| 22 | $22_{(2,7)}$ | 1 | $(-8/23,30/23)$, $(2/23,27/23)$, $(3/23,29/23)$, $(12/23,24/23)$, $(13/23,26/23)$, $(14/23,28/23)$, $(1,1)$, $(24/23,25/23)$, $(34/23,22/23)$ |
-| 23 | $23_{(2,8)}$ | 1 | $(-1,15/11)$, $(-1/2,27/22)$, $(-1/2,29/22)$, $(1/2,23/22)$, $(1/2,25/22)$, $(1,1)$ |
-| 24 | $24_{(2,9)}$ | 1 | $(-12/7,10/7)$, $(-25/21,29/21)$, $(-8/7,9/7)$, $(-2/3,4/3)$, $(-13/21,26/21)$, $(-4/7,8/7)$, $(-2/21,25/21)$, $(-1/21,23/21)$, $(10/21,22/21)$ |
-| 25 | $25_{(3,4)}$ | 1 | $(2/7,8/7)$, $(1,1)$, $(8/7,15/14)$, $(12/7,6/7)$, $(13/7,13/14)$, $(2,1)$, $(18/7,11/14)$, $(19/7,6/7)$, $(24/7,5/7)$ |
-| 26 | $26_{(3,5)}$ | 1 | $(-10/13,16/13)$, $(1/13,14/13)$, $(2/13,15/13)$, $(12/13,12/13)$, $(1,1)$, $(14/13,14/13)$, $(24/13,11/13)$, $(25/13,12/13)$, $(36/13,10/13)$ |
-| 27 | $27_{(3,6)}$ | 1 | $(-2,4/3)$, $(-1,7/6)$, $(-1,5/4)$, $(1,11/12)$, $(1,1)$, $(2,5/6)$ |
-| 28 | $28_{(3,7)}$ | 1 | $(2/13,15/13)$, $(7/13,27/26)$, $(8/13,29/26)$, $(12/13,12/13)$, $(1,1)$, $(14/13,14/13)$, $(18/13,23/26)$, $(19/13,25/26)$, $(24/13,11/13)$ |
-| 29 | $29_{(3,8)}$ | 1 | $(-2/5,6/5)$, $(1/25,27/25)$, $(2/25,29/25)$, $(12/25,24/25)$, $(13/25,26/25)$, $(14/25,28/25)$, $(24/25,23/25)$, $(1,1)$, $(36/25,22/25)$ |
-| 30 | $30_{(3,9)}$ | 1 | $(-1,5/4)$, $(-1/2,9/8)$, $(-1/2,29/24)$, $(1/2,23/24)$, $(1/2,25/24)$, $(1,11/12)$ |
-| 31 | $31_{(4,5)}$ | 1 | $(-4,2)$, $(1,1)$, $(3/2,1)$, $(23/2,-1)$, $(12,-1)$, $(17,-2)$ |
-| 32 | $32_{(4,6)}$ | 1 | $(1,1)$, $(7/2,1/2)$, $(4,1/2)$, $(9,-1/2)$, $(19/2,-1/2)$, $(12,-1)$ |
-| 33 | $33_{(4,7)}$ | 1 | $(-2,9/5)$, $(-1,3/2)$, $(-1,8/5)$, $(1,1)$, $(1,11/10)$, $(2,4/5)$ |
-| 34 | $34_{(4,8)}$ | 1 | $(-17/4,9/4)$, $(-3,2)$, $(-23/8,15/8)$, $(-7/4,7/4)$, $(-13/8,13/8)$, $(-3/2,3/2)$, $(-3/8,11/8)$, $(-1/4,5/4)$, $(1,1)$ |
-| 35 | $35_{(4,9)}$ | 1 | $(-8,3)$, $(-19/3,8/3)$, $(-6,5/2)$, $(-14/3,7/3)$, $(-13/3,13/6)$, $(-4,2)$, $(-8/3,11/6)$, $(-7/3,5/3)$, $(-2/3,4/3)$ |
-| 36 | $36_{(5,6)}$ | 1 | $(-5,2)$, $(1/2,1)$, $(1,1)$, $(12,-1)$, $(25/2,-1)$, $(18,-2)$ |
-| 37 | $37_{(5,7)}$ | 1 | $(-8/13,18/13)$, $(2/13,15/13)$, $(3/13,16/13)$, $(12/13,12/13)$, $(1,1)$, $(14/13,14/13)$, $(23/13,10/13)$, $(24/13,11/13)$, $(34/13,8/13)$ |
-| 38 | $38_{(5,8)}$ | 1 | $(-2,18/11)$, $(-1,15/11)$, $(-1,16/11)$, $(1,10/11)$, $(1,1)$, $(2,8/11)$ |
-| 39 | $39_{(5,9)}$ | 1 | $(-4,2)$, $(-25/9,16/9)$, $(-8/3,5/3)$, $(-14/9,14/9)$, $(-13/9,13/9)$, $(-4/3,4/3)$, $(-2/9,11/9)$, $(-1/9,10/9)$, $(10/9,8/9)$ |
-| 40 | $40_{(6,7)}$ | 1 | $(1/4,9/8)$, $(7/8,15/16)$, $(1,1)$, $(3/2,3/4)$, $(13/8,13/16)$, $(7/4,7/8)$, $(9/4,5/8)$, $(19/8,11/16)$, $(3,1/2)$ |
-| 41 | $41_{(6,8)}$ | 1 | $(-5/7,9/7)$, $(1/14,15/14)$, $(1/7,8/7)$, $(6/7,6/7)$, $(13/14,13/14)$, $(1,1)$, $(12/7,5/7)$, $(25/14,11/14)$, $(18/7,4/7)$ |
-| 42 | $42_{(6,9)}$ | 1 | $(-2,3/2)$, $(-1,5/4)$, $(-1,4/3)$, $(1,5/6)$, $(1,11/12)$, $(2,2/3)$ |
-| 43 | $43_{(7,8)}$ | 1 | $(-8/3,2)$, $(2/3,1)$, $(1,1)$, $(23/3,-1)$, $(8,-1)$, $(34/3,-2)$ |
-| 44 | $44_{(7,9)}$ | 1 | $(2/3,1)$, $(7/3,1/2)$, $(8/3,1/2)$, $(6,-1/2)$, $(19/3,-1/2)$, $(8,-1)$ |
-| 45 | $45_{(8,9)}$ | 1 | $(-10/3,2)$, $(1/3,1)$, $(2/3,1)$, $(8,-1)$, $(25/3,-1)$, $(12,-2)$ |
+$$
+F(\{2\})=\left\{\left(h-11t,t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/11\}\right\}.
+$$
 
-### Groups 46 to 59
+#### Group 3
 
-An asterisk $(\ast)$ indicates a group whose members all have more than two equations.
+**Representative** $3_{(3)}$
 
-| Group | Representative | Members | All admissible pairs |
-|---:|---|---:|---|
-| 46 $(\ast)$ | $46_{(1,2,3)}$ | 1 | $(2,1)$, $(24,-1)$ |
-| 47 $(\ast)$ | $47_{(1,2,4)}$ | 3 | $(2,1)$ |
-| 48 $(\ast)$ | $61_{(1,4,7)}$ | 1 | $(-1,3/2)$, $(1,11/10)$ |
-| 49 $(\ast)$ | $67_{(1,5,9)}$ | 1 | $(-8/3,5/3)$, $(-14/9,14/9)$, $(-13/9,13/9)$, $(-4/3,4/3)$, $(-2/9,11/9)$ |
-| 50 $(\ast)$ | $70_{(1,6,9)}$ | 1 | $(-2,3/2)$ |
-| 51 $(\ast)$ | $74_{(2,3,4)}$ | 1 | $(1,1)$, $(2,1)$ |
-| 52 $(\ast)$ | $75_{(2,3,5)}$ | 95 | $(1,1)$ |
-| 53 $(\ast)$ | $84_{(2,4,9)}$ | 1 | $(-2/3,4/3)$ |
-| 54 $(\ast)$ | $87_{(2,5,8)}$ | 1 | $(-1,15/11)$, $(1,1)$ |
-| 55 $(\ast)$ | $101_{(3,5,7)}$ | 1 | $(2/13,15/13)$, $(12/13,12/13)$, $(1,1)$, $(14/13,14/13)$, $(24/13,11/13)$ |
-| 56 $(\ast)$ | $106_{(3,6,9)}$ | 1 | $(-1,5/4)$, $(1,11/12)$ |
-| 57 $(\ast)$ | $110_{(4,5,6)}$ | 1 | $(1,1)$, $(12,-1)$ |
-| 58 $(\ast)$ | $113_{(4,5,9)}$ | 1 | $(-4,2)$ |
-| 59 $(\ast)$ | $129_{(7,8,9)}$ | 1 | $(2/3,1)$, $(8,-1)$ |
+$$
+F(\{3\})=\left\{\left(h-12t,t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/12\}\right\}.
+$$
 
-### Groups with several systems
+#### Group 4
+
+**Representative** $4_{(4)}$
+
+$$
+F(\{4\})=\left\{\left(\frac{h-10t}{2},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/10\}\right\}.
+$$
+
+#### Group 5
+
+**Representative** $5_{(5)}$
+
+$$
+F(\{5\})=\left\{\left(\frac{h-11t}{2},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/11\}\right\}.
+$$
+
+#### Group 6
+
+**Representative** $6_{(6)}$
+
+$$
+F(\{6\})=\left\{\left(\frac{h-12t}{2},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/12\}\right\}.
+$$
+
+#### Group 7
+
+**Representative** $7_{(7)}$
+
+$$
+F(\{7\})=\left\{\left(\frac{h-10t}{3},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/10\}\right\}.
+$$
+
+#### Group 8
+
+**Representative** $8_{(8)}$
+
+$$
+F(\{8\})=\left\{\left(\frac{h-11t}{3},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/11\}\right\}.
+$$
+
+#### Group 9
+
+**Representative** $9_{(9)}$
+
+$$
+F(\{9\})=\left\{\left(\frac{h-12t}{3},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/12\}\right\}.
+$$
+
+#### Group 10
+
+**Representative** $10_{(1,2)}$
+
+$$
+F(\{1,2\})=\{(-8,2),\,(2,1),\,(3,1),\,(23,-1),\,(24,-1),\,(34,-2)\}.
+$$
+
+#### Group 11
+
+**Representative** $11_{(1,3)}$
+
+$$
+F(\{1,3\})=\{(2,1),\,(7,1/2),\,(8,1/2),\,(18,-1/2),\,(19,-1/2),\,(24,-1)\}.
+$$
+
+#### Group 12
+
+**Representative** $12_{(1,4)}$
+
+$$
+F(\{1,4\})=\{(-2,8/5),\,(-1,7/5),\,(-1,3/2),\,(1,11/10),\,(1,6/5),\,(2,1)\}.
+$$
+
+#### Group 13
+
+**Representative** $13_{(1,5)}$
+
+$$
+F(\{1,5\})=\{(-34/9,16/9),\,(-8/3,5/3),\,(-23/9,14/9),\,(-14/9,14/9),\,(-13/9,13/9),\,(-4/3,4/3),\,(-1/3,4/3),\,(-2/9,11/9),\,(8/9,10/9)\}.
+$$
+
+#### Group 14
+
+**Representative** $14_{(1,6)}$
+
+$$
+F(\{1,6\})=\{(-6,2),\,(-19/4,15/8),\,(-9/2,7/4),\,(-7/2,7/4),\,(-13/4,13/8),\,(-3,3/2),\,(-2,3/2),\,(-7/4,11/8),\,(-1/2,5/4)\}.
+$$
+
+#### Group 15
+
+**Representative** $15_{(1,7)}$
+
+$$
+F(\{1,7\})=\{(-1,3/2),\,(-1/2,27/20),\,(-1/2,29/20),\,(1/2,23/20),\,(1/2,5/4),\,(1,11/10)\}.
+$$
+
+#### Group 16
+
+**Representative** $16_{(1,8)}$
+
+$$
+F(\{1,8\})=\{(-34/19,30/19),\,(-24/19,29/19),\,(-23/19,27/19),\,(-14/19,28/19),\,(-13/19,26/19),\,(-12/19,24/19),\,(-3/19,25/19),\,(-2/19,23/19),\,(8/19,22/19)\}.
+$$
+
+#### Group 17
+
+**Representative** $17_{(1,9)}$
+
+$$
+F(\{1,9\})=\{(-8/3,5/3),\,(-19/9,29/18),\,(-2,3/2),\,(-14/9,14/9),\,(-13/9,13/9),\,(-4/3,4/3),\,(-8/9,25/18),\,(-7/9,23/18),\,(-2/9,11/9)\}.
+$$
+
+#### Group 18
+
+**Representative** $18_{(2,3)}$
+
+$$
+F(\{2,3\})=\{(-10,2),\,(1,1),\,(2,1),\,(24,-1),\,(25,-1),\,(36,-2)\}.
+$$
+
+#### Group 19
+
+**Representative** $19_{(2,4)}$
+
+$$
+F(\{2,4\})=\{(-2/3,4/3),\,(1/6,7/6),\,(1/4,5/4),\,(1,1),\,(13/12,13/12),\,(7/6,7/6),\,(23/12,11/12),\,(2,1),\,(17/6,5/6)\}.
+$$
+
+#### Group 20
+
+**Representative** $20_{(2,5)}$
+
+$$
+F(\{2,5\})=\{(-2,16/11),\,(-1,14/11),\,(-1,15/11),\,(1,1),\,(1,12/11),\,(2,10/11)\}.
+$$
+
+#### Group 21
+
+**Representative** $21_{(2,6)}$
+
+$$
+F(\{2,6\})=\{(-18/5,8/5),\,(-5/2,3/2),\,(-12/5,7/5),\,(-7/5,7/5),\,(-13/10,13/10),\,(-6/5,6/5),\,(-1/5,6/5),\,(-1/10,11/10),\,(1,1)\}.
+$$
+
+#### Group 22
+
+**Representative** $22_{(2,7)}$
+
+$$
+F(\{2,7\})=\{(-8/23,30/23),\,(2/23,27/23),\,(3/23,29/23),\,(12/23,24/23),\,(13/23,26/23),\,(14/23,28/23),\,(1,1),\,(24/23,25/23),\,(34/23,22/23)\}.
+$$
+
+#### Group 23
+
+**Representative** $23_{(2,8)}$
+
+$$
+F(\{2,8\})=\{(-1,15/11),\,(-1/2,27/22),\,(-1/2,29/22),\,(1/2,23/22),\,(1/2,25/22),\,(1,1)\}.
+$$
+
+#### Group 24
+
+**Representative** $24_{(2,9)}$
+
+$$
+F(\{2,9\})=\{(-12/7,10/7),\,(-25/21,29/21),\,(-8/7,9/7),\,(-2/3,4/3),\,(-13/21,26/21),\,(-4/7,8/7),\,(-2/21,25/21),\,(-1/21,23/21),\,(10/21,22/21)\}.
+$$
+
+#### Group 25
+
+**Representative** $25_{(3,4)}$
+
+$$
+F(\{3,4\})=\{(2/7,8/7),\,(1,1),\,(8/7,15/14),\,(12/7,6/7),\,(13/7,13/14),\,(2,1),\,(18/7,11/14),\,(19/7,6/7),\,(24/7,5/7)\}.
+$$
+
+#### Group 26
+
+**Representative** $26_{(3,5)}$
+
+$$
+F(\{3,5\})=\{(-10/13,16/13),\,(1/13,14/13),\,(2/13,15/13),\,(12/13,12/13),\,(1,1),\,(14/13,14/13),\,(24/13,11/13),\,(25/13,12/13),\,(36/13,10/13)\}.
+$$
+
+#### Group 27
+
+**Representative** $27_{(3,6)}$
+
+$$
+F(\{3,6\})=\{(-2,4/3),\,(-1,7/6),\,(-1,5/4),\,(1,11/12),\,(1,1),\,(2,5/6)\}.
+$$
+
+#### Group 28
+
+**Representative** $28_{(3,7)}$
+
+$$
+F(\{3,7\})=\{(2/13,15/13),\,(7/13,27/26),\,(8/13,29/26),\,(12/13,12/13),\,(1,1),\,(14/13,14/13),\,(18/13,23/26),\,(19/13,25/26),\,(24/13,11/13)\}.
+$$
+
+#### Group 29
+
+**Representative** $29_{(3,8)}$
+
+$$
+F(\{3,8\})=\{(-2/5,6/5),\,(1/25,27/25),\,(2/25,29/25),\,(12/25,24/25),\,(13/25,26/25),\,(14/25,28/25),\,(24/25,23/25),\,(1,1),\,(36/25,22/25)\}.
+$$
+
+#### Group 30
+
+**Representative** $30_{(3,9)}$
+
+$$
+F(\{3,9\})=\{(-1,5/4),\,(-1/2,9/8),\,(-1/2,29/24),\,(1/2,23/24),\,(1/2,25/24),\,(1,11/12)\}.
+$$
+
+#### Group 31
+
+**Representative** $31_{(4,5)}$
+
+$$
+F(\{4,5\})=\{(-4,2),\,(1,1),\,(3/2,1),\,(23/2,-1),\,(12,-1),\,(17,-2)\}.
+$$
+
+#### Group 32
+
+**Representative** $32_{(4,6)}$
+
+$$
+F(\{4,6\})=\{(1,1),\,(7/2,1/2),\,(4,1/2),\,(9,-1/2),\,(19/2,-1/2),\,(12,-1)\}.
+$$
+
+#### Group 33
+
+**Representative** $33_{(4,7)}$
+
+$$
+F(\{4,7\})=\{(-2,9/5),\,(-1,3/2),\,(-1,8/5),\,(1,1),\,(1,11/10),\,(2,4/5)\}.
+$$
+
+#### Group 34
+
+**Representative** $34_{(4,8)}$
+
+$$
+F(\{4,8\})=\{(-17/4,9/4),\,(-3,2),\,(-23/8,15/8),\,(-7/4,7/4),\,(-13/8,13/8),\,(-3/2,3/2),\,(-3/8,11/8),\,(-1/4,5/4),\,(1,1)\}.
+$$
+
+#### Group 35
+
+**Representative** $35_{(4,9)}$
+
+$$
+F(\{4,9\})=\{(-8,3),\,(-19/3,8/3),\,(-6,5/2),\,(-14/3,7/3),\,(-13/3,13/6),\,(-4,2),\,(-8/3,11/6),\,(-7/3,5/3),\,(-2/3,4/3)\}.
+$$
+
+#### Group 36
+
+**Representative** $36_{(5,6)}$
+
+$$
+F(\{5,6\})=\{(-5,2),\,(1/2,1),\,(1,1),\,(12,-1),\,(25/2,-1),\,(18,-2)\}.
+$$
+
+#### Group 37
+
+**Representative** $37_{(5,7)}$
+
+$$
+F(\{5,7\})=\{(-8/13,18/13),\,(2/13,15/13),\,(3/13,16/13),\,(12/13,12/13),\,(1,1),\,(14/13,14/13),\,(23/13,10/13),\,(24/13,11/13),\,(34/13,8/13)\}.
+$$
+
+#### Group 38
+
+**Representative** $38_{(5,8)}$
+
+$$
+F(\{5,8\})=\{(-2,18/11),\,(-1,15/11),\,(-1,16/11),\,(1,10/11),\,(1,1),\,(2,8/11)\}.
+$$
+
+#### Group 39
+
+**Representative** $39_{(5,9)}$
+
+$$
+F(\{5,9\})=\{(-4,2),\,(-25/9,16/9),\,(-8/3,5/3),\,(-14/9,14/9),\,(-13/9,13/9),\,(-4/3,4/3),\,(-2/9,11/9),\,(-1/9,10/9),\,(10/9,8/9)\}.
+$$
+
+#### Group 40
+
+**Representative** $40_{(6,7)}$
+
+$$
+F(\{6,7\})=\{(1/4,9/8),\,(7/8,15/16),\,(1,1),\,(3/2,3/4),\,(13/8,13/16),\,(7/4,7/8),\,(9/4,5/8),\,(19/8,11/16),\,(3,1/2)\}.
+$$
+
+#### Group 41
+
+**Representative** $41_{(6,8)}$
+
+$$
+F(\{6,8\})=\{(-5/7,9/7),\,(1/14,15/14),\,(1/7,8/7),\,(6/7,6/7),\,(13/14,13/14),\,(1,1),\,(12/7,5/7),\,(25/14,11/14),\,(18/7,4/7)\}.
+$$
+
+#### Group 42
+
+**Representative** $42_{(6,9)}$
+
+$$
+F(\{6,9\})=\{(-2,3/2),\,(-1,5/4),\,(-1,4/3),\,(1,5/6),\,(1,11/12),\,(2,2/3)\}.
+$$
+
+#### Group 43
+
+**Representative** $43_{(7,8)}$
+
+$$
+F(\{7,8\})=\{(-8/3,2),\,(2/3,1),\,(1,1),\,(23/3,-1),\,(8,-1),\,(34/3,-2)\}.
+$$
+
+#### Group 44
+
+**Representative** $44_{(7,9)}$
+
+$$
+F(\{7,9\})=\{(2/3,1),\,(7/3,1/2),\,(8/3,1/2),\,(6,-1/2),\,(19/3,-1/2),\,(8,-1)\}.
+$$
+
+#### Group 45
+
+**Representative** $45_{(8,9)}$
+
+$$
+F(\{8,9\})=\{(-10/3,2),\,(1/3,1),\,(2/3,1),\,(8,-1),\,(25/3,-1),\,(12,-2)\}.
+$$
+
+#### Group 46\*
+
+**Representative** $46_{(1,2,3)}$
+
+$$
+F(\{1,2,3\})=\{(2,1),\,(24,-1)\}.
+$$
+
+#### Group 47\*
+
+**Representative** $47_{(1,2,4)}$
+
+$$
+F(\{1,2,4\})=\{(2,1)\}.
+$$
+
+| Member | $\tau$ |
+|:---|:---:|
+| $53_{(1,3,4)}$ | $(1,2)$ |
+| $130_{(1,2,3,4)}$ | $(1,2)$ |
+
+#### Group 48\*
+
+**Representative** $61_{(1,4,7)}$
+
+$$
+F(\{1,4,7\})=\{(-1,3/2),\,(1,11/10)\}.
+$$
+
+#### Group 49\*
+
+**Representative** $67_{(1,5,9)}$
+
+$$
+F(\{1,5,9\})=\{(-8/3,5/3),\,(-14/9,14/9),\,(-13/9,13/9),\,(-4/3,4/3),\,(-2/9,11/9)\}.
+$$
+
+#### Group 50\*
+
+**Representative** $70_{(1,6,9)}$
+
+$$
+F(\{1,6,9\})=\{(-2,3/2)\}.
+$$
+
+#### Group 51\*
+
+**Representative** $74_{(2,3,4)}$
+
+$$
+F(\{2,3,4\})=\{(1,1),\,(2,1)\}.
+$$
+
+#### Group 52\*
+
+**Representative** $75_{(2,3,5)}$
+
+$$
+F(\{2,3,5\})=\{(1,1)\}.
+$$
+
+<details>
+<summary>Show 94 members and their transformations</summary>
+
+| Member | $\tau$ |
+|:---|:---:|
+| $76_{(2,3,6)}$ | $(1,2)$ |
+| $77_{(2,3,7)}$ | $(1,2)$ |
+| $78_{(2,3,8)}$ | $(1,2)$ |
+| $80_{(2,4,5)}$ | $(1,2)$ |
+| $81_{(2,4,6)}$ | $(1,2)$ |
+| $82_{(2,4,7)}$ | $(1,2)$ |
+| $83_{(2,4,8)}$ | $(1,2)$ |
+| $85_{(2,5,6)}$ | $(1,2)$ |
+| $86_{(2,5,7)}$ | $(1,2)$ |
+| $89_{(2,6,7)}$ | $(1,2)$ |
+| $90_{(2,6,8)}$ | $(1,2)$ |
+| $92_{(2,7,8)}$ | $(1,2)$ |
+| $95_{(3,4,5)}$ | $(1,2)$ |
+| $96_{(3,4,6)}$ | $(1,2)$ |
+| $97_{(3,4,7)}$ | $(1,2)$ |
+| $98_{(3,4,8)}$ | $(1,2)$ |
+| $100_{(3,5,6)}$ | $(1,2)$ |
+| $102_{(3,5,8)}$ | $(1,2)$ |
+| $104_{(3,6,7)}$ | $(1,2)$ |
+| $105_{(3,6,8)}$ | $(1,2)$ |
+| $107_{(3,7,8)}$ | $(1,2)$ |
+| $111_{(4,5,7)}$ | $(1,2)$ |
+| $112_{(4,5,8)}$ | $(1,2)$ |
+| $114_{(4,6,7)}$ | $(1,2)$ |
+| $115_{(4,6,8)}$ | $(1,2)$ |
+| $117_{(4,7,8)}$ | $(1,2)$ |
+| $120_{(5,6,7)}$ | $(1,2)$ |
+| $121_{(5,6,8)}$ | $(1,2)$ |
+| $123_{(5,7,8)}$ | $(1,2)$ |
+| $126_{(6,7,8)}$ | $(1,2)$ |
+| $186_{(2,3,4,5)}$ | $(1,2)$ |
+| $187_{(2,3,4,6)}$ | $(1,2)$ |
+| $188_{(2,3,4,7)}$ | $(1,2)$ |
+| $189_{(2,3,4,8)}$ | $(1,2)$ |
+| $191_{(2,3,5,6)}$ | $(1,2)$ |
+| $192_{(2,3,5,7)}$ | $(1,2)$ |
+| $193_{(2,3,5,8)}$ | $(1,2)$ |
+| $195_{(2,3,6,7)}$ | $(1,2)$ |
+| $196_{(2,3,6,8)}$ | $(1,2)$ |
+| $198_{(2,3,7,8)}$ | $(1,2)$ |
+| $201_{(2,4,5,6)}$ | $(1,2)$ |
+| $202_{(2,4,5,7)}$ | $(1,2)$ |
+| $203_{(2,4,5,8)}$ | $(1,2)$ |
+| $205_{(2,4,6,7)}$ | $(1,2)$ |
+| $206_{(2,4,6,8)}$ | $(1,2)$ |
+| $208_{(2,4,7,8)}$ | $(1,2)$ |
+| $211_{(2,5,6,7)}$ | $(1,2)$ |
+| $212_{(2,5,6,8)}$ | $(1,2)$ |
+| $214_{(2,5,7,8)}$ | $(1,2)$ |
+| $217_{(2,6,7,8)}$ | $(1,2)$ |
+| $221_{(3,4,5,6)}$ | $(1,2)$ |
+| $222_{(3,4,5,7)}$ | $(1,2)$ |
+| $223_{(3,4,5,8)}$ | $(1,2)$ |
+| $225_{(3,4,6,7)}$ | $(1,2)$ |
+| $226_{(3,4,6,8)}$ | $(1,2)$ |
+| $228_{(3,4,7,8)}$ | $(1,2)$ |
+| $231_{(3,5,6,7)}$ | $(1,2)$ |
+| $232_{(3,5,6,8)}$ | $(1,2)$ |
+| $234_{(3,5,7,8)}$ | $(1,2)$ |
+| $237_{(3,6,7,8)}$ | $(1,2)$ |
+| $241_{(4,5,6,7)}$ | $(1,2)$ |
+| $242_{(4,5,6,8)}$ | $(1,2)$ |
+| $244_{(4,5,7,8)}$ | $(1,2)$ |
+| $247_{(4,6,7,8)}$ | $(1,2)$ |
+| $251_{(5,6,7,8)}$ | $(1,2)$ |
+| $326_{(2,3,4,5,6)}$ | $(1,2)$ |
+| $327_{(2,3,4,5,7)}$ | $(1,2)$ |
+| $328_{(2,3,4,5,8)}$ | $(1,2)$ |
+| $330_{(2,3,4,6,7)}$ | $(1,2)$ |
+| $331_{(2,3,4,6,8)}$ | $(1,2)$ |
+| $333_{(2,3,4,7,8)}$ | $(1,2)$ |
+| $336_{(2,3,5,6,7)}$ | $(1,2)$ |
+| $337_{(2,3,5,6,8)}$ | $(1,2)$ |
+| $339_{(2,3,5,7,8)}$ | $(1,2)$ |
+| $342_{(2,3,6,7,8)}$ | $(1,2)$ |
+| $346_{(2,4,5,6,7)}$ | $(1,2)$ |
+| $347_{(2,4,5,6,8)}$ | $(1,2)$ |
+| $349_{(2,4,5,7,8)}$ | $(1,2)$ |
+| $352_{(2,4,6,7,8)}$ | $(1,2)$ |
+| $356_{(2,5,6,7,8)}$ | $(1,2)$ |
+| $361_{(3,4,5,6,7)}$ | $(1,2)$ |
+| $362_{(3,4,5,6,8)}$ | $(1,2)$ |
+| $364_{(3,4,5,7,8)}$ | $(1,2)$ |
+| $367_{(3,4,6,7,8)}$ | $(1,2)$ |
+| $371_{(3,5,6,7,8)}$ | $(1,2)$ |
+| $376_{(4,5,6,7,8)}$ | $(1,2)$ |
+| $438_{(2,3,4,5,6,7)}$ | $(1,2)$ |
+| $439_{(2,3,4,5,6,8)}$ | $(1,2)$ |
+| $441_{(2,3,4,5,7,8)}$ | $(1,2)$ |
+| $444_{(2,3,4,6,7,8)}$ | $(1,2)$ |
+| $448_{(2,3,5,6,7,8)}$ | $(1,2)$ |
+| $453_{(2,4,5,6,7,8)}$ | $(1,2)$ |
+| $459_{(3,4,5,6,7,8)}$ | $(1,2)$ |
+| $494_{(2,3,4,5,6,7,8)}$ | $(1,2)$ |
+
+</details>
+
+#### Group 53\*
+
+**Representative** $84_{(2,4,9)}$
+
+$$
+F(\{2,4,9\})=\{(-2/3,4/3)\}.
+$$
+
+#### Group 54\*
+
+**Representative** $87_{(2,5,8)}$
+
+$$
+F(\{2,5,8\})=\{(-1,15/11),\,(1,1)\}.
+$$
+
+#### Group 55\*
+
+**Representative** $101_{(3,5,7)}$
+
+$$
+F(\{3,5,7\})=\{(2/13,15/13),\,(12/13,12/13),\,(1,1),\,(14/13,14/13),\,(24/13,11/13)\}.
+$$
+
+#### Group 56\*
+
+**Representative** $106_{(3,6,9)}$
+
+$$
+F(\{3,6,9\})=\{(-1,5/4),\,(1,11/12)\}.
+$$
+
+#### Group 57\*
+
+**Representative** $110_{(4,5,6)}$
+
+$$
+F(\{4,5,6\})=\{(1,1),\,(12,-1)\}.
+$$
+
+#### Group 58\*
+
+**Representative** $113_{(4,5,9)}$
+
+$$
+F(\{4,5,9\})=\{(-4,2)\}.
+$$
+
+#### Group 59\*
+
+**Representative** $129_{(7,8,9)}$
+
+$$
+F(\{7,8,9\})=\{(2/3,1),\,(8,-1)\}.
+$$
+
+#### Groups with several systems
 
 The closure consists of all rows satisfied by every pair in the solution set. The transformation is the identity for every member. Every other group has just one member, which coincides with its closure.
 
@@ -135,7 +995,7 @@ The closure consists of all rows satisfied by every pair in the solution set. Th
 | 52 | 2,3,4,5,6,7,8 | 6 | 7 | 438, 439, 441, 444, 448, 453, 459 |
 | 52 | 2,3,4,5,6,7,8 | 7 | 1 | 494 |
 
-## Arbitrary roots
+### Arbitrary roots
 
 Write $\Lambda_1=\{x_1,x_2,x_3\}$ and $\Lambda_2=\{y_1,y_2,y_3\}$. Assume that each of the three prescribed sets has three distinct elements. Roots may be zero or may coincide across sets. In the index below, row $3(i-1)+j$ denotes $(x_i,y_j)$. The row indices are fixed before any reduction. The numerical group numbers apply only to the roots of Example 3.5.
 
@@ -151,7 +1011,7 @@ $$
 
 Retain a pair with nonzero entries precisely when every remaining row $(x,y)$ satisfies $xc_1+yc_2\in\Gamma$. Rank zero cannot occur for two nonzero inputs. For exact input spectra, compare each projection of the joint support with its prescribed set. For an exact target spectrum, require the set of attained values to equal $\Gamma$.
 
-## Index of all 511 systems
+#### Index of all 511 systems
 
 For arbitrary roots, use the row indices in the second column and the rank test above. For Example 3.5, the last column gives the group in the solution tables or NS for an infeasible system.
 
@@ -738,126 +1598,6 @@ For arbitrary roots, use the row indices in the second column and the rank test 
 
 </details>
 
-## Reproducing the catalogue
+## Julia
 
-Run [example_3_5.jl](../julia%20codes/catalogues/2_cubic/example_3_5.jl) from the repository root with Julia 1.12.1. The script passes the three sets of roots directly to the [Julia solver](../julia%20codes/catalogue.jl) and prints the catalogue. The named problem `2_cubic` retains the different roots used in the [stopping table](../julia%20codes/benchmark/stopping_levels.tsv).
-
-~~~sh
-julia --startup-file=no --history-file=no "julia codes/catalogues/2_cubic/example_3_5.jl"
-~~~
-
-## Generic roots
-
-The input roots $x_{j,a}$ and target roots $g_a$ are algebraically independent over $\mathbb Q$. Here $1\le j\le 2$ and $1\le a\le 3$. Each coefficient is nonzero. For specialized roots the rank, compatibility tests and groups may change.
-
-### Statistics
-
-| Quantity | Count |
-|---|---:|
-| One-row equations | 9 |
-| Systems | 511 |
-| Feasible systems | 45 |
-| Groups | 45 |
-
-### One-row equations
-
-Each row acts on the coefficient vector in input order. The result must belong to the target set $\Gamma=\{g_1,\ldots,g_3\}$.
-
-| ID | Row |
-|---:|---|
-| 1 | $(x_{1,1},x_{2,1})$ |
-| 2 | $(x_{1,1},x_{2,2})$ |
-| 3 | $(x_{1,1},x_{2,3})$ |
-| 4 | $(x_{1,2},x_{2,1})$ |
-| 5 | $(x_{1,2},x_{2,2})$ |
-| 6 | $(x_{1,2},x_{2,3})$ |
-| 7 | $(x_{1,3},x_{2,1})$ |
-| 8 | $(x_{1,3},x_{2,2})$ |
-| 9 | $(x_{1,3},x_{2,3})$ |
-
-### ZMC
-
-Empty. All input roots are nonzero.
-
-### NS
-
-Inclusive ranges of system numbers. The total is 466.
-
-46–511.
-
-### Coefficient sets
-
-The table below gives the full solution of each representative by one formula. Its first system specifies the rows of $A_S$. The string $B$ selects positions in this ordered list, and $P$ selects pivot columns. For example, the string 13 selects positions 1 and 3. Let $J$ consist of the remaining columns, in increasing order. For each word $w$ in the indicated list, take
-
-$$
-c_J=t,\qquad c_P=(A_{B,P})^{-1}\big((g_{w_1},\ldots,g_{w_r})^{\mathsf T}-A_{B,J}t\big),\qquad r=|B|.
-$$
-
-Here the subscripts on $A$ refer to the matrix of the representative. The parameters range over all nonzero complex values for which each entry of $c_P$ is nonzero. When $J$ is empty the word gives a single vector. Thus a word specifies the entire component, including the parameter conditions. All subsequent members of the group have the same coefficient set. Their transformation is the identity because the prescribed input sets are distinct and the only common multiplier is 1.
-
-#### Right-hand sides
-
-A digit $a$ stands for $g_a$. Read each word in the order of $B$.
-
-| List | Words |
-|---:|---|
-| 1 | 1, 2, 3 |
-| 2 | 12, 13, 21, 23, 31, 32 |
-| 3 | 11, 12, 13, 21, 22, 23, 31, 32, 33 |
-
-#### Groups
-
-The [calculation](../julia%20codes/benchmark/stopping_levels.jl) uses a distinct power of an integer base for each root. For input or target column $j$, starting at zero, the exponent is $a(d+1)^j$ for choice $a$ among $d$ roots. In any minor of an augmented system, a product takes at most one root from each column. The exponent identifies that monomial, and the base exceeds the sum of the absolute coefficients in the determinant. This preserves the zero tests for ranks, consistency, forced zero coordinates and equality of the corresponding affine components. The formula above uses the original indeterminates.
-
-<details>
-<summary>Groups 1–45</summary>
-
-| Group | Representative and members | B | P | List |
-|---:|---|---|---|---:|
-| 1 | $1_{(1)}$ | 1 | 1 | 1 |
-| 2 | $2_{(2)}$ | 1 | 1 | 1 |
-| 3 | $3_{(3)}$ | 1 | 1 | 1 |
-| 4 | $4_{(4)}$ | 1 | 1 | 1 |
-| 5 | $5_{(5)}$ | 1 | 1 | 1 |
-| 6 | $6_{(6)}$ | 1 | 1 | 1 |
-| 7 | $7_{(7)}$ | 1 | 1 | 1 |
-| 8 | $8_{(8)}$ | 1 | 1 | 1 |
-| 9 | $9_{(9)}$ | 1 | 1 | 1 |
-| 10 | $10_{(1,2)}$ | 12 | 12 | 2 |
-| 11 | $11_{(1,3)}$ | 12 | 12 | 2 |
-| 12 | $12_{(1,4)}$ | 12 | 12 | 2 |
-| 13 | $13_{(1,5)}$ | 12 | 12 | 3 |
-| 14 | $14_{(1,6)}$ | 12 | 12 | 3 |
-| 15 | $15_{(1,7)}$ | 12 | 12 | 2 |
-| 16 | $16_{(1,8)}$ | 12 | 12 | 3 |
-| 17 | $17_{(1,9)}$ | 12 | 12 | 3 |
-| 18 | $18_{(2,3)}$ | 12 | 12 | 2 |
-| 19 | $19_{(2,4)}$ | 12 | 12 | 3 |
-| 20 | $20_{(2,5)}$ | 12 | 12 | 2 |
-| 21 | $21_{(2,6)}$ | 12 | 12 | 3 |
-| 22 | $22_{(2,7)}$ | 12 | 12 | 3 |
-| 23 | $23_{(2,8)}$ | 12 | 12 | 2 |
-| 24 | $24_{(2,9)}$ | 12 | 12 | 3 |
-| 25 | $25_{(3,4)}$ | 12 | 12 | 3 |
-| 26 | $26_{(3,5)}$ | 12 | 12 | 3 |
-| 27 | $27_{(3,6)}$ | 12 | 12 | 2 |
-| 28 | $28_{(3,7)}$ | 12 | 12 | 3 |
-| 29 | $29_{(3,8)}$ | 12 | 12 | 3 |
-| 30 | $30_{(3,9)}$ | 12 | 12 | 2 |
-| 31 | $31_{(4,5)}$ | 12 | 12 | 2 |
-| 32 | $32_{(4,6)}$ | 12 | 12 | 2 |
-| 33 | $33_{(4,7)}$ | 12 | 12 | 2 |
-| 34 | $34_{(4,8)}$ | 12 | 12 | 3 |
-| 35 | $35_{(4,9)}$ | 12 | 12 | 3 |
-| 36 | $36_{(5,6)}$ | 12 | 12 | 2 |
-| 37 | $37_{(5,7)}$ | 12 | 12 | 3 |
-| 38 | $38_{(5,8)}$ | 12 | 12 | 2 |
-| 39 | $39_{(5,9)}$ | 12 | 12 | 3 |
-| 40 | $40_{(6,7)}$ | 12 | 12 | 3 |
-| 41 | $41_{(6,8)}$ | 12 | 12 | 3 |
-| 42 | $42_{(6,9)}$ | 12 | 12 | 2 |
-| 43 | $43_{(7,8)}$ | 12 | 12 | 2 |
-| 44 | $44_{(7,9)}$ | 12 | 12 | 2 |
-| 45 | $45_{(8,9)}$ | 12 | 12 | 2 |
-
-</details>
+[catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_5.jl](../julia%20codes/catalogues/2_cubic/example_3_5.jl) · [stopping_levels.jl](../julia%20codes/benchmark/stopping_levels.jl)

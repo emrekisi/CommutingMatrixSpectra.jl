@@ -1,368 +1,482 @@
-# Quadripotency for five commuting quadripotents
+# Quadripotency of linear combinations of five commuting quadripotent matrices
+
+## Problem
+
+Let $A_1,\ldots,A_5\in\mathbb C^{n\times n}$ be nonzero pairwise commuting quadripotent matrices. We determine all $(c_1,\ldots,c_5)\in(\mathbb C^\times)^5$ for which $c_1A_1+\cdots+c_5A_5$ is quadripotent. For this purpose, we take $\Lambda_1=\cdots=\Lambda_5=\Gamma=\{\omega,\omega^2,1,0\}$, where $\omega=e^{2\pi i/3}$.
+
+## Statistics
+
+| Quantity | Count |
+| :--- | ---: |
+| One-row equations | 341 |
+| All systems | $2^{341}-1$ |
+| Systems requiring RREF in Algorithm 1 | 37,867,824,599 |
+| Intersections | Not counted |
+| Feasible systems | Not enumerated |
+| Groups | Not enumerated |
+| Groups consisting entirely of overdetermined systems | Not enumerated |
+| Groups containing at least one overdetermined system | Not enumerated |
+
+The RREF count is $\sum_{k=1}^5\binom{341}{k}$ for a full run of Algorithm 1. Here we solve specified systems individually. The global catalogue has not been enumerated.
 
 ## One-row equations
 
-For row $r_j$, the equation is $r_j c\in\Gamma$ with $\Gamma=\{\omega,\omega^2,1,0\},\quad\omega=e^{2\pi i/3}$. Every coefficient must be nonzero.
+Put $U=\{1,\omega,\omega^2\}$. Since $u\Gamma=\Gamma$ for every $u\in U$, the rows $r,\omega r,\omega^2r$ yield the same condition on the coefficients. The zero row imposes no restriction. We take the 341 rows whose first nonzero entry is 1 as representatives.
 
-| ID | Row |
-|---:|---|
-| 1 | $(1,\omega,\omega,\omega,\omega)$ |
-| 2 | $(1,\omega,\omega,\omega,\omega^2)$ |
-| 3 | $(1,\omega,\omega,\omega,1)$ |
-| 4 | $(1,\omega,\omega,\omega,0)$ |
-| 5 | $(1,\omega,\omega,\omega^2,\omega)$ |
-| 6 | $(1,\omega,\omega,\omega^2,\omega^2)$ |
-| 7 | $(1,\omega,\omega,\omega^2,1)$ |
-| 8 | $(1,\omega,\omega,\omega^2,0)$ |
-| 9 | $(1,\omega,\omega,1,\omega)$ |
-| 10 | $(1,\omega,\omega,1,\omega^2)$ |
-| 11 | $(1,\omega,\omega,1,1)$ |
-| 12 | $(1,\omega,\omega,1,0)$ |
-| 13 | $(1,\omega,\omega,0,\omega)$ |
-| 14 | $(1,\omega,\omega,0,\omega^2)$ |
-| 15 | $(1,\omega,\omega,0,1)$ |
-| 16 | $(1,\omega,\omega,0,0)$ |
-| 17 | $(1,\omega,\omega^2,\omega,\omega)$ |
-| 18 | $(1,\omega,\omega^2,\omega,\omega^2)$ |
-| 19 | $(1,\omega,\omega^2,\omega,1)$ |
-| 20 | $(1,\omega,\omega^2,\omega,0)$ |
-| 21 | $(1,\omega,\omega^2,\omega^2,\omega)$ |
-| 22 | $(1,\omega,\omega^2,\omega^2,\omega^2)$ |
-| 23 | $(1,\omega,\omega^2,\omega^2,1)$ |
-| 24 | $(1,\omega,\omega^2,\omega^2,0)$ |
-| 25 | $(1,\omega,\omega^2,1,\omega)$ |
-| 26 | $(1,\omega,\omega^2,1,\omega^2)$ |
-| 27 | $(1,\omega,\omega^2,1,1)$ |
-| 28 | $(1,\omega,\omega^2,1,0)$ |
-| 29 | $(1,\omega,\omega^2,0,\omega)$ |
-| 30 | $(1,\omega,\omega^2,0,\omega^2)$ |
-| 31 | $(1,\omega,\omega^2,0,1)$ |
-| 32 | $(1,\omega,\omega^2,0,0)$ |
-| 33 | $(1,\omega,1,\omega,\omega)$ |
-| 34 | $(1,\omega,1,\omega,\omega^2)$ |
-| 35 | $(1,\omega,1,\omega,1)$ |
-| 36 | $(1,\omega,1,\omega,0)$ |
-| 37 | $(1,\omega,1,\omega^2,\omega)$ |
-| 38 | $(1,\omega,1,\omega^2,\omega^2)$ |
-| 39 | $(1,\omega,1,\omega^2,1)$ |
-| 40 | $(1,\omega,1,\omega^2,0)$ |
-| 41 | $(1,\omega,1,1,\omega)$ |
-| 42 | $(1,\omega,1,1,\omega^2)$ |
-| 43 | $(1,\omega,1,1,1)$ |
-| 44 | $(1,\omega,1,1,0)$ |
-| 45 | $(1,\omega,1,0,\omega)$ |
-| 46 | $(1,\omega,1,0,\omega^2)$ |
-| 47 | $(1,\omega,1,0,1)$ |
-| 48 | $(1,\omega,1,0,0)$ |
-| 49 | $(1,\omega,0,\omega,\omega)$ |
-| 50 | $(1,\omega,0,\omega,\omega^2)$ |
-| 51 | $(1,\omega,0,\omega,1)$ |
-| 52 | $(1,\omega,0,\omega,0)$ |
-| 53 | $(1,\omega,0,\omega^2,\omega)$ |
-| 54 | $(1,\omega,0,\omega^2,\omega^2)$ |
-| 55 | $(1,\omega,0,\omega^2,1)$ |
-| 56 | $(1,\omega,0,\omega^2,0)$ |
-| 57 | $(1,\omega,0,1,\omega)$ |
-| 58 | $(1,\omega,0,1,\omega^2)$ |
-| 59 | $(1,\omega,0,1,1)$ |
-| 60 | $(1,\omega,0,1,0)$ |
-| 61 | $(1,\omega,0,0,\omega)$ |
-| 62 | $(1,\omega,0,0,\omega^2)$ |
-| 63 | $(1,\omega,0,0,1)$ |
-| 64 | $(1,\omega,0,0,0)$ |
-| 65 | $(1,\omega^2,\omega,\omega,\omega)$ |
-| 66 | $(1,\omega^2,\omega,\omega,\omega^2)$ |
-| 67 | $(1,\omega^2,\omega,\omega,1)$ |
-| 68 | $(1,\omega^2,\omega,\omega,0)$ |
-| 69 | $(1,\omega^2,\omega,\omega^2,\omega)$ |
-| 70 | $(1,\omega^2,\omega,\omega^2,\omega^2)$ |
-| 71 | $(1,\omega^2,\omega,\omega^2,1)$ |
-| 72 | $(1,\omega^2,\omega,\omega^2,0)$ |
-| 73 | $(1,\omega^2,\omega,1,\omega)$ |
-| 74 | $(1,\omega^2,\omega,1,\omega^2)$ |
-| 75 | $(1,\omega^2,\omega,1,1)$ |
-| 76 | $(1,\omega^2,\omega,1,0)$ |
-| 77 | $(1,\omega^2,\omega,0,\omega)$ |
-| 78 | $(1,\omega^2,\omega,0,\omega^2)$ |
-| 79 | $(1,\omega^2,\omega,0,1)$ |
-| 80 | $(1,\omega^2,\omega,0,0)$ |
-| 81 | $(1,\omega^2,\omega^2,\omega,\omega)$ |
-| 82 | $(1,\omega^2,\omega^2,\omega,\omega^2)$ |
-| 83 | $(1,\omega^2,\omega^2,\omega,1)$ |
-| 84 | $(1,\omega^2,\omega^2,\omega,0)$ |
-| 85 | $(1,\omega^2,\omega^2,\omega^2,\omega)$ |
-| 86 | $(1,\omega^2,\omega^2,\omega^2,\omega^2)$ |
-| 87 | $(1,\omega^2,\omega^2,\omega^2,1)$ |
-| 88 | $(1,\omega^2,\omega^2,\omega^2,0)$ |
-| 89 | $(1,\omega^2,\omega^2,1,\omega)$ |
-| 90 | $(1,\omega^2,\omega^2,1,\omega^2)$ |
-| 91 | $(1,\omega^2,\omega^2,1,1)$ |
-| 92 | $(1,\omega^2,\omega^2,1,0)$ |
-| 93 | $(1,\omega^2,\omega^2,0,\omega)$ |
-| 94 | $(1,\omega^2,\omega^2,0,\omega^2)$ |
-| 95 | $(1,\omega^2,\omega^2,0,1)$ |
-| 96 | $(1,\omega^2,\omega^2,0,0)$ |
-| 97 | $(1,\omega^2,1,\omega,\omega)$ |
-| 98 | $(1,\omega^2,1,\omega,\omega^2)$ |
-| 99 | $(1,\omega^2,1,\omega,1)$ |
-| 100 | $(1,\omega^2,1,\omega,0)$ |
-| 101 | $(1,\omega^2,1,\omega^2,\omega)$ |
-| 102 | $(1,\omega^2,1,\omega^2,\omega^2)$ |
-| 103 | $(1,\omega^2,1,\omega^2,1)$ |
-| 104 | $(1,\omega^2,1,\omega^2,0)$ |
-| 105 | $(1,\omega^2,1,1,\omega)$ |
-| 106 | $(1,\omega^2,1,1,\omega^2)$ |
-| 107 | $(1,\omega^2,1,1,1)$ |
-| 108 | $(1,\omega^2,1,1,0)$ |
-| 109 | $(1,\omega^2,1,0,\omega)$ |
-| 110 | $(1,\omega^2,1,0,\omega^2)$ |
-| 111 | $(1,\omega^2,1,0,1)$ |
-| 112 | $(1,\omega^2,1,0,0)$ |
-| 113 | $(1,\omega^2,0,\omega,\omega)$ |
-| 114 | $(1,\omega^2,0,\omega,\omega^2)$ |
-| 115 | $(1,\omega^2,0,\omega,1)$ |
-| 116 | $(1,\omega^2,0,\omega,0)$ |
-| 117 | $(1,\omega^2,0,\omega^2,\omega)$ |
-| 118 | $(1,\omega^2,0,\omega^2,\omega^2)$ |
-| 119 | $(1,\omega^2,0,\omega^2,1)$ |
-| 120 | $(1,\omega^2,0,\omega^2,0)$ |
-| 121 | $(1,\omega^2,0,1,\omega)$ |
-| 122 | $(1,\omega^2,0,1,\omega^2)$ |
-| 123 | $(1,\omega^2,0,1,1)$ |
-| 124 | $(1,\omega^2,0,1,0)$ |
-| 125 | $(1,\omega^2,0,0,\omega)$ |
-| 126 | $(1,\omega^2,0,0,\omega^2)$ |
-| 127 | $(1,\omega^2,0,0,1)$ |
-| 128 | $(1,\omega^2,0,0,0)$ |
-| 129 | $(1,1,\omega,\omega,\omega)$ |
-| 130 | $(1,1,\omega,\omega,\omega^2)$ |
-| 131 | $(1,1,\omega,\omega,1)$ |
-| 132 | $(1,1,\omega,\omega,0)$ |
-| 133 | $(1,1,\omega,\omega^2,\omega)$ |
-| 134 | $(1,1,\omega,\omega^2,\omega^2)$ |
-| 135 | $(1,1,\omega,\omega^2,1)$ |
-| 136 | $(1,1,\omega,\omega^2,0)$ |
-| 137 | $(1,1,\omega,1,\omega)$ |
-| 138 | $(1,1,\omega,1,\omega^2)$ |
-| 139 | $(1,1,\omega,1,1)$ |
-| 140 | $(1,1,\omega,1,0)$ |
-| 141 | $(1,1,\omega,0,\omega)$ |
-| 142 | $(1,1,\omega,0,\omega^2)$ |
-| 143 | $(1,1,\omega,0,1)$ |
-| 144 | $(1,1,\omega,0,0)$ |
-| 145 | $(1,1,\omega^2,\omega,\omega)$ |
-| 146 | $(1,1,\omega^2,\omega,\omega^2)$ |
-| 147 | $(1,1,\omega^2,\omega,1)$ |
-| 148 | $(1,1,\omega^2,\omega,0)$ |
-| 149 | $(1,1,\omega^2,\omega^2,\omega)$ |
-| 150 | $(1,1,\omega^2,\omega^2,\omega^2)$ |
-| 151 | $(1,1,\omega^2,\omega^2,1)$ |
-| 152 | $(1,1,\omega^2,\omega^2,0)$ |
-| 153 | $(1,1,\omega^2,1,\omega)$ |
-| 154 | $(1,1,\omega^2,1,\omega^2)$ |
-| 155 | $(1,1,\omega^2,1,1)$ |
-| 156 | $(1,1,\omega^2,1,0)$ |
-| 157 | $(1,1,\omega^2,0,\omega)$ |
-| 158 | $(1,1,\omega^2,0,\omega^2)$ |
-| 159 | $(1,1,\omega^2,0,1)$ |
-| 160 | $(1,1,\omega^2,0,0)$ |
-| 161 | $(1,1,1,\omega,\omega)$ |
-| 162 | $(1,1,1,\omega,\omega^2)$ |
-| 163 | $(1,1,1,\omega,1)$ |
-| 164 | $(1,1,1,\omega,0)$ |
-| 165 | $(1,1,1,\omega^2,\omega)$ |
-| 166 | $(1,1,1,\omega^2,\omega^2)$ |
-| 167 | $(1,1,1,\omega^2,1)$ |
-| 168 | $(1,1,1,\omega^2,0)$ |
-| 169 | $(1,1,1,1,\omega)$ |
-| 170 | $(1,1,1,1,\omega^2)$ |
-| 171 | $(1,1,1,1,1)$ |
-| 172 | $(1,1,1,1,0)$ |
-| 173 | $(1,1,1,0,\omega)$ |
-| 174 | $(1,1,1,0,\omega^2)$ |
-| 175 | $(1,1,1,0,1)$ |
-| 176 | $(1,1,1,0,0)$ |
-| 177 | $(1,1,0,\omega,\omega)$ |
-| 178 | $(1,1,0,\omega,\omega^2)$ |
-| 179 | $(1,1,0,\omega,1)$ |
-| 180 | $(1,1,0,\omega,0)$ |
-| 181 | $(1,1,0,\omega^2,\omega)$ |
-| 182 | $(1,1,0,\omega^2,\omega^2)$ |
-| 183 | $(1,1,0,\omega^2,1)$ |
-| 184 | $(1,1,0,\omega^2,0)$ |
-| 185 | $(1,1,0,1,\omega)$ |
-| 186 | $(1,1,0,1,\omega^2)$ |
-| 187 | $(1,1,0,1,1)$ |
-| 188 | $(1,1,0,1,0)$ |
-| 189 | $(1,1,0,0,\omega)$ |
-| 190 | $(1,1,0,0,\omega^2)$ |
-| 191 | $(1,1,0,0,1)$ |
-| 192 | $(1,1,0,0,0)$ |
-| 193 | $(1,0,\omega,\omega,\omega)$ |
-| 194 | $(1,0,\omega,\omega,\omega^2)$ |
-| 195 | $(1,0,\omega,\omega,1)$ |
-| 196 | $(1,0,\omega,\omega,0)$ |
-| 197 | $(1,0,\omega,\omega^2,\omega)$ |
-| 198 | $(1,0,\omega,\omega^2,\omega^2)$ |
-| 199 | $(1,0,\omega,\omega^2,1)$ |
-| 200 | $(1,0,\omega,\omega^2,0)$ |
-| 201 | $(1,0,\omega,1,\omega)$ |
-| 202 | $(1,0,\omega,1,\omega^2)$ |
-| 203 | $(1,0,\omega,1,1)$ |
-| 204 | $(1,0,\omega,1,0)$ |
-| 205 | $(1,0,\omega,0,\omega)$ |
-| 206 | $(1,0,\omega,0,\omega^2)$ |
-| 207 | $(1,0,\omega,0,1)$ |
-| 208 | $(1,0,\omega,0,0)$ |
-| 209 | $(1,0,\omega^2,\omega,\omega)$ |
-| 210 | $(1,0,\omega^2,\omega,\omega^2)$ |
-| 211 | $(1,0,\omega^2,\omega,1)$ |
-| 212 | $(1,0,\omega^2,\omega,0)$ |
-| 213 | $(1,0,\omega^2,\omega^2,\omega)$ |
-| 214 | $(1,0,\omega^2,\omega^2,\omega^2)$ |
-| 215 | $(1,0,\omega^2,\omega^2,1)$ |
-| 216 | $(1,0,\omega^2,\omega^2,0)$ |
-| 217 | $(1,0,\omega^2,1,\omega)$ |
-| 218 | $(1,0,\omega^2,1,\omega^2)$ |
-| 219 | $(1,0,\omega^2,1,1)$ |
-| 220 | $(1,0,\omega^2,1,0)$ |
-| 221 | $(1,0,\omega^2,0,\omega)$ |
-| 222 | $(1,0,\omega^2,0,\omega^2)$ |
-| 223 | $(1,0,\omega^2,0,1)$ |
-| 224 | $(1,0,\omega^2,0,0)$ |
-| 225 | $(1,0,1,\omega,\omega)$ |
-| 226 | $(1,0,1,\omega,\omega^2)$ |
-| 227 | $(1,0,1,\omega,1)$ |
-| 228 | $(1,0,1,\omega,0)$ |
-| 229 | $(1,0,1,\omega^2,\omega)$ |
-| 230 | $(1,0,1,\omega^2,\omega^2)$ |
-| 231 | $(1,0,1,\omega^2,1)$ |
-| 232 | $(1,0,1,\omega^2,0)$ |
-| 233 | $(1,0,1,1,\omega)$ |
-| 234 | $(1,0,1,1,\omega^2)$ |
-| 235 | $(1,0,1,1,1)$ |
-| 236 | $(1,0,1,1,0)$ |
-| 237 | $(1,0,1,0,\omega)$ |
-| 238 | $(1,0,1,0,\omega^2)$ |
-| 239 | $(1,0,1,0,1)$ |
-| 240 | $(1,0,1,0,0)$ |
-| 241 | $(1,0,0,\omega,\omega)$ |
-| 242 | $(1,0,0,\omega,\omega^2)$ |
-| 243 | $(1,0,0,\omega,1)$ |
-| 244 | $(1,0,0,\omega,0)$ |
-| 245 | $(1,0,0,\omega^2,\omega)$ |
-| 246 | $(1,0,0,\omega^2,\omega^2)$ |
-| 247 | $(1,0,0,\omega^2,1)$ |
-| 248 | $(1,0,0,\omega^2,0)$ |
-| 249 | $(1,0,0,1,\omega)$ |
-| 250 | $(1,0,0,1,\omega^2)$ |
-| 251 | $(1,0,0,1,1)$ |
-| 252 | $(1,0,0,1,0)$ |
-| 253 | $(1,0,0,0,\omega)$ |
-| 254 | $(1,0,0,0,\omega^2)$ |
-| 255 | $(1,0,0,0,1)$ |
-| 256 | $(1,0,0,0,0)$ |
-| 257 | $(0,1,\omega,\omega,\omega)$ |
-| 258 | $(0,1,\omega,\omega,\omega^2)$ |
-| 259 | $(0,1,\omega,\omega,1)$ |
-| 260 | $(0,1,\omega,\omega,0)$ |
-| 261 | $(0,1,\omega,\omega^2,\omega)$ |
-| 262 | $(0,1,\omega,\omega^2,\omega^2)$ |
-| 263 | $(0,1,\omega,\omega^2,1)$ |
-| 264 | $(0,1,\omega,\omega^2,0)$ |
-| 265 | $(0,1,\omega,1,\omega)$ |
-| 266 | $(0,1,\omega,1,\omega^2)$ |
-| 267 | $(0,1,\omega,1,1)$ |
-| 268 | $(0,1,\omega,1,0)$ |
-| 269 | $(0,1,\omega,0,\omega)$ |
-| 270 | $(0,1,\omega,0,\omega^2)$ |
-| 271 | $(0,1,\omega,0,1)$ |
-| 272 | $(0,1,\omega,0,0)$ |
-| 273 | $(0,1,\omega^2,\omega,\omega)$ |
-| 274 | $(0,1,\omega^2,\omega,\omega^2)$ |
-| 275 | $(0,1,\omega^2,\omega,1)$ |
-| 276 | $(0,1,\omega^2,\omega,0)$ |
-| 277 | $(0,1,\omega^2,\omega^2,\omega)$ |
-| 278 | $(0,1,\omega^2,\omega^2,\omega^2)$ |
-| 279 | $(0,1,\omega^2,\omega^2,1)$ |
-| 280 | $(0,1,\omega^2,\omega^2,0)$ |
-| 281 | $(0,1,\omega^2,1,\omega)$ |
-| 282 | $(0,1,\omega^2,1,\omega^2)$ |
-| 283 | $(0,1,\omega^2,1,1)$ |
-| 284 | $(0,1,\omega^2,1,0)$ |
-| 285 | $(0,1,\omega^2,0,\omega)$ |
-| 286 | $(0,1,\omega^2,0,\omega^2)$ |
-| 287 | $(0,1,\omega^2,0,1)$ |
-| 288 | $(0,1,\omega^2,0,0)$ |
-| 289 | $(0,1,1,\omega,\omega)$ |
-| 290 | $(0,1,1,\omega,\omega^2)$ |
-| 291 | $(0,1,1,\omega,1)$ |
-| 292 | $(0,1,1,\omega,0)$ |
-| 293 | $(0,1,1,\omega^2,\omega)$ |
-| 294 | $(0,1,1,\omega^2,\omega^2)$ |
-| 295 | $(0,1,1,\omega^2,1)$ |
-| 296 | $(0,1,1,\omega^2,0)$ |
-| 297 | $(0,1,1,1,\omega)$ |
-| 298 | $(0,1,1,1,\omega^2)$ |
-| 299 | $(0,1,1,1,1)$ |
-| 300 | $(0,1,1,1,0)$ |
-| 301 | $(0,1,1,0,\omega)$ |
-| 302 | $(0,1,1,0,\omega^2)$ |
-| 303 | $(0,1,1,0,1)$ |
-| 304 | $(0,1,1,0,0)$ |
-| 305 | $(0,1,0,\omega,\omega)$ |
-| 306 | $(0,1,0,\omega,\omega^2)$ |
-| 307 | $(0,1,0,\omega,1)$ |
-| 308 | $(0,1,0,\omega,0)$ |
-| 309 | $(0,1,0,\omega^2,\omega)$ |
-| 310 | $(0,1,0,\omega^2,\omega^2)$ |
-| 311 | $(0,1,0,\omega^2,1)$ |
-| 312 | $(0,1,0,\omega^2,0)$ |
-| 313 | $(0,1,0,1,\omega)$ |
-| 314 | $(0,1,0,1,\omega^2)$ |
-| 315 | $(0,1,0,1,1)$ |
-| 316 | $(0,1,0,1,0)$ |
-| 317 | $(0,1,0,0,\omega)$ |
-| 318 | $(0,1,0,0,\omega^2)$ |
-| 319 | $(0,1,0,0,1)$ |
-| 320 | $(0,1,0,0,0)$ |
-| 321 | $(0,0,1,\omega,\omega)$ |
-| 322 | $(0,0,1,\omega,\omega^2)$ |
-| 323 | $(0,0,1,\omega,1)$ |
-| 324 | $(0,0,1,\omega,0)$ |
-| 325 | $(0,0,1,\omega^2,\omega)$ |
-| 326 | $(0,0,1,\omega^2,\omega^2)$ |
-| 327 | $(0,0,1,\omega^2,1)$ |
-| 328 | $(0,0,1,\omega^2,0)$ |
-| 329 | $(0,0,1,1,\omega)$ |
-| 330 | $(0,0,1,1,\omega^2)$ |
-| 331 | $(0,0,1,1,1)$ |
-| 332 | $(0,0,1,1,0)$ |
-| 333 | $(0,0,1,0,\omega)$ |
-| 334 | $(0,0,1,0,\omega^2)$ |
-| 335 | $(0,0,1,0,1)$ |
-| 336 | $(0,0,1,0,0)$ |
-| 337 | $(0,0,0,1,\omega)$ |
-| 338 | $(0,0,0,1,\omega^2)$ |
-| 339 | $(0,0,0,1,1)$ |
-| 340 | $(0,0,0,1,0)$ |
-| 341 | $(0,0,0,0,1)$ |
+| $j$ | $r_j$ | Equation |
+|---:|:---:|:---|
+| 1 | $(1,\omega,\omega,\omega,\omega)$ | $c_1+\omegac_2+\omegac_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 2 | $(1,\omega,\omega,\omega,\omega^2)$ | $c_1+\omegac_2+\omegac_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 3 | $(1,\omega,\omega,\omega,1)$ | $c_1+\omegac_2+\omegac_3+\omegac_4+c_5\in\Gamma$ |
+| 4 | $(1,\omega,\omega,\omega,0)$ | $c_1+\omegac_2+\omegac_3+\omegac_4\in\Gamma$ |
+| 5 | $(1,\omega,\omega,\omega^2,\omega)$ | $c_1+\omegac_2+\omegac_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 6 | $(1,\omega,\omega,\omega^2,\omega^2)$ | $c_1+\omegac_2+\omegac_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 7 | $(1,\omega,\omega,\omega^2,1)$ | $c_1+\omegac_2+\omegac_3+\omega^2c_4+c_5\in\Gamma$ |
+| 8 | $(1,\omega,\omega,\omega^2,0)$ | $c_1+\omegac_2+\omegac_3+\omega^2c_4\in\Gamma$ |
+| 9 | $(1,\omega,\omega,1,\omega)$ | $c_1+\omegac_2+\omegac_3+c_4+\omegac_5\in\Gamma$ |
+| 10 | $(1,\omega,\omega,1,\omega^2)$ | $c_1+\omegac_2+\omegac_3+c_4+\omega^2c_5\in\Gamma$ |
+| 11 | $(1,\omega,\omega,1,1)$ | $c_1+\omegac_2+\omegac_3+c_4+c_5\in\Gamma$ |
+| 12 | $(1,\omega,\omega,1,0)$ | $c_1+\omegac_2+\omegac_3+c_4\in\Gamma$ |
+| 13 | $(1,\omega,\omega,0,\omega)$ | $c_1+\omegac_2+\omegac_3+\omegac_5\in\Gamma$ |
+| 14 | $(1,\omega,\omega,0,\omega^2)$ | $c_1+\omegac_2+\omegac_3+\omega^2c_5\in\Gamma$ |
+| 15 | $(1,\omega,\omega,0,1)$ | $c_1+\omegac_2+\omegac_3+c_5\in\Gamma$ |
+| 16 | $(1,\omega,\omega,0,0)$ | $c_1+\omegac_2+\omegac_3\in\Gamma$ |
+| 17 | $(1,\omega,\omega^2,\omega,\omega)$ | $c_1+\omegac_2+\omega^2c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 18 | $(1,\omega,\omega^2,\omega,\omega^2)$ | $c_1+\omegac_2+\omega^2c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 19 | $(1,\omega,\omega^2,\omega,1)$ | $c_1+\omegac_2+\omega^2c_3+\omegac_4+c_5\in\Gamma$ |
+| 20 | $(1,\omega,\omega^2,\omega,0)$ | $c_1+\omegac_2+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 21 | $(1,\omega,\omega^2,\omega^2,\omega)$ | $c_1+\omegac_2+\omega^2c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 22 | $(1,\omega,\omega^2,\omega^2,\omega^2)$ | $c_1+\omegac_2+\omega^2c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 23 | $(1,\omega,\omega^2,\omega^2,1)$ | $c_1+\omegac_2+\omega^2c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 24 | $(1,\omega,\omega^2,\omega^2,0)$ | $c_1+\omegac_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
+| 25 | $(1,\omega,\omega^2,1,\omega)$ | $c_1+\omegac_2+\omega^2c_3+c_4+\omegac_5\in\Gamma$ |
+| 26 | $(1,\omega,\omega^2,1,\omega^2)$ | $c_1+\omegac_2+\omega^2c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 27 | $(1,\omega,\omega^2,1,1)$ | $c_1+\omegac_2+\omega^2c_3+c_4+c_5\in\Gamma$ |
+| 28 | $(1,\omega,\omega^2,1,0)$ | $c_1+\omegac_2+\omega^2c_3+c_4\in\Gamma$ |
+| 29 | $(1,\omega,\omega^2,0,\omega)$ | $c_1+\omegac_2+\omega^2c_3+\omegac_5\in\Gamma$ |
+| 30 | $(1,\omega,\omega^2,0,\omega^2)$ | $c_1+\omegac_2+\omega^2c_3+\omega^2c_5\in\Gamma$ |
+| 31 | $(1,\omega,\omega^2,0,1)$ | $c_1+\omegac_2+\omega^2c_3+c_5\in\Gamma$ |
+| 32 | $(1,\omega,\omega^2,0,0)$ | $c_1+\omegac_2+\omega^2c_3\in\Gamma$ |
+| 33 | $(1,\omega,1,\omega,\omega)$ | $c_1+\omegac_2+c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 34 | $(1,\omega,1,\omega,\omega^2)$ | $c_1+\omegac_2+c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 35 | $(1,\omega,1,\omega,1)$ | $c_1+\omegac_2+c_3+\omegac_4+c_5\in\Gamma$ |
+| 36 | $(1,\omega,1,\omega,0)$ | $c_1+\omegac_2+c_3+\omegac_4\in\Gamma$ |
+| 37 | $(1,\omega,1,\omega^2,\omega)$ | $c_1+\omegac_2+c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 38 | $(1,\omega,1,\omega^2,\omega^2)$ | $c_1+\omegac_2+c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 39 | $(1,\omega,1,\omega^2,1)$ | $c_1+\omegac_2+c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 40 | $(1,\omega,1,\omega^2,0)$ | $c_1+\omegac_2+c_3+\omega^2c_4\in\Gamma$ |
+| 41 | $(1,\omega,1,1,\omega)$ | $c_1+\omegac_2+c_3+c_4+\omegac_5\in\Gamma$ |
+| 42 | $(1,\omega,1,1,\omega^2)$ | $c_1+\omegac_2+c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 43 | $(1,\omega,1,1,1)$ | $c_1+\omegac_2+c_3+c_4+c_5\in\Gamma$ |
+| 44 | $(1,\omega,1,1,0)$ | $c_1+\omegac_2+c_3+c_4\in\Gamma$ |
+| 45 | $(1,\omega,1,0,\omega)$ | $c_1+\omegac_2+c_3+\omegac_5\in\Gamma$ |
+| 46 | $(1,\omega,1,0,\omega^2)$ | $c_1+\omegac_2+c_3+\omega^2c_5\in\Gamma$ |
+| 47 | $(1,\omega,1,0,1)$ | $c_1+\omegac_2+c_3+c_5\in\Gamma$ |
+| 48 | $(1,\omega,1,0,0)$ | $c_1+\omegac_2+c_3\in\Gamma$ |
+| 49 | $(1,\omega,0,\omega,\omega)$ | $c_1+\omegac_2+\omegac_4+\omegac_5\in\Gamma$ |
+| 50 | $(1,\omega,0,\omega,\omega^2)$ | $c_1+\omegac_2+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 51 | $(1,\omega,0,\omega,1)$ | $c_1+\omegac_2+\omegac_4+c_5\in\Gamma$ |
+| 52 | $(1,\omega,0,\omega,0)$ | $c_1+\omegac_2+\omegac_4\in\Gamma$ |
+| 53 | $(1,\omega,0,\omega^2,\omega)$ | $c_1+\omegac_2+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 54 | $(1,\omega,0,\omega^2,\omega^2)$ | $c_1+\omegac_2+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 55 | $(1,\omega,0,\omega^2,1)$ | $c_1+\omegac_2+\omega^2c_4+c_5\in\Gamma$ |
+| 56 | $(1,\omega,0,\omega^2,0)$ | $c_1+\omegac_2+\omega^2c_4\in\Gamma$ |
+| 57 | $(1,\omega,0,1,\omega)$ | $c_1+\omegac_2+c_4+\omegac_5\in\Gamma$ |
+| 58 | $(1,\omega,0,1,\omega^2)$ | $c_1+\omegac_2+c_4+\omega^2c_5\in\Gamma$ |
+| 59 | $(1,\omega,0,1,1)$ | $c_1+\omegac_2+c_4+c_5\in\Gamma$ |
+| 60 | $(1,\omega,0,1,0)$ | $c_1+\omegac_2+c_4\in\Gamma$ |
+| 61 | $(1,\omega,0,0,\omega)$ | $c_1+\omegac_2+\omegac_5\in\Gamma$ |
+| 62 | $(1,\omega,0,0,\omega^2)$ | $c_1+\omegac_2+\omega^2c_5\in\Gamma$ |
+| 63 | $(1,\omega,0,0,1)$ | $c_1+\omegac_2+c_5\in\Gamma$ |
+| 64 | $(1,\omega,0,0,0)$ | $c_1+\omegac_2\in\Gamma$ |
+| 65 | $(1,\omega^2,\omega,\omega,\omega)$ | $c_1+\omega^2c_2+\omegac_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 66 | $(1,\omega^2,\omega,\omega,\omega^2)$ | $c_1+\omega^2c_2+\omegac_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 67 | $(1,\omega^2,\omega,\omega,1)$ | $c_1+\omega^2c_2+\omegac_3+\omegac_4+c_5\in\Gamma$ |
+| 68 | $(1,\omega^2,\omega,\omega,0)$ | $c_1+\omega^2c_2+\omegac_3+\omegac_4\in\Gamma$ |
+| 69 | $(1,\omega^2,\omega,\omega^2,\omega)$ | $c_1+\omega^2c_2+\omegac_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 70 | $(1,\omega^2,\omega,\omega^2,\omega^2)$ | $c_1+\omega^2c_2+\omegac_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 71 | $(1,\omega^2,\omega,\omega^2,1)$ | $c_1+\omega^2c_2+\omegac_3+\omega^2c_4+c_5\in\Gamma$ |
+| 72 | $(1,\omega^2,\omega,\omega^2,0)$ | $c_1+\omega^2c_2+\omegac_3+\omega^2c_4\in\Gamma$ |
+| 73 | $(1,\omega^2,\omega,1,\omega)$ | $c_1+\omega^2c_2+\omegac_3+c_4+\omegac_5\in\Gamma$ |
+| 74 | $(1,\omega^2,\omega,1,\omega^2)$ | $c_1+\omega^2c_2+\omegac_3+c_4+\omega^2c_5\in\Gamma$ |
+| 75 | $(1,\omega^2,\omega,1,1)$ | $c_1+\omega^2c_2+\omegac_3+c_4+c_5\in\Gamma$ |
+| 76 | $(1,\omega^2,\omega,1,0)$ | $c_1+\omega^2c_2+\omegac_3+c_4\in\Gamma$ |
+| 77 | $(1,\omega^2,\omega,0,\omega)$ | $c_1+\omega^2c_2+\omegac_3+\omegac_5\in\Gamma$ |
+| 78 | $(1,\omega^2,\omega,0,\omega^2)$ | $c_1+\omega^2c_2+\omegac_3+\omega^2c_5\in\Gamma$ |
+| 79 | $(1,\omega^2,\omega,0,1)$ | $c_1+\omega^2c_2+\omegac_3+c_5\in\Gamma$ |
+| 80 | $(1,\omega^2,\omega,0,0)$ | $c_1+\omega^2c_2+\omegac_3\in\Gamma$ |
+| 81 | $(1,\omega^2,\omega^2,\omega,\omega)$ | $c_1+\omega^2c_2+\omega^2c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 82 | $(1,\omega^2,\omega^2,\omega,\omega^2)$ | $c_1+\omega^2c_2+\omega^2c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 83 | $(1,\omega^2,\omega^2,\omega,1)$ | $c_1+\omega^2c_2+\omega^2c_3+\omegac_4+c_5\in\Gamma$ |
+| 84 | $(1,\omega^2,\omega^2,\omega,0)$ | $c_1+\omega^2c_2+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 85 | $(1,\omega^2,\omega^2,\omega^2,\omega)$ | $c_1+\omega^2c_2+\omega^2c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 86 | $(1,\omega^2,\omega^2,\omega^2,\omega^2)$ | $c_1+\omega^2c_2+\omega^2c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 87 | $(1,\omega^2,\omega^2,\omega^2,1)$ | $c_1+\omega^2c_2+\omega^2c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 88 | $(1,\omega^2,\omega^2,\omega^2,0)$ | $c_1+\omega^2c_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
+| 89 | $(1,\omega^2,\omega^2,1,\omega)$ | $c_1+\omega^2c_2+\omega^2c_3+c_4+\omegac_5\in\Gamma$ |
+| 90 | $(1,\omega^2,\omega^2,1,\omega^2)$ | $c_1+\omega^2c_2+\omega^2c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 91 | $(1,\omega^2,\omega^2,1,1)$ | $c_1+\omega^2c_2+\omega^2c_3+c_4+c_5\in\Gamma$ |
+| 92 | $(1,\omega^2,\omega^2,1,0)$ | $c_1+\omega^2c_2+\omega^2c_3+c_4\in\Gamma$ |
+| 93 | $(1,\omega^2,\omega^2,0,\omega)$ | $c_1+\omega^2c_2+\omega^2c_3+\omegac_5\in\Gamma$ |
+| 94 | $(1,\omega^2,\omega^2,0,\omega^2)$ | $c_1+\omega^2c_2+\omega^2c_3+\omega^2c_5\in\Gamma$ |
+| 95 | $(1,\omega^2,\omega^2,0,1)$ | $c_1+\omega^2c_2+\omega^2c_3+c_5\in\Gamma$ |
+| 96 | $(1,\omega^2,\omega^2,0,0)$ | $c_1+\omega^2c_2+\omega^2c_3\in\Gamma$ |
+| 97 | $(1,\omega^2,1,\omega,\omega)$ | $c_1+\omega^2c_2+c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 98 | $(1,\omega^2,1,\omega,\omega^2)$ | $c_1+\omega^2c_2+c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 99 | $(1,\omega^2,1,\omega,1)$ | $c_1+\omega^2c_2+c_3+\omegac_4+c_5\in\Gamma$ |
+| 100 | $(1,\omega^2,1,\omega,0)$ | $c_1+\omega^2c_2+c_3+\omegac_4\in\Gamma$ |
+| 101 | $(1,\omega^2,1,\omega^2,\omega)$ | $c_1+\omega^2c_2+c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 102 | $(1,\omega^2,1,\omega^2,\omega^2)$ | $c_1+\omega^2c_2+c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 103 | $(1,\omega^2,1,\omega^2,1)$ | $c_1+\omega^2c_2+c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 104 | $(1,\omega^2,1,\omega^2,0)$ | $c_1+\omega^2c_2+c_3+\omega^2c_4\in\Gamma$ |
+| 105 | $(1,\omega^2,1,1,\omega)$ | $c_1+\omega^2c_2+c_3+c_4+\omegac_5\in\Gamma$ |
+| 106 | $(1,\omega^2,1,1,\omega^2)$ | $c_1+\omega^2c_2+c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 107 | $(1,\omega^2,1,1,1)$ | $c_1+\omega^2c_2+c_3+c_4+c_5\in\Gamma$ |
+| 108 | $(1,\omega^2,1,1,0)$ | $c_1+\omega^2c_2+c_3+c_4\in\Gamma$ |
+| 109 | $(1,\omega^2,1,0,\omega)$ | $c_1+\omega^2c_2+c_3+\omegac_5\in\Gamma$ |
+| 110 | $(1,\omega^2,1,0,\omega^2)$ | $c_1+\omega^2c_2+c_3+\omega^2c_5\in\Gamma$ |
+| 111 | $(1,\omega^2,1,0,1)$ | $c_1+\omega^2c_2+c_3+c_5\in\Gamma$ |
+| 112 | $(1,\omega^2,1,0,0)$ | $c_1+\omega^2c_2+c_3\in\Gamma$ |
+| 113 | $(1,\omega^2,0,\omega,\omega)$ | $c_1+\omega^2c_2+\omegac_4+\omegac_5\in\Gamma$ |
+| 114 | $(1,\omega^2,0,\omega,\omega^2)$ | $c_1+\omega^2c_2+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 115 | $(1,\omega^2,0,\omega,1)$ | $c_1+\omega^2c_2+\omegac_4+c_5\in\Gamma$ |
+| 116 | $(1,\omega^2,0,\omega,0)$ | $c_1+\omega^2c_2+\omegac_4\in\Gamma$ |
+| 117 | $(1,\omega^2,0,\omega^2,\omega)$ | $c_1+\omega^2c_2+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 118 | $(1,\omega^2,0,\omega^2,\omega^2)$ | $c_1+\omega^2c_2+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 119 | $(1,\omega^2,0,\omega^2,1)$ | $c_1+\omega^2c_2+\omega^2c_4+c_5\in\Gamma$ |
+| 120 | $(1,\omega^2,0,\omega^2,0)$ | $c_1+\omega^2c_2+\omega^2c_4\in\Gamma$ |
+| 121 | $(1,\omega^2,0,1,\omega)$ | $c_1+\omega^2c_2+c_4+\omegac_5\in\Gamma$ |
+| 122 | $(1,\omega^2,0,1,\omega^2)$ | $c_1+\omega^2c_2+c_4+\omega^2c_5\in\Gamma$ |
+| 123 | $(1,\omega^2,0,1,1)$ | $c_1+\omega^2c_2+c_4+c_5\in\Gamma$ |
+| 124 | $(1,\omega^2,0,1,0)$ | $c_1+\omega^2c_2+c_4\in\Gamma$ |
+| 125 | $(1,\omega^2,0,0,\omega)$ | $c_1+\omega^2c_2+\omegac_5\in\Gamma$ |
+| 126 | $(1,\omega^2,0,0,\omega^2)$ | $c_1+\omega^2c_2+\omega^2c_5\in\Gamma$ |
+| 127 | $(1,\omega^2,0,0,1)$ | $c_1+\omega^2c_2+c_5\in\Gamma$ |
+| 128 | $(1,\omega^2,0,0,0)$ | $c_1+\omega^2c_2\in\Gamma$ |
+| 129 | $(1,1,\omega,\omega,\omega)$ | $c_1+c_2+\omegac_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 130 | $(1,1,\omega,\omega,\omega^2)$ | $c_1+c_2+\omegac_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 131 | $(1,1,\omega,\omega,1)$ | $c_1+c_2+\omegac_3+\omegac_4+c_5\in\Gamma$ |
+| 132 | $(1,1,\omega,\omega,0)$ | $c_1+c_2+\omegac_3+\omegac_4\in\Gamma$ |
+| 133 | $(1,1,\omega,\omega^2,\omega)$ | $c_1+c_2+\omegac_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 134 | $(1,1,\omega,\omega^2,\omega^2)$ | $c_1+c_2+\omegac_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 135 | $(1,1,\omega,\omega^2,1)$ | $c_1+c_2+\omegac_3+\omega^2c_4+c_5\in\Gamma$ |
+| 136 | $(1,1,\omega,\omega^2,0)$ | $c_1+c_2+\omegac_3+\omega^2c_4\in\Gamma$ |
+| 137 | $(1,1,\omega,1,\omega)$ | $c_1+c_2+\omegac_3+c_4+\omegac_5\in\Gamma$ |
+| 138 | $(1,1,\omega,1,\omega^2)$ | $c_1+c_2+\omegac_3+c_4+\omega^2c_5\in\Gamma$ |
+| 139 | $(1,1,\omega,1,1)$ | $c_1+c_2+\omegac_3+c_4+c_5\in\Gamma$ |
+| 140 | $(1,1,\omega,1,0)$ | $c_1+c_2+\omegac_3+c_4\in\Gamma$ |
+| 141 | $(1,1,\omega,0,\omega)$ | $c_1+c_2+\omegac_3+\omegac_5\in\Gamma$ |
+| 142 | $(1,1,\omega,0,\omega^2)$ | $c_1+c_2+\omegac_3+\omega^2c_5\in\Gamma$ |
+| 143 | $(1,1,\omega,0,1)$ | $c_1+c_2+\omegac_3+c_5\in\Gamma$ |
+| 144 | $(1,1,\omega,0,0)$ | $c_1+c_2+\omegac_3\in\Gamma$ |
+| 145 | $(1,1,\omega^2,\omega,\omega)$ | $c_1+c_2+\omega^2c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 146 | $(1,1,\omega^2,\omega,\omega^2)$ | $c_1+c_2+\omega^2c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 147 | $(1,1,\omega^2,\omega,1)$ | $c_1+c_2+\omega^2c_3+\omegac_4+c_5\in\Gamma$ |
+| 148 | $(1,1,\omega^2,\omega,0)$ | $c_1+c_2+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 149 | $(1,1,\omega^2,\omega^2,\omega)$ | $c_1+c_2+\omega^2c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 150 | $(1,1,\omega^2,\omega^2,\omega^2)$ | $c_1+c_2+\omega^2c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 151 | $(1,1,\omega^2,\omega^2,1)$ | $c_1+c_2+\omega^2c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 152 | $(1,1,\omega^2,\omega^2,0)$ | $c_1+c_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
+| 153 | $(1,1,\omega^2,1,\omega)$ | $c_1+c_2+\omega^2c_3+c_4+\omegac_5\in\Gamma$ |
+| 154 | $(1,1,\omega^2,1,\omega^2)$ | $c_1+c_2+\omega^2c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 155 | $(1,1,\omega^2,1,1)$ | $c_1+c_2+\omega^2c_3+c_4+c_5\in\Gamma$ |
+| 156 | $(1,1,\omega^2,1,0)$ | $c_1+c_2+\omega^2c_3+c_4\in\Gamma$ |
+| 157 | $(1,1,\omega^2,0,\omega)$ | $c_1+c_2+\omega^2c_3+\omegac_5\in\Gamma$ |
+| 158 | $(1,1,\omega^2,0,\omega^2)$ | $c_1+c_2+\omega^2c_3+\omega^2c_5\in\Gamma$ |
+| 159 | $(1,1,\omega^2,0,1)$ | $c_1+c_2+\omega^2c_3+c_5\in\Gamma$ |
+| 160 | $(1,1,\omega^2,0,0)$ | $c_1+c_2+\omega^2c_3\in\Gamma$ |
+| 161 | $(1,1,1,\omega,\omega)$ | $c_1+c_2+c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 162 | $(1,1,1,\omega,\omega^2)$ | $c_1+c_2+c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 163 | $(1,1,1,\omega,1)$ | $c_1+c_2+c_3+\omegac_4+c_5\in\Gamma$ |
+| 164 | $(1,1,1,\omega,0)$ | $c_1+c_2+c_3+\omegac_4\in\Gamma$ |
+| 165 | $(1,1,1,\omega^2,\omega)$ | $c_1+c_2+c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 166 | $(1,1,1,\omega^2,\omega^2)$ | $c_1+c_2+c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 167 | $(1,1,1,\omega^2,1)$ | $c_1+c_2+c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 168 | $(1,1,1,\omega^2,0)$ | $c_1+c_2+c_3+\omega^2c_4\in\Gamma$ |
+| 169 | $(1,1,1,1,\omega)$ | $c_1+c_2+c_3+c_4+\omegac_5\in\Gamma$ |
+| 170 | $(1,1,1,1,\omega^2)$ | $c_1+c_2+c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 171 | $(1,1,1,1,1)$ | $c_1+c_2+c_3+c_4+c_5\in\Gamma$ |
+| 172 | $(1,1,1,1,0)$ | $c_1+c_2+c_3+c_4\in\Gamma$ |
+| 173 | $(1,1,1,0,\omega)$ | $c_1+c_2+c_3+\omegac_5\in\Gamma$ |
+| 174 | $(1,1,1,0,\omega^2)$ | $c_1+c_2+c_3+\omega^2c_5\in\Gamma$ |
+| 175 | $(1,1,1,0,1)$ | $c_1+c_2+c_3+c_5\in\Gamma$ |
+| 176 | $(1,1,1,0,0)$ | $c_1+c_2+c_3\in\Gamma$ |
+| 177 | $(1,1,0,\omega,\omega)$ | $c_1+c_2+\omegac_4+\omegac_5\in\Gamma$ |
+| 178 | $(1,1,0,\omega,\omega^2)$ | $c_1+c_2+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 179 | $(1,1,0,\omega,1)$ | $c_1+c_2+\omegac_4+c_5\in\Gamma$ |
+| 180 | $(1,1,0,\omega,0)$ | $c_1+c_2+\omegac_4\in\Gamma$ |
+| 181 | $(1,1,0,\omega^2,\omega)$ | $c_1+c_2+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 182 | $(1,1,0,\omega^2,\omega^2)$ | $c_1+c_2+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 183 | $(1,1,0,\omega^2,1)$ | $c_1+c_2+\omega^2c_4+c_5\in\Gamma$ |
+| 184 | $(1,1,0,\omega^2,0)$ | $c_1+c_2+\omega^2c_4\in\Gamma$ |
+| 185 | $(1,1,0,1,\omega)$ | $c_1+c_2+c_4+\omegac_5\in\Gamma$ |
+| 186 | $(1,1,0,1,\omega^2)$ | $c_1+c_2+c_4+\omega^2c_5\in\Gamma$ |
+| 187 | $(1,1,0,1,1)$ | $c_1+c_2+c_4+c_5\in\Gamma$ |
+| 188 | $(1,1,0,1,0)$ | $c_1+c_2+c_4\in\Gamma$ |
+| 189 | $(1,1,0,0,\omega)$ | $c_1+c_2+\omegac_5\in\Gamma$ |
+| 190 | $(1,1,0,0,\omega^2)$ | $c_1+c_2+\omega^2c_5\in\Gamma$ |
+| 191 | $(1,1,0,0,1)$ | $c_1+c_2+c_5\in\Gamma$ |
+| 192 | $(1,1,0,0,0)$ | $c_1+c_2\in\Gamma$ |
+| 193 | $(1,0,\omega,\omega,\omega)$ | $c_1+\omegac_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 194 | $(1,0,\omega,\omega,\omega^2)$ | $c_1+\omegac_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 195 | $(1,0,\omega,\omega,1)$ | $c_1+\omegac_3+\omegac_4+c_5\in\Gamma$ |
+| 196 | $(1,0,\omega,\omega,0)$ | $c_1+\omegac_3+\omegac_4\in\Gamma$ |
+| 197 | $(1,0,\omega,\omega^2,\omega)$ | $c_1+\omegac_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 198 | $(1,0,\omega,\omega^2,\omega^2)$ | $c_1+\omegac_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 199 | $(1,0,\omega,\omega^2,1)$ | $c_1+\omegac_3+\omega^2c_4+c_5\in\Gamma$ |
+| 200 | $(1,0,\omega,\omega^2,0)$ | $c_1+\omegac_3+\omega^2c_4\in\Gamma$ |
+| 201 | $(1,0,\omega,1,\omega)$ | $c_1+\omegac_3+c_4+\omegac_5\in\Gamma$ |
+| 202 | $(1,0,\omega,1,\omega^2)$ | $c_1+\omegac_3+c_4+\omega^2c_5\in\Gamma$ |
+| 203 | $(1,0,\omega,1,1)$ | $c_1+\omegac_3+c_4+c_5\in\Gamma$ |
+| 204 | $(1,0,\omega,1,0)$ | $c_1+\omegac_3+c_4\in\Gamma$ |
+| 205 | $(1,0,\omega,0,\omega)$ | $c_1+\omegac_3+\omegac_5\in\Gamma$ |
+| 206 | $(1,0,\omega,0,\omega^2)$ | $c_1+\omegac_3+\omega^2c_5\in\Gamma$ |
+| 207 | $(1,0,\omega,0,1)$ | $c_1+\omegac_3+c_5\in\Gamma$ |
+| 208 | $(1,0,\omega,0,0)$ | $c_1+\omegac_3\in\Gamma$ |
+| 209 | $(1,0,\omega^2,\omega,\omega)$ | $c_1+\omega^2c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 210 | $(1,0,\omega^2,\omega,\omega^2)$ | $c_1+\omega^2c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 211 | $(1,0,\omega^2,\omega,1)$ | $c_1+\omega^2c_3+\omegac_4+c_5\in\Gamma$ |
+| 212 | $(1,0,\omega^2,\omega,0)$ | $c_1+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 213 | $(1,0,\omega^2,\omega^2,\omega)$ | $c_1+\omega^2c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 214 | $(1,0,\omega^2,\omega^2,\omega^2)$ | $c_1+\omega^2c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 215 | $(1,0,\omega^2,\omega^2,1)$ | $c_1+\omega^2c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 216 | $(1,0,\omega^2,\omega^2,0)$ | $c_1+\omega^2c_3+\omega^2c_4\in\Gamma$ |
+| 217 | $(1,0,\omega^2,1,\omega)$ | $c_1+\omega^2c_3+c_4+\omegac_5\in\Gamma$ |
+| 218 | $(1,0,\omega^2,1,\omega^2)$ | $c_1+\omega^2c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 219 | $(1,0,\omega^2,1,1)$ | $c_1+\omega^2c_3+c_4+c_5\in\Gamma$ |
+| 220 | $(1,0,\omega^2,1,0)$ | $c_1+\omega^2c_3+c_4\in\Gamma$ |
+| 221 | $(1,0,\omega^2,0,\omega)$ | $c_1+\omega^2c_3+\omegac_5\in\Gamma$ |
+| 222 | $(1,0,\omega^2,0,\omega^2)$ | $c_1+\omega^2c_3+\omega^2c_5\in\Gamma$ |
+| 223 | $(1,0,\omega^2,0,1)$ | $c_1+\omega^2c_3+c_5\in\Gamma$ |
+| 224 | $(1,0,\omega^2,0,0)$ | $c_1+\omega^2c_3\in\Gamma$ |
+| 225 | $(1,0,1,\omega,\omega)$ | $c_1+c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 226 | $(1,0,1,\omega,\omega^2)$ | $c_1+c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 227 | $(1,0,1,\omega,1)$ | $c_1+c_3+\omegac_4+c_5\in\Gamma$ |
+| 228 | $(1,0,1,\omega,0)$ | $c_1+c_3+\omegac_4\in\Gamma$ |
+| 229 | $(1,0,1,\omega^2,\omega)$ | $c_1+c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 230 | $(1,0,1,\omega^2,\omega^2)$ | $c_1+c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 231 | $(1,0,1,\omega^2,1)$ | $c_1+c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 232 | $(1,0,1,\omega^2,0)$ | $c_1+c_3+\omega^2c_4\in\Gamma$ |
+| 233 | $(1,0,1,1,\omega)$ | $c_1+c_3+c_4+\omegac_5\in\Gamma$ |
+| 234 | $(1,0,1,1,\omega^2)$ | $c_1+c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 235 | $(1,0,1,1,1)$ | $c_1+c_3+c_4+c_5\in\Gamma$ |
+| 236 | $(1,0,1,1,0)$ | $c_1+c_3+c_4\in\Gamma$ |
+| 237 | $(1,0,1,0,\omega)$ | $c_1+c_3+\omegac_5\in\Gamma$ |
+| 238 | $(1,0,1,0,\omega^2)$ | $c_1+c_3+\omega^2c_5\in\Gamma$ |
+| 239 | $(1,0,1,0,1)$ | $c_1+c_3+c_5\in\Gamma$ |
+| 240 | $(1,0,1,0,0)$ | $c_1+c_3\in\Gamma$ |
+| 241 | $(1,0,0,\omega,\omega)$ | $c_1+\omegac_4+\omegac_5\in\Gamma$ |
+| 242 | $(1,0,0,\omega,\omega^2)$ | $c_1+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 243 | $(1,0,0,\omega,1)$ | $c_1+\omegac_4+c_5\in\Gamma$ |
+| 244 | $(1,0,0,\omega,0)$ | $c_1+\omegac_4\in\Gamma$ |
+| 245 | $(1,0,0,\omega^2,\omega)$ | $c_1+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 246 | $(1,0,0,\omega^2,\omega^2)$ | $c_1+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 247 | $(1,0,0,\omega^2,1)$ | $c_1+\omega^2c_4+c_5\in\Gamma$ |
+| 248 | $(1,0,0,\omega^2,0)$ | $c_1+\omega^2c_4\in\Gamma$ |
+| 249 | $(1,0,0,1,\omega)$ | $c_1+c_4+\omegac_5\in\Gamma$ |
+| 250 | $(1,0,0,1,\omega^2)$ | $c_1+c_4+\omega^2c_5\in\Gamma$ |
+| 251 | $(1,0,0,1,1)$ | $c_1+c_4+c_5\in\Gamma$ |
+| 252 | $(1,0,0,1,0)$ | $c_1+c_4\in\Gamma$ |
+| 253 | $(1,0,0,0,\omega)$ | $c_1+\omegac_5\in\Gamma$ |
+| 254 | $(1,0,0,0,\omega^2)$ | $c_1+\omega^2c_5\in\Gamma$ |
+| 255 | $(1,0,0,0,1)$ | $c_1+c_5\in\Gamma$ |
+| 256 | $(1,0,0,0,0)$ | $c_1\in\Gamma$ |
+| 257 | $(0,1,\omega,\omega,\omega)$ | $c_2+\omegac_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 258 | $(0,1,\omega,\omega,\omega^2)$ | $c_2+\omegac_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 259 | $(0,1,\omega,\omega,1)$ | $c_2+\omegac_3+\omegac_4+c_5\in\Gamma$ |
+| 260 | $(0,1,\omega,\omega,0)$ | $c_2+\omegac_3+\omegac_4\in\Gamma$ |
+| 261 | $(0,1,\omega,\omega^2,\omega)$ | $c_2+\omegac_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 262 | $(0,1,\omega,\omega^2,\omega^2)$ | $c_2+\omegac_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 263 | $(0,1,\omega,\omega^2,1)$ | $c_2+\omegac_3+\omega^2c_4+c_5\in\Gamma$ |
+| 264 | $(0,1,\omega,\omega^2,0)$ | $c_2+\omegac_3+\omega^2c_4\in\Gamma$ |
+| 265 | $(0,1,\omega,1,\omega)$ | $c_2+\omegac_3+c_4+\omegac_5\in\Gamma$ |
+| 266 | $(0,1,\omega,1,\omega^2)$ | $c_2+\omegac_3+c_4+\omega^2c_5\in\Gamma$ |
+| 267 | $(0,1,\omega,1,1)$ | $c_2+\omegac_3+c_4+c_5\in\Gamma$ |
+| 268 | $(0,1,\omega,1,0)$ | $c_2+\omegac_3+c_4\in\Gamma$ |
+| 269 | $(0,1,\omega,0,\omega)$ | $c_2+\omegac_3+\omegac_5\in\Gamma$ |
+| 270 | $(0,1,\omega,0,\omega^2)$ | $c_2+\omegac_3+\omega^2c_5\in\Gamma$ |
+| 271 | $(0,1,\omega,0,1)$ | $c_2+\omegac_3+c_5\in\Gamma$ |
+| 272 | $(0,1,\omega,0,0)$ | $c_2+\omegac_3\in\Gamma$ |
+| 273 | $(0,1,\omega^2,\omega,\omega)$ | $c_2+\omega^2c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 274 | $(0,1,\omega^2,\omega,\omega^2)$ | $c_2+\omega^2c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 275 | $(0,1,\omega^2,\omega,1)$ | $c_2+\omega^2c_3+\omegac_4+c_5\in\Gamma$ |
+| 276 | $(0,1,\omega^2,\omega,0)$ | $c_2+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 277 | $(0,1,\omega^2,\omega^2,\omega)$ | $c_2+\omega^2c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 278 | $(0,1,\omega^2,\omega^2,\omega^2)$ | $c_2+\omega^2c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 279 | $(0,1,\omega^2,\omega^2,1)$ | $c_2+\omega^2c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 280 | $(0,1,\omega^2,\omega^2,0)$ | $c_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
+| 281 | $(0,1,\omega^2,1,\omega)$ | $c_2+\omega^2c_3+c_4+\omegac_5\in\Gamma$ |
+| 282 | $(0,1,\omega^2,1,\omega^2)$ | $c_2+\omega^2c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 283 | $(0,1,\omega^2,1,1)$ | $c_2+\omega^2c_3+c_4+c_5\in\Gamma$ |
+| 284 | $(0,1,\omega^2,1,0)$ | $c_2+\omega^2c_3+c_4\in\Gamma$ |
+| 285 | $(0,1,\omega^2,0,\omega)$ | $c_2+\omega^2c_3+\omegac_5\in\Gamma$ |
+| 286 | $(0,1,\omega^2,0,\omega^2)$ | $c_2+\omega^2c_3+\omega^2c_5\in\Gamma$ |
+| 287 | $(0,1,\omega^2,0,1)$ | $c_2+\omega^2c_3+c_5\in\Gamma$ |
+| 288 | $(0,1,\omega^2,0,0)$ | $c_2+\omega^2c_3\in\Gamma$ |
+| 289 | $(0,1,1,\omega,\omega)$ | $c_2+c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 290 | $(0,1,1,\omega,\omega^2)$ | $c_2+c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 291 | $(0,1,1,\omega,1)$ | $c_2+c_3+\omegac_4+c_5\in\Gamma$ |
+| 292 | $(0,1,1,\omega,0)$ | $c_2+c_3+\omegac_4\in\Gamma$ |
+| 293 | $(0,1,1,\omega^2,\omega)$ | $c_2+c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 294 | $(0,1,1,\omega^2,\omega^2)$ | $c_2+c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 295 | $(0,1,1,\omega^2,1)$ | $c_2+c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 296 | $(0,1,1,\omega^2,0)$ | $c_2+c_3+\omega^2c_4\in\Gamma$ |
+| 297 | $(0,1,1,1,\omega)$ | $c_2+c_3+c_4+\omegac_5\in\Gamma$ |
+| 298 | $(0,1,1,1,\omega^2)$ | $c_2+c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 299 | $(0,1,1,1,1)$ | $c_2+c_3+c_4+c_5\in\Gamma$ |
+| 300 | $(0,1,1,1,0)$ | $c_2+c_3+c_4\in\Gamma$ |
+| 301 | $(0,1,1,0,\omega)$ | $c_2+c_3+\omegac_5\in\Gamma$ |
+| 302 | $(0,1,1,0,\omega^2)$ | $c_2+c_3+\omega^2c_5\in\Gamma$ |
+| 303 | $(0,1,1,0,1)$ | $c_2+c_3+c_5\in\Gamma$ |
+| 304 | $(0,1,1,0,0)$ | $c_2+c_3\in\Gamma$ |
+| 305 | $(0,1,0,\omega,\omega)$ | $c_2+\omegac_4+\omegac_5\in\Gamma$ |
+| 306 | $(0,1,0,\omega,\omega^2)$ | $c_2+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 307 | $(0,1,0,\omega,1)$ | $c_2+\omegac_4+c_5\in\Gamma$ |
+| 308 | $(0,1,0,\omega,0)$ | $c_2+\omegac_4\in\Gamma$ |
+| 309 | $(0,1,0,\omega^2,\omega)$ | $c_2+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 310 | $(0,1,0,\omega^2,\omega^2)$ | $c_2+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 311 | $(0,1,0,\omega^2,1)$ | $c_2+\omega^2c_4+c_5\in\Gamma$ |
+| 312 | $(0,1,0,\omega^2,0)$ | $c_2+\omega^2c_4\in\Gamma$ |
+| 313 | $(0,1,0,1,\omega)$ | $c_2+c_4+\omegac_5\in\Gamma$ |
+| 314 | $(0,1,0,1,\omega^2)$ | $c_2+c_4+\omega^2c_5\in\Gamma$ |
+| 315 | $(0,1,0,1,1)$ | $c_2+c_4+c_5\in\Gamma$ |
+| 316 | $(0,1,0,1,0)$ | $c_2+c_4\in\Gamma$ |
+| 317 | $(0,1,0,0,\omega)$ | $c_2+\omegac_5\in\Gamma$ |
+| 318 | $(0,1,0,0,\omega^2)$ | $c_2+\omega^2c_5\in\Gamma$ |
+| 319 | $(0,1,0,0,1)$ | $c_2+c_5\in\Gamma$ |
+| 320 | $(0,1,0,0,0)$ | $c_2\in\Gamma$ |
+| 321 | $(0,0,1,\omega,\omega)$ | $c_3+\omegac_4+\omegac_5\in\Gamma$ |
+| 322 | $(0,0,1,\omega,\omega^2)$ | $c_3+\omegac_4+\omega^2c_5\in\Gamma$ |
+| 323 | $(0,0,1,\omega,1)$ | $c_3+\omegac_4+c_5\in\Gamma$ |
+| 324 | $(0,0,1,\omega,0)$ | $c_3+\omegac_4\in\Gamma$ |
+| 325 | $(0,0,1,\omega^2,\omega)$ | $c_3+\omega^2c_4+\omegac_5\in\Gamma$ |
+| 326 | $(0,0,1,\omega^2,\omega^2)$ | $c_3+\omega^2c_4+\omega^2c_5\in\Gamma$ |
+| 327 | $(0,0,1,\omega^2,1)$ | $c_3+\omega^2c_4+c_5\in\Gamma$ |
+| 328 | $(0,0,1,\omega^2,0)$ | $c_3+\omega^2c_4\in\Gamma$ |
+| 329 | $(0,0,1,1,\omega)$ | $c_3+c_4+\omegac_5\in\Gamma$ |
+| 330 | $(0,0,1,1,\omega^2)$ | $c_3+c_4+\omega^2c_5\in\Gamma$ |
+| 331 | $(0,0,1,1,1)$ | $c_3+c_4+c_5\in\Gamma$ |
+| 332 | $(0,0,1,1,0)$ | $c_3+c_4\in\Gamma$ |
+| 333 | $(0,0,1,0,\omega)$ | $c_3+\omegac_5\in\Gamma$ |
+| 334 | $(0,0,1,0,\omega^2)$ | $c_3+\omega^2c_5\in\Gamma$ |
+| 335 | $(0,0,1,0,1)$ | $c_3+c_5\in\Gamma$ |
+| 336 | $(0,0,1,0,0)$ | $c_3\in\Gamma$ |
+| 337 | $(0,0,0,1,\omega)$ | $c_4+\omegac_5\in\Gamma$ |
+| 338 | $(0,0,0,1,\omega^2)$ | $c_4+\omega^2c_5\in\Gamma$ |
+| 339 | $(0,0,0,1,1)$ | $c_4+c_5\in\Gamma$ |
+| 340 | $(0,0,0,1,0)$ | $c_4\in\Gamma$ |
+| 341 | $(0,0,0,0,1)$ | $c_5\in\Gamma$ |
 
-## Solution of a specified system
+Let $S$ be the set of indices $j$ for which $ur_j$ belongs to the joint support for some $u\in U$. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
-Run the [Julia query](../julia%20codes/query.jl) from the repository root. Pass the row numbers of the desired system after the problem name. Replace the indices in the command with any distinct indices from 1 through 341.
+## ZMC
 
-~~~sh
-julia --startup-file=no "julia codes/query.jl" 5_quadripotent 1 2 3
-~~~
+The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
 
-The output starts with the system number and its ordered indices. It gives every coefficient vector or every affine family and all restrictions on its parameters. The empty set means that no coefficient vector satisfies the conditions. The solver uses the rows above in their original coordinate order.
+## NS
 
-~~~julia
-include("julia codes/query.jl")
-ids = [1,2,3]
-write_solution(stdout, "5_quadripotent", ids)
-f = row_solution("5_quadripotent", ids)
-~~~
+A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. The Julia query returns the empty set for each such system.
 
-For programmatic use, each column vector `d` in `f.rhs` gives the equation `f.R * c = d` with every coefficient nonzero. The pivot column numbers are `f.pivots`. An empty list of right-hand sides means that the solution set is empty.
+## Groups
+
+The Julia query gives the complete solution set for each specified system. The following one-row systems illustrate the grouping by permutations and powers of $\omega$. Global group numbers have not been assigned. The problem identifier is `5_quadripotent`. See the [results index](README.md#groups-and-transformations) for the notation.
+
+### One-row systems with no zero column
+
+**Representative** $1_{(1)}$
+
+$$
+F(\{1\})=\left\{\left(b-\omega(t_2+\cdots+t_5),t_2,\ldots,t_5\right)\mid b\in\Gamma,\ t_j\in\mathbb C^\times\ (2\le j\le 5),\ \omega(t_2+\cdots+t_5)\ne b\right\}.
+$$
+
+<details>
+<summary>Show 80 members and their transformations</summary>
+
+| Member | $\tau$ |
+|:---|:---:|
+| $2_{(2)}$ | $(12345,00002)$ |
+| $3_{(3)}$ | $(12345,00001)$ |
+| $5_{(5)}$ | $(12345,00020)$ |
+| $6_{(6)}$ | $(12345,00022)$ |
+| $7_{(7)}$ | $(12345,00021)$ |
+| $9_{(9)}$ | $(12345,00010)$ |
+| $10_{(10)}$ | $(12345,00012)$ |
+| $11_{(11)}$ | $(12345,00011)$ |
+| $17_{(17)}$ | $(12345,00200)$ |
+| $18_{(18)}$ | $(12345,00202)$ |
+| $19_{(19)}$ | $(12345,00201)$ |
+| $21_{(21)}$ | $(12345,00220)$ |
+| $22_{(22)}$ | $(12345,00222)$ |
+| $23_{(23)}$ | $(12345,00221)$ |
+| $25_{(25)}$ | $(12345,00210)$ |
+| $26_{(26)}$ | $(12345,00212)$ |
+| $27_{(27)}$ | $(12345,00211)$ |
+| $33_{(33)}$ | $(12345,00100)$ |
+| $34_{(34)}$ | $(12345,00102)$ |
+| $35_{(35)}$ | $(12345,00101)$ |
+| $37_{(37)}$ | $(12345,00120)$ |
+| $38_{(38)}$ | $(12345,00122)$ |
+| $39_{(39)}$ | $(12345,00121)$ |
+| $41_{(41)}$ | $(12345,00110)$ |
+| $42_{(42)}$ | $(12345,00112)$ |
+| $43_{(43)}$ | $(12345,00111)$ |
+| $65_{(65)}$ | $(12345,02000)$ |
+| $66_{(66)}$ | $(12345,02002)$ |
+| $67_{(67)}$ | $(12345,02001)$ |
+| $69_{(69)}$ | $(12345,02020)$ |
+| $70_{(70)}$ | $(12345,02022)$ |
+| $71_{(71)}$ | $(12345,02021)$ |
+| $73_{(73)}$ | $(12345,02010)$ |
+| $74_{(74)}$ | $(12345,02012)$ |
+| $75_{(75)}$ | $(12345,02011)$ |
+| $81_{(81)}$ | $(12345,02200)$ |
+| $82_{(82)}$ | $(12345,02202)$ |
+| $83_{(83)}$ | $(12345,02201)$ |
+| $85_{(85)}$ | $(12345,02220)$ |
+| $86_{(86)}$ | $(12345,02222)$ |
+| $87_{(87)}$ | $(12345,02221)$ |
+| $89_{(89)}$ | $(12345,02210)$ |
+| $90_{(90)}$ | $(12345,02212)$ |
+| $91_{(91)}$ | $(12345,02211)$ |
+| $97_{(97)}$ | $(12345,02100)$ |
+| $98_{(98)}$ | $(12345,02102)$ |
+| $99_{(99)}$ | $(12345,02101)$ |
+| $101_{(101)}$ | $(12345,02120)$ |
+| $102_{(102)}$ | $(12345,02122)$ |
+| $103_{(103)}$ | $(12345,02121)$ |
+| $105_{(105)}$ | $(12345,02110)$ |
+| $106_{(106)}$ | $(12345,02112)$ |
+| $107_{(107)}$ | $(12345,02111)$ |
+| $129_{(129)}$ | $(12345,01000)$ |
+| $130_{(130)}$ | $(12345,01002)$ |
+| $131_{(131)}$ | $(12345,01001)$ |
+| $133_{(133)}$ | $(12345,01020)$ |
+| $134_{(134)}$ | $(12345,01022)$ |
+| $135_{(135)}$ | $(12345,01021)$ |
+| $137_{(137)}$ | $(12345,01010)$ |
+| $138_{(138)}$ | $(12345,01012)$ |
+| $139_{(139)}$ | $(12345,01011)$ |
+| $145_{(145)}$ | $(12345,01200)$ |
+| $146_{(146)}$ | $(12345,01202)$ |
+| $147_{(147)}$ | $(12345,01201)$ |
+| $149_{(149)}$ | $(12345,01220)$ |
+| $150_{(150)}$ | $(12345,01222)$ |
+| $151_{(151)}$ | $(12345,01221)$ |
+| $153_{(153)}$ | $(12345,01210)$ |
+| $154_{(154)}$ | $(12345,01212)$ |
+| $155_{(155)}$ | $(12345,01211)$ |
+| $161_{(161)}$ | $(12345,01100)$ |
+| $162_{(162)}$ | $(12345,01102)$ |
+| $163_{(163)}$ | $(12345,01101)$ |
+| $165_{(165)}$ | $(12345,01120)$ |
+| $166_{(166)}$ | $(12345,01122)$ |
+| $167_{(167)}$ | $(12345,01121)$ |
+| $169_{(169)}$ | $(12345,01110)$ |
+| $170_{(170)}$ | $(12345,01112)$ |
+| $171_{(171)}$ | $(12345,01111)$ |
+
+</details>
+
+## Julia
+
+[query.jl](../julia%20codes/query.jl)
