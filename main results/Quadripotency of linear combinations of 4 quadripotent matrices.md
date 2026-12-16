@@ -1,8 +1,8 @@
 # Quadripotency for four commuting quadripotents
 
-[Complete catalogue](#complete-catalogue) · [Find a system](#find-a-system) · [Group counts](#groups-by-minimum-number-of-rows) · [Systems by size](#feasible-systems-by-size) · [Row indices](#one-row-equations) · [Three quadripotents](../3_quadripotent/3_quadripotent.md) · [Main results](../README.md)
+[Complete catalogue](#complete-catalogue) · [Find a system](#find-a-system) · [Group counts](#groups-by-minimum-number-of-rows) · [Systems by size](#feasible-systems-by-size) · [Row indices](#one-row-equations) · [Three quadripotents](Quadripotency%20of%20linear%20combinations%20of%203%20quadripotent%20matrices.md) · [Main results](README.md)
 
-Let $A_1,\ldots,A_4$ be nonzero pairwise commuting quadripotent matrices. We determine all $c\in(\mathbb C^\times)^4$ for which $\sum_{i=1}^4c_i A_i$ is quadripotent. The 85 row representatives give $2^{85}-1$ possible systems. The [numbering convention](../README.md#system-numbers) orders systems by size and then by their row indices. Algorithm 2 gives the groups and the number of systems of each size in every group. The [counts by size](../../julia%20codes/benchmark/workload.tsv) include systems with a zero column.
+Let $A_1,\ldots,A_4$ be nonzero pairwise commuting quadripotent matrices. We determine all $c\in(\mathbb C^\times)^4$ for which $\sum_{i=1}^4c_i A_i$ is quadripotent. The 85 row representatives give $2^{85}-1$ possible systems. The [numbering convention](README.md#system-numbers) orders systems by size and then by their row indices. Algorithm 2 gives the groups and the number of systems of each size in every group. The [counts by size](../julia%20codes/benchmark/workload.tsv) include systems with a zero column.
 
 ## Groups by minimum number of rows
 
@@ -62,15 +62,15 @@ The nine tab-separated files give one record for each of the 33,841 groups, in i
 
 | Group numbers | Minimum rows | Data |
 |---:|---:|---|
-| 1–1900 | 1, 2, 3, 4 | [groups_00001_01900.tsv](groups/groups_00001_01900.tsv) |
-| 1901–3490 | 4 | [groups_01901_03490.tsv](groups/groups_01901_03490.tsv) |
-| 3491–7500 | 5 | [groups_03491_07500.tsv](groups/groups_03491_07500.tsv) |
-| 7501–11750 | 5 | [groups_07501_11750.tsv](groups/groups_07501_11750.tsv) |
-| 11751–16000 | 5 | [groups_11751_16000.tsv](groups/groups_11751_16000.tsv) |
-| 16001–20246 | 5 | [groups_16001_20246.tsv](groups/groups_16001_20246.tsv) |
-| 20247–25000 | 6 | [groups_20247_25000.tsv](groups/groups_20247_25000.tsv) |
-| 25001–29500 | 6 | [groups_25001_29500.tsv](groups/groups_25001_29500.tsv) |
-| 29501–33841 | 6, 7, 8 | [groups_29501_33841.tsv](groups/groups_29501_33841.tsv) |
+| 1–1900 | 1, 2, 3, 4 | [groups_00001_01900.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_00001_01900.tsv) |
+| 1901–3490 | 4 | [groups_01901_03490.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_01901_03490.tsv) |
+| 3491–7500 | 5 | [groups_03491_07500.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_03491_07500.tsv) |
+| 7501–11750 | 5 | [groups_07501_11750.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_07501_11750.tsv) |
+| 11751–16000 | 5 | [groups_11751_16000.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_11751_16000.tsv) |
+| 16001–20246 | 5 | [groups_16001_20246.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_16001_20246.tsv) |
+| 20247–25000 | 6 | [groups_20247_25000.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_20247_25000.tsv) |
+| 25001–29500 | 6 | [groups_25001_29500.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_25001_29500.tsv) |
+| 29501–33841 | 6, 7, 8 | [groups_29501_33841.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_29501_33841.tsv) |
 
 | Field | Meaning |
 |---|---|
@@ -99,7 +99,7 @@ For example, group 1 has representative 1 and words `0 1`. They give the four po
 
 ### A group with 24-row systems
 
-[Group 4029](groups/groups_03491_07500.tsv) has representative 2135528 with rows 1, 2, 5, 32 and 60. Its only word is `1232`. The solutions of the representative are
+[Group 4029](../julia%20codes/catalogues/4_quadripotent/groups/groups_03491_07500.tsv) has representative 2135528 with rows 1, 2, 5, 32 and 60. Its only word is `1232`. The solutions of the representative are
 
 $$
 u(-1,-1,-\omega,\omega^2),\qquad u\in U.
@@ -109,12 +109,12 @@ This group contains 1,733,398,596 systems, of which 108 have 24 rows. System 536
 
 ## Find a system
 
-Run [lookup.jl](lookup.jl) from a checkout of the repository with the nine data files and the [Julia solver](../../julia%20codes/query.jl) in their original directories. The following calls select a system by number, the corresponding representative by row indices, and the group with all its distinct closures.
+Run [lookup.jl](../julia%20codes/catalogues/4_quadripotent/lookup.jl) from a checkout of the repository with the nine data files and the [Julia solver](../julia%20codes/query.jl) in their original directories. The following calls select a system by number, the corresponding representative by row indices, and the group with all its distinct closures.
 
 ~~~sh
-julia "main results/4_quadripotent/lookup.jl" system 536911137099194819346
-julia "main results/4_quadripotent/lookup.jl" rows 1 2 5 32 60
-julia "main results/4_quadripotent/lookup.jl" group 4029 --orbit
+julia "julia codes/catalogues/4_quadripotent/lookup.jl" system 536911137099194819346
+julia "julia codes/catalogues/4_quadripotent/lookup.jl" rows 1 2 5 32 60
+julia "julia codes/catalogues/4_quadripotent/lookup.jl" group 4029 --orbit
 ~~~
 
 For each feasible system with no zero column, the query reports the group, representative, closure, counts by size, transformation and exact solution set. If the output gives a permutation $\pi$ and exponents $e_j$, the solutions are obtained from those of the representative by
@@ -219,7 +219,7 @@ For row $r_j$, the equation is $r_j c\in\Gamma$ with $\Gamma=\{\omega,\omega^2,1
 
 ## Solution of a specified system
 
-Run the [Julia query](../../julia%20codes/query.jl) from the repository root. Pass the row numbers of the desired system after the problem name. Replace the indices in the command with any distinct indices from 1 through 85.
+Run the [Julia query](../julia%20codes/query.jl) from the repository root. Pass the row numbers of the desired system after the problem name. Replace the indices in the command with any distinct indices from 1 through 85.
 
 ~~~sh
 julia --startup-file=no "julia codes/query.jl" 4_quadripotent 1 2 3
@@ -252,4 +252,4 @@ for g in batch.groups
 end
 ~~~
 
-The first member of each group has the lowest system number in that group within the request. Apply $\tau(c)_j=u_jc_{\pi(j)}$ with the printed permutation and multipliers to its solution. The numbers returned by `group_queries` refer to this request. Use [lookup.jl](lookup.jl) for the global group number, the smallest representative in the full catalogue and the corresponding transformation.
+The first member of each group has the lowest system number in that group within the request. Apply $\tau(c)_j=u_jc_{\pi(j)}$ with the printed permutation and multipliers to its solution. The numbers returned by `group_queries` refer to this request. Use [lookup.jl](../julia%20codes/catalogues/4_quadripotent/lookup.jl) for the global group number, the smallest representative in the full catalogue and the corresponding transformation.

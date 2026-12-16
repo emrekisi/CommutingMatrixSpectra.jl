@@ -2,7 +2,7 @@
 
 ## Statistics
 
-There are $2^{121}-1$ candidate systems. The [counts by size](../../julia%20codes/benchmark/README.md#stopping-levels) include all feasible systems. Algorithm 2 groups only those with no zero column.
+There are $2^{121}-1$ candidate systems. The [counts by size](../julia%20codes/benchmark/README.md#stopping-levels) include all feasible systems. Algorithm 2 groups only those with no zero column.
 
 | Quantity | Count |
 |:---|---:|
@@ -12,7 +12,7 @@ There are $2^{121}-1$ candidate systems. The [counts by size](../../julia%20code
 | Groups | 4,972,981 |
 | Groups consisting entirely of overdetermined systems | 4,861,106 |
 
-In 4,861,106 of the 4,972,981 groups (97.75%), every system has more than five rows. The system numbers follow the [common convention](../README.md#system-numbers).
+In 4,861,106 of the 4,972,981 groups (97.75%), every system has more than five rows. The system numbers follow the [common convention](README.md#system-numbers).
 
 ## One-row equations
 
@@ -144,7 +144,7 @@ For row $r_j$, the equation is $r_j c\in\Gamma$ with $\Gamma=\{1,0,-1\}$. Every 
 
 ## Solution of a specified system
 
-Run the [Julia query](../../julia%20codes/query.jl) from the repository root. Pass the row numbers of the desired system after the problem name. Replace the indices in the command with any distinct indices from 1 through 121.
+Run the [Julia query](../julia%20codes/query.jl) from the repository root. Pass the row numbers of the desired system after the problem name. Replace the indices in the command with any distinct indices from 1 through 121.
 
 ~~~sh
 julia --startup-file=no "julia codes/query.jl" 5_tripotent 1 2 3

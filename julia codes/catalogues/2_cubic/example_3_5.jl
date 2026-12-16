@@ -1,5 +1,5 @@
 # Run with Julia 1.12.1 from any directory. The Markdown goes to standard output.
-include(joinpath(@__DIR__, "..", "..", "julia codes", "catalogue.jl"))
+include(joinpath(@__DIR__, "..", "..", "catalogue.jl"))
 using .SpectralCatalogue
 const SC = SpectralCatalogue
 
@@ -35,7 +35,7 @@ function write_example(io)
 
 Fix $\Lambda_1=\{1,2,3\}$, $\Lambda_2=\{10,11,12\}$ and $\Gamma=\{12,13,14\}$. For each joint support $\mathcal R\subseteq\Lambda_1\times\Lambda_2$, we determine all pairs $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $xc_1+yc_2\in\Gamma$ for every $(x,y)\in\mathcal R$. We allow each input spectrum to be a subset of its prescribed set.
 
-Of the 511 possible nonempty supports, **155 are feasible and form 59 groups**. Of the 155 feasible systems, 110 are overdetermined. Exactly 14 groups consist entirely of overdetermined systems. For [algebraically independent roots](../2_cubic_generic/2_cubic_generic.md), there are 45 groups.
+Of the 511 possible nonempty supports, **155 are feasible and form 59 groups**. Of the 155 feasible systems, 110 are overdetermined. Exactly 14 groups consist entirely of overdetermined systems. For [algebraically independent roots](#generic-roots), there are 45 groups.
 
 The matrices in Example 3.5 have all pairs except $(1,10)$ and $(3,12)$ in their joint support. Thus, the corresponding system is $494_{(2,3,4,5,6,7,8)}$. Its only admissible pair is $(1,1)$. The same solution set occurs for 94 other systems in [group 52](#groups-with-several-systems). Its representative is $75_{(2,3,5)}$.
 
@@ -162,10 +162,10 @@ For arbitrary roots, use the row indices in the second column and the rank test 
     print(io, raw"""
 ## Reproducing the catalogue
 
-Run [example_3_5.jl](example_3_5.jl) from this directory with Julia 1.12.1. The script passes the three sets of roots directly to the [Julia solver](../../julia%20codes/catalogue.jl) and prints the catalogue. The named problem `2_cubic` retains the different roots used in the [stopping table](../../julia%20codes/benchmark/stopping_levels.tsv).
+Run [example_3_5.jl](../julia%20codes/catalogues/2_cubic/example_3_5.jl) from the repository root with Julia 1.12.1. The script passes the three sets of roots directly to the [Julia solver](../julia%20codes/catalogue.jl) and prints the catalogue. The named problem `2_cubic` retains the different roots used in the [stopping table](../julia%20codes/benchmark/stopping_levels.tsv).
 
 ~~~sh
-julia --startup-file=no --history-file=no example_3_5.jl
+julia --startup-file=no --history-file=no "julia codes/catalogues/2_cubic/example_3_5.jl"
 ~~~
 """)
 end

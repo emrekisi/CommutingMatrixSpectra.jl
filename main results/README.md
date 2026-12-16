@@ -1,24 +1,21 @@
 # Main results
 
-Choose a problem below. All row numbers and system numbers refer to the selected file. The first four entries follow Theorems 4–7 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138). The remaining entries cover the other cases in the [stopping table](../julia%20codes/benchmark/stopping_levels.tsv).
+Each of the 14 problems has its own file. All row numbers and system numbers refer to the selected file. The first four entries follow Theorems 4–7 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138). The remaining entries cover the other cases in the [stopping table](../julia%20codes/benchmark/stopping_levels.tsv).
 
 ## Catalogues
 
 | Problem | Result |
 |---|---|
-| [Two cubic matrices](2_cubic/2_cubic.md) | For Example 3.5, 155 feasible systems form 59 groups. Of these groups, 14 contain only overdetermined systems. The index covers all 511 supports for arbitrary roots. |
-| [Two quadripotents](2_quadripotent/2_quadripotent.md) | 4 groups. |
-| [Three tripotents](3_tripotent/3_tripotent.md) | 47 groups. System 551 is the representative of group 44. |
-| [Four involutions](4_involutive/4_involutive.md) | 14 groups with tripotent target. |
-| [Two cubic matrices, generic roots](2_cubic_generic/2_cubic_generic.md) | 45 groups. |
-| [Three cubic matrices, generic roots](3_cubic/3_cubic.md) | 3,438 groups. |
-| [Three cubic matrices, Example 3.12, first case](3_cubic/example_3_12_a.md) | 549,392 feasible systems form 6,011 groups. Of these, 2,783 contain only overdetermined systems. |
-| [Three cubic matrices, Example 3.12, second case](3_cubic/example_3_12_b.md) | 551,240 feasible systems form 5,942 groups. Of these, 2,672 contain only overdetermined systems. |
-| [Three quadratic matrices, generic roots](3_quadratic/3_quadratic.md) | 98 groups. |
-| [Four quadratic matrices, generic roots](4_quadratic/4_quadratic.md) | 2,612 groups for 3,572 feasible systems. |
-| [Two tripotents](2_tripotent/2_tripotent.md) | 5 groups. |
-| [Three quadripotents](3_quadripotent/3_quadripotent.md) | 14,737 feasible systems with no zero column form 98 groups. Of these, 56 contain only overdetermined systems. |
-| [Four quadripotents](4_quadripotent/4_quadripotent.md) | 7,257,012,907 feasible systems with no zero column form 33,841 groups. Of these, 30,351 contain only overdetermined systems. |
+| [Two cubic matrices](Cubicity%20of%20linear%20combinations%20of%202%20cubic%20matrices.md) | For Example 3.5, 155 feasible systems form 59 groups. Of these groups, 14 contain only overdetermined systems. The index covers all 511 supports for arbitrary roots. For [generic roots](Cubicity%20of%20linear%20combinations%20of%202%20cubic%20matrices.md#generic-roots), there are 45 groups. |
+| [Two quadripotents](Quadripotency%20of%20linear%20combinations%20of%202%20quadripotent%20matrices.md) | 4 groups. |
+| [Three tripotents](Tripotency%20of%20linear%20combinations%20of%203%20tripotent%20matrices.md) | 47 groups. System 551 is the representative of group 44. |
+| [Four involutions](Tripotency%20of%20linear%20combinations%20of%204%20involutive%20matrices.md) | 14 groups with tripotent target. |
+| [Three cubic matrices](Cubicity%20of%20linear%20combinations%20of%203%20cubic%20matrices.md) | [Generic roots](Cubicity%20of%20linear%20combinations%20of%203%20cubic%20matrices.md#generic-roots) give 3,438 groups. In Example 3.12 the [first case](Cubicity%20of%20linear%20combinations%20of%203%20cubic%20matrices.md#example-312a) gives 549,392 feasible systems in 6,011 groups and the [second](Cubicity%20of%20linear%20combinations%20of%203%20cubic%20matrices.md#example-312b) gives 551,240 in 5,942 groups. Of these groups, 2,783 and 2,672, respectively, contain only overdetermined systems. |
+| [Three quadratic matrices, generic roots](Quadraticity%20of%20linear%20combinations%20of%203%20quadratic%20matrices.md) | 98 groups. |
+| [Four quadratic matrices, generic roots](Quadraticity%20of%20linear%20combinations%20of%204%20quadratic%20matrices.md) | 2,612 groups for 3,572 feasible systems. |
+| [Two tripotents](Tripotency%20of%20linear%20combinations%20of%202%20tripotent%20matrices.md) | 5 groups. |
+| [Three quadripotents](Quadripotency%20of%20linear%20combinations%20of%203%20quadripotent%20matrices.md) | 14,737 feasible systems with no zero column form 98 groups. Of these, 56 contain only overdetermined systems. |
+| [Four quadripotents](Quadripotency%20of%20linear%20combinations%20of%204%20quadripotent%20matrices.md) | 7,257,012,907 feasible systems with no zero column form 33,841 groups. Of these, 30,351 contain only overdetermined systems. [Look up a group](Quadripotency%20of%20linear%20combinations%20of%204%20quadripotent%20matrices.md#find-a-system) by system number or by indices of the 85 equations. |
 
 Each catalogue gives the one-row equations, ZMC, NS and the coefficient sets. The generic tables give the full families by an inverse submatrix formula and lists of admissible right-hand sides. Their counts assume algebraic independence of the input and target roots.
 
@@ -28,13 +25,12 @@ The files below list each one-row equation once. Use the [Julia query](../julia%
 
 | Problem | Equations | Output |
 |---|---:|---|
-| [Four tripotents](4_tripotent/4_tripotent.md) | 40 | Individual solutions or groups within a requested collection. |
-| [Five tripotents](5_tripotent/5_tripotent.md) | 121 | Individual solutions or groups within a requested collection. |
-| [Four quadripotents](4_quadripotent/4_quadripotent.md) | 85 | [Global group lookup](4_quadripotent/4_quadripotent.md#find-a-system) and solutions by system number or row indices. |
-| [Six tripotents](6_tripotent/6_tripotent.md) | 364 | All vectors or parametric families for the supplied rows. |
-| [Five quadripotents](5_quadripotent/5_quadripotent.md) | 341 | All vectors or parametric families for the supplied rows. |
+| [Four tripotents](Tripotency%20of%20linear%20combinations%20of%204%20tripotent%20matrices.md) | 40 | Individual solutions or groups within a requested collection. |
+| [Five tripotents](Tripotency%20of%20linear%20combinations%20of%205%20tripotent%20matrices.md) | 121 | Individual solutions or groups within a requested collection. |
+| [Six tripotents](Tripotency%20of%20linear%20combinations%20of%206%20tripotent%20matrices.md) | 364 | All vectors or parametric families for the supplied rows. |
+| [Five quadripotents](Quadripotency%20of%20linear%20combinations%20of%205%20quadripotent%20matrices.md) | 341 | All vectors or parametric families for the supplied rows. |
 
-For the three problems with a collection option, `group_queries` numbers groups within the requested collection. For four quadripotents, `lookup.jl` also gives the global group number. The individual system numbers always refer to the full list. The last two files supply solutions without grouping.
+For four or five tripotents and for four quadripotents, `group_queries` numbers groups within the requested collection. For four quadripotents, `lookup.jl` also gives the global group number. The individual system numbers always refer to the full list. The last two files supply solutions without grouping.
 
 ## System numbers
 

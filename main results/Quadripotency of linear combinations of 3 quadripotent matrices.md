@@ -1,6 +1,6 @@
 # Quadripotency for three commuting quadripotents
 
-[Group counts](#groups-by-minimum-number-of-rows) · [Systems by size](#feasible-systems-by-size) · [Row indices](#one-row-equations) · [All 98 groups](#groups) · [Four quadripotents](../4_quadripotent/4_quadripotent.md) · [Main results](../README.md)
+[Group counts](#groups-by-minimum-number-of-rows) · [Systems by size](#feasible-systems-by-size) · [Row indices](#one-row-equations) · [All 98 groups](#groups) · [Four quadripotents](Quadripotency%20of%20linear%20combinations%20of%204%20quadripotent%20matrices.md) · [Main results](README.md)
 
 ## Statistics
 

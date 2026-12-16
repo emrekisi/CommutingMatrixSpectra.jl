@@ -29,7 +29,7 @@ We require nonzero commuting inputs and nonzero coefficients. For the cubic prob
 | D3 | 9,12,14 | $b\in U,\ a+rb\in D$. |
 | D4 | 15 | $a,b\in U$. |
 
-**T · three tripotents.** The rows in order are $(1,1,1), (1,1,0), (1,1,-1), (1,0,1), (1,0,0), (1,0,-1), (1,-1,1), (1,-1,0), (1,-1,-1), (0,1,1), (0,1,0), (0,1,-1), (0,0,1)$. All 1,866 feasible systems occur in the [three-tripotent catalogue](../main%20results/3_tripotent/3_tripotent.md).
+**T · three tripotents.** The rows in order are $(1,1,1), (1,1,0), (1,1,-1), (1,0,1), (1,0,0), (1,0,-1), (1,-1,1), (1,-1,0), (1,-1,-1), (0,1,1), (0,1,0), (0,1,-1), (0,0,1)$. All 1,866 feasible systems occur in the [three-tripotent catalogue](../main%20results/Tripotency%20of%20linear%20combinations%20of%203%20tripotent%20matrices.md).
 
 | Group | First system retained | Systems | Solutions of that system |
 | --- | --- | --- | --- |

@@ -373,7 +373,7 @@ For row $r_j$, the equation is $r_j c\in\Gamma$ with $\Gamma=\{1,0,-1\}$. Every 
 
 ## Solution of a specified system
 
-Run the [Julia query](../../julia%20codes/query.jl) from the repository root. Pass the row numbers of the desired system after the problem name. Replace the indices in the command with any distinct indices from 1 through 364.
+Run the [Julia query](../julia%20codes/query.jl) from the repository root. Pass the row numbers of the desired system after the problem name. Replace the indices in the command with any distinct indices from 1 through 364.
 
 ~~~sh
 julia --startup-file=no "julia codes/query.jl" 6_tripotent 1 2 3
