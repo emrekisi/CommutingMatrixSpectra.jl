@@ -2,7 +2,7 @@
 
 ## Problem
 
-Let $A_1,\ldots,A_4\in\mathbb C^{n\times n}$ be nonzero pairwise commuting quadripotent matrices. We determine all $(c_1,\ldots,c_4)\in(\mathbb C^\times)^4$ for which $c_1A_1+\cdots+c_4A_4$ is quadripotent. For this purpose, we take $\Lambda_1=\cdots=\Lambda_4=\Gamma=\{\omega,\omega^2,1,0\}$, where $\omega=e^{2\pi i/3}$.
+Let $A_1,\ldots,A_4\in\mathbb C^{n\times n}$ be nonzero pairwise commuting quadripotent matrices. We determine all $(c_1,\ldots,c_4)\in(\mathbb C^\times)^4$ for which $c_1A_1+\cdots+c_4A_4$ is quadripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_4=\Gamma=\{\omega,\omega^2,1,0\}`$, where $\omega=e^{2\pi i/3}$.
 
 ## Statistics
 
@@ -23,91 +23,91 @@ Algorithm 2 gives the groups and the numbers of feasible systems. The operation 
 
 ## One-row equations
 
-Put $U=\{1,\omega,\omega^2\}$. Since $u\Gamma=\Gamma$ for every $u\in U$, the rows $r,\omega r,\omega^2r$ yield the same condition on the coefficients. The zero row imposes no restriction. We take the 85 rows whose first nonzero entry is 1 as representatives.
+Put $`U=\{1,\omega,\omega^2\}`$. Since $u\Gamma=\Gamma$ for every $u\in U$, the rows $r,\omega r,\omega^2r$ yield the same condition on the coefficients. The zero row imposes no restriction. We take the 85 rows whose first nonzero entry is 1 as representatives.
 
 | $j$ | $r_j$ | Equation |
 |---:|:---:|:---|
-| 1 | $(1,\omega,\omega,\omega)$ | $c_1+\omegac_2+\omegac_3+\omegac_4\in\Gamma$ |
-| 2 | $(1,\omega,\omega,\omega^2)$ | $c_1+\omegac_2+\omegac_3+\omega^2c_4\in\Gamma$ |
-| 3 | $(1,\omega,\omega,1)$ | $c_1+\omegac_2+\omegac_3+c_4\in\Gamma$ |
-| 4 | $(1,\omega,\omega,0)$ | $c_1+\omegac_2+\omegac_3\in\Gamma$ |
-| 5 | $(1,\omega,\omega^2,\omega)$ | $c_1+\omegac_2+\omega^2c_3+\omegac_4\in\Gamma$ |
-| 6 | $(1,\omega,\omega^2,\omega^2)$ | $c_1+\omegac_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
-| 7 | $(1,\omega,\omega^2,1)$ | $c_1+\omegac_2+\omega^2c_3+c_4\in\Gamma$ |
-| 8 | $(1,\omega,\omega^2,0)$ | $c_1+\omegac_2+\omega^2c_3\in\Gamma$ |
-| 9 | $(1,\omega,1,\omega)$ | $c_1+\omegac_2+c_3+\omegac_4\in\Gamma$ |
-| 10 | $(1,\omega,1,\omega^2)$ | $c_1+\omegac_2+c_3+\omega^2c_4\in\Gamma$ |
-| 11 | $(1,\omega,1,1)$ | $c_1+\omegac_2+c_3+c_4\in\Gamma$ |
-| 12 | $(1,\omega,1,0)$ | $c_1+\omegac_2+c_3\in\Gamma$ |
-| 13 | $(1,\omega,0,\omega)$ | $c_1+\omegac_2+\omegac_4\in\Gamma$ |
-| 14 | $(1,\omega,0,\omega^2)$ | $c_1+\omegac_2+\omega^2c_4\in\Gamma$ |
-| 15 | $(1,\omega,0,1)$ | $c_1+\omegac_2+c_4\in\Gamma$ |
-| 16 | $(1,\omega,0,0)$ | $c_1+\omegac_2\in\Gamma$ |
-| 17 | $(1,\omega^2,\omega,\omega)$ | $c_1+\omega^2c_2+\omegac_3+\omegac_4\in\Gamma$ |
-| 18 | $(1,\omega^2,\omega,\omega^2)$ | $c_1+\omega^2c_2+\omegac_3+\omega^2c_4\in\Gamma$ |
-| 19 | $(1,\omega^2,\omega,1)$ | $c_1+\omega^2c_2+\omegac_3+c_4\in\Gamma$ |
-| 20 | $(1,\omega^2,\omega,0)$ | $c_1+\omega^2c_2+\omegac_3\in\Gamma$ |
-| 21 | $(1,\omega^2,\omega^2,\omega)$ | $c_1+\omega^2c_2+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 1 | $(1,\omega,\omega,\omega)$ | $c_1+\omega c_2+\omega c_3+\omega c_4\in\Gamma$ |
+| 2 | $(1,\omega,\omega,\omega^2)$ | $c_1+\omega c_2+\omega c_3+\omega^2c_4\in\Gamma$ |
+| 3 | $(1,\omega,\omega,1)$ | $c_1+\omega c_2+\omega c_3+c_4\in\Gamma$ |
+| 4 | $(1,\omega,\omega,0)$ | $c_1+\omega c_2+\omega c_3\in\Gamma$ |
+| 5 | $(1,\omega,\omega^2,\omega)$ | $c_1+\omega c_2+\omega^2c_3+\omega c_4\in\Gamma$ |
+| 6 | $(1,\omega,\omega^2,\omega^2)$ | $c_1+\omega c_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
+| 7 | $(1,\omega,\omega^2,1)$ | $c_1+\omega c_2+\omega^2c_3+c_4\in\Gamma$ |
+| 8 | $(1,\omega,\omega^2,0)$ | $c_1+\omega c_2+\omega^2c_3\in\Gamma$ |
+| 9 | $(1,\omega,1,\omega)$ | $c_1+\omega c_2+c_3+\omega c_4\in\Gamma$ |
+| 10 | $(1,\omega,1,\omega^2)$ | $c_1+\omega c_2+c_3+\omega^2c_4\in\Gamma$ |
+| 11 | $(1,\omega,1,1)$ | $c_1+\omega c_2+c_3+c_4\in\Gamma$ |
+| 12 | $(1,\omega,1,0)$ | $c_1+\omega c_2+c_3\in\Gamma$ |
+| 13 | $(1,\omega,0,\omega)$ | $c_1+\omega c_2+\omega c_4\in\Gamma$ |
+| 14 | $(1,\omega,0,\omega^2)$ | $c_1+\omega c_2+\omega^2c_4\in\Gamma$ |
+| 15 | $(1,\omega,0,1)$ | $c_1+\omega c_2+c_4\in\Gamma$ |
+| 16 | $(1,\omega,0,0)$ | $c_1+\omega c_2\in\Gamma$ |
+| 17 | $(1,\omega^2,\omega,\omega)$ | $c_1+\omega^2c_2+\omega c_3+\omega c_4\in\Gamma$ |
+| 18 | $(1,\omega^2,\omega,\omega^2)$ | $c_1+\omega^2c_2+\omega c_3+\omega^2c_4\in\Gamma$ |
+| 19 | $(1,\omega^2,\omega,1)$ | $c_1+\omega^2c_2+\omega c_3+c_4\in\Gamma$ |
+| 20 | $(1,\omega^2,\omega,0)$ | $c_1+\omega^2c_2+\omega c_3\in\Gamma$ |
+| 21 | $(1,\omega^2,\omega^2,\omega)$ | $c_1+\omega^2c_2+\omega^2c_3+\omega c_4\in\Gamma$ |
 | 22 | $(1,\omega^2,\omega^2,\omega^2)$ | $c_1+\omega^2c_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
 | 23 | $(1,\omega^2,\omega^2,1)$ | $c_1+\omega^2c_2+\omega^2c_3+c_4\in\Gamma$ |
 | 24 | $(1,\omega^2,\omega^2,0)$ | $c_1+\omega^2c_2+\omega^2c_3\in\Gamma$ |
-| 25 | $(1,\omega^2,1,\omega)$ | $c_1+\omega^2c_2+c_3+\omegac_4\in\Gamma$ |
+| 25 | $(1,\omega^2,1,\omega)$ | $c_1+\omega^2c_2+c_3+\omega c_4\in\Gamma$ |
 | 26 | $(1,\omega^2,1,\omega^2)$ | $c_1+\omega^2c_2+c_3+\omega^2c_4\in\Gamma$ |
 | 27 | $(1,\omega^2,1,1)$ | $c_1+\omega^2c_2+c_3+c_4\in\Gamma$ |
 | 28 | $(1,\omega^2,1,0)$ | $c_1+\omega^2c_2+c_3\in\Gamma$ |
-| 29 | $(1,\omega^2,0,\omega)$ | $c_1+\omega^2c_2+\omegac_4\in\Gamma$ |
+| 29 | $(1,\omega^2,0,\omega)$ | $c_1+\omega^2c_2+\omega c_4\in\Gamma$ |
 | 30 | $(1,\omega^2,0,\omega^2)$ | $c_1+\omega^2c_2+\omega^2c_4\in\Gamma$ |
 | 31 | $(1,\omega^2,0,1)$ | $c_1+\omega^2c_2+c_4\in\Gamma$ |
 | 32 | $(1,\omega^2,0,0)$ | $c_1+\omega^2c_2\in\Gamma$ |
-| 33 | $(1,1,\omega,\omega)$ | $c_1+c_2+\omegac_3+\omegac_4\in\Gamma$ |
-| 34 | $(1,1,\omega,\omega^2)$ | $c_1+c_2+\omegac_3+\omega^2c_4\in\Gamma$ |
-| 35 | $(1,1,\omega,1)$ | $c_1+c_2+\omegac_3+c_4\in\Gamma$ |
-| 36 | $(1,1,\omega,0)$ | $c_1+c_2+\omegac_3\in\Gamma$ |
-| 37 | $(1,1,\omega^2,\omega)$ | $c_1+c_2+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 33 | $(1,1,\omega,\omega)$ | $c_1+c_2+\omega c_3+\omega c_4\in\Gamma$ |
+| 34 | $(1,1,\omega,\omega^2)$ | $c_1+c_2+\omega c_3+\omega^2c_4\in\Gamma$ |
+| 35 | $(1,1,\omega,1)$ | $c_1+c_2+\omega c_3+c_4\in\Gamma$ |
+| 36 | $(1,1,\omega,0)$ | $c_1+c_2+\omega c_3\in\Gamma$ |
+| 37 | $(1,1,\omega^2,\omega)$ | $c_1+c_2+\omega^2c_3+\omega c_4\in\Gamma$ |
 | 38 | $(1,1,\omega^2,\omega^2)$ | $c_1+c_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
 | 39 | $(1,1,\omega^2,1)$ | $c_1+c_2+\omega^2c_3+c_4\in\Gamma$ |
 | 40 | $(1,1,\omega^2,0)$ | $c_1+c_2+\omega^2c_3\in\Gamma$ |
-| 41 | $(1,1,1,\omega)$ | $c_1+c_2+c_3+\omegac_4\in\Gamma$ |
+| 41 | $(1,1,1,\omega)$ | $c_1+c_2+c_3+\omega c_4\in\Gamma$ |
 | 42 | $(1,1,1,\omega^2)$ | $c_1+c_2+c_3+\omega^2c_4\in\Gamma$ |
 | 43 | $(1,1,1,1)$ | $c_1+c_2+c_3+c_4\in\Gamma$ |
 | 44 | $(1,1,1,0)$ | $c_1+c_2+c_3\in\Gamma$ |
-| 45 | $(1,1,0,\omega)$ | $c_1+c_2+\omegac_4\in\Gamma$ |
+| 45 | $(1,1,0,\omega)$ | $c_1+c_2+\omega c_4\in\Gamma$ |
 | 46 | $(1,1,0,\omega^2)$ | $c_1+c_2+\omega^2c_4\in\Gamma$ |
 | 47 | $(1,1,0,1)$ | $c_1+c_2+c_4\in\Gamma$ |
 | 48 | $(1,1,0,0)$ | $c_1+c_2\in\Gamma$ |
-| 49 | $(1,0,\omega,\omega)$ | $c_1+\omegac_3+\omegac_4\in\Gamma$ |
-| 50 | $(1,0,\omega,\omega^2)$ | $c_1+\omegac_3+\omega^2c_4\in\Gamma$ |
-| 51 | $(1,0,\omega,1)$ | $c_1+\omegac_3+c_4\in\Gamma$ |
-| 52 | $(1,0,\omega,0)$ | $c_1+\omegac_3\in\Gamma$ |
-| 53 | $(1,0,\omega^2,\omega)$ | $c_1+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 49 | $(1,0,\omega,\omega)$ | $c_1+\omega c_3+\omega c_4\in\Gamma$ |
+| 50 | $(1,0,\omega,\omega^2)$ | $c_1+\omega c_3+\omega^2c_4\in\Gamma$ |
+| 51 | $(1,0,\omega,1)$ | $c_1+\omega c_3+c_4\in\Gamma$ |
+| 52 | $(1,0,\omega,0)$ | $c_1+\omega c_3\in\Gamma$ |
+| 53 | $(1,0,\omega^2,\omega)$ | $c_1+\omega^2c_3+\omega c_4\in\Gamma$ |
 | 54 | $(1,0,\omega^2,\omega^2)$ | $c_1+\omega^2c_3+\omega^2c_4\in\Gamma$ |
 | 55 | $(1,0,\omega^2,1)$ | $c_1+\omega^2c_3+c_4\in\Gamma$ |
 | 56 | $(1,0,\omega^2,0)$ | $c_1+\omega^2c_3\in\Gamma$ |
-| 57 | $(1,0,1,\omega)$ | $c_1+c_3+\omegac_4\in\Gamma$ |
+| 57 | $(1,0,1,\omega)$ | $c_1+c_3+\omega c_4\in\Gamma$ |
 | 58 | $(1,0,1,\omega^2)$ | $c_1+c_3+\omega^2c_4\in\Gamma$ |
 | 59 | $(1,0,1,1)$ | $c_1+c_3+c_4\in\Gamma$ |
 | 60 | $(1,0,1,0)$ | $c_1+c_3\in\Gamma$ |
-| 61 | $(1,0,0,\omega)$ | $c_1+\omegac_4\in\Gamma$ |
+| 61 | $(1,0,0,\omega)$ | $c_1+\omega c_4\in\Gamma$ |
 | 62 | $(1,0,0,\omega^2)$ | $c_1+\omega^2c_4\in\Gamma$ |
 | 63 | $(1,0,0,1)$ | $c_1+c_4\in\Gamma$ |
 | 64 | $(1,0,0,0)$ | $c_1\in\Gamma$ |
-| 65 | $(0,1,\omega,\omega)$ | $c_2+\omegac_3+\omegac_4\in\Gamma$ |
-| 66 | $(0,1,\omega,\omega^2)$ | $c_2+\omegac_3+\omega^2c_4\in\Gamma$ |
-| 67 | $(0,1,\omega,1)$ | $c_2+\omegac_3+c_4\in\Gamma$ |
-| 68 | $(0,1,\omega,0)$ | $c_2+\omegac_3\in\Gamma$ |
-| 69 | $(0,1,\omega^2,\omega)$ | $c_2+\omega^2c_3+\omegac_4\in\Gamma$ |
+| 65 | $(0,1,\omega,\omega)$ | $c_2+\omega c_3+\omega c_4\in\Gamma$ |
+| 66 | $(0,1,\omega,\omega^2)$ | $c_2+\omega c_3+\omega^2c_4\in\Gamma$ |
+| 67 | $(0,1,\omega,1)$ | $c_2+\omega c_3+c_4\in\Gamma$ |
+| 68 | $(0,1,\omega,0)$ | $c_2+\omega c_3\in\Gamma$ |
+| 69 | $(0,1,\omega^2,\omega)$ | $c_2+\omega^2c_3+\omega c_4\in\Gamma$ |
 | 70 | $(0,1,\omega^2,\omega^2)$ | $c_2+\omega^2c_3+\omega^2c_4\in\Gamma$ |
 | 71 | $(0,1,\omega^2,1)$ | $c_2+\omega^2c_3+c_4\in\Gamma$ |
 | 72 | $(0,1,\omega^2,0)$ | $c_2+\omega^2c_3\in\Gamma$ |
-| 73 | $(0,1,1,\omega)$ | $c_2+c_3+\omegac_4\in\Gamma$ |
+| 73 | $(0,1,1,\omega)$ | $c_2+c_3+\omega c_4\in\Gamma$ |
 | 74 | $(0,1,1,\omega^2)$ | $c_2+c_3+\omega^2c_4\in\Gamma$ |
 | 75 | $(0,1,1,1)$ | $c_2+c_3+c_4\in\Gamma$ |
 | 76 | $(0,1,1,0)$ | $c_2+c_3\in\Gamma$ |
-| 77 | $(0,1,0,\omega)$ | $c_2+\omegac_4\in\Gamma$ |
+| 77 | $(0,1,0,\omega)$ | $c_2+\omega c_4\in\Gamma$ |
 | 78 | $(0,1,0,\omega^2)$ | $c_2+\omega^2c_4\in\Gamma$ |
 | 79 | $(0,1,0,1)$ | $c_2+c_4\in\Gamma$ |
 | 80 | $(0,1,0,0)$ | $c_2\in\Gamma$ |
-| 81 | $(0,0,1,\omega)$ | $c_3+\omegac_4\in\Gamma$ |
+| 81 | $(0,0,1,\omega)$ | $c_3+\omega c_4\in\Gamma$ |
 | 82 | $(0,0,1,\omega^2)$ | $c_3+\omega^2c_4\in\Gamma$ |
 | 83 | $(0,0,1,1)$ | $c_3+c_4\in\Gamma$ |
 | 84 | $(0,0,1,0)$ | $c_3\in\Gamma$ |
@@ -121,7 +121,7 @@ The system indexed by $S$ has a zero column if and only if some coordinate vanis
 
 ## NS
 
-A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. There are $38\,685\,626\,227\,668\,126\,333\,525\,694$ such systems. The Julia query returns the empty set for each such system.
+A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. There are $`38\,685\,626\,227\,668\,126\,333\,525\,694`$ such systems. The Julia query returns the empty set for each such system.
 
 ## Groups
 
@@ -214,13 +214,13 @@ The nine tab-separated files give one record for each of the 33,841 groups, in i
 
 ### Solution sets
 
-Let $A_H$ be the matrix of the representative. Read the digits of $B$ and $P$ separately, so that `124` selects positions 1, 2 and 4. Let $J$ list the remaining columns in increasing order. Put $D=\{0,1,\omega,\omega^2\}$ and $U=\{1,\omega,\omega^2\}$, where $\omega=e^{2\pi i/3}$.
+Let $A_H$ be the matrix of the representative. Read the digits of $B$ and $P$ separately, so that `124` selects positions 1, 2 and 4. Let $J$ list the remaining columns in increasing order. Put $`D=\{0,1,\omega,\omega^2\}`$ and $`U=\{1,\omega,\omega^2\}`$, where $\omega=e^{2\pi i/3}$.
 
 Each space-separated word gives a column $b$ in the order of $B$. Its digits `0`, `1`, `2` and `3` denote $0,1,\omega$ and $\omega^2$, respectively. For every listed word and each $u\in U$, take
 
-$$
+```math
 c_J=t,\qquad c_P=\big((A_H)_{B,P}\big)^{-1}\big(ub-(A_H)_{B,J}t\big).
-$$
+```
 
 Allow all complex parameters for which **every entry of $c$ is nonzero**. If $J$ is empty the word gives individual vectors. The zero word, when present, has just one distinct multiple. The union of these sets is the full solution set of $H$.
 
@@ -232,9 +232,9 @@ For example, group 1 has representative 1 and words `0 1`. They give the four po
 
 [Group 4029](../julia%20codes/catalogues/4_quadripotent/groups/groups_03491_07500.tsv) has representative 2135528 with rows 1, 2, 5, 32 and 60. Its only word is `1232`. The solutions of the representative are
 
-$$
+```math
 u(-1,-1,-\omega,\omega^2),\qquad u\in U.
-$$
+```
 
 This group contains 1,733,398,596 systems, of which 108 have 24 rows. System 536911137099194819346 consists of all the rows in the closure of the representative and has precisely the same solutions.
 

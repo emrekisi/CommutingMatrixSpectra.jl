@@ -2,9 +2,9 @@
 
 ## Problem
 
-Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting diagonalizable matrices with $\sigma(A_i)\subseteq\Lambda_i=\{x_{i,1},x_{i,2},x_{i,3}\}$ for $1\le i\le 2$. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $\sigma(c_1A_1+c_2A_2)\subseteq\Gamma=\{g_1,g_2,g_3\}$. The prescribed sets may properly contain the corresponding spectra.
+Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting diagonalizable matrices with $`\sigma(A_i)\subseteq\Lambda_i=\{x_{i,1},x_{i,2},x_{i,3}\}`$ for $1\le i\le 2$. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $`\sigma(c_1A_1+c_2A_2)\subseteq\Gamma=\{g_1,g_2,g_3\}`$. The prescribed sets may properly contain the corresponding spectra.
 
-In the generic case, the input and target roots are algebraically independent over $\mathbb Q$. In [Example 3.5](#example-35), we take $\Lambda_1=\{1,2,3\}$, $\Lambda_2=\{10,11,12\}$ and $\Gamma=\{12,13,14\}$. The [rank conditions](#arbitrary-roots) apply to arbitrary prescribed roots.
+In the generic case, the input and target roots are algebraically independent over $\mathbb Q$. In [Example 3.5](#example-35), we take $`\Lambda_1=\{1,2,3\}`$, $`\Lambda_2=\{10,11,12\}`$ and $`\Gamma=\{12,13,14\}`$. The [rank conditions](#arbitrary-roots) apply to arbitrary prescribed roots.
 
 ## Statistics
 
@@ -78,9 +78,9 @@ For a representative with row index set $S$, let $A$ be the matrix with rows $r_
 
 For each word $w$ in list $L$, put
 
-$$
+```math
 c_J=t,\qquad c_P=(A_{B,P})^{-1}\big((g_{w_1},\ldots,g_{w_r})^{\mathsf T}-A_{B,J}t\big),\qquad r=|B|.
-$$
+```
 
 The union of these families over the words in $L$ gives $F(S)$. The parameters range over all complex values for which every entry of $c$ is nonzero. If $J$ is empty, each word gives a single coefficient vector. The transformation for any other member of the group is the identity.
 
@@ -406,377 +406,377 @@ For these roots, all the members of a group have the same solution set. In the f
 
 **Representative** $1_{(1)}$
 
-$$
+```math
 F(\{1\})=\left\{\left(h-10t,t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/10\}\right\}.
-$$
+```
 
 #### Group 2
 
 **Representative** $2_{(2)}$
 
-$$
+```math
 F(\{2\})=\left\{\left(h-11t,t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/11\}\right\}.
-$$
+```
 
 #### Group 3
 
 **Representative** $3_{(3)}$
 
-$$
+```math
 F(\{3\})=\left\{\left(h-12t,t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/12\}\right\}.
-$$
+```
 
 #### Group 4
 
 **Representative** $4_{(4)}$
 
-$$
+```math
 F(\{4\})=\left\{\left(\frac{h-10t}{2},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/10\}\right\}.
-$$
+```
 
 #### Group 5
 
 **Representative** $5_{(5)}$
 
-$$
+```math
 F(\{5\})=\left\{\left(\frac{h-11t}{2},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/11\}\right\}.
-$$
+```
 
 #### Group 6
 
 **Representative** $6_{(6)}$
 
-$$
+```math
 F(\{6\})=\left\{\left(\frac{h-12t}{2},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/12\}\right\}.
-$$
+```
 
 #### Group 7
 
 **Representative** $7_{(7)}$
 
-$$
+```math
 F(\{7\})=\left\{\left(\frac{h-10t}{3},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/10\}\right\}.
-$$
+```
 
 #### Group 8
 
 **Representative** $8_{(8)}$
 
-$$
+```math
 F(\{8\})=\left\{\left(\frac{h-11t}{3},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/11\}\right\}.
-$$
+```
 
 #### Group 9
 
 **Representative** $9_{(9)}$
 
-$$
+```math
 F(\{9\})=\left\{\left(\frac{h-12t}{3},t\right)\mid h\in\Gamma,\ t\in\mathbb C\setminus\{0,h/12\}\right\}.
-$$
+```
 
 #### Group 10
 
 **Representative** $10_{(1,2)}$
 
-$$
+```math
 F(\{1,2\})=\{(-8,2),\,(2,1),\,(3,1),\,(23,-1),\,(24,-1),\,(34,-2)\}.
-$$
+```
 
 #### Group 11
 
 **Representative** $11_{(1,3)}$
 
-$$
+```math
 F(\{1,3\})=\{(2,1),\,(7,1/2),\,(8,1/2),\,(18,-1/2),\,(19,-1/2),\,(24,-1)\}.
-$$
+```
 
 #### Group 12
 
 **Representative** $12_{(1,4)}$
 
-$$
+```math
 F(\{1,4\})=\{(-2,8/5),\,(-1,7/5),\,(-1,3/2),\,(1,11/10),\,(1,6/5),\,(2,1)\}.
-$$
+```
 
 #### Group 13
 
 **Representative** $13_{(1,5)}$
 
-$$
+```math
 F(\{1,5\})=\{(-34/9,16/9),\,(-8/3,5/3),\,(-23/9,14/9),\,(-14/9,14/9),\,(-13/9,13/9),\,(-4/3,4/3),\,(-1/3,4/3),\,(-2/9,11/9),\,(8/9,10/9)\}.
-$$
+```
 
 #### Group 14
 
 **Representative** $14_{(1,6)}$
 
-$$
+```math
 F(\{1,6\})=\{(-6,2),\,(-19/4,15/8),\,(-9/2,7/4),\,(-7/2,7/4),\,(-13/4,13/8),\,(-3,3/2),\,(-2,3/2),\,(-7/4,11/8),\,(-1/2,5/4)\}.
-$$
+```
 
 #### Group 15
 
 **Representative** $15_{(1,7)}$
 
-$$
+```math
 F(\{1,7\})=\{(-1,3/2),\,(-1/2,27/20),\,(-1/2,29/20),\,(1/2,23/20),\,(1/2,5/4),\,(1,11/10)\}.
-$$
+```
 
 #### Group 16
 
 **Representative** $16_{(1,8)}$
 
-$$
+```math
 F(\{1,8\})=\{(-34/19,30/19),\,(-24/19,29/19),\,(-23/19,27/19),\,(-14/19,28/19),\,(-13/19,26/19),\,(-12/19,24/19),\,(-3/19,25/19),\,(-2/19,23/19),\,(8/19,22/19)\}.
-$$
+```
 
 #### Group 17
 
 **Representative** $17_{(1,9)}$
 
-$$
+```math
 F(\{1,9\})=\{(-8/3,5/3),\,(-19/9,29/18),\,(-2,3/2),\,(-14/9,14/9),\,(-13/9,13/9),\,(-4/3,4/3),\,(-8/9,25/18),\,(-7/9,23/18),\,(-2/9,11/9)\}.
-$$
+```
 
 #### Group 18
 
 **Representative** $18_{(2,3)}$
 
-$$
+```math
 F(\{2,3\})=\{(-10,2),\,(1,1),\,(2,1),\,(24,-1),\,(25,-1),\,(36,-2)\}.
-$$
+```
 
 #### Group 19
 
 **Representative** $19_{(2,4)}$
 
-$$
+```math
 F(\{2,4\})=\{(-2/3,4/3),\,(1/6,7/6),\,(1/4,5/4),\,(1,1),\,(13/12,13/12),\,(7/6,7/6),\,(23/12,11/12),\,(2,1),\,(17/6,5/6)\}.
-$$
+```
 
 #### Group 20
 
 **Representative** $20_{(2,5)}$
 
-$$
+```math
 F(\{2,5\})=\{(-2,16/11),\,(-1,14/11),\,(-1,15/11),\,(1,1),\,(1,12/11),\,(2,10/11)\}.
-$$
+```
 
 #### Group 21
 
 **Representative** $21_{(2,6)}$
 
-$$
+```math
 F(\{2,6\})=\{(-18/5,8/5),\,(-5/2,3/2),\,(-12/5,7/5),\,(-7/5,7/5),\,(-13/10,13/10),\,(-6/5,6/5),\,(-1/5,6/5),\,(-1/10,11/10),\,(1,1)\}.
-$$
+```
 
 #### Group 22
 
 **Representative** $22_{(2,7)}$
 
-$$
+```math
 F(\{2,7\})=\{(-8/23,30/23),\,(2/23,27/23),\,(3/23,29/23),\,(12/23,24/23),\,(13/23,26/23),\,(14/23,28/23),\,(1,1),\,(24/23,25/23),\,(34/23,22/23)\}.
-$$
+```
 
 #### Group 23
 
 **Representative** $23_{(2,8)}$
 
-$$
+```math
 F(\{2,8\})=\{(-1,15/11),\,(-1/2,27/22),\,(-1/2,29/22),\,(1/2,23/22),\,(1/2,25/22),\,(1,1)\}.
-$$
+```
 
 #### Group 24
 
 **Representative** $24_{(2,9)}$
 
-$$
+```math
 F(\{2,9\})=\{(-12/7,10/7),\,(-25/21,29/21),\,(-8/7,9/7),\,(-2/3,4/3),\,(-13/21,26/21),\,(-4/7,8/7),\,(-2/21,25/21),\,(-1/21,23/21),\,(10/21,22/21)\}.
-$$
+```
 
 #### Group 25
 
 **Representative** $25_{(3,4)}$
 
-$$
+```math
 F(\{3,4\})=\{(2/7,8/7),\,(1,1),\,(8/7,15/14),\,(12/7,6/7),\,(13/7,13/14),\,(2,1),\,(18/7,11/14),\,(19/7,6/7),\,(24/7,5/7)\}.
-$$
+```
 
 #### Group 26
 
 **Representative** $26_{(3,5)}$
 
-$$
+```math
 F(\{3,5\})=\{(-10/13,16/13),\,(1/13,14/13),\,(2/13,15/13),\,(12/13,12/13),\,(1,1),\,(14/13,14/13),\,(24/13,11/13),\,(25/13,12/13),\,(36/13,10/13)\}.
-$$
+```
 
 #### Group 27
 
 **Representative** $27_{(3,6)}$
 
-$$
+```math
 F(\{3,6\})=\{(-2,4/3),\,(-1,7/6),\,(-1,5/4),\,(1,11/12),\,(1,1),\,(2,5/6)\}.
-$$
+```
 
 #### Group 28
 
 **Representative** $28_{(3,7)}$
 
-$$
+```math
 F(\{3,7\})=\{(2/13,15/13),\,(7/13,27/26),\,(8/13,29/26),\,(12/13,12/13),\,(1,1),\,(14/13,14/13),\,(18/13,23/26),\,(19/13,25/26),\,(24/13,11/13)\}.
-$$
+```
 
 #### Group 29
 
 **Representative** $29_{(3,8)}$
 
-$$
+```math
 F(\{3,8\})=\{(-2/5,6/5),\,(1/25,27/25),\,(2/25,29/25),\,(12/25,24/25),\,(13/25,26/25),\,(14/25,28/25),\,(24/25,23/25),\,(1,1),\,(36/25,22/25)\}.
-$$
+```
 
 #### Group 30
 
 **Representative** $30_{(3,9)}$
 
-$$
+```math
 F(\{3,9\})=\{(-1,5/4),\,(-1/2,9/8),\,(-1/2,29/24),\,(1/2,23/24),\,(1/2,25/24),\,(1,11/12)\}.
-$$
+```
 
 #### Group 31
 
 **Representative** $31_{(4,5)}$
 
-$$
+```math
 F(\{4,5\})=\{(-4,2),\,(1,1),\,(3/2,1),\,(23/2,-1),\,(12,-1),\,(17,-2)\}.
-$$
+```
 
 #### Group 32
 
 **Representative** $32_{(4,6)}$
 
-$$
+```math
 F(\{4,6\})=\{(1,1),\,(7/2,1/2),\,(4,1/2),\,(9,-1/2),\,(19/2,-1/2),\,(12,-1)\}.
-$$
+```
 
 #### Group 33
 
 **Representative** $33_{(4,7)}$
 
-$$
+```math
 F(\{4,7\})=\{(-2,9/5),\,(-1,3/2),\,(-1,8/5),\,(1,1),\,(1,11/10),\,(2,4/5)\}.
-$$
+```
 
 #### Group 34
 
 **Representative** $34_{(4,8)}$
 
-$$
+```math
 F(\{4,8\})=\{(-17/4,9/4),\,(-3,2),\,(-23/8,15/8),\,(-7/4,7/4),\,(-13/8,13/8),\,(-3/2,3/2),\,(-3/8,11/8),\,(-1/4,5/4),\,(1,1)\}.
-$$
+```
 
 #### Group 35
 
 **Representative** $35_{(4,9)}$
 
-$$
+```math
 F(\{4,9\})=\{(-8,3),\,(-19/3,8/3),\,(-6,5/2),\,(-14/3,7/3),\,(-13/3,13/6),\,(-4,2),\,(-8/3,11/6),\,(-7/3,5/3),\,(-2/3,4/3)\}.
-$$
+```
 
 #### Group 36
 
 **Representative** $36_{(5,6)}$
 
-$$
+```math
 F(\{5,6\})=\{(-5,2),\,(1/2,1),\,(1,1),\,(12,-1),\,(25/2,-1),\,(18,-2)\}.
-$$
+```
 
 #### Group 37
 
 **Representative** $37_{(5,7)}$
 
-$$
+```math
 F(\{5,7\})=\{(-8/13,18/13),\,(2/13,15/13),\,(3/13,16/13),\,(12/13,12/13),\,(1,1),\,(14/13,14/13),\,(23/13,10/13),\,(24/13,11/13),\,(34/13,8/13)\}.
-$$
+```
 
 #### Group 38
 
 **Representative** $38_{(5,8)}$
 
-$$
+```math
 F(\{5,8\})=\{(-2,18/11),\,(-1,15/11),\,(-1,16/11),\,(1,10/11),\,(1,1),\,(2,8/11)\}.
-$$
+```
 
 #### Group 39
 
 **Representative** $39_{(5,9)}$
 
-$$
+```math
 F(\{5,9\})=\{(-4,2),\,(-25/9,16/9),\,(-8/3,5/3),\,(-14/9,14/9),\,(-13/9,13/9),\,(-4/3,4/3),\,(-2/9,11/9),\,(-1/9,10/9),\,(10/9,8/9)\}.
-$$
+```
 
 #### Group 40
 
 **Representative** $40_{(6,7)}$
 
-$$
+```math
 F(\{6,7\})=\{(1/4,9/8),\,(7/8,15/16),\,(1,1),\,(3/2,3/4),\,(13/8,13/16),\,(7/4,7/8),\,(9/4,5/8),\,(19/8,11/16),\,(3,1/2)\}.
-$$
+```
 
 #### Group 41
 
 **Representative** $41_{(6,8)}$
 
-$$
+```math
 F(\{6,8\})=\{(-5/7,9/7),\,(1/14,15/14),\,(1/7,8/7),\,(6/7,6/7),\,(13/14,13/14),\,(1,1),\,(12/7,5/7),\,(25/14,11/14),\,(18/7,4/7)\}.
-$$
+```
 
 #### Group 42
 
 **Representative** $42_{(6,9)}$
 
-$$
+```math
 F(\{6,9\})=\{(-2,3/2),\,(-1,5/4),\,(-1,4/3),\,(1,5/6),\,(1,11/12),\,(2,2/3)\}.
-$$
+```
 
 #### Group 43
 
 **Representative** $43_{(7,8)}$
 
-$$
+```math
 F(\{7,8\})=\{(-8/3,2),\,(2/3,1),\,(1,1),\,(23/3,-1),\,(8,-1),\,(34/3,-2)\}.
-$$
+```
 
 #### Group 44
 
 **Representative** $44_{(7,9)}$
 
-$$
+```math
 F(\{7,9\})=\{(2/3,1),\,(7/3,1/2),\,(8/3,1/2),\,(6,-1/2),\,(19/3,-1/2),\,(8,-1)\}.
-$$
+```
 
 #### Group 45
 
 **Representative** $45_{(8,9)}$
 
-$$
+```math
 F(\{8,9\})=\{(-10/3,2),\,(1/3,1),\,(2/3,1),\,(8,-1),\,(25/3,-1),\,(12,-2)\}.
-$$
+```
 
 #### Group 46\*
 
 **Representative** $46_{(1,2,3)}$
 
-$$
+```math
 F(\{1,2,3\})=\{(2,1),\,(24,-1)\}.
-$$
+```
 
 #### Group 47\*
 
 **Representative** $47_{(1,2,4)}$
 
-$$
+```math
 F(\{1,2,4\})=\{(2,1)\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|
@@ -787,41 +787,41 @@ $$
 
 **Representative** $61_{(1,4,7)}$
 
-$$
+```math
 F(\{1,4,7\})=\{(-1,3/2),\,(1,11/10)\}.
-$$
+```
 
 #### Group 49\*
 
 **Representative** $67_{(1,5,9)}$
 
-$$
+```math
 F(\{1,5,9\})=\{(-8/3,5/3),\,(-14/9,14/9),\,(-13/9,13/9),\,(-4/3,4/3),\,(-2/9,11/9)\}.
-$$
+```
 
 #### Group 50\*
 
 **Representative** $70_{(1,6,9)}$
 
-$$
+```math
 F(\{1,6,9\})=\{(-2,3/2)\}.
-$$
+```
 
 #### Group 51\*
 
 **Representative** $74_{(2,3,4)}$
 
-$$
+```math
 F(\{2,3,4\})=\{(1,1),\,(2,1)\}.
-$$
+```
 
 #### Group 52\*
 
 **Representative** $75_{(2,3,5)}$
 
-$$
+```math
 F(\{2,3,5\})=\{(1,1)\}.
-$$
+```
 
 <details>
 <summary>Show 94 members and their transformations</summary>
@@ -929,57 +929,57 @@ $$
 
 **Representative** $84_{(2,4,9)}$
 
-$$
+```math
 F(\{2,4,9\})=\{(-2/3,4/3)\}.
-$$
+```
 
 #### Group 54\*
 
 **Representative** $87_{(2,5,8)}$
 
-$$
+```math
 F(\{2,5,8\})=\{(-1,15/11),\,(1,1)\}.
-$$
+```
 
 #### Group 55\*
 
 **Representative** $101_{(3,5,7)}$
 
-$$
+```math
 F(\{3,5,7\})=\{(2/13,15/13),\,(12/13,12/13),\,(1,1),\,(14/13,14/13),\,(24/13,11/13)\}.
-$$
+```
 
 #### Group 56\*
 
 **Representative** $106_{(3,6,9)}$
 
-$$
+```math
 F(\{3,6,9\})=\{(-1,5/4),\,(1,11/12)\}.
-$$
+```
 
 #### Group 57\*
 
 **Representative** $110_{(4,5,6)}$
 
-$$
+```math
 F(\{4,5,6\})=\{(1,1),\,(12,-1)\}.
-$$
+```
 
 #### Group 58\*
 
 **Representative** $113_{(4,5,9)}$
 
-$$
+```math
 F(\{4,5,9\})=\{(-4,2)\}.
-$$
+```
 
 #### Group 59\*
 
 **Representative** $129_{(7,8,9)}$
 
-$$
+```math
 F(\{7,8,9\})=\{(2/3,1),\,(8,-1)\}.
-$$
+```
 
 #### Groups with several systems
 
@@ -997,7 +997,7 @@ The closure consists of all rows satisfied by every pair in the solution set. Th
 
 ### Arbitrary roots
 
-Write $\Lambda_1=\{x_1,x_2,x_3\}$ and $\Lambda_2=\{y_1,y_2,y_3\}$. Assume that each of the three prescribed sets has three distinct elements. Roots may be zero or may coincide across sets. In the index below, row $3(i-1)+j$ denotes $(x_i,y_j)$. The row indices are fixed before any reduction. The numerical group numbers apply only to the roots of Example 3.5.
+Write $`\Lambda_1=\{x_1,x_2,x_3\}`$ and $`\Lambda_2=\{y_1,y_2,y_3\}`$. Assume that each of the three prescribed sets has three distinct elements. Roots may be zero or may coincide across sets. In the index below, row $3(i-1)+j$ denotes $(x_i,y_j)$. The row indices are fixed before any reduction. The numerical group numbers apply only to the roots of Example 3.5.
 
 A zero input column is excluded when both matrices are required to be nonzero. A zero row requires $0\in\Gamma$. In all cases retain only pairs with $c_1c_2\ne0$.
 
@@ -1005,9 +1005,9 @@ A zero input column is excluded when both matrices are required to be nonzero. A
 
 **Rank two.** Choose independent rows $p=(a,b)$ and $q=(d,e)$ and put $\Delta=ae-bd$. For each $(h_1,h_2)\in\Gamma^2$ form
 
-$$
+```math
 (c_1,c_2)=\left(\frac{eh_1-bh_2}{\Delta},\frac{ah_2-dh_1}{\Delta}\right).
-$$
+```
 
 Retain a pair with nonzero entries precisely when every remaining row $(x,y)$ satisfies $xc_1+yc_2\in\Gamma$. Rank zero cannot occur for two nonzero inputs. For exact input spectra, compare each projection of the joint support with its prescribed set. For an exact target spectrum, require the set of attained values to equal $\Gamma$.
 

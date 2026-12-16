@@ -2,7 +2,7 @@
 
 ## Problem
 
-Let $A_1,\ldots,A_3\in\mathbb C^{n\times n}$ be nonzero pairwise commuting diagonalizable matrices with $\sigma(A_i)\subseteq\Lambda_i=\{x_{i,1},x_{i,2}\}$ for $1\le i\le 3$. We determine all $(c_1,\ldots,c_3)\in(\mathbb C^\times)^3$ for which $\sigma(c_1A_1+\cdots+c_3A_3)\subseteq\Gamma=\{g_1,g_2\}$. The prescribed sets may properly contain the corresponding spectra.
+Let $A_1,\ldots,A_3\in\mathbb C^{n\times n}$ be nonzero pairwise commuting diagonalizable matrices with $`\sigma(A_i)\subseteq\Lambda_i=\{x_{i,1},x_{i,2}\}`$ for $1\le i\le 3$. We determine all $(c_1,\ldots,c_3)\in(\mathbb C^\times)^3$ for which $`\sigma(c_1A_1+\cdots+c_3A_3)\subseteq\Gamma=\{g_1,g_2\}`$. The prescribed sets may properly contain the corresponding spectra.
 
 The input and target roots are algebraically independent over $\mathbb Q$.
 
@@ -56,9 +56,9 @@ For a representative with row index set $S$, let $A$ be the matrix with rows $r_
 
 For each word $w$ in list $L$, put
 
-$$
+```math
 c_J=t,\qquad c_P=(A_{B,P})^{-1}\big((g_{w_1},\ldots,g_{w_r})^{\mathsf T}-A_{B,J}t\big),\qquad r=|B|.
-$$
+```
 
 The union of these families over the words in $L$ gives $F(S)$. The parameters range over all complex values for which every entry of $c$ is nonzero. If $J$ is empty, each word gives a single coefficient vector. The transformation for any other member of the group is the identity.
 

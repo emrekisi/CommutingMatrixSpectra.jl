@@ -2,7 +2,7 @@
 
 ## Problem
 
-Let $A_1,\ldots,A_6\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripotent matrices. We determine all $(c_1,\ldots,c_6)\in(\mathbb C^\times)^6$ for which $c_1A_1+\cdots+c_6A_6$ is tripotent. For this purpose, we take $\Lambda_1=\cdots=\Lambda_6=\Gamma=\{1,0,-1\}$.
+Let $A_1,\ldots,A_6\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripotent matrices. We determine all $(c_1,\ldots,c_6)\in(\mathbb C^\times)^6$ for which $c_1A_1+\cdots+c_6A_6$ is tripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_6=\Gamma=\{1,0,-1\}`$.
 
 ## Statistics
 
@@ -408,9 +408,9 @@ The Julia query gives the complete solution set for each specified system. The f
 
 **Representative** $1_{(1)}$
 
-$$
+```math
 F(\{1\})=\left\{\left(b-(t_2+\cdots+t_6),t_2,\ldots,t_6\right)\mid b\in\Gamma,\ t_j\in\mathbb C^\times\ (2\le j\le 6),\ (t_2+\cdots+t_6)\ne b\right\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|

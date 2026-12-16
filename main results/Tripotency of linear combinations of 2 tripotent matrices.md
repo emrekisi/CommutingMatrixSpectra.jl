@@ -2,7 +2,7 @@
 
 ## Problem
 
-Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting tripotent matrices. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $c_1A_1+c_2A_2$ is tripotent. For this purpose, we take $\Lambda_1=\Lambda_2=\Gamma=\{1,0,-1\}$.
+Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting tripotent matrices. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $c_1A_1+c_2A_2$ is tripotent. For this purpose, we take $`\Lambda_1=\Lambda_2=\Gamma=\{1,0,-1\}`$.
 
 ## Statistics
 
@@ -42,9 +42,9 @@ The systems with a zero column are $2_{(2)}$ and $4_{(4)}$. Both are feasible, b
 
 The following systems have no admissible solution.
 
-$$
+```math
 11_{(1,2,3)},\qquad 13_{(1,3,4)},\qquad 15_{(1,2,3,4)}.
-$$
+```
 
 ## Groups
 
@@ -54,9 +54,9 @@ The 10 feasible systems with no zero column form five groups. An asterisk indica
 
 **Representative** $1_{(1)}$
 
-$$
+```math
 F(\{1\})=\{(a-t,t)\mid a\in\Gamma,\ t\in\mathbb C\setminus\{0,a\}\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|
@@ -66,9 +66,9 @@ $$
 
 **Representative** $5_{(1,2)}$
 
-$$
+```math
 F(\{1,2\})=\{(-1,1),\,(-1,2),\,(1,-2),\,(1,-1)\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|
@@ -80,7 +80,7 @@ $$
 
 **Representative** $6_{(1,3)}$
 
-$$
+```math
 F(\{1,3\})=
 \left\{
 \left(-\frac12,-\frac12\right),
@@ -88,23 +88,23 @@ F(\{1,3\})=
 \left(\frac12,-\frac12\right),
 \left(\frac12,\frac12\right)
 \right\}.
-$$
+```
 
 ### Group 4
 
 **Representative** $9_{(2,4)}$
 
-$$
+```math
 F(\{2,4\})=\{(-1,-1),\,(-1,1),\,(1,-1),\,(1,1)\}.
-$$
+```
 
 ### Group 5\*
 
 **Representative** $12_{(1,2,4)}$
 
-$$
+```math
 F(\{1,2,4\})=\{(-1,1),\,(1,-1)\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|

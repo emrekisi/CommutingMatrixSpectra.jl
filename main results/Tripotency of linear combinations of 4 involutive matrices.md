@@ -2,7 +2,7 @@
 
 ## Problem
 
-Let $A_1,\ldots,A_4\in\mathbb C^{n\times n}$ be pairwise commuting involutions. We determine all $(c_1,\ldots,c_4)\in(\mathbb C^\times)^4$ for which $c_1A_1+\cdots+c_4A_4$ is tripotent. For this purpose, we take $\Lambda_1=\cdots=\Lambda_4=\{1,-1\}$ and $\Gamma=\{1,0,-1\}$.
+Let $A_1,\ldots,A_4\in\mathbb C^{n\times n}$ be pairwise commuting involutions. We determine all $(c_1,\ldots,c_4)\in(\mathbb C^\times)^4$ for which $c_1A_1+\cdots+c_4A_4$ is tripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_4=\{1,-1\}`$ and $`\Gamma=\{1,0,-1\}`$.
 
 ## Statistics
 
@@ -477,9 +477,9 @@ The admissible coefficient vectors are
 
 **Representative** $219_{(1,2,3,4,5,6)}$
 
-$$
+```math
 F(\{1,2,3,4,5,6\})=\{(-1/2,1/2,1/2,-1/2),\,(-1/2,1/2,1/2,1/2),\,(1/2,-1/2,-1/2,-1/2),\,(1/2,-1/2,-1/2,1/2)\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|
@@ -503,9 +503,9 @@ $$
 
 **Representative** $221_{(1,2,3,4,5,8)}$
 
-$$
+```math
 F(\{1,2,3,4,5,8\})=\{(-1/2,1/2,-1/2,1/2),\,(-1/2,1/2,1/2,-1/2),\,(1/2,-1/2,-1/2,1/2),\,(1/2,-1/2,1/2,-1/2)\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|
@@ -525,9 +525,9 @@ $$
 
 **Representative** $247_{(1,2,3,4,5,6,7)}$
 
-$$
+```math
 F(\{1,2,3,4,5,6,7\})=\{(-1/2,1/2,1/2,1/2),\,(1/2,-1/2,-1/2,-1/2)\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|

@@ -2,7 +2,7 @@
 
 ## Problem
 
-Let $A_1,\ldots,A_5\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripotent matrices. We determine all $(c_1,\ldots,c_5)\in(\mathbb C^\times)^5$ for which $c_1A_1+\cdots+c_5A_5$ is tripotent. For this purpose, we take $\Lambda_1=\cdots=\Lambda_5=\Gamma=\{1,0,-1\}$.
+Let $A_1,\ldots,A_5\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripotent matrices. We determine all $(c_1,\ldots,c_5)\in(\mathbb C^\times)^5$ for which $c_1A_1+\cdots+c_5A_5$ is tripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_5=\Gamma=\{1,0,-1\}`$.
 
 ## Statistics
 
@@ -157,7 +157,7 @@ The system indexed by $S$ has a zero column if and only if some coordinate vanis
 
 ## NS
 
-A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. There are $2\,658\,455\,991\,569\,812\,853\,092\,877\,750\,008\,889\,394$ such systems. The Julia query returns the empty set for each such system.
+A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. There are $`2\,658\,455\,991\,569\,812\,853\,092\,877\,750\,008\,889\,394`$ such systems. The Julia query returns the empty set for each such system.
 
 ## Groups
 
@@ -169,9 +169,9 @@ The Julia query gives the solution set of each specified system. The group numbe
 
 **Representative** $1_{(1)}$
 
-$$
+```math
 F(\{1\})=\left\{\left(b-(t_2+\cdots+t_5),t_2,\ldots,t_5\right)\mid b\in\Gamma,\ t_j\in\mathbb C^\times\ (2\le j\le 5),\ (t_2+\cdots+t_5)\ne b\right\}.
-$$
+```
 
 | Member | $\tau$ |
 |:---|:---:|

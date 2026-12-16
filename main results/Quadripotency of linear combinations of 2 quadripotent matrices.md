@@ -2,7 +2,7 @@
 
 ## Problem
 
-Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting quadripotent matrices. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $c_1A_1+c_2A_2$ is quadripotent. For this purpose, we take $\Lambda_1=\Lambda_2=\Gamma=\{\omega,\omega^2,1,0\}$, where $\omega=e^{2\pi i/3}$.
+Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting quadripotent matrices. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $c_1A_1+c_2A_2$ is quadripotent. For this purpose, we take $`\Lambda_1=\Lambda_2=\Gamma=\{\omega,\omega^2,1,0\}`$, where $\omega=e^{2\pi i/3}$.
 
 ## Statistics
 
@@ -21,11 +21,11 @@ Both percentages refer to all groups. The last count includes the preceding one.
 
 ## One-row equations
 
-Put $U=\{1,\omega,\omega^2\}$. Since $u\Gamma=\Gamma$ for every $u\in U$, the rows $r,\omega r,\omega^2r$ yield the same condition on the coefficients. The zero row imposes no restriction. We take the 5 rows whose first nonzero entry is 1 as representatives.
+Put $`U=\{1,\omega,\omega^2\}`$. Since $u\Gamma=\Gamma$ for every $u\in U$, the rows $r,\omega r,\omega^2r$ yield the same condition on the coefficients. The zero row imposes no restriction. We take the 5 rows whose first nonzero entry is 1 as representatives.
 
 | $j$ | $r_j$ | Equation |
 |---:|:---:|:---|
-| 1 | $(1,\omega)$ | $c_1+\omegac_2\in\Gamma$ |
+| 1 | $(1,\omega)$ | $c_1+\omega c_2\in\Gamma$ |
 | 2 | $(1,\omega^2)$ | $c_1+\omega^2c_2\in\Gamma$ |
 | 3 | $(1,1)$ | $c_1+c_2\in\Gamma$ |
 | 4 | $(1,0)$ | $c_1\in\Gamma$ |
