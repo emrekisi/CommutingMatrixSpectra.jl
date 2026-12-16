@@ -1,151 +1,1139 @@
 # A combinatorial method for determining the spectrum of linear combinations of finitely many diagonalizable matrices that mutually commute
 
-E. Kişi, H. Özdemir. *Math. Commun. 23, 61–78* (2018). [Published paper](https://hrcak.srce.hr/file/283364)
+E. Kişi, H. Özdemir. *Mathematical Communications* **23** (2018), 61–78. [Published paper](https://hrcak.srce.hr/file/283364)
 
 ## Our solution
 
-All three inputs commute. The first is involutive. V has two further involutions, S one further involution followed by a nonzero singular tripotent, and T two nonzero singular tripotents. Put the involutions first, swapping coefficients with the inputs. For $abc\ne0$ solve $ax+by+cz\in\{0,\pm1\}$ on the normalized support. We obtain 14, 42 and 131 systems, respectively. Each sign on a matrix is applied to its coefficient as well. We evaluate the matrix identity on every row, then compare its coefficient set with the reduced system. For the reverse test a printed alternative must contain a whole branch. A finite union of proper affine subspaces cannot cover an affine space over $\mathbb C$. We exclude the coordinate hyperplanes in both tests. A group marked † has at least one affected member. The foldout specifies the exact systems and branches. A double dagger ‡ marks a complete solution set requiring more rows than inputs. It need not contain any new individual coefficient.
+### Problem
 
-**V · Theorem 1**  
-The rows in order are $(1,1,1), (1,1,-1), (1,-1,1), (1,-1,-1)$.
+We determine the nonzero coefficients $a,b,c$ for which a linear combination of three pairwise commuting matrices is tripotent. The first input is involutive. The other two are involutions in V, an involution and a nonzero singular tripotent in S, and two nonzero singular tripotents in T. For each singular input both a zero and a nonzero coordinate must occur. Thus V, S and T retain 14, 42 and 131 systems, respectively. P refers to the two-idempotent example on p. 76.
 
-| Group | First system retained | Systems | Solutions of that system |
-| --- | --- | --- | --- |
-| V1 | $1_{(1)}$ | 4 | $a+b+c\in\{-1,0,1\}$ |
-| V2 | $5_{(1,2)}$ | 6 | $(a+b,c)\in\{(-1/2,-1/2),(-1/2,1/2),(0,-1),(0,1),(1/2,-1/2),(1/2,1/2)\}$ |
-| V3 | $11_{(1,2,3)}$ | 4 | $\pm (1,-1/2,-1/2), \pm (1,-1,-1), \pm (1/2,-1/2,-1), \pm (1/2,-1,-1/2)$ |
+We place the involutions first and permute the coefficients with the matrices. The comparison uses the order of the proof on pp. 72–76. In (b′), (d′), (f′) and (h′) the singular matrix occupies the middle position in that proof. In (i″) we read the negative triple as the opposite of $(1,-1,1)$. Each change of sign of an input also changes the sign of its coefficient.
 
-**S · Theorem 2**  
-The rows in order are $(1,1,1), (1,1,0), (1,1,-1), (1,-1,1), (1,-1,0), (1,-1,-1)$.
-
-| Group | First system retained | Systems | Solutions of that system |
-| --- | --- | --- | --- |
-| S2 | $7_{(1,2)}$ | 4 | $(a+b,c)\in\{(-1,1),(-1,2),(0,-1),(0,1),(1,-2),(1,-1)\}$ |
-| S5 | $10_{(1,5)}$ | 4 | $(a+1/2c,b+1/2c)\in\{(-1,0),(-1/2,-1/2),(-1/2,1/2),(0,-1),(0,0),(0,1),(1/2,-1/2),(1/2,1/2),(1,0)\}$ |
-| S6 | $22_{(1,2,3)}$ | 2 | $(a+b,c)\in\{(0,-1),(0,1)\}$ |
-| S7 | $23_{(1,2,4)}$ | 8 | $\pm (2,-1,-2), \pm (3/2,-1/2,-1), \pm (3/2,-1/2,-2), \pm (1,-1,-1), \pm (1/2,1/2,-1), \pm (1/2,-1/2,-1)$ |
-| S8 | $24_{(1,2,5)}$ | 4 | $\pm (1/2,1/2,-1), \pm (1/2,1/2,-2), \pm (1/2,-1/2,1), \pm (1/2,-1/2,-1)$ |
-| S10 | $27_{(1,3,5)}$ | 2 | $\pm (3/4,-1/4,1/2), \pm (3/4,-1/4,-1/2), \pm (1/2,-1/2,1), \pm (1/2,-1/2,-1), \pm (1/4,1/4,1/2), \pm (1/4,1/4,-1/2), \pm (1/4,-3/4,1/2), \pm (1/4,-3/4,-1/2)$ † |
-| S11 | $42_{(1,2,3,4)}$ | 4 | $\pm (1,-1,-1), \pm (1/2,-1/2,-1)$ † ‡ |
-| S12 | $43_{(1,2,3,5)}$ | 2 | $\pm (1/2,-1/2,1), \pm (1/2,-1/2,-1)$ † ‡ |
-| S13 | $45_{(1,2,4,5)}$ | 4 | $\pm (1/2,1/2,-1), \pm (1/2,-1/2,-1)$ † ‡ |
-| S14 | $46_{(1,2,4,6)}$ | 8 | $\pm (1/2,1/2,-1)$ † ‡ |
-
-**T · Theorem 3**  
-The rows in order are $(1,1,1), (1,1,0), (1,1,-1), (1,0,1), (1,0,0), (1,0,-1), (1,-1,1), (1,-1,0), (1,-1,-1)$.
-
-| Group | First system retained | Systems | Solutions of that system |
-| --- | --- | --- | --- |
-| T4 | $13_{(1,5)}$ | 4 | $(a,b+c)\in\{(-1,0),(-1,1),(-1,2),(1,-2),(1,-1),(1,0)\}$ |
-| T7 | $19_{(2,4)}$ | 4 | $(a+c,b-c)\in\{(-1,0),(-1,1),(-1,2),(0,-1),(0,0),(0,1),(1,-2),(1,-1),(1,0)\}$ † |
-| T9 | $47_{(1,2,4)}$ | 4 | $\pm (3,-2,-2), \pm (2,-1,-1), \pm (2,-1,-2), \pm (2,-2,-1), \pm (1,-1,-1)$ |
-| T10 | $48_{(1,2,5)}$ | 8 | $\pm (1,-1,1), \pm (1,-1,-1), \pm (1,-2,2), \pm (1,-2,1)$ |
-| T11 | $49_{(1,2,6)}$ | 8 | $\pm (3,-4,2), \pm (2,-2,1), \pm (2,-3,2), \pm (2,-3,1), \pm (1,-1,1), \pm (1,-2,2), \pm (1,-2,1)$ † |
-| T15 | $54_{(1,3,5)}$ | 4 | $\pm (1,-1/2,1/2), \pm (1,-1/2,-1/2), \pm (1,-1,1), \pm (1,-1,-1), \pm (1,-3/2,1/2), \pm (1,-3/2,-1/2)$ |
-| T18 | $64_{(1,5,6)}$ | 8 | $\pm (1,-1,1), \pm (1,-2,2), \pm (1,-2,1), \pm (1,-3,2), \pm (1,-3,1), \pm (1,-4,2)$ † |
-| T19 | $67_{(1,5,9)}$ | 2 | $(a,b+c)\in\{(-1,0),(1,0)\}$ |
-| T20 | $69_{(1,6,8)}$ | 4 | $\pm (2/3,2/3,-1/3), \pm (2/3,-1/3,2/3), \pm (2/3,-1/3,-1/3), \pm (1/3,4/3,-2/3), \pm (1/3,1/3,1/3), \pm (1/3,1/3,-2/3), \pm (1/3,-2/3,4/3), \pm (1/3,-2/3,1/3), \pm (1/3,-2/3,-2/3)$ † |
-| T21 | $80_{(2,4,5)}$ | 4 | $\pm (1,-1,-1), \pm (1,-1,-2), \pm (1,-2,-1), \pm (1,-2,-2)$ |
-| T22 | $81_{(2,4,6)}$ | 4 | $\pm (1/2,1/2,1/2), \pm (1/2,1/2,-1/2), \pm (1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2), \pm (1/2,-3/2,1/2), \pm (1/2,-3/2,-1/2)$ |
-| T23 | $130_{(1,2,3,4)}$ | 8 | $\pm (2,-2,-1), \pm (1,-1,-1)$ † ‡ |
-| T24 | $131_{(1,2,3,5)}$ | 4 | $\pm (1,-1,1), \pm (1,-1,-1)$ ‡ |
-| T27 | $136_{(1,2,4,5)}$ | 36 | $\pm (1,-1,-1)$ ‡ |
-| T28 | $141_{(1,2,5,6)}$ | 8 | $\pm (1,-1,1), \pm (1,-2,2), \pm (1,-2,1)$ ‡ |
-| T29 | $144_{(1,2,5,9)}$ | 16 | $\pm (1,-1,1), \pm (1,-2,2)$ ‡ |
-| T33 | $157_{(1,3,5,7)}$ | 4 | $\pm (1,-1/2,-1/2), \pm (1,-1,-1)$ † ‡ |
-| T34 | $206_{(2,4,6,8)}$ | 1 | $\pm (1/2,1/2,1/2), \pm (1/2,1/2,-1/2), \pm (1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2)$ ‡ |
-
-**P · the two-idempotent example on p. 76.** Write $P^2=P$, $Q^2=Q$ and take both matrices nonzero. The rows $(1,1),(1,0),(0,1)$ give $a+b,a,b$, respectively.
-
-| Group | System and row indices | All solutions |
+| Catalogue | Inputs in coefficient order | Target |
 | --- | --- | --- |
-| P1 | $1_{(1)}$ | $a+b\in\{0,1\}$ |
-| P2 | $4_{(1,2)}$ | $(1,-1)$ |
-| P2 | $5_{(1,3)}$ | $(-1,1)$ |
-| P3 | $6_{(2,3)}$ | $(1,1)$ |
+| V | involutive, involutive, involutive | tripotent |
+| S | involutive, involutive, tripotent | tripotent |
+| T | involutive, tripotent, tripotent | tripotent |
+| P | idempotent, idempotent | idempotent |
 
-## Comparison
+### Statistics
 
-| Published result · page | Group / system | Condition or comparison |
+| Quantity | V | S | T | P |
+| --- | --- | --- | --- | --- |
+| One-row equations | 4 | 6 | 9 | 3 |
+| All systems | 15 | 63 | 511 | 7 |
+| Systems solved by RREF | 14 | 41 | 129 | 6 |
+| Intersections | 1 | 19 | 150 | 1 |
+| Feasible systems | 14 | 59 | 240 | 6 |
+| Groups | 3 | 14 | 34 | 3 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) | 4 (28.57%) | 12 (35.29%) | 0 (0.00%) |
+| Groups containing at least one overdetermined system | 0 (0.00%) | 4 (28.57%) | 12 (35.29%) | 0 (0.00%) |
+
+The counts refer to the complete catalogues over $\mathbb C$ before the restrictions of the paper are imposed. Each percentage refers to the groups in the same column.
+
+### One-row equations
+
+Let $S$ consist of the indices of the joint eigenvalue rows that occur, after the indicated normalization. We write $F(S)$ for the set of all coefficient tuples with nonzero entries satisfying the equations indexed by $S$.
+
+#### V · involutive, involutive, involutive → tripotent
+
+Take $`\Gamma=\{1,0,-1\}`$. Opposite rows give the same condition. We retain the row whose first nonzero entry is 1.
+
+| $j$ | $r_j$ | Equation |
 | --- | --- | --- |
-| 1 (a) · 69, Table 3 nos. 1,2,3,4 | V1 / 1,2,3,4 | The printed test gives the full set on at least one support in this orientation. |
-| 1 (b) · 69, Table 3 nos. 10,11,12,18,19,25 | V2 / 5,6,7,8,9,10 | The printed test gives the full set on at least one support in this orientation. |
-| 1 (c) · 69, Table 3 nos. 46,47,53,74 | V3 / 11,12,13,14 | The printed test gives the full set on at least one support in this orientation. |
-| 2 (a′) · 69–70, Table 3 nos. 13,15,21,23,26,29,32,33 | S2 / 7,12,19,21 | The printed test gives the full set on at least one support in this orientation. |
-| 2 (b′) · 69–70, Table 3 nos. 14,20,27,31 | S5 / 10,13,15,17 | No full match in this orientation. Some admitted branches fail the row test. |
-| 2 (c′) · 69–70, Table 3 nos. 16,22,28,34 | S5 / 10,13,15,17 | The printed test gives the full set on at least one support in this orientation. |
-| 2 (d′) · 69–70, Table 3 nos. 48,49,50,51,95,96,97,98 | S7 / 25,31,32,38 | The printed test gives the full set on at least one support in this orientation. |
-| 2 (e′) · 69–70, Table 3 nos. 54,61,78,81 | S6 / 22,41 | The printed test gives the full set on at least one support in this orientation. |
-| 2 (f′) · 69–70, Table 3 nos. 55,62,77,80 | S10 / 27,36 | No full match in this orientation. Some admitted branches fail the row test. |
-| 2 (g′) · 69–70, Table 3 nos. 56,57,59,60,75,76,82,83 | S7 / 23,29,34,40 | The printed test gives the full set on at least one support in this orientation. Read the unindexed $T$ as the third factor. |
-| 2 (h′) · 69–70, Table 3 nos. 64,71,85,92,100,107,110,117 | S8 / 24,33,35,37 | The printed test gives the full set on at least one support in this orientation. |
-| 3 (a′′) · 70–72, Table 3 nos. 17,24,30,35 | T4 / 13,26,37,39 | The printed test gives the full set on at least one support in this orientation. |
-| 3 (b′′) · 70–72, Table 3 nos. 37,38,40,41 | T7 / 19,21,34,41 | No full match in this orientation. Some admitted branches fail the row test. |
-| 3 (c′′) · 70–72, Table 3 nos. 52,99 | T19 / 67,101 | The printed test gives the full set on at least one support in this orientation. |
-| 3 (d′′) · 70–72, Table 3 nos. 58,63,79,84 | T15 / 54,65,103,124 | The printed test gives the full set on at least one support in this orientation. |
-| 3 (e′′) · 70–72, Table 3 nos. 65,90,102,114 | T9 / 47,76,117,128 | The printed test gives the full set on at least one support in this orientation. |
-| 3 (f′′) · 70–72, Table 3 nos. 66,68,87,89,101,105,111,115 | T11 / 49,62,74,82,91,105,119,126 | No full match in this orientation. |
-| 3 (g′′) · 70–72, Table 3 nos. 67,72,91,94,103,109,116,118 | T10 / 48,59,75,100,111,122,123,125 | The printed test gives the full set on at least one support in this orientation. Some admitted branches fail the row test. |
-| 3 (h′′) · 70–72, Table 3 nos. 69,86,104,112 | T20 / 69,84,89,98 | No full match in this orientation. |
-| 3 (i′′) · 70–72, Table 3 nos. 70,73,88,93,106,108,113,119 | T18 / 64,66,86,88,95,102,113,120 | No full match in this orientation. |
-| 3 (j′′) · 70–72, Table 3 nos. 120,121,123,126 | T22 / 81,83,90,115 | The printed test gives the full set on at least one support in this orientation. Some admitted branches fail the row test. |
-| 3 (k′′) · 70–72, Table 3 nos. 124,125,127,128 | T21 / 80,85,112,121 | The printed test gives the full set on at least one support in this orientation. Some admitted branches fail the row test. |
-| Table 3 · 66–67, remaining 13 systems | Zero input | 5–9, 36, 39, 42–45, 122, 129. |
-| Table 4 · 68 | Sign convention | The eight synchronized sign choices occur in opposite pairs. |
-| Example (13), 1 · 76 | P1 / 1 | $P=Q$. |
-| Example (13), 2 · 76 | Excluded | $Q=0$. |
-| Example (13), 3 · 76 | Excluded | $P=0$. |
-| Example (13), 4 · 76 | P2 / 4 | $PQ=Q$. |
-| Example (13), 5 · 76 | P2 / 5 | $PQ=P$. |
-| Example (13), 6 · 76 | P3 / 6 | $PQ=0$. |
+| 1 | $(1,1,1)$ | $a+b+c\in\Gamma$ |
+| 2 | $(1,1,-1)$ | $a+b-c\in\Gamma$ |
+| 3 | $(1,-1,1)$ | $a-b+c\in\Gamma$ |
+| 4 | $(1,-1,-1)$ | $a-b-c\in\Gamma$ |
 
-## Verification
+#### S · involutive, involutive, tripotent → tripotent
 
-The table maps the systems cited in the proof on pp. 72–76. To reproduce the numbering, use rows 1,9,7,3,4,6,2,8,5 of T in that order, and take subsets of sizes one to three in lexicographic order. Restore the types of the two last inputs after forming the subset. The coefficient sets on these supports follow by elimination. In Theorem 2 the proof sometimes uses the singular matrix in the middle position. We use these proof orientations in (b′),(d′),(f′),(h′), with the other order in (a′),(c′),(e′),(g′). The indices in the opening sentence alone would not give all these orientations. The comparison of the printed identities uses this convention. In (i″) we read the malformed negative tuple as the opposite of $(1,-1,1)$.
+Take $`\Gamma=\{1,0,-1\}`$. Opposite rows give the same condition. We retain the row whose first nonzero entry is 1.
 
-Theorem 1 agrees in both directions. † In Theorem 2 the point lists on S10 come from solving the proof systems. In the orientation $(x,z,y)$ of (f′) the matrix test becomes $-x+z-y+(x+y)z^2+xyz=0$. Its allowed normalized rows are 4,5,6 of S, not 1,3,5 of system 27. The higher-row systems S11–S14 add exact solution sets omitted from Table 3.
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1,1)$ | $a+b+c\in\Gamma$ |
+| 2 | $(1,1,0)$ | $a+b\in\Gamma$ |
+| 3 | $(1,1,-1)$ | $a+b-c\in\Gamma$ |
+| 4 | $(1,-1,1)$ | $a-b+c\in\Gamma$ |
+| 5 | $(1,-1,0)$ | $a-b\in\Gamma$ |
+| 6 | $(1,-1,-1)$ | $a-b-c\in\Gamma$ |
 
-† For (h″) the two consecutive terms contain the same square as printed. The resulting identity vanishes only on row 1 in the displayed orientation. It cannot describe two singular inputs. The four proof systems in T20 give 18 triples each. For (j″), rows 2,4,6,8 all satisfy the matrix identity, but $(1/2,-3/2,1/2)$ gives 2 on row 8. T34 retains exactly eight of the twelve triples after this fourth test. Thus a match with the proof system alone does not imply sufficiency on larger supports. The marked branches use the original identities under the sign and index conventions just stated. For the example on p. 76 evaluate (13) on the three binary rows. All three together would require $a=b=1$ and $a+b$ idempotent, which is impossible.
+#### T · involutive, tripotent, tripotent → tripotent
+
+Take $`\Gamma=\{1,0,-1\}`$. Opposite rows give the same condition. We retain the row whose first nonzero entry is 1.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1,1)$ | $a+b+c\in\Gamma$ |
+| 2 | $(1,1,0)$ | $a+b\in\Gamma$ |
+| 3 | $(1,1,-1)$ | $a+b-c\in\Gamma$ |
+| 4 | $(1,0,1)$ | $a+c\in\Gamma$ |
+| 5 | $(1,0,0)$ | $a\in\Gamma$ |
+| 6 | $(1,0,-1)$ | $a-c\in\Gamma$ |
+| 7 | $(1,-1,1)$ | $a-b+c\in\Gamma$ |
+| 8 | $(1,-1,0)$ | $a-b\in\Gamma$ |
+| 9 | $(1,-1,-1)$ | $a-b-c\in\Gamma$ |
+
+#### P · idempotent, idempotent → idempotent
+
+Take $`\Gamma=\{1,0\}`$. The zero row imposes no condition.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,0)$ | $a\in\Gamma$ |
+| 3 | $(0,1)$ | $b\in\Gamma$ |
+
+### ZMC
+
+The following systems have a zero column. A zero column requires the corresponding input to vanish.
+
+| Catalogue | System | Feasible systems |
+| --- | --- | --- |
+| V | None | None |
+| S | $2_{(2)}$, $5_{(5)}$, $14_{(2,5)}$ | 2, 5, 14 |
+| T | 2, 4–6, 8, 20, 23, 31, 32, 36, 38, 87, 110 | 2, 4–6, 8, 20, 23, 31, 32, 36, 38 |
+| P | $2_{(2)}$, $3_{(3)}$ | 2, 3 |
+
+### NS
+
+The following systems have no admissible solution.
 
 <details>
-<summary>Counterexamples in the indicated orientation</summary>
+<summary>T · All 271 system numbers</summary>
 
-Each row specifies diagonal inputs. Read their diagonals down the columns of the indicated rows of the problem. The coefficients meet the alternative under the sign and index conventions above. The last column gives a value outside the target. The group refers to the actual solution of that system.
-
-| Item | Group / system | Rows | Coefficients | Failing row | Value |
-| --- | --- | --- | --- | --- | --- |
-| 2 (b′) | S5 / 15 | 2,6 | $(2,-1,1)$ | 6 | $2$ |
-| 2 (f′) | S6 / 41 | 4,5,6 | $(3/4,-1/4,1/2)$ | 4 | $3/2$ |
-| 3 (b′′) | T7 / 34 | 4,8 | $(-1,-3,2)$ | 8 | $2$ |
-| 3 (g′′) | T28 / 168 | 1,4,5,8 | $(1,-1,-1)$ | 8 | $2$ |
-| 3 (j′′) | T34 / 206 | 2,4,6,8 | $(1/2,-3/2,1/2)$ | 8 | $2$ |
-| 3 (k′′) | T27 / 383 | 1,2,3,4,5,7 | $(1,-1,-2)$ | 1 | $-2$ |
+~~~text
+87, 110, 137, 139, 140, 143, 145, 146, 154, 158, 161,
+164, 166, 171, 176, 177, 182, 184, 187, 189, 190, 193,
+195, 196, 201, 203–205, 207–212, 214–219, 221, 223, 224, 226, 228,
+230, 241–243, 247, 249, 257, 259, 260, 263, 265, 266, 269,
+271, 273–282, 284–289, 291, 293, 294, 296, 298–302, 304–313, 317, 319,
+321–323, 325, 326, 328–337, 339–344, 346–367, 369, 370, 376–378, 380, 382,
+384–393, 395–434, 436–463, 465–511
+~~~
 
 </details>
 
+| Catalogue | System |
+| --- | --- |
+| V | $15_{(1,2,3,4)}$ |
+| S | $49_{(1,3,4,6)}$, $58_{(1,2,3,4,6)}$, $61_{(1,3,4,5,6)}$, $63_{(1,2,3,4,5,6)}$ |
+| P | $7_{(1,2,3)}$ |
+
+### Groups
+
+We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
+
+A dagger † indicates a group with an additional solution, family or support. The affected systems are specified below. A double dagger ‡ marks a complete solution set requiring more rows than coefficients.
+
+#### V · involutive, involutive, involutive → tripotent
+
+##### Group V1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid a+b+c\in \{1,-1,0\}\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $2_{(2)}$ | $(-1,-2,3)$ |
+| $3_{(3)}$ | $(1,-2,3)$ |
+| $4_{(4)}$ | $(-1,2,3)$ |
+
+##### Group V2
+
+**Representative** $5_{(1,2)}$
+
+```math
+\begin{aligned}
+F(\{1,2\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(1/2,1/2),\ (-1/2,-1/2),\ (0,1),\ (0,-1),\\
+&\quad (1/2,-1/2),\ (-1/2,1/2)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $6_{(1,3)}$ | $(1,3,2)$ |
+| $7_{(1,4)}$ | $(3,1,2)$ |
+| $8_{(2,3)}$ | $(3,-1,2)$ |
+| $9_{(2,4)}$ | $(-1,3,2)$ |
+| $10_{(3,4)}$ | $(-1,2,3)$ |
+
+##### Group V3
+
+**Representative** $11_{(1,2,3)}$
+
+```math
+\begin{aligned}
+F(\{1,2,3\})&=\bigl\{(-1/2,1,1/2),\ (1/2,-1,-1/2),\ (-1/2,1/2,1),\ (1/2,-1/2,-1),\\
+&\quad (-1,1,1),\ (1,-1,-1),\ (1,-1/2,-1/2),\ (-1,1/2,1/2)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $12_{(1,2,4)}$ | $(-1,-2,3)$ |
+| $13_{(1,3,4)}$ | $(1,-2,3)$ |
+| $14_{(2,3,4)}$ | $(-1,2,3)$ |
+
+#### S · involutive, involutive, tripotent → tripotent
+
+For this comparison we retain systems 7, 10, 12, 13, 15, 17, 19, 21–25, 27, 29, 31–38, 40–48, 50–57, 59, 60, 62.
+
+##### Group S1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid a+b+c\in \{1,-1,0\}\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $3_{(3)}$ | $(-1,-2,3)$ |
+| $4_{(4)}$ | $(1,-2,3)$ |
+| $6_{(6)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group S2
+
+**Representative** $7_{(1,2)}$
+
+```math
+\begin{aligned}
+F(\{1,2\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(0,1),\ (0,-1),\ (-1,2),\ (1,-2),\\
+&\quad (1,-1),\ (-1,1)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $12_{(2,3)}$ | $(-1,-2,3)$ |
+| $19_{(4,5)}$ | $(1,-2,3)$ |
+| $21_{(5,6)}$ | $(-1,2,3)$ |
+
+##### Group S3
+
+**Representative** $8_{(1,3)}$
+
+```math
+\begin{aligned}
+F(\{1,3\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(1/2,1/2),\ (-1/2,-1/2),\ (0,1),\ (0,-1),\\
+&\quad (1/2,-1/2),\ (-1/2,1/2)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $20_{(4,6)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group S4
+
+**Representative** $9_{(1,4)}$
+
+```math
+\begin{aligned}
+F(\{1,4\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+c,b)\in \bigl\{(1/2,1/2),\ (-1/2,-1/2),\ (0,1),\ (0,-1),\\
+&\quad (1/2,-1/2),\ (-1/2,1/2)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $11_{(1,6)}$ | $(2,1,3)$ |
+| $16_{(3,4)}$ | $(2,-1,3)$ |
+| $18_{(3,6)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group S5
+
+**Representative** $10_{(1,5)}$
+
+```math
+\begin{aligned}
+F(\{1,5\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+1/2c,b+1/2c)\in \bigl\{(1,0),\ (-1,0),\ (1/2,1/2),\ (-1/2,-1/2),\\
+&\quad (0,1),\ (0,-1),\ (1/2,-1/2),\ (-1/2,1/2),\\
+&\quad (0,0)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $13_{(2,4)}$ | $(1,-2,3)$ |
+| $15_{(2,6)}$ | $(-1,2,3)$ |
+| $17_{(3,5)}$ | $(-1,-2,3)$ |
+
+##### Group S6
+
+**Representative** $22_{(1,2,3)}$
+
+```math
+F(\{1,2,3\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1),\ (0,-1)\}\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $41_{(4,5,6)}$ | $(-1,2,3)$ |
+
+##### Group S7
+
+**Representative** $23_{(1,2,4)}$
+
+```math
+\begin{aligned}
+F(\{1,2,4\})&=\bigl\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (-1,1,1),\ (1,-1,-1),\\
+&\quad (-3/2,1/2,2),\ (3/2,-1/2,-2),\ (-2,1,2),\ (2,-1,-2),\\
+&\quad (3/2,-1/2,-1),\ (-3/2,1/2,1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $25_{(1,2,6)}$ | $(2,1,3)$ |
+| $29_{(1,4,5)}$ | $(1,-2,3)$ |
+| $31_{(1,5,6)}$ | $(-2,1,3)$ |
+| $32_{(2,3,4)}$ | $(-2,-1,3)$ |
+| $34_{(2,3,6)}$ | $(-1,-2,3)$ |
+| $38_{(3,4,5)}$ | $(2,-1,3)$ |
+| $40_{(3,5,6)}$ | $(-1,2,3)$ |
+
+##### Group S8
+
+**Representative** $24_{(1,2,5)}$
+
+```math
+\begin{aligned}
+F(\{1,2,5\})&=\bigl\{(1/2,-1/2,1),\ (-1/2,1/2,-1),\ (-1/2,1/2,1),\ (1/2,-1/2,-1),\\
+&\quad (-1/2,-1/2,2),\ (1/2,1/2,-2),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $33_{(2,3,5)}$ | $(-1,-2,3)$ |
+| $35_{(2,4,5)}$ | $(1,-2,3)$ |
+| $37_{(2,5,6)}$ | $(-1,2,3)$ |
+
+##### Group S9
+
+**Representative** $26_{(1,3,4)}$
+
+```math
+\begin{aligned}
+F(\{1,3,4\})&=\bigl\{(-1/2,1,1/2),\ (1/2,-1,-1/2),\ (-1/2,1/2,1),\ (1/2,-1/2,-1),\\
+&\quad (-1,1,1),\ (1,-1,-1),\ (1,-1/2,-1/2),\ (-1,1/2,1/2)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $28_{(1,3,6)}$ | $(-1,-2,3)$ |
+| $30_{(1,4,6)}$ | $(1,-2,3)$ |
+| $39_{(3,4,6)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group S10 †
+
+**Representative** $27_{(1,3,5)}$
+
+```math
+\begin{aligned}
+F(\{1,3,5\})&=\bigl\{(3/4,-1/4,1/2),\ (-3/4,1/4,-1/2),\ (1/4,1/4,1/2),\ (-1/4,-1/4,-1/2),\\
+&\quad (-1/4,3/4,1/2),\ (1/4,-3/4,-1/2),\ (1/2,-1/2,1),\ (-1/2,1/2,-1),\\
+&\quad (-1/2,1/2,1),\ (1/2,-1/2,-1),\ (3/4,-1/4,-1/2),\ (-3/4,1/4,1/2),\\
+&\quad (1/4,1/4,-1/2),\ (-1/4,-1/4,1/2),\ (-1/4,3/4,-1/2),\ (1/4,-3/4,1/2)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $36_{(2,4,6)}$ | $(-1,2,3)$ |
+
+##### Group S11\* † ‡
+
+**Representative** $42_{(1,2,3,4)}$
+
+```math
+F(\{1,2,3,4\})=\{(-1/2,1/2,1),\ (-1,1,1),\ (1/2,-1/2,-1),\ (1,-1,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $44_{(1,2,3,6)}$ | $(-1,-2,3)$ |
+| $51_{(1,4,5,6)}$ | $(1,-2,3)$ |
+| $56_{(3,4,5,6)}$ | $(-1,2,3)$ |
+
+##### Group S12\* † ‡
+
+**Representative** $43_{(1,2,3,5)}$
+
+```math
+F(\{1,2,3,5\})=\{(1/2,-1/2,1),\ (-1/2,1/2,1),\ (-1/2,1/2,-1),\ (1/2,-1/2,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $55_{(2,4,5,6)}$ | $(-1,2,3)$ |
+
+##### Group S13\* † ‡
+
+**Representative** $45_{(1,2,4,5)}$
+
+```math
+F(\{1,2,4,5\})=\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $47_{(1,2,5,6)}$ | $(2,1,3)$ |
+| $52_{(2,3,4,5)}$ | $(2,-1,3)$ |
+| $54_{(2,3,5,6)}$ | $(-1,2,3)$ |
+
+##### Group S14\* † ‡
+
+**Representative** $46_{(1,2,4,6)}$
+
+```math
+F(\{1,2,4,6\})=\{(1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $48_{(1,3,4,5)}$ | $(1,-2,3)$ |
+| $50_{(1,3,5,6)}$ | $(-1,2,3)$ |
+| $53_{(2,3,4,6)}$ | $(-1,-2,3)$ |
+| $57_{(1,2,3,4,5)}$ | $(1,-2,3)$ |
+| $59_{(1,2,3,5,6)}$ | $(-1,2,3)$ |
+| $60_{(1,2,4,5,6)}$ | $(1,2,3)$ |
+| $62_{(2,3,4,5,6)}$ | $(-1,-2,3)$ |
+
+#### T · involutive, tripotent, tripotent → tripotent
+
+For this comparison we retain systems 13, 19, 21, 26, 34, 37, 39, 41, 47–49, 54, 59, 62, 64–67, 69, 74–76, 80–86, 88–91, 95, 98, 100–103, 105, 111–113, 115, 117, 119–126, 128, 130–132, 136, 138, 141, 142, 144, 147, 151, 156, 157, 159, 167–169, 173, 175, 178–181, 186, 188, 191, 192, 194, 197, 202, 206, 213, 222, 231–237, 239, 244–246, 250–256, 258, 261, 262, 264, 267, 272, 283, 292, 303, 314–316, 320, 324, 327, 338, 371–375, 379, 381, 383, 394, 435, 464.
+
+##### Group T1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid a+b+c\in \{1,-1,0\}\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $3_{(3)}$ | $(-1,-2,3)$ |
+| $7_{(7)}$ | $(1,-2,3)$ |
+| $9_{(9)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T2
+
+**Representative** $10_{(1,2)}$
+
+```math
+\begin{aligned}
+F(\{1,2\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(0,1),\ (0,-1),\ (-1,2),\ (1,-2),\\
+&\quad (1,-1),\ (-1,1)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $12_{(1,4)}$ | $(1,3,2)$ |
+| $18_{(2,3)}$ | $(-1,-2,3)$ |
+| $27_{(3,6)}$ | $(-1,-3,2)$ |
+| $33_{(4,7)}$ | $(1,-3,2)$ |
+| $42_{(6,9)}$ | $(-1,3,2)$ |
+| $43_{(7,8)}$ | $(1,-2,3)$ |
+| $45_{(8,9)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T3
+
+**Representative** $11_{(1,3)}$
+
+```math
+\begin{aligned}
+F(\{1,3\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(1/2,1/2),\ (-1/2,-1/2),\ (0,1),\ (0,-1),\\
+&\quad (1/2,-1/2),\ (-1/2,1/2)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $15_{(1,7)}$ | $(1,3,2)$ |
+| $30_{(3,9)}$ | $(-1,3,2)$ |
+| $44_{(7,9)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T4
+
+**Representative** $13_{(1,5)}$
+
+```math
+\begin{aligned}
+F(\{1,5\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a,b+c)\in \bigl\{(1,0),\ (-1,0),\ (-1,2),\ (1,-2),\\
+&\quad (1,-1),\ (-1,1)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $26_{(3,5)}$ | $(-1,-2,3)$ |
+| $37_{(5,7)}$ | $(1,-2,3)$ |
+| $39_{(5,9)}$ | $(-1,2,3)$ |
+
+##### Group T5
+
+**Representative** $14_{(1,6)}$
+
+```math
+\begin{aligned}
+F(\{1,6\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a-c,b+2c)\in \bigl\{(1,0),\ (-1,0),\ (0,1),\ (0,-1),\\
+&\quad (-1,2),\ (1,-2),\ (1,-1),\ (-1,1),\\
+&\quad (0,0)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $16_{(1,8)}$ | $(1,3,2)$ |
+| $22_{(2,7)}$ | $(1,-3,2)$ |
+| $24_{(2,9)}$ | $(-1,3,2)$ |
+| $25_{(3,4)}$ | $(-1,-2,3)$ |
+| $29_{(3,8)}$ | $(-1,-3,2)$ |
+| $35_{(4,9)}$ | $(-1,2,3)$ |
+| $40_{(6,7)}$ | $(1,-2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T6
+
+**Representative** $17_{(1,9)}$
+
+```math
+\begin{aligned}
+F(\{1,9\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a,b+c)\in \bigl\{(1,0),\ (-1,0),\ (1/2,1/2),\ (-1/2,-1/2),\\
+&\quad (1/2,-1/2),\ (-1/2,1/2)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $28_{(3,7)}$ | $(1,-2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T7 †
+
+**Representative** $19_{(2,4)}$
+
+```math
+\begin{aligned}
+F(\{2,4\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+c,b-c)\in \bigl\{(1,0),\ (-1,0),\ (0,1),\ (0,-1),\\
+&\quad (-1,2),\ (1,-2),\ (1,-1),\ (-1,1),\\
+&\quad (0,0)\bigr\}\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $21_{(2,6)}$ | $(-1,-2,3)$ |
+| $34_{(4,8)}$ | $(1,-2,3)$ |
+| $41_{(6,8)}$ | $(-1,2,3)$ |
+
+##### Group T8
+
+**Representative** $46_{(1,2,3)}$
+
+```math
+F(\{1,2,3\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1),\ (0,-1)\}\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $61_{(1,4,7)}$ | $(1,3,2)$ |
+| $106_{(3,6,9)}$ | $(-1,3,2)$ |
+| $129_{(7,8,9)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T9
+
+**Representative** $47_{(1,2,4)}$
+
+```math
+\begin{aligned}
+F(\{1,2,4\})&=\bigl\{(-1,1,1),\ (1,-1,-1),\ (-2,2,1),\ (2,-2,-1),\\
+&\quad (-2,1,2),\ (2,-1,-2),\ (-3,2,2),\ (3,-2,-2),\\
+&\quad (2,-1,-1),\ (-2,1,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $76_{(2,3,6)}$ | $(-1,-2,3)$ |
+| $117_{(4,7,8)}$ | $(1,-2,3)$ |
+| $128_{(6,8,9)}$ | $(-1,2,3)$ |
+
+##### Group T10
+
+**Representative** $48_{(1,2,5)}$
+
+```math
+\begin{aligned}
+F(\{1,2,5\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (-1,1,1),\ (1,-1,-1),\\
+&\quad (1,-2,2),\ (-1,2,-2),\ (-1,2,-1),\ (1,-2,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $59_{(1,4,5)}$ | $(1,3,2)$ |
+| $75_{(2,3,5)}$ | $(-1,-2,3)$ |
+| $100_{(3,5,6)}$ | $(-1,-3,2)$ |
+| $111_{(4,5,7)}$ | $(1,-3,2)$ |
+| $122_{(5,6,9)}$ | $(-1,3,2)$ |
+| $123_{(5,7,8)}$ | $(1,-2,3)$ |
+| $125_{(5,8,9)}$ | $(-1,2,3)$ |
+
+##### Group T11 †
+
+**Representative** $49_{(1,2,6)}$
+
+```math
+\begin{aligned}
+F(\{1,2,6\})&=\bigl\{(2,-2,1),\ (-2,2,-1),\ (1,-1,1),\ (-1,1,-1),\\
+&\quad (3,-4,2),\ (-3,4,-2),\ (2,-3,2),\ (-2,3,-2),\\
+&\quad (1,-2,2),\ (-1,2,-2),\ (-1,2,-1),\ (1,-2,1),\\
+&\quad (-2,3,-1),\ (2,-3,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $62_{(1,4,8)}$ | $(1,3,2)$ |
+| $74_{(2,3,4)}$ | $(-1,-2,3)$ |
+| $82_{(2,4,7)}$ | $(1,-3,2)$ |
+| $91_{(2,6,9)}$ | $(-1,3,2)$ |
+| $105_{(3,6,8)}$ | $(-1,-3,2)$ |
+| $119_{(4,8,9)}$ | $(-1,2,3)$ |
+| $126_{(6,7,8)}$ | $(1,-2,3)$ |
+
+##### Group T12
+
+**Representative** $50_{(1,2,7)}$
+
+```math
+\begin{aligned}
+F(\{1,2,7\})&=\bigl\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (-1,1,1),\ (1,-1,-1),\\
+&\quad (-3/2,1/2,2),\ (3/2,-1/2,-2),\ (-2,1,2),\ (2,-1,-2),\\
+&\quad (3/2,-1/2,-1),\ (-3/2,1/2,1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $53_{(1,3,4)}$ | $(1,3,2)$ |
+| $55_{(1,3,6)}$ | $(-1,-3,2)$ |
+| $71_{(1,7,8)}$ | $(1,-2,3)$ |
+| $79_{(2,3,9)}$ | $(-1,-2,3)$ |
+| $109_{(3,8,9)}$ | $(-1,2,3)$ |
+| $118_{(4,7,9)}$ | $(1,-3,2)$ |
+| $127_{(6,7,9)}$ | $(-1,3,2)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T13
+
+**Representative** $51_{(1,2,8)}$
+
+```math
+\begin{aligned}
+F(\{1,2,8\})&=\bigl\{(1/2,-1/2,1),\ (-1/2,1/2,-1),\ (-1/2,1/2,1),\ (1/2,-1/2,-1),\\
+&\quad (-1/2,-1/2,2),\ (1/2,1/2,-2),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $60_{(1,4,6)}$ | $(1,3,2)$ |
+| $78_{(2,3,8)}$ | $(-1,-2,3)$ |
+| $92_{(2,7,8)}$ | $(1,-2,3)$ |
+| $94_{(2,8,9)}$ | $(-1,2,3)$ |
+| $96_{(3,4,6)}$ | $(-1,-3,2)$ |
+| $114_{(4,6,7)}$ | $(1,-3,2)$ |
+| $116_{(4,6,9)}$ | $(-1,3,2)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T14
+
+**Representative** $52_{(1,2,9)}$
+
+```math
+\begin{aligned}
+F(\{1,2,9\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (1/2,-1/2,1),\ (-1/2,1/2,-1),\\
+&\quad (1,-2,2),\ (-1,2,-2),\ (1/2,-3/2,2),\ (-1/2,3/2,-2),\\
+&\quad (1/2,1/2,-1),\ (-1/2,-1/2,1),\ (-1/2,3/2,-1),\ (1/2,-3/2,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $63_{(1,4,9)}$ | $(1,3,2)$ |
+| $70_{(1,6,9)}$ | $(-1,3,2)$ |
+| $73_{(1,8,9)}$ | $(-1,2,3)$ |
+| $77_{(2,3,7)}$ | $(-1,-2,3)$ |
+| $97_{(3,4,7)}$ | $(1,-3,2)$ |
+| $104_{(3,6,7)}$ | $(-1,-3,2)$ |
+| $107_{(3,7,8)}$ | $(1,-2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T15
+
+**Representative** $54_{(1,3,5)}$
+
+```math
+\begin{aligned}
+F(\{1,3,5\})&=\bigl\{(1,-1/2,1/2),\ (-1,1/2,-1/2),\ (-1,3/2,1/2),\ (1,-3/2,-1/2),\\
+&\quad (1,-1,1),\ (-1,1,-1),\ (-1,1,1),\ (1,-1,-1),\\
+&\quad (1,-1/2,-1/2),\ (-1,1/2,1/2),\ (-1,3/2,-1/2),\ (1,-3/2,1/2)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $65_{(1,5,7)}$ | $(1,3,2)$ |
+| $103_{(3,5,9)}$ | $(-1,3,2)$ |
+| $124_{(5,7,9)}$ | $(-1,2,3)$ |
+
+##### Group T16
+
+**Representative** $56_{(1,3,7)}$
+
+```math
+\begin{aligned}
+F(\{1,3,7\})&=\bigl\{(-1/2,1,1/2),\ (1/2,-1,-1/2),\ (-1/2,1/2,1),\ (1/2,-1/2,-1),\\
+&\quad (-1,1,1),\ (1,-1,-1),\ (1,-1/2,-1/2),\ (-1,1/2,1/2)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $58_{(1,3,9)}$ | $(-1,-2,3)$ |
+| $72_{(1,7,9)}$ | $(1,-2,3)$ |
+| $108_{(3,7,9)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T17
+
+**Representative** $57_{(1,3,8)}$
+
+```math
+\begin{aligned}
+F(\{1,3,8\})&=\bigl\{(3/4,-1/4,1/2),\ (-3/4,1/4,-1/2),\ (1/4,1/4,1/2),\ (-1/4,-1/4,-1/2),\\
+&\quad (-1/4,3/4,1/2),\ (1/4,-3/4,-1/2),\ (1/2,-1/2,1),\ (-1/2,1/2,-1),\\
+&\quad (-1/2,1/2,1),\ (1/2,-1/2,-1),\ (3/4,-1/4,-1/2),\ (-3/4,1/4,1/2),\\
+&\quad (1/4,1/4,-1/2),\ (-1/4,-1/4,1/2),\ (-1/4,3/4,-1/2),\ (1/4,-3/4,1/2)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $68_{(1,6,7)}$ | $(1,3,2)$ |
+| $93_{(2,7,9)}$ | $(-1,2,3)$ |
+| $99_{(3,4,9)}$ | $(-1,3,2)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T18 †
+
+**Representative** $64_{(1,5,6)}$
+
+```math
+\begin{aligned}
+F(\{1,5,6\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (1,-2,2),\ (-1,2,-2),\\
+&\quad (-1,4,-2),\ (1,-4,2),\ (-1,3,-1),\ (1,-3,1),\\
+&\quad (1,-2,1),\ (-1,2,-1),\ (1,-3,2),\ (-1,3,-2)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $66_{(1,5,8)}$ | $(1,3,2)$ |
+| $86_{(2,5,7)}$ | $(1,-3,2)$ |
+| $88_{(2,5,9)}$ | $(-1,3,2)$ |
+| $95_{(3,4,5)}$ | $(-1,-2,3)$ |
+| $102_{(3,5,8)}$ | $(-1,-3,2)$ |
+| $113_{(4,5,9)}$ | $(-1,2,3)$ |
+| $120_{(5,6,7)}$ | $(1,-2,3)$ |
+
+##### Group T19
+
+**Representative** $67_{(1,5,9)}$
+
+```math
+F(\{1,5,9\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a,b+c)\in \{(1,0),\ (-1,0)\}\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $101_{(3,5,7)}$ | $(1,-2,3)$ |
+
+##### Group T20 †
+
+**Representative** $69_{(1,6,8)}$
+
+```math
+\begin{aligned}
+F(\{1,6,8\})&=\bigl\{(2/3,2/3,-1/3),\ (-2/3,-2/3,1/3),\ (1/3,4/3,-2/3),\ (-1/3,-4/3,2/3),\\
+&\quad (2/3,-1/3,2/3),\ (-2/3,1/3,-2/3),\ (1/3,1/3,1/3),\ (-1/3,-1/3,-1/3),\\
+&\quad (1/3,-2/3,4/3),\ (-1/3,2/3,-4/3),\ (-1/3,2/3,2/3),\ (1/3,-2/3,-2/3),\\
+&\quad (2/3,-1/3,-1/3),\ (-2/3,1/3,1/3),\ (1/3,1/3,-2/3),\ (-1/3,-1/3,2/3),\\
+&\quad (1/3,-2/3,1/3),\ (-1/3,2/3,-1/3)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $84_{(2,4,9)}$ | $(-1,2,3)$ |
+| $89_{(2,6,7)}$ | $(1,-2,3)$ |
+| $98_{(3,4,8)}$ | $(-1,-2,3)$ |
+
+##### Group T21
+
+**Representative** $80_{(2,4,5)}$
+
+```math
+\begin{aligned}
+F(\{2,4,5\})&=\bigl\{(-1,2,2),\ (1,-2,-2),\ (-1,2,1),\ (1,-2,-1),\\
+&\quad (-1,1,2),\ (1,-1,-2),\ (1,-1,-1),\ (-1,1,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $85_{(2,5,6)}$ | $(-1,-2,3)$ |
+| $112_{(4,5,8)}$ | $(1,-2,3)$ |
+| $121_{(5,6,8)}$ | $(-1,2,3)$ |
+
+##### Group T22
+
+**Representative** $81_{(2,4,6)}$
+
+```math
+\begin{aligned}
+F(\{2,4,6\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (1/2,1/2,-1/2),\ (-1/2,-1/2,1/2),\\
+&\quad (-1/2,3/2,1/2),\ (1/2,-3/2,-1/2),\ (-1/2,3/2,-1/2),\ (1/2,-3/2,1/2),\\
+&\quad (1/2,-1/2,1/2),\ (-1/2,1/2,-1/2),\ (1/2,-1/2,-1/2),\ (-1/2,1/2,1/2)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $83_{(2,4,8)}$ | $(1,3,2)$ |
+| $90_{(2,6,8)}$ | $(-1,3,2)$ |
+| $115_{(4,6,8)}$ | $(-1,2,3)$ |
+
+##### Group T23\* † ‡
+
+**Representative** $130_{(1,2,3,4)}$
+
+```math
+F(\{1,2,3,4\})=\{(-1,1,1),\ (-2,2,1),\ (1,-1,-1),\ (2,-2,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $132_{(1,2,3,6)}$ | $(-1,-2,3)$ |
+| $138_{(1,2,4,7)}$ | $(1,3,2)$ |
+| $173_{(1,4,7,8)}$ | $(1,-3,2)$ |
+| $197_{(2,3,6,9)}$ | $(-1,-3,2)$ |
+| $239_{(3,6,8,9)}$ | $(-1,3,2)$ |
+| $250_{(4,7,8,9)}$ | $(1,-2,3)$ |
+| $255_{(6,7,8,9)}$ | $(-1,2,3)$ |
+
+##### Group T24\* ‡
+
+**Representative** $131_{(1,2,3,5)}$
+
+```math
+F(\{1,2,3,5\})=\{(1,-1,1),\ (-1,1,1),\ (-1,1,-1),\ (1,-1,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $167_{(1,4,5,7)}$ | $(1,3,2)$ |
+| $233_{(3,5,6,9)}$ | $(-1,3,2)$ |
+| $254_{(5,7,8,9)}$ | $(-1,2,3)$ |
+
+##### Group T25\*
+
+**Representative** $133_{(1,2,3,7)}$
+
+```math
+F(\{1,2,3,7\})=\{(-1/2,1/2,1),\ (-1,1,1),\ (1/2,-1/2,-1),\ (1,-1,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $135_{(1,2,3,9)}$ | $(-1,-2,3)$ |
+| $153_{(1,3,4,7)}$ | $(1,3,2)$ |
+| $162_{(1,3,6,9)}$ | $(-1,-3,2)$ |
+| $174_{(1,4,7,9)}$ | $(1,-3,2)$ |
+| $185_{(1,7,8,9)}$ | $(1,-2,3)$ |
+| $238_{(3,6,7,9)}$ | $(-1,3,2)$ |
+| $240_{(3,7,8,9)}$ | $(-1,2,3)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T26\*
+
+**Representative** $134_{(1,2,3,8)}$
+
+```math
+F(\{1,2,3,8\})=\{(1/2,-1/2,1),\ (-1/2,1/2,1),\ (-1/2,1/2,-1),\ (1/2,-1/2,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $170_{(1,4,6,7)}$ | $(1,3,2)$ |
+| $220_{(2,7,8,9)}$ | $(-1,2,3)$ |
+| $227_{(3,4,6,9)}$ | $(-1,3,2)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T27\* ‡
+
+**Representative** $136_{(1,2,4,5)}$
+
+```math
+F(\{1,2,4,5\})=\{(-1,1,1),\ (1,-1,-1)\}.
+```
+
 <details>
-<summary>V · systems and coefficient transformations</summary>
+<summary>Show 35 members and their transformations</summary>
 
-The transformation acts on the displayed solution in the group. For example, $(2,-1,3)$ sends $(a,b,c)$ to $(b,-a,c)$. The subscript lists the row indices.
-
-| Group | Map | Systems |
-| --- | --- | --- |
-| V1 | $(1,2,3)$ | $1_{(1)}$ |
-| V1 | $(-1,-2,3)$ | $2_{(2)}$ |
-| V1 | $(1,-2,3)$ | $3_{(3)}$ |
-| V1 | $(-1,2,3)$ | $4_{(4)}$ |
-| V2 | $(1,2,3)$ | $5_{(1,2)}$ |
-| V2 | $(1,3,2)$ | $6_{(1,3)}$ |
-| V2 | $(3,1,2)$ | $7_{(1,4)}$ |
-| V2 | $(3,-1,2)$ | $8_{(2,3)}$ |
-| V2 | $(-1,3,2)$ | $9_{(2,4)}$ |
-| V2 | $(-1,2,3)$ | $10_{(3,4)}$ |
-| V3 | $(1,2,3)$ | $11_{(1,2,3)}$ |
-| V3 | $(-1,-2,3)$ | $12_{(1,2,4)}$ |
-| V3 | $(1,-2,3)$ | $13_{(1,3,4)}$ |
-| V3 | $(-1,2,3)$ | $14_{(2,3,4)}$ |
+| Member | $\tau$ |
+| --- | --- |
+| $142_{(1,2,5,7)}$ | $(1,2,3)$ |
+| $151_{(1,3,4,5)}$ | $(1,2,3)$ |
+| $156_{(1,3,5,6)}$ | $(-1,-2,3)$ |
+| $179_{(1,5,7,8)}$ | $(1,-2,3)$ |
+| $191_{(2,3,5,6)}$ | $(-1,-2,3)$ |
+| $194_{(2,3,5,9)}$ | $(-1,-2,3)$ |
+| $236_{(3,5,8,9)}$ | $(-1,2,3)$ |
+| $244_{(4,5,7,8)}$ | $(1,-2,3)$ |
+| $245_{(4,5,7,9)}$ | $(1,-2,3)$ |
+| $252_{(5,6,7,9)}$ | $(-1,2,3)$ |
+| $253_{(5,6,8,9)}$ | $(-1,2,3)$ |
+| $256_{(1,2,3,4,5)}$ | $(1,2,3)$ |
+| $258_{(1,2,3,4,7)}$ | $(1,2,3)$ |
+| $261_{(1,2,3,5,6)}$ | $(-1,-2,3)$ |
+| $262_{(1,2,3,5,7)}$ | $(1,2,3)$ |
+| $264_{(1,2,3,5,9)}$ | $(-1,-2,3)$ |
+| $267_{(1,2,3,6,9)}$ | $(-1,-2,3)$ |
+| $272_{(1,2,4,5,7)}$ | $(1,2,3)$ |
+| $292_{(1,3,4,5,7)}$ | $(1,2,3)$ |
+| $303_{(1,3,5,6,9)}$ | $(-1,-2,3)$ |
+| $314_{(1,4,5,7,8)}$ | $(1,-2,3)$ |
+| $315_{(1,4,5,7,9)}$ | $(1,-2,3)$ |
+| $320_{(1,4,7,8,9)}$ | $(1,-2,3)$ |
+| $324_{(1,5,7,8,9)}$ | $(1,-2,3)$ |
+| $338_{(2,3,5,6,9)}$ | $(-1,-2,3)$ |
+| $372_{(3,5,6,7,9)}$ | $(-1,2,3)$ |
+| $373_{(3,5,6,8,9)}$ | $(-1,2,3)$ |
+| $374_{(3,5,7,8,9)}$ | $(-1,2,3)$ |
+| $375_{(3,6,7,8,9)}$ | $(-1,2,3)$ |
+| $379_{(4,5,7,8,9)}$ | $(1,-2,3)$ |
+| $381_{(5,6,7,8,9)}$ | $(-1,2,3)$ |
+| $383_{(1,2,3,4,5,7)}$ | $(1,2,3)$ |
+| $394_{(1,2,3,5,6,9)}$ | $(-1,-2,3)$ |
+| $435_{(1,4,5,7,8,9)}$ | $(1,-2,3)$ |
+| $464_{(3,5,6,7,8,9)}$ | $(-1,2,3)$ |
 
 </details>
+
+##### Group T28\* ‡
+
+**Representative** $141_{(1,2,5,6)}$
+
+```math
+\begin{aligned}
+F(\{1,2,5,6\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (1,-2,2),\ (-1,2,-2),\\
+&\quad (-1,2,-1),\ (1,-2,1)\bigr\}.
+\end{aligned}
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $168_{(1,4,5,8)}$ | $(1,3,2)$ |
+| $186_{(2,3,4,5)}$ | $(-1,-2,3)$ |
+| $202_{(2,4,5,7)}$ | $(1,-3,2)$ |
+| $213_{(2,5,6,9)}$ | $(-1,3,2)$ |
+| $232_{(3,5,6,8)}$ | $(-1,-3,2)$ |
+| $246_{(4,5,8,9)}$ | $(-1,2,3)$ |
+| $251_{(5,6,7,8)}$ | $(1,-2,3)$ |
+
+##### Group T29\* ‡
+
+**Representative** $144_{(1,2,5,9)}$
+
+```math
+F(\{1,2,5,9\})=\{(1,-1,1),\ (-1,1,-1),\ (1,-2,2),\ (-1,2,-2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $147_{(1,2,6,9)}$ | $(1,2,3)$ |
+| $169_{(1,4,5,9)}$ | $(-1,2,3)$ |
+| $175_{(1,4,8,9)}$ | $(-1,2,3)$ |
+| $178_{(1,5,6,9)}$ | $(1,2,3)$ |
+| $181_{(1,5,8,9)}$ | $(-1,2,3)$ |
+| $188_{(2,3,4,7)}$ | $(-1,-2,3)$ |
+| $192_{(2,3,5,7)}$ | $(-1,-2,3)$ |
+| $222_{(3,4,5,7)}$ | $(-1,-2,3)$ |
+| $231_{(3,5,6,7)}$ | $(1,-2,3)$ |
+| $234_{(3,5,7,8)}$ | $(1,-2,3)$ |
+| $237_{(3,6,7,8)}$ | $(1,-2,3)$ |
+| $283_{(1,2,5,6,9)}$ | $(1,2,3)$ |
+| $316_{(1,4,5,8,9)}$ | $(-1,2,3)$ |
+| $327_{(2,3,4,5,7)}$ | $(-1,-2,3)$ |
+| $371_{(3,5,6,7,8)}$ | $(1,-2,3)$ |
+
+##### Group T30\*
+
+**Representative** $148_{(1,2,7,8)}$
+
+```math
+F(\{1,2,7,8\})=\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $152_{(1,3,4,6)}$ | $(1,3,2)$ |
+| $200_{(2,3,8,9)}$ | $(-1,2,3)$ |
+| $248_{(4,6,7,9)}$ | $(-1,3,2)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T31\*
+
+**Representative** $149_{(1,2,7,9)}$
+
+```math
+F(\{1,2,7,9\})=\{(1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $155_{(1,3,4,9)}$ | $(1,3,2)$ |
+| $160_{(1,3,6,7)}$ | $(-1,-3,2)$ |
+| $163_{(1,3,7,8)}$ | $(1,-2,3)$ |
+| $165_{(1,3,8,9)}$ | $(-1,2,3)$ |
+| $183_{(1,6,7,9)}$ | $(-1,3,2)$ |
+| $199_{(2,3,7,9)}$ | $(-1,-2,3)$ |
+| $229_{(3,4,7,9)}$ | $(1,-3,2)$ |
+| $268_{(1,2,3,7,8)}$ | $(1,-2,3)$ |
+| $270_{(1,2,3,8,9)}$ | $(-1,2,3)$ |
+| $290_{(1,2,7,8,9)}$ | $(1,2,3)$ |
+| $295_{(1,3,4,6,7)}$ | $(-1,-3,2)$ |
+| $297_{(1,3,4,6,9)}$ | $(1,3,2)$ |
+| $318_{(1,4,6,7,9)}$ | $(-1,3,2)$ |
+| $345_{(2,3,7,8,9)}$ | $(-1,-2,3)$ |
+| $368_{(3,4,6,7,9)}$ | $(1,-3,2)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T32\*
+
+**Representative** $150_{(1,2,8,9)}$
+
+```math
+F(\{1,2,8,9\})=\{(1/2,-1/2,1),\ (-1/2,1/2,-1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $172_{(1,4,6,9)}$ | $(1,3,2)$ |
+| $198_{(2,3,7,8)}$ | $(1,-2,3)$ |
+| $225_{(3,4,6,7)}$ | $(1,-3,2)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group T33\* † ‡
+
+**Representative** $157_{(1,3,5,7)}$
+
+```math
+F(\{1,3,5,7\})=\{(-1,1,1),\ (1,-1,-1),\ (1,-1/2,-1/2),\ (-1,1/2,1/2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $159_{(1,3,5,9)}$ | $(-1,-2,3)$ |
+| $180_{(1,5,7,9)}$ | $(1,-2,3)$ |
+| $235_{(3,5,7,9)}$ | $(-1,2,3)$ |
+
+##### Group T34\* ‡
+
+**Representative** $206_{(2,4,6,8)}$
+
+```math
+\begin{aligned}
+F(\{2,4,6,8\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (1/2,1/2,-1/2),\ (-1/2,-1/2,1/2),\\
+&\quad (1/2,-1/2,1/2),\ (-1/2,1/2,-1/2),\ (1/2,-1/2,-1/2),\ (-1/2,1/2,1/2)\bigr\}.
+\end{aligned}
+```
+
+#### P · idempotent, idempotent → idempotent
+
+##### Group P1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+##### Group P2
+
+**Representative** $4_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(1,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $5_{(1,3)}$ | $(2,1)$ |
+
+##### Group P3
+
+**Representative** $6_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(1,1)\}.
+```
+
+### Additional solutions and supports †
+
+† The following lists identify the branches absent from the indicated alternatives under the order and sign conventions stated above. For example, the four proof systems of T20 have 18 triples each. On system 27 of S10, the rows are 1, 3 and 5. In the proof orientation of (f′) the printed identity admits rows 4, 5 and 6. The comparison concerns the explicit alternatives.
 
 <details>
 <summary>† S · branches absent from the indicated alternatives</summary>
@@ -172,62 +1160,14 @@ The transformation acts on the displayed solution in the group. For example, $(2
 </details>
 
 <details>
-<summary>S · systems and coefficient transformations</summary>
-
-The transformation acts on the displayed solution in the group. For example, $(2,-1,3)$ sends $(a,b,c)$ to $(b,-a,c)$. The subscript lists the row indices.
-
-| Group | Map | Systems |
-| --- | --- | --- |
-| S2 | $(1,2,3)$ | $7_{(1,2)}$ |
-| S2 | $(-1,-2,3)$ | $12_{(2,3)}$ |
-| S2 | $(1,-2,3)$ | $19_{(4,5)}$ |
-| S2 | $(-1,2,3)$ | $21_{(5,6)}$ |
-| S5 | $(1,2,3)$ | $10_{(1,5)}$ |
-| S5 | $(1,-2,3)$ | $13_{(2,4)}$ |
-| S5 | $(-1,2,3)$ | $15_{(2,6)}$ |
-| S5 | $(-1,-2,3)$ | $17_{(3,5)}$ |
-| S6 | $(1,2,3)$ | $22_{(1,2,3)}$ |
-| S6 | $(-1,2,3)$ | $41_{(4,5,6)}$ |
-| S7 | $(1,2,3)$ | $23_{(1,2,4)}$ |
-| S7 | $(2,1,3)$ | $25_{(1,2,6)}$ |
-| S7 | $(1,-2,3)$ | $29_{(1,4,5)}$ |
-| S7 | $(-2,1,3)$ | $31_{(1,5,6)}$ |
-| S7 | $(-2,-1,3)$ | $32_{(2,3,4)}$ |
-| S7 | $(-1,-2,3)$ | $34_{(2,3,6)}$ |
-| S7 | $(2,-1,3)$ | $38_{(3,4,5)}$ |
-| S7 | $(-1,2,3)$ | $40_{(3,5,6)}$ |
-| S8 | $(1,2,3)$ | $24_{(1,2,5)}$ |
-| S8 | $(-1,-2,3)$ | $33_{(2,3,5)}$ |
-| S8 | $(1,-2,3)$ | $35_{(2,4,5)}$ |
-| S8 | $(-1,2,3)$ | $37_{(2,5,6)}$ |
-| S10 | $(1,2,3)$ | $27_{(1,3,5)}$ |
-| S10 | $(-1,2,3)$ | $36_{(2,4,6)}$ |
-| S11 | $(1,2,3)$ | $42_{(1,2,3,4)}$ |
-| S11 | $(-1,-2,3)$ | $44_{(1,2,3,6)}$ |
-| S11 | $(1,-2,3)$ | $51_{(1,4,5,6)}$ |
-| S11 | $(-1,2,3)$ | $56_{(3,4,5,6)}$ |
-| S12 | $(1,2,3)$ | $43_{(1,2,3,5)}$ |
-| S12 | $(-1,2,3)$ | $55_{(2,4,5,6)}$ |
-| S13 | $(1,2,3)$ | $45_{(1,2,4,5)}$ |
-| S13 | $(2,1,3)$ | $47_{(1,2,5,6)}$ |
-| S13 | $(2,-1,3)$ | $52_{(2,3,4,5)}$ |
-| S13 | $(-1,2,3)$ | $54_{(2,3,5,6)}$ |
-| S14 | $(1,2,3)$ | $46_{(1,2,4,6)}, 60_{(1,2,4,5,6)}$ |
-| S14 | $(1,-2,3)$ | $48_{(1,3,4,5)}, 57_{(1,2,3,4,5)}$ |
-| S14 | $(-1,2,3)$ | $50_{(1,3,5,6)}, 59_{(1,2,3,5,6)}$ |
-| S14 | $(-1,-2,3)$ | $53_{(2,3,4,6)}, 62_{(2,3,4,5,6)}$ |
-
-</details>
-
-<details>
 <summary>† T · branches absent from the indicated alternatives</summary>
 
 | Group | Systems | Missing points or equations |
 | --- | --- | --- |
-| T7 | 34 | $(a+c,b+c)\in\{(-1,-2),(-1,-1),(1,1),(1,2)\}$ † |
-| T7 | 19 | $(a+c,b-c)\in\{(-1,1),(-1,2),(1,-2),(1,-1)\}$ † |
-| T7 | 21 | $(a-c,b+c)\in\{(-1,1),(-1,2),(1,-2),(1,-1)\}$ † |
-| T7 | 41 | $(a-c,b-c)\in\{(-1,-2),(-1,-1),(1,1),(1,2)\}$ † |
+| T7 | 34 | $`(a+c,b+c)\in\{(-1,-2),(-1,-1),(1,1),(1,2)\}`$ † |
+| T7 | 19 | $`(a+c,b-c)\in\{(-1,1),(-1,2),(1,-2),(1,-1)\}`$ † |
+| T7 | 21 | $`(a-c,b+c)\in\{(-1,1),(-1,2),(1,-2),(1,-1)\}`$ † |
+| T7 | 41 | $`(a-c,b-c)\in\{(-1,-2),(-1,-1),(1,1),(1,2)\}`$ † |
 | T11 | 82 | $\pm (3,-2,-4), \pm (2,-1,-2), \pm (2,-1,-3), \pm (2,-2,-3)$ † |
 | T11 | 91 | $\pm (3,-2,4), \pm (2,-1,3), \pm (2,-1,2), \pm (2,-2,3)$ † |
 | T11 | 74 | $\pm (3,-4,-2), \pm (2,-2,-1), \pm (2,-3,-1), \pm (2,-3,-2)$ † |
@@ -263,104 +1203,58 @@ The transformation acts on the displayed solution in the group. For example, $(2
 
 </details>
 
-<details>
-<summary>T · systems and coefficient transformations</summary>
+## Comparison
 
-The transformation acts on the displayed solution in the group. For example, $(2,-1,3)$ sends $(a,b,c)$ to $(b,-a,c)$. The subscript lists the row indices.
+| Published result | Page | Group | System | Condition | Solution |
+| --- | --- | --- | --- | --- | --- |
+| Theorem 1 (a), Table 3 nos. 1,2,3,4 | 69 | V1 | 1–4 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 1 (b), Table 3 nos. 10,11,12,18,19,25 | 69 | V2 | 5–10 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 1 (c), Table 3 nos. 46,47,53,74 | 69 | V3 | 11–14 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 2 (a′), Table 3 nos. 13,15,21,23,26,29,32,33 | 69–70 | S2 | 7, 12, 19, 21 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 2 (b′), Table 3 nos. 14,20,27,31 | 69–70 | S5 | 10, 13, 15, 17 | Proof orientation indicated in the problem. | No full match in this orientation. Some admitted branches fail the row test. |
+| Theorem 2 (c′), Table 3 nos. 16,22,28,34 | 69–70 | S5 | 10, 13, 15, 17 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 2 (d′), Table 3 nos. 48,49,50,51,95,96,97,98 | 69–70 | S7 | 25, 31, 32, 38 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 2 (e′), Table 3 nos. 54,61,78,81 | 69–70 | S6 | $22_{(1,2,3)}$, $41_{(4,5,6)}$ | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 2 (f′), Table 3 nos. 55,62,77,80 | 69–70 | S10 | $27_{(1,3,5)}$, $36_{(2,4,6)}$ | Proof orientation indicated in the problem. | No full match in this orientation. Some admitted branches fail the row test. |
+| Theorem 2 (g′), Table 3 nos. 56,57,59,60,75,76,82,83 | 69–70 | S7 | 23, 29, 34, 40 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. Read the unindexed $T$ as the third factor. |
+| Theorem 2 (h′), Table 3 nos. 64,71,85,92,100,107,110,117 | 69–70 | S8 | 24, 33, 35, 37 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 3 (a′′), Table 3 nos. 17,24,30,35 | 70–72 | T4 | 13, 26, 37, 39 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 3 (b′′), Table 3 nos. 37,38,40,41 | 70–72 | T7 | 19, 21, 34, 41 | Proof orientation indicated in the problem. | No full match in this orientation. Some admitted branches fail the row test. |
+| Theorem 3 (c′′), Table 3 nos. 52,99 | 70–72 | T19 | $67_{(1,5,9)}$, $101_{(3,5,7)}$ | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 3 (d′′), Table 3 nos. 58,63,79,84 | 70–72 | T15 | 54, 65, 103, 124 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 3 (e′′), Table 3 nos. 65,90,102,114 | 70–72 | T9 | 47, 76, 117, 128 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. |
+| Theorem 3 (f′′), Table 3 nos. 66,68,87,89,101,105,111,115 | 70–72 | T11 | 49, 62, 74, 82, 91, 105, 119, 126 | Proof orientation indicated in the problem. | No full match in this orientation. |
+| Theorem 3 (g′′), Table 3 nos. 67,72,91,94,103,109,116,118 | 70–72 | T10 | 48, 59, 75, 100, 111, 122, 123, 125 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. Some admitted branches fail the row test. |
+| Theorem 3 (h′′), Table 3 nos. 69,86,104,112 | 70–72 | T20 | 69, 84, 89, 98 | Proof orientation indicated in the problem. | No full match in this orientation. |
+| Theorem 3 (i′′), Table 3 nos. 70,73,88,93,106,108,113,119 | 70–72 | T18 | 64, 66, 86, 88, 95, 102, 113, 120 | Proof orientation indicated in the problem. | No full match in this orientation. |
+| Theorem 3 (j′′), Table 3 nos. 120,121,123,126 | 70–72 | T22 | 81, 83, 90, 115 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. Some admitted branches fail the row test. |
+| Theorem 3 (k′′), Table 3 nos. 124,125,127,128 | 70–72 | T21 | 80, 85, 112, 121 | Proof orientation indicated in the problem. | The printed test gives the full set on at least one support in this orientation. Some admitted branches fail the row test. |
+| Table 3, remaining 13 systems | 66–67 | Zero input | — | 5–9, 36, 39, 42–45, 122, 129. | — |
+| Table 4 | 68 | Sign convention | — | The eight synchronized sign choices occur in opposite pairs. | — |
+| Example (13), 1 | 76 | P1 | $1_{(1)}$ | $P=Q$. | Corresponding $F(S)$. |
+| Example (13), 2 | 76 | Excluded | 2 | $Q=0$. | — |
+| Example (13), 3 | 76 | Excluded | 3 | $P=0$. | — |
+| Example (13), 4 | 76 | P2 | $4_{(1,2)}$ | $PQ=Q$. | Corresponding $F(S)$. |
+| Example (13), 5 | 76 | P2 | $5_{(1,3)}$ | $PQ=P$. | Corresponding $F(S)$. |
+| Example (13), 6 | 76 | P3 | $6_{(2,3)}$ | $PQ=0$. | Corresponding $F(S)$. |
 
-| Group | Map | Systems |
-| --- | --- | --- |
-| T4 | $(1,2,3)$ | $13_{(1,5)}$ |
-| T4 | $(-1,-2,3)$ | $26_{(3,5)}$ |
-| T4 | $(1,-2,3)$ | $37_{(5,7)}$ |
-| T4 | $(-1,2,3)$ | $39_{(5,9)}$ |
-| T7 | $(1,2,3)$ | $19_{(2,4)}$ |
-| T7 | $(-1,-2,3)$ | $21_{(2,6)}$ |
-| T7 | $(1,-2,3)$ | $34_{(4,8)}$ |
-| T7 | $(-1,2,3)$ | $41_{(6,8)}$ |
-| T9 | $(1,2,3)$ | $47_{(1,2,4)}$ |
-| T9 | $(-1,-2,3)$ | $76_{(2,3,6)}$ |
-| T9 | $(1,-2,3)$ | $117_{(4,7,8)}$ |
-| T9 | $(-1,2,3)$ | $128_{(6,8,9)}$ |
-| T10 | $(1,2,3)$ | $48_{(1,2,5)}$ |
-| T10 | $(1,3,2)$ | $59_{(1,4,5)}$ |
-| T10 | $(-1,-2,3)$ | $75_{(2,3,5)}$ |
-| T10 | $(-1,-3,2)$ | $100_{(3,5,6)}$ |
-| T10 | $(1,-3,2)$ | $111_{(4,5,7)}$ |
-| T10 | $(-1,3,2)$ | $122_{(5,6,9)}$ |
-| T10 | $(1,-2,3)$ | $123_{(5,7,8)}$ |
-| T10 | $(-1,2,3)$ | $125_{(5,8,9)}$ |
-| T11 | $(1,2,3)$ | $49_{(1,2,6)}$ |
-| T11 | $(1,3,2)$ | $62_{(1,4,8)}$ |
-| T11 | $(-1,-2,3)$ | $74_{(2,3,4)}$ |
-| T11 | $(1,-3,2)$ | $82_{(2,4,7)}$ |
-| T11 | $(-1,3,2)$ | $91_{(2,6,9)}$ |
-| T11 | $(-1,-3,2)$ | $105_{(3,6,8)}$ |
-| T11 | $(-1,2,3)$ | $119_{(4,8,9)}$ |
-| T11 | $(1,-2,3)$ | $126_{(6,7,8)}$ |
-| T15 | $(1,2,3)$ | $54_{(1,3,5)}$ |
-| T15 | $(1,3,2)$ | $65_{(1,5,7)}$ |
-| T15 | $(-1,3,2)$ | $103_{(3,5,9)}$ |
-| T15 | $(-1,2,3)$ | $124_{(5,7,9)}$ |
-| T18 | $(1,2,3)$ | $64_{(1,5,6)}$ |
-| T18 | $(1,3,2)$ | $66_{(1,5,8)}$ |
-| T18 | $(1,-3,2)$ | $86_{(2,5,7)}$ |
-| T18 | $(-1,3,2)$ | $88_{(2,5,9)}$ |
-| T18 | $(-1,-2,3)$ | $95_{(3,4,5)}$ |
-| T18 | $(-1,-3,2)$ | $102_{(3,5,8)}$ |
-| T18 | $(-1,2,3)$ | $113_{(4,5,9)}$ |
-| T18 | $(1,-2,3)$ | $120_{(5,6,7)}$ |
-| T19 | $(1,2,3)$ | $67_{(1,5,9)}$ |
-| T19 | $(1,-2,3)$ | $101_{(3,5,7)}$ |
-| T20 | $(1,2,3)$ | $69_{(1,6,8)}$ |
-| T20 | $(-1,2,3)$ | $84_{(2,4,9)}$ |
-| T20 | $(1,-2,3)$ | $89_{(2,6,7)}$ |
-| T20 | $(-1,-2,3)$ | $98_{(3,4,8)}$ |
-| T21 | $(1,2,3)$ | $80_{(2,4,5)}$ |
-| T21 | $(-1,-2,3)$ | $85_{(2,5,6)}$ |
-| T21 | $(1,-2,3)$ | $112_{(4,5,8)}$ |
-| T21 | $(-1,2,3)$ | $121_{(5,6,8)}$ |
-| T22 | $(1,2,3)$ | $81_{(2,4,6)}$ |
-| T22 | $(1,3,2)$ | $83_{(2,4,8)}$ |
-| T22 | $(-1,3,2)$ | $90_{(2,6,8)}$ |
-| T22 | $(-1,2,3)$ | $115_{(4,6,8)}$ |
-| T23 | $(1,2,3)$ | $130_{(1,2,3,4)}$ |
-| T23 | $(-1,-2,3)$ | $132_{(1,2,3,6)}$ |
-| T23 | $(1,3,2)$ | $138_{(1,2,4,7)}$ |
-| T23 | $(1,-3,2)$ | $173_{(1,4,7,8)}$ |
-| T23 | $(-1,-3,2)$ | $197_{(2,3,6,9)}$ |
-| T23 | $(-1,3,2)$ | $239_{(3,6,8,9)}$ |
-| T23 | $(1,-2,3)$ | $250_{(4,7,8,9)}$ |
-| T23 | $(-1,2,3)$ | $255_{(6,7,8,9)}$ |
-| T24 | $(1,2,3)$ | $131_{(1,2,3,5)}$ |
-| T24 | $(1,3,2)$ | $167_{(1,4,5,7)}$ |
-| T24 | $(-1,3,2)$ | $233_{(3,5,6,9)}$ |
-| T24 | $(-1,2,3)$ | $254_{(5,7,8,9)}$ |
-| T27 | $(1,2,3)$ | $136_{(1,2,4,5)}, 142_{(1,2,5,7)}, 151_{(1,3,4,5)}, 256_{(1,2,3,4,5)}, 258_{(1,2,3,4,7)}, 262_{(1,2,3,5,7)}, 272_{(1,2,4,5,7)}, 292_{(1,3,4,5,7)}$ |
-| T27 | $(1,2,3)$ | $383_{(1,2,3,4,5,7)}$ |
-| T27 | $(-1,-2,3)$ | $156_{(1,3,5,6)}, 191_{(2,3,5,6)}, 194_{(2,3,5,9)}, 261_{(1,2,3,5,6)}, 264_{(1,2,3,5,9)}, 267_{(1,2,3,6,9)}, 303_{(1,3,5,6,9)}, 338_{(2,3,5,6,9)}$ |
-| T27 | $(-1,-2,3)$ | $394_{(1,2,3,5,6,9)}$ |
-| T27 | $(1,-2,3)$ | $179_{(1,5,7,8)}, 244_{(4,5,7,8)}, 245_{(4,5,7,9)}, 314_{(1,4,5,7,8)}, 315_{(1,4,5,7,9)}, 320_{(1,4,7,8,9)}, 324_{(1,5,7,8,9)}, 379_{(4,5,7,8,9)}$ |
-| T27 | $(1,-2,3)$ | $435_{(1,4,5,7,8,9)}$ |
-| T27 | $(-1,2,3)$ | $236_{(3,5,8,9)}, 252_{(5,6,7,9)}, 253_{(5,6,8,9)}, 372_{(3,5,6,7,9)}, 373_{(3,5,6,8,9)}, 374_{(3,5,7,8,9)}, 375_{(3,6,7,8,9)}, 381_{(5,6,7,8,9)}$ |
-| T27 | $(-1,2,3)$ | $464_{(3,5,6,7,8,9)}$ |
-| T28 | $(1,2,3)$ | $141_{(1,2,5,6)}$ |
-| T28 | $(1,3,2)$ | $168_{(1,4,5,8)}$ |
-| T28 | $(-1,-2,3)$ | $186_{(2,3,4,5)}$ |
-| T28 | $(1,-3,2)$ | $202_{(2,4,5,7)}$ |
-| T28 | $(-1,3,2)$ | $213_{(2,5,6,9)}$ |
-| T28 | $(-1,-3,2)$ | $232_{(3,5,6,8)}$ |
-| T28 | $(-1,2,3)$ | $246_{(4,5,8,9)}$ |
-| T28 | $(1,-2,3)$ | $251_{(5,6,7,8)}$ |
-| T29 | $(1,2,3)$ | $144_{(1,2,5,9)}, 147_{(1,2,6,9)}, 178_{(1,5,6,9)}, 283_{(1,2,5,6,9)}$ |
-| T29 | $(-1,2,3)$ | $169_{(1,4,5,9)}, 175_{(1,4,8,9)}, 181_{(1,5,8,9)}, 316_{(1,4,5,8,9)}$ |
-| T29 | $(-1,-2,3)$ | $188_{(2,3,4,7)}, 192_{(2,3,5,7)}, 222_{(3,4,5,7)}, 327_{(2,3,4,5,7)}$ |
-| T29 | $(1,-2,3)$ | $231_{(3,5,6,7)}, 234_{(3,5,7,8)}, 237_{(3,6,7,8)}, 371_{(3,5,6,7,8)}$ |
-| T33 | $(1,2,3)$ | $157_{(1,3,5,7)}$ |
-| T33 | $(-1,-2,3)$ | $159_{(1,3,5,9)}$ |
-| T33 | $(1,-2,3)$ | $180_{(1,5,7,9)}$ |
-| T33 | $(-1,2,3)$ | $235_{(3,5,7,9)}$ |
+The source numbers in Table 3 refer to the order 1, 9, 7, 3, 4, 6, 2, 8, 5 of the rows of T and to supports of size at most three. The System column uses our numbering.
 
-</details>
+## Counterexample
 
-[Comparison index](README.md)
+Each row specifies diagonal inputs. Read their diagonals down the columns of the indicated rows of the problem. The coefficients meet the alternative under the sign and index conventions above. The last column gives a value outside the target. The group refers to the actual solution of that system.
+
+| Item | Group / system | Rows | Coefficients | Failing row | Value |
+| --- | --- | --- | --- | --- | --- |
+| 2 (b′) | S5 / 15 | 2,6 | $(2,-1,1)$ | 6 | $2$ |
+| 2 (f′) | S6 / 41 | 4,5,6 | $(3/4,-1/4,1/2)$ | 4 | $3/2$ |
+| 3 (b′′) | T7 / 34 | 4,8 | $(-1,-3,2)$ | 8 | $2$ |
+| 3 (g′′) | T28 / 168 | 1,4,5,8 | $(1,-1,-1)$ | 8 | $2$ |
+| 3 (j′′) | T34 / 206 | 2,4,6,8 | $(1/2,-3/2,1/2)$ | 8 | $2$ |
+| 3 (k′′) | T27 / 383 | 1,2,3,4,5,7 | $(1,-1,-2)$ | 1 | $-2$ |
+
+## Julia
+
+[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl#L230)
+
+[Comparison index](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/literature%20results%20comparison/README.md)

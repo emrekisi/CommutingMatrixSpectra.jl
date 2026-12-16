@@ -1,39 +1,112 @@
 # When is a linear combination of two idempotent matrices the group involutory matrix?
 
-J. K. Baksalary, O. M. Baksalary. *Linear Multilinear Algebra 54, 429–435* (2006). [Published paper](https://doi.org/10.1080/03081080500473028)
+J. K. Baksalary, O. M. Baksalary. *Linear and Multilinear Algebra* **54** (2006), 429–435. [Published paper](https://doi.org/10.1080/03081080500473028)
 
 ## Our solution
 
-Write $P^2=P$, $Q^2=Q$ and take both matrices nonzero. The rows $(1,1),(1,0),(0,1)$ give $a+b,a,b$, respectively. We allow $P=Q$. For $ab\ne0$ the target is $\{0,1,-1\}$ since a group involutory matrix is tripotent.
+### Problem
 
-| Group | System and row indices | All solutions |
+Let $P,Q$ be nonzero commuting idempotent matrices. We determine all nonzero coefficients $a,b$ for which $X=aP+bQ$ satisfies $X^3=X$. The case $P=Q$ is included.
+
+### Statistics
+
+| Quantity | Count |
+| --- | --- |
+| One-row equations | 3 |
+| All systems | 7 |
+| Systems solved by RREF | 6 |
+| Intersections | 1 |
+| Feasible systems | 7 |
+| Groups | 4 |
+| Groups consisting entirely of overdetermined systems | 1 (25.00%) |
+| Groups containing at least one overdetermined system | 1 (25.00%) |
+
+The counts refer to the complete catalogue over $\mathbb C$ before the restrictions of the paper are imposed. Both percentages refer to all groups.
+
+### One-row equations
+
+Let $S$ consist of the indices of the joint eigenvalue rows that occur, after the indicated normalization. We write $F(S)$ for the set of all coefficient tuples with nonzero entries satisfying the equations indexed by $S$.
+
+Take $`\Gamma=\{1,0,-1\}`$. The zero row imposes no condition.
+
+| $j$ | $r_j$ | Equation |
 | --- | --- | --- |
-| G1 | $1_{(1)}$ | $a+b\in\{-1,0,1\}$ |
-| G2 | $4_{(1,2)}$ | $\pm (1,-1), \pm (1,-2)$ |
-| G2 | $5_{(1,3)}$ | $\pm (2,-1), \pm (1,-1)$ |
-| G3 | $6_{(2,3)}$ | $\pm (1,1), \pm (1,-1)$ |
-| G4 | $7_{(1,2,3)}$ | $\pm (1,-1)$ |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,0)$ | $a\in\Gamma$ |
+| 3 | $(0,1)$ | $b\in\Gamma$ |
+
+### ZMC
+
+The following systems have a zero column. A zero column requires the corresponding input to vanish.
+
+| Catalogue | System | Feasible systems |
+| --- | --- | --- |
+| G | $2_{(2)}$, $3_{(3)}$ | 2, 3 |
+
+### NS
+
+Every system has an admissible solution.
+
+### Groups
+
+In the comparison table G denotes a group of this catalogue. We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
+
+#### Group 1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+#### Group 2
+
+**Representative** $4_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(-1,2),\ (1,-2),\ (1,-1),\ (-1,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $5_{(1,3)}$ | $(2,1)$ |
+
+#### Group 3
+
+**Representative** $6_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(1,1),\ (1,-1),\ (-1,1),\ (-1,-1)\}.
+```
+
+#### Group 4\*
+
+**Representative** $7_{(1,2,3)}$
+
+```math
+F(\{1,2,3\})=\{(1,-1),\ (-1,1)\}.
+```
 
 ## Comparison
 
-| Published result · page | Group / system | Condition or comparison |
-| --- | --- | --- |
-| Theorem (a1) · 430 | G1 / 1, G2 / 5 | $(2,-1)$ |
-| Theorem (a2) · 430 | G3 / 6 | $(1,1)$ |
-| Theorem (a3) · 430 | G1–G4 / 1, 4–7 | $(1,-1)$ |
-| Theorem (a4) · 430 | G1 / 1, G2 / 4 | $(1,-2)$ |
-| Theorem (a5) · 430 | G1 / 1, G2 / 4 | $(-1,2)$ |
-| Theorem (a6) · 430 | G1–G4 / 1, 4–7 | $(-1,1)$ |
-| Theorem (a7) · 430 | G3 / 6 | $(-1,-1)$ |
-| Theorem (a8) · 430 | G1 / 1, G2 / 5 | $(-2,1)$ |
-| Theorem (a9) · 430 | G1 / 1 | $a+b=0,1,-1$ |
-| Theorem · 430–431 (b1) | Outside scope | A noncommuting pair is required. |
-| Theorem · 430–431 (b2) | Outside scope | A noncommuting pair is required. |
-| Theorem · 430–431 (c1) | Outside scope | A noncommuting pair is required. |
-| Theorem · 430–431 (c2) | Outside scope | A noncommuting pair is required. |
+| Published result | Page | Group | System | Condition | Solution |
+| --- | --- | --- | --- | --- | --- |
+| Theorem (a1) | 430 | G1 · G2 | 1 · 5 | Commuting inputs on the indicated supports. | $(2,-1)$ |
+| Theorem (a2) | 430 | G3 | $6_{(2,3)}$ | $PQ=0$ | $(1,1)$ |
+| Theorem (a3) | 430 | G1–G4 | 1, 4–7 | Commuting inputs on the indicated supports. | $(1,-1)$ |
+| Theorem (a4) | 430 | G1 · G2 | 1 · 4 | Commuting inputs on the indicated supports. | $(1,-2)$ |
+| Theorem (a5) | 430 | G1 · G2 | 1 · 4 | Commuting inputs on the indicated supports. | $(-1,2)$ |
+| Theorem (a6) | 430 | G1–G4 | 1, 4–7 | Commuting inputs on the indicated supports. | $(-1,1)$ |
+| Theorem (a7) | 430 | G3 | $6_{(2,3)}$ | $PQ=0$ | $(-1,-1)$ |
+| Theorem (a8) | 430 | G1 · G2 | 1 · 5 | Commuting inputs on the indicated supports. | $(-2,1)$ |
+| Theorem (a9) | 430 | G1 | $1_{(1)}$ | $P=Q$ | $a+b=0,1,-1$ |
+| Theorem (b1) | 430–431 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem (b2) | 430–431 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem (c1) | 430–431 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem (c2) | 430–431 | Outside scope | — | A noncommuting pair is required. | — |
 
-## Verification
+## Julia
 
-The three products $PQ$, $P(I-Q)$ and $(I-P)Q$ select rows 1, 2 and 3. Thus $PQ=0,Q,P$ select systems 6, 4 and 5, respectively, for distinct nonzero inputs. The common kernel contributes only zero. System 7 requires $a,b=\pm1$ and $a+b=0$. For system 1 the combination is $(a+b)P$. All three lines in (a9) are needed, with $a,b\ne0$. Some individual points also satisfy (a1), (a3)–(a6) or (a8). Substitution in the three row conditions verifies every entry, and the union in each system gives exactly the displayed set.
+[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl#L230)
 
-[Comparison index](README.md)
+[Comparison index](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/literature%20results%20comparison/README.md)

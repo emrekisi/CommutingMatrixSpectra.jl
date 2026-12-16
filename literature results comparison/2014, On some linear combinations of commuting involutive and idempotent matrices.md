@@ -1,10 +1,101 @@
 # On some linear combinations of commuting involutive and idempotent matrices
 
-M. Tošić. *Appl. Math. Comput. 233, 103–108* (2014). [Published paper](https://doi.org/10.1016/j.amc.2014.01.110)
+M. Tošić. *Applied Mathematics and Computation* **233** (2014), 103–108. [Published paper](https://doi.org/10.1016/j.amc.2014.01.110)
 
 ## Our solution
 
-All coefficients are nonzero. Put $D_k=\{0\}\cup\{t:t^{k-1}=1\}$. K1–K5 are local labels. K1 applies to $aI+bU$ for a nonscalar involution $U$ and to $aA+bB$ for odd $k$, $A\ne\pm B$. For even $k$ and two nonscalar involutions distinct up to sign, K2–K5 use the system numbers of I below. For the last two problems use $aP+bQ$ and $aI+bP+cQ$, respectively. Include the common kernel as a row in the latter problem.
+### Problem
+
+We consider $aI+bU$ and $aA+bB$ for involutions, and $aP+bQ$ and $aI+bP+cQ$ for idempotents. The inputs commute and the coefficients are nonzero. In the first two problems the target for $k$-potency is $`D_k=\{0\}\cup\{t\mid t^{k-1}=1\}`$. The catalogues I, P and G concern idempotency for two involutions, involution for two idempotents and involution with an identity term, respectively. In G the common kernel of the two idempotents gives row 4.
+
+| Catalogue | Inputs in coefficient order | Target |
+| --- | --- | --- |
+| I | involutive, involutive | idempotent |
+| P | idempotent, idempotent | involutive |
+| G | identity, idempotent, idempotent | involutive |
+
+### Statistics
+
+The five K labels describe the signed sums for variable $k$. The numerical counts below concern the three fixed targets.
+
+| Quantity | I | P | G |
+| --- | --- | --- | --- |
+| One-row equations | 4 | 3 | 4 |
+| All systems | 15 | 7 | 15 |
+| Systems solved by RREF | 10 | 6 | 14 |
+| Intersections | 5 | 1 | 1 |
+| Feasible systems | 14 | 6 | 14 |
+| Groups | 10 | 3 | 7 |
+| Groups consisting entirely of overdetermined systems | 3 (30.00%) | 0 (0.00%) | 0 (0.00%) |
+| Groups containing at least one overdetermined system | 3 (30.00%) | 0 (0.00%) | 0 (0.00%) |
+
+The counts refer to the complete catalogues over $\mathbb C$ before the restrictions of the paper are imposed. Each percentage refers to the groups in the same column.
+
+### One-row equations
+
+For K put $u=a+b$ and $v=a-b$. On the four signed rows the possible values are $u,v,-v,-u$. We require membership in $D_k$ on the rows present.
+
+Let $S$ consist of the indices of the joint eigenvalue rows that occur, after the indicated normalization. We write $F(S)$ for the set of all coefficient tuples with nonzero entries satisfying the equations indexed by $S$.
+
+#### I · involutive, involutive → idempotent
+
+Take $`\Gamma=\{1,0\}`$.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,-1)$ | $a-b\in\Gamma$ |
+| 3 | $(-1,1)$ | $-a+b\in\Gamma$ |
+| 4 | $(-1,-1)$ | $-a-b\in\Gamma$ |
+
+#### P · idempotent, idempotent → involutive
+
+Take $`\Gamma=\{1,-1\}`$. A common kernel must be trivial since zero is excluded from the target.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,0)$ | $a\in\Gamma$ |
+| 3 | $(0,1)$ | $b\in\Gamma$ |
+
+#### G · identity, idempotent, idempotent → involutive
+
+Take $`\Gamma=\{1,-1\}`$.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1,1)$ | $a+b+c\in\Gamma$ |
+| 2 | $(1,1,0)$ | $a+b\in\Gamma$ |
+| 3 | $(1,0,1)$ | $a+c\in\Gamma$ |
+| 4 | $(1,0,0)$ | $a\in\Gamma$ |
+
+### ZMC
+
+The following systems have a zero column. A zero column requires the corresponding input to vanish.
+
+| Catalogue | System | Feasible systems |
+| --- | --- | --- |
+| I | None | None |
+| P | $2_{(2)}$, $3_{(3)}$ | 2, 3 |
+| G | $2_{(2)}$, $3_{(3)}$, $4_{(4)}$, $9_{(2,4)}$, $10_{(3,4)}$ | 2–4, 9, 10 |
+
+### NS
+
+For K we discard a choice with $u=\pm v$, since a coefficient would vanish.
+
+The following systems have no admissible solution.
+
+| Catalogue | System |
+| --- | --- |
+| I | $15_{(1,2,3,4)}$ |
+| P | $7_{(1,2,3)}$ |
+| G | $15_{(1,2,3,4)}$ |
+
+### Groups
+
+#### K · Variable potency
+
+Put $`D_k=\{0\}\cup\{t\mid t^{k-1}=1\}`$. K1 applies to $aI+bU$ for a nonscalar involution $U$ and to $aA+bB$ for odd $k$ and $A\ne\pm B$. For even $k$ and two nonscalar involutions distinct up to sign, K2–K5 use the system numbers of I.
 
 | Group | System and row indices | All solutions |
 | --- | --- | --- |
@@ -14,77 +105,275 @@ All coefficients are nonzero. Put $D_k=\{0\}\cup\{t:t^{k-1}=1\}$. K1–K5 are lo
 | K4 | 13 | $t(-1,1)/2,\ t^{k-1}=1$ |
 | K5 | 14 | $t(-1,-1)/2,\ t^{k-1}=1$ |
 
-**Idempotent output**  
-The rows in order are $(1,1), (1,-1), (-1,1), (-1,-1)$.
+We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
 
-| Group | System and row indices | All solutions |
-| --- | --- | --- |
-| I4 | $5_{(1,2)}$ | $(1/2,1/2), (1/2,-1/2)$ |
-| I4 | $6_{(1,3)}$ | $(1/2,1/2), (-1/2,1/2)$ |
-| I7 | $9_{(2,4)}$ | $(1/2,-1/2), (-1/2,-1/2)$ |
-| I7 | $10_{(3,4)}$ | $(-1/2,1/2), (-1/2,-1/2)$ |
-| I8 | $11_{(1,2,3)}$ | $(1/2,1/2)$ |
-| I9 | $12_{(1,2,4)}$ | $(1/2,-1/2)$ |
-| I9 | $13_{(1,3,4)}$ | $(-1/2,1/2)$ |
-| I10 | $14_{(2,3,4)}$ | $(-1/2,-1/2)$ |
+A dagger † indicates a group with an additional solution, family or support. The affected systems are specified below.
 
-**Involutive output, no common kernel**  
-The rows in order are $(1,1), (1,0), (0,1)$.
+#### I · involutive, involutive → idempotent
 
-| Group | System and row indices | All solutions |
-| --- | --- | --- |
-| P1 | $1_{(1)}$ | $a+b\in\{-1,1\}$ † |
-| P2 | $4_{(1,2)}$ | $\pm (1,-2)$ |
-| P2 | $5_{(1,3)}$ | $\pm (2,-1)$ |
-| P3 | $6_{(2,3)}$ | $\pm (1,1), \pm (1,-1)$ |
+For this comparison we retain systems 5, 6, 9–14.
 
-**Involutive output with an identity term**  
-The rows in order are $(1,1,1), (1,1,0), (1,0,1), (1,0,0)$.
+##### Group I1
 
-| Group | System and row indices | All solutions |
-| --- | --- | --- |
-| G2 | $5_{(1,2)}$ | $(a+b,c)\in\{(-1,2),(1,-2)\}$ † |
-| G4 | $8_{(2,3)}$ | $(a+c,b-c)\in\{(-1,0),(-1,2),(1,-2),(1,0)\}$ † |
-| G6 | $12_{(1,2,4)}$ | $\pm (1,-2,2)$ |
-| G7 | $14_{(2,3,4)}$ | $\pm (1,-2,-2)$ |
+**Representative** $1_{(1)}$
 
-† A zero idempotent deletes its column. Its coefficient is arbitrary and nonzero. For the identity term alone require $a=\pm1$. If one idempotent remains, impose $a+b=\pm1$ on its range and $a=\pm1$ on its kernel (use $c$ for the second). Without the identity term the remaining input must be $I$ with coefficient $\pm1$.
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+The paper’s assumptions exclude this group.
+
+##### Group I2
+
+**Representative** $2_{(2)}$
+
+```math
+F(\{2\})=\{(h+t,t)\mid h\in \Gamma,\ t\ne0,\ h+t\ne0\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $3_{(3)}$ | $(2,1)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group I3
+
+**Representative** $4_{(4)}$
+
+```math
+F(\{4\})=\{(h-t,t)\mid h\in \{-1,0\},\ t\ne0,\ h-t\ne0\}.
+```
+
+The paper’s assumptions exclude this group.
+
+##### Group I4
+
+**Representative** $5_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(1/2,1/2),\ (1/2,-1/2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $6_{(1,3)}$ | $(2,1)$ |
+
+##### Group I5
+
+**Representative** $7_{(1,4)}$
+
+```math
+F(\{1,4\})=\{(-t,t)\mid t\in\mathbb C^\times\}.
+```
+
+The paper’s assumptions exclude this group.
+
+##### Group I6
+
+**Representative** $8_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(t,t)\mid t\in\mathbb C^\times\}.
+```
+
+The paper’s assumptions exclude this group.
+
+##### Group I7
+
+**Representative** $9_{(2,4)}$
+
+```math
+F(\{2,4\})=\{(1/2,-1/2),\ (-1/2,-1/2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $10_{(3,4)}$ | $(2,1)$ |
+
+##### Group I8\*
+
+**Representative** $11_{(1,2,3)}$
+
+```math
+F(\{1,2,3\})=\{(1/2,1/2)\}.
+```
+
+##### Group I9\*
+
+**Representative** $12_{(1,2,4)}$
+
+```math
+F(\{1,2,4\})=\{(1/2,-1/2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $13_{(1,3,4)}$ | $(2,1)$ |
+
+##### Group I10\*
+
+**Representative** $14_{(2,3,4)}$
+
+```math
+F(\{2,3,4\})=\{(-1/2,-1/2)\}.
+```
+
+#### P · idempotent, idempotent → involutive
+
+##### Group P1 †
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+##### Group P2
+
+**Representative** $4_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(-1,2),\ (1,-2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $5_{(1,3)}$ | $(2,1)$ |
+
+##### Group P3
+
+**Representative** $6_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(1,1),\ (1,-1),\ (-1,1),\ (-1,-1)\}.
+```
+
+#### G · identity, idempotent, idempotent → involutive
+
+For this comparison we retain systems 5, 8, 12, 14.
+
+##### Group G1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid a+b+c\in \{1,-1\}\}.
+```
+
+The paper’s assumptions exclude this group.
+
+##### Group G2 †
+
+**Representative** $5_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(-1,2),\ (1,-2)\}\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $6_{(1,3)}$ | $(1,3,2)$ |
+
+Systems retained in this group — 5.
+
+##### Group G3
+
+**Representative** $7_{(1,4)}$
+
+```math
+F(\{1,4\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a,b+c)\in \{(1,0),\ (-1,2),\ (1,-2),\ (-1,0)\}\}.
+```
+
+The paper’s assumptions exclude this group.
+
+##### Group G4 †
+
+**Representative** $8_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+c,b-c)\in \{(1,0),\ (-1,2),\ (1,-2),\ (-1,0)\}\}.
+```
+
+##### Group G5
+
+**Representative** $11_{(1,2,3)}$
+
+```math
+F(\{1,2,3\})=\{(-3,2,2),\ (3,-2,-2)\}.
+```
+
+The paper’s assumptions exclude this group.
+
+##### Group G6
+
+**Representative** $12_{(1,2,4)}$
+
+```math
+F(\{1,2,4\})=\{(1,-2,2),\ (-1,2,-2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $13_{(1,3,4)}$ | $(1,3,2)$ |
+
+Systems retained in this group — 12.
+
+##### Group G7
+
+**Representative** $14_{(2,3,4)}$
+
+```math
+F(\{2,3,4\})=\{(-1,2,2),\ (1,-2,-2)\}.
+```
+
+### Additional solutions †
+
+† When $P=Q=I$, P1 gives the complete lines $a+b=\pm1$. For $P=I$ and $Q$ a nontrivial idempotent, G2 gives $a+b=\pm1$ and $c=-(2a+2b)$. For complementary nonzero idempotents, G4 gives $(a,\epsilon-a,\delta-a)$ with independent signs $\epsilon,\delta$ and nonzero entries. These families arise when a block used in Theorems 3.3–3.5 is absent.
+
+† If one idempotent is zero, its coefficient is arbitrary and nonzero. Without the identity term the remaining input must be $I$ with coefficient $\pm1$. With the identity term, impose $a+b=\pm1$ on the range of the remaining idempotent and $a=\pm1$ on its kernel, replacing $b$ by $c$ if necessary. For the identity term alone require $a=\pm1$.
 
 ## Comparison
 
-| Published result · page | Group / system | Condition or comparison |
-| --- | --- | --- |
-| Theorem 2.1 (i) · 104 | K1 | $v=0$ |
-| Theorem 2.1 (ii) · 104 | K1 | $u=0$ |
-| Theorem 2.1 (iii) · 104 | K1 | $uv\ne0$ |
-| Theorem 2.3 (i) · 104 | K1 | $v=0$ |
-| Theorem 2.3 (ii) · 104 | K1 | $u=0$ |
-| Theorem 2.3 (iii) · 104 | K1 | $uv\ne0$ |
-| Corollary 2.2 · 104 | K1 | $k=2$, identity first. |
-| Corollary 2.4 · 105 | K1 | $k=3$, four half pairs. |
-| 2.5 (i) · 105 / 2.7 (i) · 106 | K2 | Even $k$ / necessary for either projector at $k=4$. |
-| 2.6 (i) · 105 | I7, I10 / 9,10,14 | Idempotency, scalar inputs allowed. |
-| 2.5 (ii) · 105 / 2.7 (ii) · 106 | K3 | Even $k$ / necessary for either projector at $k=4$. |
-| 2.6 (ii) · 105 | I4, I8 / 5,6,11 | Idempotency, scalar inputs allowed. |
-| 2.5 (iii) · 105 / 2.7 (iii) · 106 | K4 | Even $k$ / necessary for either projector at $k=4$. |
-| 2.6 (iii) · 105 | I4, I7, I9 / 6,10,13 | Idempotency, scalar inputs allowed. |
-| 2.5 (iv) · 105 / 2.7 (iv) · 106 | K5 | Even $k$ / necessary for either projector at $k=4$. |
-| 2.6 (iv) · 105 | I4, I7, I9 / 5,9,12 | Idempotency, scalar inputs allowed. |
-| 3.1 / 3.2 · 106–107 (i) | Outside scope | Commutativity would give $A=B$. |
-| 3.1 / 3.2 · 106–107 (ii) | Outside scope | Commutativity would give $A=B$. |
-| 3.3 (a1) · 107 | P3 / 6 | Complementary projections. |
-| 3.3 (a2) | P2 / 4 and part of P1 | First input identity. |
-| 3.3 (a3) | P2 / 5 and part of P1 | Second input identity. |
-| 3.3 (b) | Outside scope | A noncommuting pair is required. |
-| 3.4 (i) · 107 | Rows 1,2,4 | Require $a+b\ne0$ and, if row 1 occurs, $a+b+c\ne0$. |
-| 3.4 (ii) | G6 / 12, G2 / 5 | Row 2 required, row 3 forbidden. † Missing row 4 allows a free parameter. |
-| 3.5 (i) · 107–108 | Rows 2,3,4 | Require $a+b$ and $a+c$ nonzero only on occupied rows 2 and 3. |
-| 3.5 (ii) | G7 / 14, G4 / 8 | Row 1 forbidden. † Complementary projections give four lines. |
+| Published result | Page | Group | System | Condition | Solution |
+| --- | --- | --- | --- | --- | --- |
+| Theorem 2.1 (i) | 104 | K1 | Two signed sums | $v=0$ | Signed sums in K1. |
+| Theorem 2.1 (ii) | 104 | K1 | Two signed sums | $u=0$ | Signed sums in K1. |
+| Theorem 2.1 (iii) | 104 | K1 | Two signed sums | $uv\ne0$ | Signed sums in K1. |
+| Theorem 2.3 (i) | 104 | K1 | Two signed sums | $v=0$ | Signed sums in K1. |
+| Theorem 2.3 (ii) | 104 | K1 | Two signed sums | $u=0$ | Signed sums in K1. |
+| Theorem 2.3 (iii) | 104 | K1 | Two signed sums | $uv\ne0$ | Signed sums in K1. |
+| Corollary 2.2 | 104 | K1 | Two signed sums | $k=2$, identity first. | Signed sums in K1. |
+| Corollary 2.4 | 105 | K1 | Two signed sums | $k=3$, four half pairs. | Signed sums in K1. |
+| 2.5 (i) / 2.7 (i) | 105 / 106 | K2 | 12 | Even $k$ / necessary for either projector at $k=4$. | Family K2. |
+| 2.6 (i) | 105 | I7, I10 | $9_{(2,4)}$, $10_{(3,4)}$, $14_{(2,3,4)}$ | Idempotency, scalar inputs allowed. | $(-1/2,-1/2)$ |
+| 2.5 (ii) / 2.7 (ii) | 105 / 106 | K3 | 11 | Even $k$ / necessary for either projector at $k=4$. | Family K3. |
+| 2.6 (ii) | 105 | I4, I8 | $5_{(1,2)}$, $6_{(1,3)}$, $11_{(1,2,3)}$ | Idempotency, scalar inputs allowed. | $(1/2,1/2)$ |
+| 2.5 (iii) / 2.7 (iii) | 105 / 106 | K4 | 13 | Even $k$ / necessary for either projector at $k=4$. | Family K4. |
+| 2.6 (iii) | 105 | I4, I7, I9 | $6_{(1,3)}$, $10_{(3,4)}$, $13_{(1,3,4)}$ | Idempotency, scalar inputs allowed. | $(-1/2,1/2)$ |
+| 2.5 (iv) / 2.7 (iv) | 105 / 106 | K5 | 14 | Even $k$ / necessary for either projector at $k=4$. | Family K5. |
+| 2.6 (iv) | 105 | I4, I7, I9 | $5_{(1,2)}$, $9_{(2,4)}$, $12_{(1,2,4)}$ | Idempotency, scalar inputs allowed. | $(1/2,-1/2)$ |
+| 3.1 / 3.2 (i) | 106–107 | Outside scope | — | Commutativity would give $A=B$. | — |
+| 3.1 / 3.2 (ii) | 106–107 | Outside scope | — | Commutativity would give $A=B$. | — |
+| 3.3 (a1) | 107 | P3 | $6_{(2,3)}$ | Complementary projections. | $(\pm1,\pm1)$ |
+| 3.3 (a2) | 107 | P2, part of P1 | 4, 1 | First input identity. | $\pm(1,-2)$ |
+| 3.3 (a3) | 107 | P2, part of P1 | 5, 1 | Second input identity. | $\pm(2,-1)$ |
+| 3.3 (b) | 107 | Outside scope | — | A noncommuting pair is required. | — |
+| 3.4 (i) | 107 | Invertibility | Rows 1,2,4 | Require $a+b\ne0$ and, if row 1 occurs, $a+b+c\ne0$. | Invertibility test. |
+| 3.4 (ii) | 107 | G6 · G2 | 12 · 5 | Row 2 required, row 3 forbidden. † Missing row 4 allows a free parameter. | $(a+b,c)=\pm(1,-2)$ |
+| 3.5 (i) | 107–108 | Invertibility | Rows 2,3,4 | Require $a+b$ and $a+c$ nonzero only on occupied rows 2 and 3. | Invertibility test. |
+| 3.5 (ii) | 107–108 | G7 · G4 | 14 · 8 | Row 1 forbidden. † Complementary projections give four lines. | $`a+b,a+c\in\{-1,1\}`$ |
 
-## Verification
+## Counterexample
 
-For odd $k$, $D_k=-D_k$. For even $k$ its intersection with $-D_k$ is $\{0\}$. A pair of opposite rows therefore has to vanish in the even case. The other row fixes the nonzero value. Substitution gives the four displayed signs. Corollary 2.7 requires only necessity.
+In Theorem 3.3 take $P=Q=I$ and $(a,b)=(3,-2)$. The result is $I$.
 
-† Theorem 3.3 repeats the two-idempotent criterion. At $P=Q=I$ the complete answer is $a+b=\pm1$. In 3.4, $(P-Q)^2=P-Q$ forces $PQ=QP=Q$. With $P=I$ and $Q=\operatorname{diag}(1,0)$, $(3,-2,-2)$ gives $\operatorname{diag}(-1,1)$. In 3.5, $(P+Q)^2=P+Q$ gives $PQ=QP=0$. Take $P=\operatorname{diag}(1,0)$, $Q=I-P$. All $(a,\epsilon-a,\delta-a)$ with independent signs and nonzero components work. For example $(2,-1,-3)$ gives $\operatorname{diag}(1,-1)$. Neither example is on the corresponding printed list. If a zero input is admitted, testing only occupied rows also corrects the nonsingularity tests. A vanishing row expression on an absent block cannot make a matrix singular.
+In Theorem 3.4 take $P=I_2$, $Q=\mathrm{diag}(1,0)$ and $(a,b,c)=(3,-2,-2)$. Then $aI+bP+cQ=\mathrm{diag}(-1,1)$.
 
-[Comparison index](README.md)
+In Theorem 3.5 take $P=\mathrm{diag}(1,0)$, $Q=I-P$ and $(a,b,c)=(2,-1,-3)$. The result is $\mathrm{diag}(1,-1)$. These involutions are obtained with coefficients absent from the respective lists.
+
+## Julia
+
+[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl#L230)
+
+[Comparison index](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/literature%20results%20comparison/README.md)

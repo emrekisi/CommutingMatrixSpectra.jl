@@ -1,52 +1,203 @@
 # A note on linear combinations of commuting tripotent matrices
 
-J. K. Baksalary, O. M. Baksalary, H. Özdemir. *Linear Algebra Appl. 388, 45–51* (2004). [Published paper](https://doi.org/10.1016/j.laa.2004.01.011)
+J. K. Baksalary, O. M. Baksalary, H. Özdemir. *Linear Algebra and its Applications* **388** (2004), 45–51. [Published paper](https://doi.org/10.1016/j.laa.2004.01.011)
 
 ## Our solution
 
-Let $T_1,T_2$ be nonzero commuting tripotents, $T_1\ne\pm T_2$ and $ab\ne0$. For tripotency the target is $\{0,\pm1\}$. We identify opposite nonzero rows. The rows in order are $(1,1), (1,0), (1,-1), (0,1)$.
+### Problem
 
-| Group | System and row indices | All solutions |
+Let $T_1,T_2$ be nonzero commuting tripotent matrices. We determine all nonzero coefficients $a,b$ for which $aT_1+bT_2$ is tripotent. The paper requires $T_1\ne\pm T_2$. We use G for this problem and P for the specialization to distinct idempotents in Corollary 2.
+
+| Catalogue | Inputs in coefficient order | Target |
 | --- | --- | --- |
-| G2 | $5_{(1,2)}$ | $\pm (1,-1), \pm (1,-2)$ |
-| G2 | $7_{(1,4)}$ | $\pm (2,-1), \pm (1,-1)$ |
-| G2 | $8_{(2,3)}$ | $\pm (1,2), \pm (1,1)$ |
-| G2 | $10_{(3,4)}$ | $\pm (2,1), \pm (1,1)$ |
-| G3 | $6_{(1,3)}$ | $\pm (1/2,1/2), \pm (1/2,-1/2)$ |
-| G4 | $9_{(2,4)}$ | $\pm (1,1), \pm (1,-1)$ |
-| G5 | $12_{(1,2,4)}$ | $\pm (1,-1)$ |
-| G5 | $14_{(2,3,4)}$ | $\pm (1,1)$ |
+| G | tripotent, tripotent | tripotent |
+| P | idempotent, idempotent | tripotent |
 
-For distinct idempotents in Corollary 2 the target stays the same. The rows in order are $(1,1), (1,0), (0,1)$.
+### Statistics
 
-| Group | System and row indices | All solutions |
+| Quantity | G | P |
 | --- | --- | --- |
-| P2 | $4_{(1,2)}$ | $\pm (1,-1), \pm (1,-2)$ |
-| P2 | $5_{(1,3)}$ | $\pm (2,-1), \pm (1,-1)$ |
-| P3 | $6_{(2,3)}$ | $\pm (1,1), \pm (1,-1)$ |
-| P4 | $7_{(1,2,3)}$ | $\pm (1,-1)$ |
+| One-row equations | 4 | 3 |
+| All systems | 15 | 7 |
+| Systems solved by RREF | 10 | 6 |
+| Intersections | 4 | 1 |
+| Feasible systems | 12 | 7 |
+| Groups | 5 | 4 |
+| Groups consisting entirely of overdetermined systems | 1 (20.00%) | 1 (25.00%) |
+| Groups containing at least one overdetermined system | 1 (20.00%) | 1 (25.00%) |
+
+The counts refer to the complete catalogues over $\mathbb C$ before the restrictions of the paper are imposed. Each percentage refers to the groups in the same column.
+
+### One-row equations
+
+Let $S$ consist of the indices of the joint eigenvalue rows that occur, after the indicated normalization. We write $F(S)$ for the set of all coefficient tuples with nonzero entries satisfying the equations indexed by $S$.
+
+#### G · tripotent, tripotent → tripotent
+
+Take $`\Gamma=\{1,0,-1\}`$. Opposite rows give the same condition. We retain the row whose first nonzero entry is 1. The zero row imposes no condition.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,0)$ | $a\in\Gamma$ |
+| 3 | $(1,-1)$ | $a-b\in\Gamma$ |
+| 4 | $(0,1)$ | $b\in\Gamma$ |
+
+#### P · idempotent, idempotent → tripotent
+
+Take $`\Gamma=\{1,0,-1\}`$. The zero row imposes no condition.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,0)$ | $a\in\Gamma$ |
+| 3 | $(0,1)$ | $b\in\Gamma$ |
+
+### ZMC
+
+The following systems have a zero column. A zero column requires the corresponding input to vanish.
+
+| Catalogue | System | Feasible systems |
+| --- | --- | --- |
+| G | $2_{(2)}$, $4_{(4)}$ | 2, 4 |
+| P | $2_{(2)}$, $3_{(3)}$ | 2, 3 |
+
+### NS
+
+The following systems have no admissible solution.
+
+| Catalogue | System |
+| --- | --- |
+| G | $11_{(1,2,3)}$, $13_{(1,3,4)}$, $15_{(1,2,3,4)}$ |
+| P | None |
+
+### Groups
+
+We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
+
+#### G · tripotent, tripotent → tripotent
+
+For this comparison we retain systems 5–10, 12, 14.
+
+##### Group G1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $3_{(3)}$ | $(-1,2)$ |
+
+The paper’s assumptions exclude this group.
+
+##### Group G2
+
+**Representative** $5_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(-1,2),\ (1,-2),\ (1,-1),\ (-1,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $7_{(1,4)}$ | $(2,1)$ |
+| $8_{(2,3)}$ | $(-1,2)$ |
+| $10_{(3,4)}$ | $(-2,1)$ |
+
+##### Group G3
+
+**Representative** $6_{(1,3)}$
+
+```math
+F(\{1,3\})=\{(1/2,1/2),\ (-1/2,-1/2),\ (1/2,-1/2),\ (-1/2,1/2)\}.
+```
+
+##### Group G4
+
+**Representative** $9_{(2,4)}$
+
+```math
+F(\{2,4\})=\{(1,1),\ (-1,-1),\ (1,-1),\ (-1,1)\}.
+```
+
+##### Group G5\*
+
+**Representative** $12_{(1,2,4)}$
+
+```math
+F(\{1,2,4\})=\{(1,-1),\ (-1,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $14_{(2,3,4)}$ | $(-1,2)$ |
+
+#### P · idempotent, idempotent → tripotent
+
+For this comparison we retain systems 4–7.
+
+##### Group P1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+The paper’s assumptions exclude this group.
+
+##### Group P2
+
+**Representative** $4_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(-1,2),\ (1,-2),\ (1,-1),\ (-1,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $5_{(1,3)}$ | $(2,1)$ |
+
+##### Group P3
+
+**Representative** $6_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(1,1),\ (1,-1),\ (-1,1),\ (-1,-1)\}.
+```
+
+##### Group P4\*
+
+**Representative** $7_{(1,2,3)}$
+
+```math
+F(\{1,2,3\})=\{(1,-1),\ (-1,1)\}.
+```
 
 ## Comparison
 
-| Published result · page | Group / system | Condition or comparison |
-| --- | --- | --- |
-| Theorem (a) · 47 | G2, G4, G5 / 5,7,9,12 | $\pm(1,-1)$ |
-| Theorem (b) · 47 | G2 / 5 | $\pm(1,-2)$ |
-| Theorem (c) · 47 | G2 / 7 | $\pm(2,-1)$ |
-| Theorem (d) · 47 | G2, G4, G5 / 8,9,10,14 | $\pm(1,1)$ |
-| Theorem (e) · 47 | G2 / 8 | $\pm(1,2)$ |
-| Theorem (f) · 47 | G2 / 10 | $\pm(2,1)$ |
-| Theorem (g) · 47 | G3 / 6 | $(\pm1/2,\pm1/2)$ |
-| Corollary 1 (a) · 50 | G4 / 9 | $T_1T_2=0$ |
-| 1 (b) | G2 / 5,8 and G3 / 6 | $T_1T_2=T_2$. On $y\ne0$ one has $x=1$. The three subcases give 5, 8 and 6 in that order. |
-| 1 (c) | G2 / 7,10 and G3 / 6 | Interchange $x,y$ in (b). The three subcases give 7, 10 and 6 in that order. |
-| Corollary 2 (a) · 50–51 | P2–P4 / 4–7 | $\pm(1,-1)$ |
-| Corollary 2 (b) · 50–51 | P2 / 4 | $\pm(1,-2)$ |
-| Corollary 2 (c) · 50–51 | P2 / 5 | $\pm(2,-1)$ |
-| Corollary 2 (d) · 50–51 | P3 / 6 | $\pm(1,1)$ |
+| Published result | Page | Group | System | Condition | Solution |
+| --- | --- | --- | --- | --- | --- |
+| Theorem (a) | 47 | G2, G4, G5 | 5, 7, 9, 12 | $T_1\ne\pm T_2$ | $\pm(1,-1)$ |
+| Theorem (b) | 47 | G2 | $5_{(1,2)}$ | $T_1\ne\pm T_2$ | $\pm(1,-2)$ |
+| Theorem (c) | 47 | G2 | $7_{(1,4)}$ | $T_1\ne\pm T_2$ | $\pm(2,-1)$ |
+| Theorem (d) | 47 | G2, G4, G5 | 8–10, 14 | $T_1\ne\pm T_2$ | $\pm(1,1)$ |
+| Theorem (e) | 47 | G2 | $8_{(2,3)}$ | $T_1\ne\pm T_2$ | $\pm(1,2)$ |
+| Theorem (f) | 47 | G2 | $10_{(3,4)}$ | $T_1\ne\pm T_2$ | $\pm(2,1)$ |
+| Theorem (g) | 47 | G3 | $6_{(1,3)}$ | $T_1\ne\pm T_2$ | $(\pm1/2,\pm1/2)$ |
+| Corollary 1 (a) | 50 | G4 | $9_{(2,4)}$ | $T_1T_2=0$ | $(\pm1,\pm1)$ |
+| Corollary 1 (b) | 50 | G2 · G3 | 5,8 · 6 | $T_1T_2=T_2$. On $y\ne0$ one has $x=1$. The three subcases give 5, 8 and 6 in that order. | Corresponding pairs of G2 and G3. |
+| Corollary 1 (c) | 50 | G2 · G3 | 7,10 · 6 | Interchange $x,y$ in (b). The three subcases give 7, 10 and 6 in that order. | Corresponding pairs of G2 and G3. |
+| Corollary 2 (a) | 50–51 | P2–P4 | 4–7 | Distinct idempotents. | $\pm(1,-1)$ |
+| Corollary 2 (b) | 50–51 | P2 | $4_{(1,2)}$ | Distinct idempotents. | $\pm(1,-2)$ |
+| Corollary 2 (c) | 50–51 | P2 | $5_{(1,3)}$ | Distinct idempotents. | $\pm(2,-1)$ |
+| Corollary 2 (d) | 50–51 | P3 | $6_{(2,3)}$ | Distinct idempotents. | $\pm(1,1)$ |
 
-## Verification
+## Julia
 
-On a common eigenspace, $T_1^2T_2$ and $T_1T_2^2$ act as $x^2y$ and $xy^2$. Equality excludes row 3, opposite values exclude row 1, and equal squares exclude the two axes. Equating one of these products to an input also excludes the opposite axis. These tests give the systems in the table. Conversely, imposing $a+b,a,a-b,b\in\{0,\pm1\}$ only for the rows present gives precisely the indicated pairs. The half signs are independent. The three products $PQ$, $P(I-Q)$ and $(I-P)Q$ select rows 1, 2 and 3. Thus $PQ=0,Q,P$ select systems 6, 4 and 5, respectively, for distinct nonzero inputs. The common kernel contributes only zero.
+[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl#L230)
 
-[Comparison index](README.md)
+[Comparison index](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/literature%20results%20comparison/README.md)

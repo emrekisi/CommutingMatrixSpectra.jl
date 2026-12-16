@@ -1,35 +1,158 @@
 # Idempotency of linear combinations of two idempotent matrices
 
-J. K. Baksalary, O. M. Baksalary. *Linear Algebra Appl. 321, 3–7* (2000). [Published paper](https://doi.org/10.1016/S0024-3795(00)00225-1)
+J. K. Baksalary, O. M. Baksalary. *Linear Algebra and its Applications* **321** (2000), 3–7. [Published paper](https://doi.org/10.1016/S0024-3795(00)00225-1)
 
 ## Our solution
 
-Write $P^2=P$, $Q^2=Q$ and take both matrices nonzero. The rows $(1,1),(1,0),(0,1)$ give $a+b,a,b$, respectively. Assume $P\ne Q$ and $ab\ne0$. For idempotency each occurring value must belong to $\{0,1\}$. Algorithm 1 gives the following list in characteristic different from two. The group numbers are those before the restriction $P\ne Q$.
+### Problem
 
-| Group | System and row indices | All solutions |
-| --- | --- | --- |
-| G2 | $4_{(1,2)}$ | $(1,-1)$ |
-| G2 | $5_{(1,3)}$ | $(-1,1)$ |
-| G3 | $6_{(2,3)}$ | $(1,1)$ |
+Let $P_1,P_2\in\mathbb C^{n\times n}$ be nonzero commuting idempotent matrices. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which
 
-In characteristic two the three pairs reduce to $(1,1)$. † There is one more support, system $7_{(1,2,3)}$, with the same pair. In fact $(P+Q)^2=P+Q$ whenever $PQ=QP$.
+```math
+P=c_1P_1+c_2P_2
+```
+
+is idempotent. For this purpose, we take
+
+```math
+\Lambda_1=\Lambda_2=\Gamma=\{1,0\}.
+```
+
+Baksalary and Baksalary assumed that $P_1\ne P_2$. We first obtain the complete catalogue and then impose this restriction. Since the authors considered matrices over an arbitrary field, we also examine the case of characteristic two.
+
+### Statistics
+
+| Quantity | Count |
+|:---|---:|
+| One-row equations | 3 |
+| All systems | 7 |
+| Systems solved by RREF | 6 |
+| Intersections | 1 |
+| Feasible systems | 6 |
+| Groups | 3 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) |
+| Groups containing at least one overdetermined system | 0 (0.00%) |
+
+The statistics refer to the complete catalogue over $\mathbb C$, prior to imposing the condition $P_1\ne P_2$.
+
+### One-row equations
+
+Let $\mathcal R$ denote the set of joint eigenvalue pairs of $P_1$ and $P_2$. Since the row $(0,0)$ imposes no restriction on the coefficients, we obtain the following three equations.
+
+| $j$ | $r_j$ | Equation |
+|---:|:---:|:---|
+| 1 | $(1,1)$ | $c_1+c_2\in\Gamma$ |
+| 2 | $(1,0)$ | $c_1\in\Gamma$ |
+| 3 | $(0,1)$ | $c_2\in\Gamma$ |
+
+Let $S$ be the set of indices $j$ for which $r_j\in\mathcal R$. Then $c_1P_1+c_2P_2$ is idempotent if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient pairs by $F(S)$.
+
+For instance, $4_{(1,2)}$ denotes system 4, consisting of equations 1 and 2.
+
+### ZMC
+
+The systems with a zero column are $2_{(2)}$ and $3_{(3)}$. Both are feasible, but they require $P_2=0$ and $P_1=0$, respectively.
+
+### NS
+
+The following system has no admissible solution over $\mathbb C$.
+
+```math
+7_{(1,2,3)}.
+```
+
+### Groups
+
+The four feasible systems with no zero column form three groups.
+
+#### Group 1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(a-t,t)\mid a\in\Gamma,\ t\in\mathbb C\setminus\{0,a\}\}.
+```
+
+This group corresponds to $P_1=P_2$ and is excluded by the assumptions of the published paper.
+
+#### Group 2
+
+**Representative** $4_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(1,-1)\}.
+```
+
+| Member | $\tau$ |
+|:---|:---:|
+| $5_{(1,3)}$ | $(2,1)$ |
+
+#### Group 3
+
+**Representative** $6_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(1,1)\}.
+```
+
+### Additional support in characteristic two †
+
+**System** $7_{(1,2,3)}$ †
+
+Let $\mathbb F$ be a field of characteristic two. Since $1=-1$, we have
+
+```math
+\begin{aligned}
+F_{\mathbb F}(\{1,2,3\})
+&=F_{\mathbb F}(\{1,2\})\cap F_{\mathbb F}(\{1,3\})\\
+&=\{(1,1)\}.
+\end{aligned}
+```
+
+Thus, system 7 is also feasible. This support does not occur among the alternatives in part (a) of the published theorem.
 
 ## Comparison
 
-| Published result · page | Group / system | Condition or comparison |
-| --- | --- | --- |
-| Theorem (a)(i) · 4 | G3 / 6 | $PQ=0$, $(1,1)$ |
-| Theorem (a)(ii) · 4 | G2 / 4 | $PQ=Q$, $(1,-1)$ |
-| Theorem (a)(iii) · 4 | G2 / 5 | $PQ=P$, $(-1,1)$, interchange the inputs |
-| Theorem (a) · 4, characteristic two | Additional support / 7 | † $PQ\notin\{0,P,Q\}$ with $PQ=QP$, $(1,1)$. |
-| Theorem (b) · 4 | Outside scope | $PQ\ne QP$ |
-| Corollary 1 · 6 | G2, G3 | Both products are idempotent. This also holds on 7 in characteristic two. |
-| Corollary 2 (i) · 6 | G3 / 6 | Impose $(P-Q)^*=P-Q$. |
-| Corollary 2 (ii) · 6 | G2 / 4 | Impose $(P-Q)^*=P-Q$. |
-| Corollary 2 (iii) · 6 | G2 / 5 | Impose $(P-Q)^*=P-Q$. |
+| Published result | Page | Group | System | Condition | Solution |
+|:---|:---:|:---:|:---:|:---|:---:|
+| Theorem (a)(i) | 4 | 3 | $6_{(2,3)}$ | $P_1P_2=P_2P_1=0$ | $(1,1)$ |
+| Theorem (a)(ii) | 4 | 2 | $4_{(1,2)}$ | $P_1P_2=P_2P_1=P_2$ | $(1,-1)$ |
+| Theorem (a)(iii) | 4 | 2 | $5_{(1,3)}$ | $P_1P_2=P_2P_1=P_1$ | $(-1,1)$ |
+| Theorem (a) † | 4 | Additional support | $7_{(1,2,3)}$ | $`\mathrm{char}(\mathbb F)=2,\ P_1P_2=P_2P_1\notin\{0,P_1,P_2\}`$ | $(1,1)$ |
+| Theorem (b) | 4 | Outside scope | — | $P_1P_2\ne P_2P_1$ | — |
+| Corollary 1 | 6 | 2, 3 | 4, 5, 6 | Both products are idempotent. The same conclusion holds for system 7 in characteristic two. | — |
+| Corollary 2 (i) | 6 | 3 | $6_{(2,3)}$ | $P_1P_2=P_2P_1=0$ | $(1,1)$ |
+| Corollary 2 (ii) | 6 | 2 | $4_{(1,2)}$ | $P_1P_2=P_2P_1=P_2$ | $(1,-1)$ |
+| Corollary 2 (iii) | 6 | 2 | $5_{(1,3)}$ | $P_1P_2=P_2P_1=P_1$ | $(-1,1)$ |
 
-## Verification
+Corollary 2 additionally requires that the matrices be complex and that $P_1-P_2$ be Hermitian.
 
-The three products $PQ$, $P(I-Q)$ and $(I-P)Q$ select rows 1, 2 and 3. Thus $PQ=0,Q,P$ select systems 6, 4 and 5, respectively, for distinct nonzero inputs. The common kernel contributes only zero. In characteristic different from two, with all three rows, $a=b=1$ would force $2\in\{0,1\}$. The remaining one-row system with both columns nonzero has $P=Q$. Hence only the displayed systems remain. Substitution verifies each pair. Interchange of the two coordinates sends the entire solution of 4 to that of 5. Their closures are interchanged as well, as in Theorem 2.5 of our paper. The paper allows an arbitrary field. Over a field of characteristic two take $P=\operatorname{diag}(1,1,0)$ and $Q=\operatorname{diag}(1,0,1)$. Then $P+Q=\operatorname{diag}(0,1,1)$ is idempotent and $PQ$ is none of $0,Q,P$. This support is absent from (a). This is a field-specific extension of the row test. System 7 is infeasible over the complex numbers. Over the complex numbers the noncommuting alternative cannot occur for a Hermitian difference since a Hermitian square-zero matrix vanishes.
+† The additional support is obtained by our method over a field of characteristic two. The coefficient pair itself already occurs in the published theorem.
 
-[Comparison index](README.md)
+## Counterexample
+
+Let $\mathbb F$ be a field of characteristic two and take
+
+```math
+P_1=\mathrm{diag}(1,1,0),\qquad P_2=\mathrm{diag}(1,0,1).
+```
+
+Clearly, $P_1$ and $P_2$ are distinct nonzero commuting idempotent matrices. Moreover,
+
+```math
+P_1P_2=P_2P_1=\mathrm{diag}(1,0,0)\notin\{0,P_1,P_2\}.
+```
+
+However,
+
+```math
+P_1+P_2=\mathrm{diag}(0,1,1)
+```
+
+is idempotent. Hence none of the alternatives in the published theorem covers this example.
+
+## Julia
+
+[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl#L230)
+
+[Comparison index](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/literature%20results%20comparison/README.md)
