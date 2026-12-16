@@ -131,16 +131,19 @@ For each assignment take two independent original rows $(x,y)$ and $(x^\prime,y^
 
 We retain the pair if $ab\ne0$ and all remaining equations hold. At rank one we take the line $ax+by=h_1$ of a nonzero row, subject to consistency and $ab\ne0$. A zero row requires zero output. At rank zero all pairs with $ab\ne0$ satisfy the row equations if every assigned value is zero. The union over the admissible assignments gives the full solution set. The following labels refer to support types for variable roots.
 
-For each path we alternate the two values, starting at either end. A matching permits independent choices. C0 records the zero-row specialization. The example in C2 uses ordered roots $(1,2,4)$ and $(1,0)$ and target $`\{4,5\}`$.
+For distinct targets we alternate the two values along each path. A matching permits independent choices. C0 records the zero-row specialization.
 
-| Local type | Support | All assignments before consistency tests |
+| Local type | Support | Assignments and restrictions |
 | --- | --- | --- |
 | C0 | Only a zero row | All pairs if zero belongs to the target. |
 | C1 | One edge | Either target. |
 | C2 | Two edges | Both targets independently, unequal on adjacent edges. |
 | C3 | Three edges | A path of length three or a two-edge path and a separate edge. |
 | C4 | Four edges | A single alternating path. |
-| C2 † | 31,32 for the scalar example above | $(1,1),(5/4,-1)$ |
+
+| Type | Occupied edges | Ordered root lists | Target | All coefficient pairs |
+| --- | --- | --- | --- | --- |
+| C2 † | 31,32 | $(1,2,4)$ and $(1,0)$ | $`\{4,5\}`$ | $(1,1),(5/4,-1)$ |
 
 We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
 

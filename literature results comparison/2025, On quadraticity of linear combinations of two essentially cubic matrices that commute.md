@@ -67,9 +67,12 @@ Each component is a path. For distinct targets we alternate the two values along
 | C4a | 11,21,22,33 | 36 | 4 for distinct targets. |
 | C4b | 11,12,23,33 | 9 | 4 for distinct targets. |
 | C5 | 11,21,22,32,33 | 36 | 2 for distinct targets. |
-| C3 † | $(1,8),(2,6),(4,5)$, target $`\{14,17\}`$ | One given support | $(1,2)$ only. |
-| C4b † | 11,12,23,33 with lists $(0,2,3)$ and $(0,1,-2)$ | Target $`\{0,1\}`$ | $a=b=1$ is the only pair. |
-| C4b | Example 1 in its given order | One given support | $(1,-1),(-1,1)$ also work and are given in the source example. |
+
+| Type | Support and target | Coefficient pairs |
+| --- | --- | --- |
+| C3 † | $(1,8),(2,6),(4,5)$ with target $`\{14,17\}`$ | $(1,2)$ only. |
+| C4b † | 11,12,23,33 with root lists $(0,2,3)$ and $(0,1,-2)$ and target $`\{0,1\}`$ | $a=b=1$ is the only pair. |
+| C4b | Example 1 in its given order | The opposite-sign pairs $(1,-1),(-1,1)$ also occur in the published example. |
 
 † In C3 the pair $(1,2)$ is absent from the printed alternatives in all 36 root orders. With the coefficient in (7), the four support types C3, C4a, C4b and C5 are covered after reordering by (2), (1), (5) and (8), respectively. The corresponding orders of the two lists are $(123,231)$, $(213,231)$, $(231,312)$ and $(213,132)$.
 
