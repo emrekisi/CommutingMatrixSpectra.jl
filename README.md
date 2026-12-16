@@ -10,7 +10,7 @@ Exact coefficient sets for linear combinations of commuting diagonalizable compl
 |---|---|
 | [julia codes](julia%20codes/README.md) | The RREF and two-parent intersection algorithm, catalogue generation, benchmark data and independent checks. |
 | [main results](main%20results/README.md) | Numbered equations and coefficient sets for all 14 problems, with catalogues and exact Julia queries. |
-| [literature results comparison](literature%20results%20comparison/README.md) | Twenty-one publications with solution sets, theorem-by-theorem comparisons and counterexamples for the commuting problems. |
+| [literature results comparison](literature%20results%20comparison/README.md) | Twenty publications with solution sets, theorem-by-theorem comparisons and counterexamples for the commuting problems. |
 
 ## Four principal problems
 

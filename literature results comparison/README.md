@@ -1,6 +1,6 @@
 # Comparison with published results
 
-We compare 21 papers with our results for commuting matrices. Each page gives the problem, our solution and a table matching the published alternatives with the corresponding groups and systems. A counterexample is included when a printed implication fails under the stated assumptions.
+We compare 20 papers with our results for commuting matrices. Each page gives the problem, our solution and a table matching the published alternatives with the corresponding groups and systems. A counterexample is included when a printed implication fails under the stated assumptions.
 
 The first list contains the papers for which we recover all valid commuting solutions within the indicated scope. A sufficient condition in one of these papers may still admit a spurious pair. The second list contains the papers for which we obtain a further coefficient tuple, family or support relative to the specified statement. Each comparison is confined to that statement and its hypotheses.
 
@@ -16,7 +16,7 @@ The first list contains the papers for which we recover all valid commuting solu
 | 2009 | [On idempotency and tripotency of linear combinations of two commuting tripotent matrices](2009%2C%20On%20idempotency%20and%20tripotency%20of%20linear%20combinations%20of%20two%20commuting%20tripotent%20matrices.md) | Theorems 2.1, 2.2 and their corollaries. |
 | 2016 | [The generalized quadraticity of linear combinations of two commuting quadratic matrices](2016%2C%20The%20generalized%20quadraticity%20of%20linear%20combinations%20of%20two%20commuting%20quadratic%20matrices.md) | Theorems 2.1, 2.2 and Corollary 2.3. In 2.2(iv.c) a missing condition admits spurious pairs. |
 
-## Additional solutions or supports (14)
+## Additional solutions or supports (13)
 
 A dagger † identifies the affected output. Its explanation specifies which published list omits it. This is a comparison with that list only. A double dagger ‡ denotes a complete solution set requiring more rows than unknowns. Its individual coefficients can already occur on smaller supports.
 
@@ -32,7 +32,6 @@ A dagger † identifies the affected output. Its explanation specifies which pub
 | 2015 | [Generalized quadraticity of linear combination of two generalized quadratic matrices](2015%2C%20Generalized%20quadraticity%20of%20linear%20combination%20of%20two%20generalized%20quadratic%20matrices.md) | Corollary 2.5. Equal idempotents and zero inputs. |
 | 2015 | [On the idempotency, involution and nilpotency of a linear combination of two matrices](2015%2C%20On%20the%20idempotency%2C%20involution%20and%20nilpotency%20of%20a%20linear%20combination%20of%20two%20matrices.md) | Theorem 2.4. Half coefficients when the tripotent is invertible. |
 | 2015 | [On the quadraticity of linear combinations of quadratic matrices](2015%2C%20On%20the%20quadraticity%20of%20linear%20combinations%20of%20quadratic%20matrices.md) | Corollaries 2.8 and 2.9. Distinct opposite involutions. |
-| 2018 | [A combinatorial method for determining the spectrum of linear combinations of finitely many diagonalizable matrices that mutually commute](2018%2C%20A%20combinatorial%20method%20for%20determining%20the%20spectrum%20of%20linear%20combinations%20of%20finitely%20many%20diagonalizable%20matrices%20that%20mutually%20commute.md) | Theorems 2 and 3. Further branches and complete solution sets on larger supports. |
 | 2021 | [On the spectrum of linear combinations of finitely many diagonalizable matrices that mutually commute](2021%2C%20On%20the%20spectrum%20of%20linear%20combinations%20of%20finitely%20many%20diagonalizable%20matrices%20that%20mutually%20commute.md) | Theorems 4–7. Missing branches in the printed alternatives. Larger supports also follow by Remark 3. |
 | 2022 | [Notes on the quadraticity of linear combinations of a cubic matrix and a quadratic matrix that commute](2022%2C%20Notes%20on%20the%20quadraticity%20of%20linear%20combinations%20of%20a%20cubic%20matrix%20and%20a%20quadratic%20matrix%20that%20commute.md) | Theorem 2.7 and Corollary 2.11. Absent levels and scalar families. |
 | 2025 | [On quadraticity of linear combinations of two essentially cubic matrices that commute](2025%2C%20On%20quadraticity%20of%20linear%20combinations%20of%20two%20essentially%20cubic%20matrices%20that%20commute.md) | Theorem 8. Ordered and reordered tests with the printed coefficient, and a counterexample to (11). |
@@ -61,6 +60,6 @@ A letter preceding a group number identifies the catalogue on that page. In a co
 
 For variable roots the local labels describe support types. The assigned target values, row equations and nonzero coefficient conditions specify the solutions. Numerical counts for a fixed specialization do not apply to all choices of the roots. For a paper dealing also with noncommuting inputs, approximate commutation or general operators, the table identifies the scope of the comparison.
 
-The 2018 and 2021 comparisons specify the orientations and sign conventions used. The 2025 comparison distinguishes the common block interpretation from independent similarities. Page numbers refer to the copies examined, including the separately paginated versions of two 2015 papers.
+The 2021 comparison specifies the orientations and sign conventions used. The 2025 comparison distinguishes the common block interpretation from independent similarities. Page numbers refer to the copies examined, including the separately paginated versions of two 2015 papers.
 
 [Main results](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/main%20results/README.md) · [Julia implementation](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/README.md) · [Repository](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/README.md)
