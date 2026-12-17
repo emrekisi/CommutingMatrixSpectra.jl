@@ -1,0 +1,5 @@
+problem	public_groups	previous_s	algorithm1_s	previous_peak_bytes	algorithm1_peak_bytes	threads	julia	identical_generated_markdown
+2_cubic	47	4.2697068	4.447375	478478336	512040960	4	1.12.1	true
+2_quadripotent	4	3.8786481	4.6358797	482234368	511467520	4	1.12.1	true
+3_tripotent	47	4.9522724	5.5418913	533184512	559374336	4	1.12.1	true
+4_involutive	14	5.1988932	5.6405203	583352320	640118784	4	1.12.1	true

@@ -17626,4 +17626,4 @@ The calculation uses a distinct power of an integer base for each root. For inpu
 
 ## Julia
 
-[catalogue.jl](../julia%20codes/catalogue.jl) · [stopping_levels.jl](../julia%20codes/benchmark/stopping_levels.jl)
+[catalogue.jl](../julia%20codes/catalogue.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)

@@ -1,6 +1,6 @@
 # Main results
 
-Each of the 14 problems has its own file. All row numbers and system numbers refer to the selected file. The first four entries follow Theorems 4–7 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138). The remaining entries cover the other cases in the [stopping table](../julia%20codes/benchmark/stopping_levels.tsv).
+Each of the 14 problems has its own file. All row numbers and system numbers refer to the selected file. The first four entries follow Theorems 4–7 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138). The remaining entries cover the other cases in the [stopping table](../supplementary%20material/data/benchmark/stopping_levels.tsv).
 
 ## Catalogues
 
@@ -21,7 +21,7 @@ Each catalogue gives the one-row equations, ZMC, NS and the coefficient sets. Th
 
 ## Solutions by row number
 
-The files below list each one-row equation once. Use the [Julia query](../julia%20codes/query.jl) to recover all solutions of any specified system. The [checks](../julia%20codes/verify_queries.jl) compare the solutions with direct enumeration on a row basis.
+The files below list each one-row equation once. Use the [Julia query](../julia%20codes/query.jl) to recover all solutions of any specified system. The checks compare the solutions with direct enumeration on a row basis.
 
 | Problem | Equations | Output |
 |---|---:|---|

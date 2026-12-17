@@ -372,6 +372,6 @@ In Corollary 2.5 the pair $(3,-2)$ for $(I,I)$ and the pair $(1,3)$ for $(I,0)$ 
 
 ## Julia
 
-[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl#L230)
+[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl)
 
 [Comparison index](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/literature%20results%20comparison/README.md)

@@ -1600,4 +1600,4 @@ For arbitrary roots, use the row indices in the second column and the rank test 
 
 ## Julia
 
-[catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_5.jl](../julia%20codes/catalogues/2_cubic/example_3_5.jl) · [stopping_levels.jl](../julia%20codes/benchmark/stopping_levels.jl)
+[catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_5.jl](../supplementary%20material/data/2_cubic/example_3_5.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)

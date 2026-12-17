@@ -107,15 +107,15 @@ The solution set is the union of the following families.
 
 The solution set is the union of the following families.
 
-- $(-1-t_{1}, t_{1}, -t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad -1-t_{1}\ne0,\ -t_{2}\ne0$.
+- $(-1-t_{1}, t_{1}, -t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad -1-t_{1}\ne0$.
 - $(-1/2-t_{1}, t_{1}, -1/2-t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad -1/2-t_{1}\ne0,\ -1/2-t_{2}\ne0$.
 - $(-1/2-t_{1}, t_{1}, 1/2-t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad -1/2-t_{1}\ne0,\ 1/2-t_{2}\ne0$.
-- $(-t_{1}, t_{1}, -1-t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad -t_{1}\ne0,\ -1-t_{2}\ne0$.
-- $(-t_{1}, t_{1}, -t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad -t_{1}\ne0,\ -t_{2}\ne0$.
-- $(-t_{1}, t_{1}, 1-t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad -t_{1}\ne0,\ 1-t_{2}\ne0$.
+- $(-t_{1}, t_{1}, -1-t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad -1-t_{2}\ne0$.
+- $(-t_{1}, t_{1}, -t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times$.
+- $(-t_{1}, t_{1}, 1-t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad 1-t_{2}\ne0$.
 - $(1/2-t_{1}, t_{1}, -1/2-t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad 1/2-t_{1}\ne0,\ -1/2-t_{2}\ne0$.
 - $(1/2-t_{1}, t_{1}, 1/2-t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad 1/2-t_{1}\ne0,\ 1/2-t_{2}\ne0$.
-- $(1-t_{1}, t_{1}, -t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad 1-t_{1}\ne0,\ -t_{2}\ne0$.
+- $(1-t_{1}, t_{1}, -t_{2}, t_{2}),\qquad t_1,\ldots,t_{2}\in\mathbb C^\times,\quad 1-t_{1}\ne0$.
 
 | Member | $\tau$ |
 |:---|:---:|
@@ -141,10 +141,10 @@ The solution set is the union of the following families.
 - $(-1-t_{1}, t_{1}, 1, 1),\qquad t_1\in\mathbb C^\times,\quad -1-t_{1}\ne0$.
 - $(-1/2-t_{1}, t_{1}, 1/2, 1),\qquad t_1\in\mathbb C^\times,\quad -1/2-t_{1}\ne0$.
 - $(-1/2-t_{1}, t_{1}, 1, 1/2),\qquad t_1\in\mathbb C^\times,\quad -1/2-t_{1}\ne0$.
-- $(-t_{1}, t_{1}, -1/2, -1/2),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
-- $(-t_{1}, t_{1}, -1/2, 1/2),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
-- $(-t_{1}, t_{1}, 1/2, -1/2),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
-- $(-t_{1}, t_{1}, 1/2, 1/2),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
+- $(-t_{1}, t_{1}, -1/2, -1/2),\qquad t_1\in\mathbb C^\times$.
+- $(-t_{1}, t_{1}, -1/2, 1/2),\qquad t_1\in\mathbb C^\times$.
+- $(-t_{1}, t_{1}, 1/2, -1/2),\qquad t_1\in\mathbb C^\times$.
+- $(-t_{1}, t_{1}, 1/2, 1/2),\qquad t_1\in\mathbb C^\times$.
 - $(1/2-t_{1}, t_{1}, -1, -1/2),\qquad t_1\in\mathbb C^\times,\quad 1/2-t_{1}\ne0$.
 - $(1/2-t_{1}, t_{1}, -1/2, -1),\qquad t_1\in\mathbb C^\times,\quad 1/2-t_{1}\ne0$.
 - $(1-t_{1}, t_{1}, -1, -1),\qquad t_1\in\mathbb C^\times,\quad 1-t_{1}\ne0$.
@@ -211,33 +211,33 @@ The solution set is the union of the following families.
 
 The solution set is the union of the following families.
 
-- $(-1+t_{1}, -t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+t_{1}\ne0,\ -t_{1}\ne0,\ -t_{1}\ne0$.
-- $(-1+t_{1}, 1/2-t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+t_{1}\ne0,\ 1/2-t_{1}\ne0,\ 1/2-t_{1}\ne0$.
-- $(-1+t_{1}, 1-t_{1}, 1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+t_{1}\ne0,\ 1-t_{1}\ne0,\ 1-t_{1}\ne0$.
-- $(-1/2+t_{1}, -1/2-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ -1/2-t_{1}\ne0,\ -t_{1}\ne0$.
-- $(-1/2+t_{1}, -t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ -t_{1}\ne0,\ -1/2-t_{1}\ne0$.
-- $(-1/2+t_{1}, -t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ -t_{1}\ne0,\ 1/2-t_{1}\ne0$.
-- $(-1/2+t_{1}, 1/2-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ 1/2-t_{1}\ne0,\ -t_{1}\ne0$.
-- $(-1/2+t_{1}, 1/2-t_{1}, 1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ 1/2-t_{1}\ne0,\ 1-t_{1}\ne0$.
-- $(-1/2+t_{1}, 1-t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ 1-t_{1}\ne0,\ 1/2-t_{1}\ne0$.
-- $(t_{1}, -1-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ -1-t_{1}\ne0,\ -t_{1}\ne0$.
-- $(t_{1}, -1/2-t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ -1/2-t_{1}\ne0,\ -1/2-t_{1}\ne0$.
-- $(t_{1}, -1/2-t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ -1/2-t_{1}\ne0,\ 1/2-t_{1}\ne0$.
-- $(t_{1}, -t_{1}, -1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ -t_{1}\ne0,\ -1-t_{1}\ne0$.
-- $(t_{1}, -t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ -t_{1}\ne0,\ -t_{1}\ne0$.
-- $(t_{1}, -t_{1}, 1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ -t_{1}\ne0,\ 1-t_{1}\ne0$.
-- $(t_{1}, 1/2-t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ 1/2-t_{1}\ne0,\ -1/2-t_{1}\ne0$.
-- $(t_{1}, 1/2-t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ 1/2-t_{1}\ne0,\ 1/2-t_{1}\ne0$.
-- $(t_{1}, 1-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad t_{1}\ne0,\ 1-t_{1}\ne0,\ -t_{1}\ne0$.
-- $(1/2+t_{1}, -1-t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ -1-t_{1}\ne0,\ -1/2-t_{1}\ne0$.
-- $(1/2+t_{1}, -1/2-t_{1}, -1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ -1/2-t_{1}\ne0,\ -1-t_{1}\ne0$.
-- $(1/2+t_{1}, -1/2-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ -1/2-t_{1}\ne0,\ -t_{1}\ne0$.
-- $(1/2+t_{1}, -t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ -t_{1}\ne0,\ -1/2-t_{1}\ne0$.
-- $(1/2+t_{1}, -t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ -t_{1}\ne0,\ 1/2-t_{1}\ne0$.
-- $(1/2+t_{1}, 1/2-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ 1/2-t_{1}\ne0,\ -t_{1}\ne0$.
-- $(1+t_{1}, -1-t_{1}, -1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+t_{1}\ne0,\ -1-t_{1}\ne0,\ -1-t_{1}\ne0$.
-- $(1+t_{1}, -1/2-t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+t_{1}\ne0,\ -1/2-t_{1}\ne0,\ -1/2-t_{1}\ne0$.
-- $(1+t_{1}, -t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+t_{1}\ne0,\ -t_{1}\ne0,\ -t_{1}\ne0$.
+- $(-1+t_{1}, -t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+t_{1}\ne0$.
+- $(-1+t_{1}, 1/2-t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+t_{1}\ne0,\ 1/2-t_{1}\ne0$.
+- $(-1+t_{1}, 1-t_{1}, 1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+t_{1}\ne0$.
+- $(-1/2+t_{1}, -1/2-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ -1/2-t_{1}\ne0$.
+- $(-1/2+t_{1}, -t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ -1/2-t_{1}\ne0$.
+- $(-1/2+t_{1}, -t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0$.
+- $(-1/2+t_{1}, 1/2-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0$.
+- $(-1/2+t_{1}, 1/2-t_{1}, 1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ 1-t_{1}\ne0$.
+- $(-1/2+t_{1}, 1-t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2+t_{1}\ne0,\ 1-t_{1}\ne0$.
+- $(t_{1}, -1-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1-t_{1}\ne0$.
+- $(t_{1}, -1/2-t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2-t_{1}\ne0$.
+- $(t_{1}, -1/2-t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/2-t_{1}\ne0,\ 1/2-t_{1}\ne0$.
+- $(t_{1}, -t_{1}, -1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1-t_{1}\ne0$.
+- $(t_{1}, -t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times$.
+- $(t_{1}, -t_{1}, 1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1-t_{1}\ne0$.
+- $(t_{1}, 1/2-t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2-t_{1}\ne0,\ -1/2-t_{1}\ne0$.
+- $(t_{1}, 1/2-t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2-t_{1}\ne0$.
+- $(t_{1}, 1-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1-t_{1}\ne0$.
+- $(1/2+t_{1}, -1-t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ -1-t_{1}\ne0$.
+- $(1/2+t_{1}, -1/2-t_{1}, -1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ -1-t_{1}\ne0$.
+- $(1/2+t_{1}, -1/2-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0$.
+- $(1/2+t_{1}, -t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0$.
+- $(1/2+t_{1}, -t_{1}, 1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ 1/2-t_{1}\ne0$.
+- $(1/2+t_{1}, 1/2-t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/2+t_{1}\ne0,\ 1/2-t_{1}\ne0$.
+- $(1+t_{1}, -1-t_{1}, -1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+t_{1}\ne0$.
+- $(1+t_{1}, -1/2-t_{1}, -1/2-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+t_{1}\ne0,\ -1/2-t_{1}\ne0$.
+- $(1+t_{1}, -t_{1}, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+t_{1}\ne0$.
 
 | Member | $\tau$ |
 |:---|:---:|
@@ -255,10 +255,10 @@ The solution set is the union of the following families.
 
 The solution set is the union of the following families.
 
-- $(-t_{1}, t_{1}, -1/2, -1/2),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
-- $(-t_{1}, t_{1}, -1/2, 1/2),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
-- $(-t_{1}, t_{1}, 1/2, -1/2),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
-- $(-t_{1}, t_{1}, 1/2, 1/2),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
+- $(-t_{1}, t_{1}, -1/2, -1/2),\qquad t_1\in\mathbb C^\times$.
+- $(-t_{1}, t_{1}, -1/2, 1/2),\qquad t_1\in\mathbb C^\times$.
+- $(-t_{1}, t_{1}, 1/2, -1/2),\qquad t_1\in\mathbb C^\times$.
+- $(-t_{1}, t_{1}, 1/2, 1/2),\qquad t_1\in\mathbb C^\times$.
 
 | Member | $\tau$ |
 |:---|:---:|

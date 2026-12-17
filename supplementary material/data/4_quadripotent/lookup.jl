@@ -1,11 +1,11 @@
 # Read the global catalogue of four commuting quadripotents.
 # Run from the repository root, e.g.
-# julia "julia codes/catalogues/4_quadripotent/lookup.jl" system 2135528
-# julia "julia codes/catalogues/4_quadripotent/lookup.jl" rows 1 2 5 32 60
-# julia "julia codes/catalogues/4_quadripotent/lookup.jl" group 4029 --orbit
+# julia "supplementary material/data/4_quadripotent/lookup.jl" system 2135528
+# julia "supplementary material/data/4_quadripotent/lookup.jl" rows 1 2 5 32 60
+# julia "supplementary material/data/4_quadripotent/lookup.jl" group 4029 --orbit
 
 module QuadripotentLookup
-include(joinpath(@__DIR__, "..", "..", "query.jl"))
+include(joinpath(@__DIR__, "..", "..", "..", "julia codes", "query.jl"))
 const SC = SpectralCatalogue
 const problem_name = "4_quadripotent"
 const N = 85

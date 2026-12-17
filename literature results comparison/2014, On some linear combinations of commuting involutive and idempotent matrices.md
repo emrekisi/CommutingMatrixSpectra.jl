@@ -374,6 +374,6 @@ In Theorem 3.5 take $P=\mathrm{diag}(1,0)$, $Q=I-P$ and $(a,b,c)=(2,-1,-3)$. The
 
 ## Julia
 
-[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl#L230)
+[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl)
 
 [Comparison index](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/literature%20results%20comparison/README.md)

@@ -4,6 +4,7 @@ problem	N	k	n_k	first_omitted_size	last_omitted_size	systems_omitted	largest_fea
 3_cubic_generic	27	5	0	6	27	134116144	4	162	level_run
 3_quadratic_generic	8	5	0	6	8	37	4	6	level_run
 4_quadratic_generic	16	7	0	8	16	39203	6	168	level_run
+3_idempotent	7	5	3	6	7	8	5	3	level_run
 2_quadripotent	5	3	0	4	5	6	2	10	level_run
 3_quadripotent	21	10	0	11	21	1048576	9	27	level_run
 4_quadripotent	85	25	0	26	85	38682013002068915315214160	24	135	level_counts

@@ -712,10 +712,10 @@ The sets in Theorem 2.7 are maximal for the stated matrix conditions. Some of th
 
 With ordered roots $(1,2,4)$ and $(1,0)$ take $A_1=4I_2$, $A_2=\mathrm{diag}(0,1)$ and target $`\{4,5\}`$. The equations are $`4a,4a+b\in\{4,5\}`$. They give exactly the two marked pairs. Both require rows 31 and 32. Only (a13)–(a15) can admit these two rows. At $(1,1)$, $(c_1,c_2,c_3,c_4)=(-6,0,-6,0)$, and neither choice of $i$ satisfies the extra equation in (a13) or (a14). At $(5/4,-1)$ the vector is $(-105/16,0,-75/8,0)$ with the same failure. Part (a15) also requires the equation of (a14).
 
-In Corollary 2.11(a6) take $A_1=A_2=I$. The matrix identity holds but the sum is $2I$. In (e2) take $A_1=-I$ and $A_2=I$. The resulting matrix is $-I$. Conversely, $(3,-2)$ gives $I$ on system 1 and lies outside the printed list.
+In Corollary 2.11(a6), take $a_1=a_2=1$, $A_1=\mathrm{diag}(1,1,0,-1)$ and $A_2=\mathrm{diag}(1,-1,1,1)$. The matrices commute and satisfy $A_1^3=A_1$ and $A_2^2=I_4$. We have $A_1+A_2=I_4+A_1A_2=\mathrm{diag}(2,0,1,0)$, which is not idempotent. In (e2) take $A_1=-I$ and $A_2=I$. The resulting matrix is $-I$. Conversely, $(3,-2)$ gives $I$ on system 1 and lies outside the printed list.
 
 ## Julia
 
-[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl#L230)
+[catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/julia%20codes/catalogue.jl)
 
 [Comparison index](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/manuscript-rewrite/literature%20results%20comparison/README.md)

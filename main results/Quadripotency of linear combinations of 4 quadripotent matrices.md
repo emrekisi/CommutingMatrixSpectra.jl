@@ -191,15 +191,15 @@ The nine tab-separated files give one record for each of the 33,841 groups, in i
 
 | Group numbers | Minimum rows | Data |
 |---:|---:|---|
-| 1–1900 | 1, 2, 3, 4 | [groups_00001_01900.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_00001_01900.tsv) |
-| 1901–3490 | 4 | [groups_01901_03490.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_01901_03490.tsv) |
-| 3491–7500\* | 5 | [groups_03491_07500.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_03491_07500.tsv) |
-| 7501–11750\* | 5 | [groups_07501_11750.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_07501_11750.tsv) |
-| 11751–16000\* | 5 | [groups_11751_16000.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_11751_16000.tsv) |
-| 16001–20246\* | 5 | [groups_16001_20246.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_16001_20246.tsv) |
-| 20247–25000\* | 6 | [groups_20247_25000.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_20247_25000.tsv) |
-| 25001–29500\* | 6 | [groups_25001_29500.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_25001_29500.tsv) |
-| 29501–33841\* | 6, 7, 8 | [groups_29501_33841.tsv](../julia%20codes/catalogues/4_quadripotent/groups/groups_29501_33841.tsv) |
+| 1–1900 | 1, 2, 3, 4 | [groups_00001_01900.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_00001_01900.tsv) |
+| 1901–3490 | 4 | [groups_01901_03490.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_01901_03490.tsv) |
+| 3491–7500\* | 5 | [groups_03491_07500.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_03491_07500.tsv) |
+| 7501–11750\* | 5 | [groups_07501_11750.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_07501_11750.tsv) |
+| 11751–16000\* | 5 | [groups_11751_16000.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_11751_16000.tsv) |
+| 16001–20246\* | 5 | [groups_16001_20246.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_16001_20246.tsv) |
+| 20247–25000\* | 6 | [groups_20247_25000.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_20247_25000.tsv) |
+| 25001–29500\* | 6 | [groups_25001_29500.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_25001_29500.tsv) |
+| 29501–33841\* | 6, 7, 8 | [groups_29501_33841.tsv](../supplementary%20material/data/4_quadripotent/groups/groups_29501_33841.tsv) |
 
 | Field | Meaning |
 |---|---|
@@ -230,7 +230,7 @@ For example, group 1 has representative 1 and words `0 1`. They give the four po
 
 **Representative** $2135528_{(1,2,5,32,60)}$
 
-[Group 4029](../julia%20codes/catalogues/4_quadripotent/groups/groups_03491_07500.tsv) has representative 2135528 with rows 1, 2, 5, 32 and 60. Its only word is `1232`. The solutions of the representative are
+[Group 4029](../supplementary%20material/data/4_quadripotent/groups/groups_03491_07500.tsv) has representative 2135528 with rows 1, 2, 5, 32 and 60. Its only word is `1232`. The solutions of the representative are
 
 ```math
 u(-1,-1,-\omega,\omega^2),\qquad u\in U.
@@ -246,4 +246,4 @@ The Julia query also gives the solution set of a specified system. The group num
 
 ## Julia
 
-[lookup.jl](../julia%20codes/catalogues/4_quadripotent/lookup.jl) · [query.jl](../julia%20codes/query.jl)
+[lookup.jl](../supplementary%20material/data/4_quadripotent/lookup.jl) · [query.jl](../julia%20codes/query.jl)

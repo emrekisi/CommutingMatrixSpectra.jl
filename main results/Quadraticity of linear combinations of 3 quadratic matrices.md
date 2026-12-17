@@ -679,4 +679,4 @@ $B=123,\quad P=123,\quad L=5$.
 
 ## Julia
 
-[catalogue.jl](../julia%20codes/catalogue.jl) · [stopping_levels.jl](../julia%20codes/benchmark/stopping_levels.jl)
+[catalogue.jl](../julia%20codes/catalogue.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)

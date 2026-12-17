@@ -480,9 +480,9 @@ The solution set is the union of the following families.
 - $(-2/3-1/3\omega+(-\omega)t_{1}, t_{1}, -1/3+1/3\omega),\qquad t_1\in\mathbb C^\times,\quad -2/3-1/3\omega+(-\omega)t_{1}\ne0$.
 - $(-1/3+1/3\omega+(-\omega)t_{1}, t_{1}, -2/3-1/3\omega),\qquad t_1\in\mathbb C^\times,\quad -1/3+1/3\omega+(-\omega)t_{1}\ne0$.
 - $(-1/3-2/3\omega+(-\omega)t_{1}, t_{1}, 1/3-1/3\omega),\qquad t_1\in\mathbb C^\times,\quad -1/3-2/3\omega+(-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
+- $((-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times$.
 - $(1/3+2/3\omega+(-\omega)t_{1}, t_{1}, 2/3+1/3\omega),\qquad t_1\in\mathbb C^\times,\quad 1/3+2/3\omega+(-\omega)t_{1}\ne0$.
 - $(-\omega+(-\omega)t_{1}, t_{1}, -\omega),\qquad t_1\in\mathbb C^\times,\quad -\omega+(-\omega)t_{1}\ne0$.
 - $(1/3-1/3\omega+(-\omega)t_{1}, t_{1}, -1/3-2/3\omega),\qquad t_1\in\mathbb C^\times,\quad 1/3-1/3\omega+(-\omega)t_{1}\ne0$.
@@ -530,9 +530,9 @@ The solution set is the union of the following families.
 - $(\omega+(-\omega)t_{1}, t_{1}, -2-\omega),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
 - $(\omega+(-\omega)t_{1}, t_{1}, -1+\omega),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
 - $(\omega+(-\omega)t_{1}, t_{1}, -1),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
+- $((-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times$.
 - $(1+(-\omega)t_{1}, t_{1}, 1+2\omega),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
 - $(1+(-\omega)t_{1}, t_{1}, 1+\omega),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
 - $(1+(-\omega)t_{1}, t_{1}, 2+\omega),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
@@ -572,22 +572,22 @@ The solution set is the union of the following families.
 
 The solution set is the union of the following families.
 
-- $(-1+(\omega^2)t_{1}, -1+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+(\omega^2)t_{1}\ne0,\ -1+(\omega^2)t_{1}\ne0$.
-- $(\omega^2+(\omega^2)t_{1}, (\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(\omega^2)t_{1}\ne0,\ (\omega^2)t_{1}\ne0$.
+- $(-1+(\omega^2)t_{1}, -1+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+(\omega^2)t_{1}\ne0$.
+- $(\omega^2+(\omega^2)t_{1}, (\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(\omega^2)t_{1}\ne0$.
 - $(-2/3-1/3\omega+(\omega^2)t_{1}, -1/3+1/3\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -2/3-1/3\omega+(\omega^2)t_{1}\ne0,\ -1/3+1/3\omega+(\omega^2)t_{1}\ne0$.
 - $(-1/3+1/3\omega+(\omega^2)t_{1}, -2/3-1/3\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/3+1/3\omega+(\omega^2)t_{1}\ne0,\ -2/3-1/3\omega+(\omega^2)t_{1}\ne0$.
-- $(\omega+(\omega^2)t_{1}, (\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(\omega^2)t_{1}\ne0,\ (\omega^2)t_{1}\ne0$.
+- $(\omega+(\omega^2)t_{1}, (\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(\omega^2)t_{1}\ne0$.
 - $(-1/3-2/3\omega+(\omega^2)t_{1}, 1/3-1/3\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/3-2/3\omega+(\omega^2)t_{1}\ne0,\ 1/3-1/3\omega+(\omega^2)t_{1}\ne0$.
-- $((\omega^2)t_{1}, \omega^2+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (\omega^2)t_{1}\ne0,\ \omega^2+(\omega^2)t_{1}\ne0$.
-- $((\omega^2)t_{1}, \omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (\omega^2)t_{1}\ne0,\ \omega+(\omega^2)t_{1}\ne0$.
-- $((\omega^2)t_{1}, (\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (\omega^2)t_{1}\ne0,\ (\omega^2)t_{1}\ne0$.
-- $((\omega^2)t_{1}, 1+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (\omega^2)t_{1}\ne0,\ 1+(\omega^2)t_{1}\ne0$.
+- $((\omega^2)t_{1}, \omega^2+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(\omega^2)t_{1}\ne0$.
+- $((\omega^2)t_{1}, \omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(\omega^2)t_{1}\ne0$.
+- $((\omega^2)t_{1}, (\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times$.
+- $((\omega^2)t_{1}, 1+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(\omega^2)t_{1}\ne0$.
 - $(1/3+2/3\omega+(\omega^2)t_{1}, 2/3+1/3\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/3+2/3\omega+(\omega^2)t_{1}\ne0,\ 2/3+1/3\omega+(\omega^2)t_{1}\ne0$.
-- $(-\omega+(\omega^2)t_{1}, -\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -\omega+(\omega^2)t_{1}\ne0,\ -\omega+(\omega^2)t_{1}\ne0$.
+- $(-\omega+(\omega^2)t_{1}, -\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -\omega+(\omega^2)t_{1}\ne0$.
 - $(1/3-1/3\omega+(\omega^2)t_{1}, -1/3-2/3\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/3-1/3\omega+(\omega^2)t_{1}\ne0,\ -1/3-2/3\omega+(\omega^2)t_{1}\ne0$.
 - $(2/3+1/3\omega+(\omega^2)t_{1}, 1/3+2/3\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 2/3+1/3\omega+(\omega^2)t_{1}\ne0,\ 1/3+2/3\omega+(\omega^2)t_{1}\ne0$.
-- $(1+\omega+(\omega^2)t_{1}, 1+\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+\omega+(\omega^2)t_{1}\ne0,\ 1+\omega+(\omega^2)t_{1}\ne0$.
-- $(1+(\omega^2)t_{1}, (\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(\omega^2)t_{1}\ne0,\ (\omega^2)t_{1}\ne0$.
+- $(1+\omega+(\omega^2)t_{1}, 1+\omega+(\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+\omega+(\omega^2)t_{1}\ne0$.
+- $(1+(\omega^2)t_{1}, (\omega^2)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(\omega^2)t_{1}\ne0$.
 
 | Member | $\tau$ |
 |:---|:---:|
@@ -607,21 +607,21 @@ The solution set is the union of the following families.
 The solution set is the union of the following families.
 
 - $(-1+(-1/3-2/3\omega)t_{1}, -1+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+(-1/3-2/3\omega)t_{1}\ne0,\ -1+(-2/3-1/3\omega)t_{1}\ne0$.
-- $(\omega^2+(-1/3-2/3\omega)t_{1}, (-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-1/3-2/3\omega)t_{1}\ne0,\ (-2/3-1/3\omega)t_{1}\ne0$.
-- $(-2/3-1/3\omega+(-1/3-2/3\omega)t_{1}, -1/3+1/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -2/3-1/3\omega+(-1/3-2/3\omega)t_{1}\ne0,\ -1/3+1/3\omega+(-2/3-1/3\omega)t_{1}\ne0$.
+- $(\omega^2+(-1/3-2/3\omega)t_{1}, (-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-1/3-2/3\omega)t_{1}\ne0$.
+- $(-2/3-1/3\omega+(-1/3-2/3\omega)t_{1}, -1/3+1/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -2/3-1/3\omega+(-1/3-2/3\omega)t_{1}\ne0$.
 - $(-1/3+1/3\omega+(-1/3-2/3\omega)t_{1}, -2/3-1/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/3+1/3\omega+(-1/3-2/3\omega)t_{1}\ne0,\ -2/3-1/3\omega+(-2/3-1/3\omega)t_{1}\ne0$.
-- $(\omega+(-1/3-2/3\omega)t_{1}, (-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-1/3-2/3\omega)t_{1}\ne0,\ (-2/3-1/3\omega)t_{1}\ne0$.
+- $(\omega+(-1/3-2/3\omega)t_{1}, (-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-1/3-2/3\omega)t_{1}\ne0$.
 - $(-1/3-2/3\omega+(-1/3-2/3\omega)t_{1}, 1/3-1/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1/3-2/3\omega+(-1/3-2/3\omega)t_{1}\ne0,\ 1/3-1/3\omega+(-2/3-1/3\omega)t_{1}\ne0$.
-- $((-1/3-2/3\omega)t_{1}, \omega^2+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-1/3-2/3\omega)t_{1}\ne0,\ \omega^2+(-2/3-1/3\omega)t_{1}\ne0$.
-- $((-1/3-2/3\omega)t_{1}, \omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-1/3-2/3\omega)t_{1}\ne0,\ \omega+(-2/3-1/3\omega)t_{1}\ne0$.
-- $((-1/3-2/3\omega)t_{1}, (-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-1/3-2/3\omega)t_{1}\ne0,\ (-2/3-1/3\omega)t_{1}\ne0$.
-- $((-1/3-2/3\omega)t_{1}, 1+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-1/3-2/3\omega)t_{1}\ne0,\ 1+(-2/3-1/3\omega)t_{1}\ne0$.
-- $(1/3+2/3\omega+(-1/3-2/3\omega)t_{1}, 2/3+1/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/3+2/3\omega+(-1/3-2/3\omega)t_{1}\ne0,\ 2/3+1/3\omega+(-2/3-1/3\omega)t_{1}\ne0$.
+- $((-1/3-2/3\omega)t_{1}, \omega^2+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-2/3-1/3\omega)t_{1}\ne0$.
+- $((-1/3-2/3\omega)t_{1}, \omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-2/3-1/3\omega)t_{1}\ne0$.
+- $((-1/3-2/3\omega)t_{1}, (-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times$.
+- $((-1/3-2/3\omega)t_{1}, 1+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-2/3-1/3\omega)t_{1}\ne0$.
+- $(1/3+2/3\omega+(-1/3-2/3\omega)t_{1}, 2/3+1/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/3+2/3\omega+(-1/3-2/3\omega)t_{1}\ne0$.
 - $(-\omega+(-1/3-2/3\omega)t_{1}, -\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -\omega+(-1/3-2/3\omega)t_{1}\ne0,\ -\omega+(-2/3-1/3\omega)t_{1}\ne0$.
-- $(1/3-1/3\omega+(-1/3-2/3\omega)t_{1}, -1/3-2/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/3-1/3\omega+(-1/3-2/3\omega)t_{1}\ne0,\ -1/3-2/3\omega+(-2/3-1/3\omega)t_{1}\ne0$.
+- $(1/3-1/3\omega+(-1/3-2/3\omega)t_{1}, -1/3-2/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1/3-1/3\omega+(-1/3-2/3\omega)t_{1}\ne0$.
 - $(2/3+1/3\omega+(-1/3-2/3\omega)t_{1}, 1/3+2/3\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 2/3+1/3\omega+(-1/3-2/3\omega)t_{1}\ne0,\ 1/3+2/3\omega+(-2/3-1/3\omega)t_{1}\ne0$.
 - $(1+\omega+(-1/3-2/3\omega)t_{1}, 1+\omega+(-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+\omega+(-1/3-2/3\omega)t_{1}\ne0,\ 1+\omega+(-2/3-1/3\omega)t_{1}\ne0$.
-- $(1+(-1/3-2/3\omega)t_{1}, (-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-1/3-2/3\omega)t_{1}\ne0,\ (-2/3-1/3\omega)t_{1}\ne0$.
+- $(1+(-1/3-2/3\omega)t_{1}, (-2/3-1/3\omega)t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-1/3-2/3\omega)t_{1}\ne0$.
 
 <details>
 <summary>Show 53 members and their transformations</summary>
@@ -691,14 +691,14 @@ The solution set is the union of the following families.
 The solution set is the union of the following families.
 
 - $(\omega^2, -1-2\omega-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1-2\omega-t_{1}\ne0$.
-- $(\omega^2, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
+- $(\omega^2, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times$.
 - $(\omega^2, -\omega-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -\omega-t_{1}\ne0$.
 - $(\omega^2, 1-\omega-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1-\omega-t_{1}\ne0$.
 - $(\omega, -2-\omega-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -2-\omega-t_{1}\ne0$.
 - $(\omega, -1+\omega-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1+\omega-t_{1}\ne0$.
 - $(\omega, -1-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -1-t_{1}\ne0$.
-- $(\omega, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
-- $(1, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad -t_{1}\ne0$.
+- $(\omega, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times$.
+- $(1, -t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times$.
 - $(1, 1+2\omega-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+2\omega-t_{1}\ne0$.
 - $(1, 1+\omega-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+\omega-t_{1}\ne0$.
 - $(1, 2+\omega-t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 2+\omega-t_{1}\ne0$.
@@ -739,20 +739,20 @@ The solution set is the union of the following families.
 The solution set is the union of the following families.
 
 - $(\omega^2+(-\omega)t_{1}, -1-2\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-\omega)t_{1}\ne0,\ -1-2\omega+t_{1}\ne0$.
-- $(\omega^2+(-\omega)t_{1}, t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-\omega)t_{1}\ne0,\ t_{1}\ne0$.
-- $(\omega^2+(-\omega)t_{1}, -\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-\omega)t_{1}\ne0,\ -\omega+t_{1}\ne0$.
+- $(\omega^2+(-\omega)t_{1}, t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-\omega)t_{1}\ne0$.
+- $(\omega^2+(-\omega)t_{1}, -\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-\omega)t_{1}\ne0$.
 - $(\omega^2+(-\omega)t_{1}, 1-\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+(-\omega)t_{1}\ne0,\ 1-\omega+t_{1}\ne0$.
 - $(\omega+(-\omega)t_{1}, -2-\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0,\ -2-\omega+t_{1}\ne0$.
 - $(\omega+(-\omega)t_{1}, -1+\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0,\ -1+\omega+t_{1}\ne0$.
-- $(\omega+(-\omega)t_{1}, -1+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0,\ -1+t_{1}\ne0$.
-- $(\omega+(-\omega)t_{1}, t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0,\ t_{1}\ne0$.
-- $((-\omega)t_{1}, \omega^2+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0,\ \omega^2+t_{1}\ne0$.
-- $((-\omega)t_{1}, \omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0,\ \omega+t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0,\ t_{1}\ne0$.
-- $((-\omega)t_{1}, 1+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0,\ 1+t_{1}\ne0$.
-- $(1+(-\omega)t_{1}, t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0,\ t_{1}\ne0$.
+- $(\omega+(-\omega)t_{1}, -1+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
+- $(\omega+(-\omega)t_{1}, t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
+- $((-\omega)t_{1}, \omega^2+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega^2+t_{1}\ne0$.
+- $((-\omega)t_{1}, \omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad \omega+t_{1}\ne0$.
+- $((-\omega)t_{1}, t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, 1+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+t_{1}\ne0$.
+- $(1+(-\omega)t_{1}, t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
 - $(1+(-\omega)t_{1}, 1+2\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0,\ 1+2\omega+t_{1}\ne0$.
-- $(1+(-\omega)t_{1}, 1+\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0,\ 1+\omega+t_{1}\ne0$.
+- $(1+(-\omega)t_{1}, 1+\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
 - $(1+(-\omega)t_{1}, 2+\omega+t_{1}, t_{1}),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0,\ 2+\omega+t_{1}\ne0$.
 
 | Member | $\tau$ |
@@ -796,9 +796,9 @@ The solution set is the union of the following families.
 - $(\omega+(-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
 - $(\omega+(-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
 - $(\omega+(-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times,\quad \omega+(-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
+- $((-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times$.
 - $(1+(-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
 - $(1+(-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
 - $(1+(-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times,\quad 1+(-\omega)t_{1}\ne0$.
@@ -820,9 +820,9 @@ The solution set is the union of the following families.
 
 The solution set is the union of the following families.
 
-- $((-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
-- $((-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times,\quad (-\omega)t_{1}\ne0$.
+- $((-\omega)t_{1}, t_{1}, \omega^2),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, t_{1}, \omega),\qquad t_1\in\mathbb C^\times$.
+- $((-\omega)t_{1}, t_{1}, 1),\qquad t_1\in\mathbb C^\times$.
 
 <details>
 <summary>Show 143 members and their transformations</summary>

@@ -3893,7 +3893,7 @@ The calculation uses a distinct power of an integer base for each root. For inpu
 
 Groups 3,229–6,011 consist entirely of overdetermined systems. The complete catalogue gives their representatives, closures and right-hand sides.
 
-The [tab-separated table](../julia%20codes/catalogues/3_cubic/example_3_12_a.tsv) contains one record per group. Read the fields as text to preserve lists of row indices and words.
+The [tab-separated table](../supplementary%20material/data/3_cubic/example_3_12_a.tsv) contains one record per group. Read the fields as text to preserve lists of row indices and words.
 
 | Field | Meaning |
 |---|---|
@@ -10648,7 +10648,7 @@ In the tables below, $L$ identifies the list of words for the representative. An
 
 Groups 3,271–5,942 consist entirely of overdetermined systems. The complete catalogue gives their representatives, closures and right-hand sides.
 
-The [tab-separated table](../julia%20codes/catalogues/3_cubic/example_3_12_b.tsv) contains one record per group. Read the fields as text to preserve lists of row indices and words.
+The [tab-separated table](../supplementary%20material/data/3_cubic/example_3_12_b.tsv) contains one record per group. Read the fields as text to preserve lists of row indices and words.
 
 | Field | Meaning |
 |---|---|
@@ -17207,4 +17207,4 @@ In the tables below, $L$ identifies the list of words for the representative. An
 
 ## Julia
 
-[catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_12.jl](../julia%20codes/catalogues/3_cubic/example_3_12.jl) · [stopping_levels.jl](../julia%20codes/benchmark/stopping_levels.jl)
+[catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_12.jl](../supplementary%20material/data/3_cubic/example_3_12.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)

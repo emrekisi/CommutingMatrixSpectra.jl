@@ -1,5 +1,5 @@
 # Run with Julia 1.12.1 from any directory. The Markdown goes to standard output.
-include(joinpath(@__DIR__, "..", "..", "catalogue.jl"))
+include(joinpath(@__DIR__, "..", "..", "..", "julia codes", "catalogue.jl"))
 using .SpectralCatalogue
 const SC = SpectralCatalogue
 
@@ -13,7 +13,7 @@ function members(g, k)
 end
 closure(g) = sort!(unique!([i for t in g.members for i in t.ids]))
 function write_example(io)
-    y = catalogue([[1,2,3], [10,11,12]], [12,13,14], [1])
+    y = catalogue("2_cubic_example_3_5")
     @assert y.complete && length(y.acts) == 1 && all(g -> !g.zmc, y.groups)
     groups = y.groups
     numbers = Dict(Int(v.num) => j for (j,g) in enumerate(groups) for v in g.members)
@@ -162,10 +162,10 @@ For arbitrary roots, use the row indices in the second column and the rank test 
     print(io, raw"""
 ## Reproducing the catalogue
 
-Run [example_3_5.jl](../julia%20codes/catalogues/2_cubic/example_3_5.jl) from the repository root with Julia 1.12.1. The script passes the three sets of roots directly to the [Julia solver](../julia%20codes/catalogue.jl) and prints the catalogue. The named problem `2_cubic` retains the different roots used in the [stopping table](../julia%20codes/benchmark/stopping_levels.tsv).
+Run [example_3_5.jl](../supplementary%20material/data/2_cubic/example_3_5.jl) from the repository root with Julia 1.12.1. The script passes the three sets of roots directly to the [Julia solver](../julia%20codes/catalogue.jl) and prints the catalogue. The named problem `2_cubic` retains the different roots used in the [stopping table](../supplementary%20material/data/benchmark/stopping_levels.tsv).
 
 ~~~sh
-julia --startup-file=no --history-file=no "julia codes/catalogues/2_cubic/example_3_5.jl"
+julia --startup-file=no --history-file=no "supplementary material/data/2_cubic/example_3_5.jl"
 ~~~
 """)
 end

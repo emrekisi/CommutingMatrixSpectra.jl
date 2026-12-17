@@ -1,6 +1,6 @@
 # CommutingMatrixSpectra.jl
 
-**[Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)** · [Julia Implementation](julia%20codes/README.md) · [Main Results](main%20results/README.md) · [Benchmarks](julia%20codes/benchmark/README.md)
+**[Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)** · [Julia Implementation](julia%20codes/README.md) · [Main Results](main%20results/README.md) · [Benchmarks](supplementary%20material/benchmark/README.md)
 
 Find exact coefficients for a prescribed spectrum or target matrix in your browser. No installation or GitHub account is required.
 
@@ -8,7 +8,8 @@ Exact coefficient sets for linear combinations of commuting diagonalizable compl
 
 | Directory | Contents |
 |---|---|
-| [julia codes](julia%20codes/README.md) | The RREF and two-parent intersection algorithm, catalogue generation, benchmark data and independent checks. |
+| [julia codes](julia%20codes/README.md) | Algorithms 1 and 2, problem definitions, catalogue generation and individual system queries. |
+| [supplementary material](supplementary%20material/README.md) | Special counting programs, data tables, coordinate calculations and performance measurements. |
 | [main results](main%20results/README.md) | Numbered equations and coefficient sets for all 14 problems, with catalogues and exact Julia queries. |
 | [literature results comparison](literature%20results%20comparison/README.md) | Twenty publications with solution sets, theorem-by-theorem comparisons and counterexamples for the commuting problems. |
 

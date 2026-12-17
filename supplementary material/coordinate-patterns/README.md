@@ -6,7 +6,7 @@ From a checkout of the manuscript-rewrite branch, run these commands in a fresh 
 
 ~~~powershell
 $repo = 'C:\path\to\CommutingMatrixSpectra.jl'
-$src = Join-Path $repo 'julia codes/coordinate-patterns'
+$src = Join-Path $repo 'supplementary material/coordinate-patterns'
 $env:LAA_SRC = Join-Path $repo 'backup'
 python "$src/prepare_inputs.py"
 julia --startup-file=no -t 8,0 "$src/trip.jl"

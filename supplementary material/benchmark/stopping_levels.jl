@@ -1,10 +1,17 @@
 # From the repository root:
-# julia --startup-file=no -t 4 "julia codes/benchmark/stopping_levels.jl"
+# julia --startup-file=no -t 4 "supplementary material/benchmark/stopping_levels.jl"
 # Standard output is the exact TSV. Counts include feasible zero-column systems.
-include(joinpath(@__DIR__, "..", "catalogue.jl"))
+include(joinpath(@__DIR__, "..", "..", "julia codes", "catalogue.jl"))
 using .SpectralCatalogue
 
-const ARCHIVE = normpath(joinpath(@__DIR__, "..", "..", "backup", "results"))
+# Accept the repository layout and the local author-review layout.
+const ARCHIVE = let
+    root = normpath(joinpath(@__DIR__, "..", ".."))
+    paths = [joinpath(root, "backup", "results"),
+             joinpath(root, "..", "backup", "main2_julia", "results"),
+             joinpath(@__DIR__, "reference")]
+    get(ENV, "LAA_REFERENCE_DIR", paths[something(findfirst(isdir, paths), 1)])
+end
 const U = (one(Eis), ω, ω^2)
 const D = (zero(Eis), U...)
 const SIGNED_UNITS = (U..., map(-, U)...)
@@ -175,15 +182,21 @@ function main()
     emit("3_cubic_generic", direct(generic_instance(3,3), "three-cubic"))
     emit("3_quadratic_generic", direct(generic_instance(3,2), "three-quadratic"))
     emit("4_quadratic_generic", direct(generic_instance(4,2), "four-quadratic"))
-    workload = joinpath(@__DIR__, "workload.tsv")
+    workload = joinpath(@__DIR__, "..", "data", "benchmark", "workload.tsv")
+    emit("3_idempotent", direct((fill([1,0],3), [1,0], [1])))
     emit("2_quadripotent", direct(problem("2_quadripotent"; with_units=true), "two-quadpot"))
     emit("3_quadripotent", direct(problem("3_quadripotent"; with_units=true), "three-quadpot"))
     emit("4_quadripotent", census(85, workload, 3))
     emit("5_quadripotent", extremal_supports(D, ntuple(_ -> SIGNED_UNITS, 5), quadripotent_bound(), 3))
-    emit("2_tripotent", direct((fill([1,0,-1],2), [1,0,-1], [1,-1])))
+    emit("2_tripotent", direct(problem("2_tripotent"; with_units=true)))
     emit("3_tripotent", direct(problem("3_tripotent"; with_units=true), "three-trip"))
     emit("4_tripotent", census(40, workload, 2; reference="four-trip"))
-    emit("5_tripotent", census(121, joinpath(ARCHIVE, "five_tripotent_feasible.tsv"), 2))
+    five_counts = if haskey(ENV, "LAA_REFERENCE_DIR")
+        joinpath(ARCHIVE, "five_tripotent_feasible.tsv")
+    else
+        joinpath(@__DIR__, "..", "data", "5_tripotent", "levels.tsv")
+    end
+    emit("5_tripotent", census(121, five_counts, 2))
     T = (-1,0,1)
     emit("6_tripotent", extremal_supports(T, ntuple(_ -> (-1,1), 6), ternary_bound(), 2))
     emit("4_involutive", direct(problem("4_involutive"; with_units=true), "four-invol"))

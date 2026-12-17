@@ -1,3 +1,13 @@
+"""Check coverage of the four path types in the comparison with
+Demirkol and Ünlütürk (2025), doi:10.3390/axioms14110848.
+
+Use the expression for c2 from equation (7) in items (2), (1), (5)
+and (8) of Theorem 8. Start from admissible joint rows and verify the
+identities in each item. This does not test the converse implication.
+The output counts scalar polynomial residuals, including each joint
+row of each matrix identity. Only the Python standard library is used.
+"""
+
 from collections import defaultdict
 from itertools import product
 
@@ -100,54 +110,37 @@ certificates = [
     (5, '11 12 23 33',    '231', '312'),
     (8, '11 21 22 32 33', '213', '132')
 ]
-for item, words, row_order, col_order in certificates:
-    E = [tuple(int(k)-1 for k in word) for word in words.split()]
-    U,V = ([int(i)-1 for i in string] for string in (row_order,col_order))
-    count = tests = 0
-    for colors in product(range(2),repeat=len(E)):
-        if any((i==s or j==t) and colors[m]==colors[n]
-               for m,(i,j) in enumerate(E) for n,(s,t) in enumerate(E[:m])):
-            continue
-        X,Y=roots(E,colors)
-        R = residuals(item,E,X,Y,U,V)
-        for z in R:
-            assert not scalar(z).terms, (item, colors, scalar(z).terms)
-        count+=1
-        tests+=len(R)
-    print(f'case={item}, edges={words}, root orders={row_order}/{col_order}, assignments={count}, zero polynomial residuals={tests}')
 
-# Theorem 2.7 (2022), direct reduction of the two clauses required for
-# full cubic spectrum, using the second quadratic root as the basepoint.
-for item, words in [('a6','11 21 32'), ('a15','12 21 31 32')]:
-    E = [tuple(int(k)-1 for k in word) for word in words.split()]
-    count=tests=0
-    for colors in product(range(2), repeat=len(E)):
-        if any((i==s or j==t) and colors[m]==colors[n]
-               for m,(i,j) in enumerate(E) for n,(s,t) in enumerate(E[:m])):
-            continue
-        X,Y=roots(E,colors,ncol=2)
-        p,q,r=X
-        s,g=Y
-        u,v,d=p-r,q-r,s-g
-        z=a*r+b*g
-        k=2*a*b
-        c1=a*a*(u+v)+a*(2*z-h-l)
-        c2=b*b*d+b*(2*z-h-l)
-        c3=-a*a*u*v
-        c4=(z-h)*(z-l)
-        if item=='a6':
-            out=[c1+k*d,c3+c2*d,c4]
-        else:
-            out=[c1*v+k*v*d+c3,c2,c4,c3+c1*u]
-        for i,j in E:
-            B1,B2=X[i]-r,Y[j]-g
-            P1=int(i!=2)
-            if item=='a6':
-                out.append(B2-d*P1)
-            else:
-                out.append((u-v)*B1*B2+v*d*(B1-u*P1))
-        assert all(not scalar(eq).terms for eq in out)
-        count+=1
-        tests+=len(out)
-    print(f'2022 {item}, edges={words}, assignments={count}, zero polynomial residuals={tests}')
+def main():
+    # One choice of root orders per support, shared by all its edges.
+    # Each pair gives the number of alternating assignments and residuals.
+    expected = {2: (8, 96), 1: (4, 48), 5: (4, 48), 8: (2, 20)}
+    total = 0
+    for item, words, row_order, col_order in certificates:
+        E = [tuple(int(k)-1 for k in word) for word in words.split()]
+        U,V = ([int(i)-1 for i in string] for string in (row_order,col_order))
+        count = tests = 0
+        for colors in product(range(2),repeat=len(E)):
+            if any((i==s or j==t) and colors[m]==colors[n]
+                   for m,(i,j) in enumerate(E) for n,(s,t) in enumerate(E[:m])):
+                continue
+            X,Y=roots(E,colors)
+            R = residuals(item,E,X,Y,U,V)
+            for z in R:
+                terms = scalar(z).terms
+                if terms:
+                    raise ArithmeticError(
+                        f"Nonzero residual in item ({item}), assignment {colors}: {terms}"
+                    )
+            count+=1
+            tests+=len(R)
+        if (count, tests) != expected[item]:
+            raise ArithmeticError(f"Unexpected counts for item ({item}): {count}, {tests}")
+        total += tests
+        print(f'case={item}, edges={words}, root orders={row_order}/{col_order}, assignments={count}, zero polynomial residuals={tests}')
+    if {case[0] for case in certificates} != set(expected) or total != 212:
+        raise ArithmeticError(f"Incomplete coverage check: {total} residuals")
 
+
+if __name__ == "__main__":
+    main()

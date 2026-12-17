@@ -1,10 +1,10 @@
-include("catalogue.jl")
+include(joinpath(@__DIR__, "..", "..", "julia codes", "catalogue.jl"))
 using .SpectralCatalogue
 
 function projection(name,n,f,t,peak,member_bytes,mean_k,ns_ranges,ns_bytes)
     column = findfirst(==(name),("4_tripotent","4_quadripotent"))
     (isnothing(column) || f==0) && return
-    lines = readlines(joinpath(@__DIR__,"benchmark","workload.tsv"))
+    lines = readlines(joinpath(@__DIR__,"..","data","benchmark","workload.tsv"))
     by_level = zeros(Int64,n)
     for line in Iterators.drop(lines,1)
         fields = split(line,'\t')
