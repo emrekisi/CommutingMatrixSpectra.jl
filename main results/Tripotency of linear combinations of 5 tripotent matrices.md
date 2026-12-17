@@ -11,7 +11,7 @@ Let $A_1,\ldots,A_5\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripo
 | One-row equations | 121 |
 | All systems | $2^{121}-1$ |
 | Systems requiring RREF in Algorithm 1 | 207,583,365 |
-| Intersections | At least 18,892,714,736,370,348,455,942 |
+| Intersections | At least 18,892,714,736,371,005,277,806 |
 | Feasible systems | 18,892,714,736,370,551,799,757 |
 | Groups | 4,972,981 |
 | Groups consisting entirely of overdetermined systems | 4,861,106 (97.75%) |
@@ -19,7 +19,9 @@ Let $A_1,\ldots,A_5\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripo
 
 Both percentages refer to all groups. The last count includes the preceding one.
 
-Algorithm 2 gives the groups and the numbers of feasible systems. The RREF count is $\sum_{k=1}^5\binom{121}{k}$ for Algorithm 1. Each feasible system with more than five equations requires an intersection. Their number gives the lower bound above. The exact intersection count has not been determined.
+For systems with fewer than five rows, we solve one system in each orbit under signed permutations. For $k\geq 5$, we fix five rows and count the feasible $k$-row systems containing them. On summing over all choices of the five rows, we count each such system $\binom{k}{5}$ times. For feasible systems with no zero column, we count the orbits of their closures under signed permutations. By Theorem 2.5, each such orbit corresponds to precisely one group.
+
+In Algorithm 1, the number of systems requiring RREF is $\sum_{k=1}^5\binom{121}{k}$. Of the 3,506,800,534 six-row systems requiring an intersection, 2,849,978,670 are feasible and 656,821,864 are infeasible. Adding the number of feasible systems with seven or more rows to 3,506,800,534 gives the lower bound in the table. The exact number of intersections has not been determined.
 
 ## One-row equations
 
