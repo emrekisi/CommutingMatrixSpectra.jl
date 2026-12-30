@@ -23,3 +23,16 @@ python "$src/verify_data.py"
 The script families.py reads T7_normals.dvar in the working directory (or the path in LAA_T7_NORMALS). Its representatives function enumerates independent perpendicular columns, an outside column and all ternary right-hand sides on demand. A vector may occur repeatedly. T7_witnesses.tsv contains one invertible system per positive first coordinate, with 104,729 rows of data. T7_scaling.tsv and T7_maximizers.tsv give a maximizing system and the two sorted magnitude patterns. Q5_coordinates.tsv contains all 450,642 triples (a,b,d) representing (a+bω)/d. Separate tables record squared magnitudes and the witnesses at the extremal values.
 
 The seed can also be regenerated using the archived six-input Julia enumeration described in the archive. Its SHA-256 is checked by both prepare_inputs.py and trip.jl.
+
+## Five quadripotent matrices (Proposition 4.7)
+
+To check the maximum of $|1-s^{\mathsf T}u|$, run the following commands from the working directory used above. Keep the same `$src` and `$env:LAA_SRC` settings. The Python check reads `Q4_bases.tsv` prepared by `prepare_inputs.py` or reconstructs it from the archived four-matrix bases if the file is absent. Run Python with assertions enabled.
+
+~~~powershell
+julia --startup-file=no "$src/verify_scale5.jl"
+python "$src/verify_scale.py"
+~~~
+
+The Julia program regenerates the four-matrix solutions and uses adjugates. The Python program applies Cramer's rule to the archived bases independently of the Julia output. Both methods retain 1,546 normal representatives and yield 40,357 admissible systems. Testing all $4^5$ choices of $s$ for each system gives 41,325,568 tests. The maximum squared modulus is 7,059, attained for $47-50\omega$ and $97+50\omega$.
+
+The original verification outputs are [exhaustive.log](exhaustive.log) (Julia) and [independent.log](independent.log) (Python).

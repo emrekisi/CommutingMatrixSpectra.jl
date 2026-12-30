@@ -1,0 +1,10 @@
+Q4 systems=2024785 support_orbits=3704 nonsingular_orbits=3063 normal_orbits=7701 vectors=65478456 direct_coordinates=5028
+nn = 1546
+cases = 40775
+reg = 40357
+valid = 40357
+smax = 6
+best = 7059//1
+hits = Set([((-28, -11, 1), (-26, -16, 1), (-20, -13, 1), (-18, -6, 1), (-4, -4, 1)), ((-17, 11, 1), (-12, 6, 1), (-10, 16, 1), (-7, 13, 1), (0, 4, 1))])
+factors = Set([(97, 50, 1), (47, -50, 1)])
+  2.095629 seconds (26.23 M allocations: 1.525 GiB, 12.30% gc time, 15.35% compilation time)

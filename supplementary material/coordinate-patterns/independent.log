@@ -1,0 +1,4 @@
+Surviving normals and assignments: 1546 40775
+Nonsingular all-nonzero solutions: 40357
+Tests of s, equality hits with repetitions, lambda pairs: 41325568 6 [(47, -50), (97, 50)]
+Maximum squared scale = 7059
