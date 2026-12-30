@@ -96,6 +96,65 @@ sub{font-size:.76em;vertical-align:-.22em}
  #range{font-size:13px;padding:0 3px}
  #exports button{padding:8px 10px}
 }
+
+/* Each row opens its own exact combination. */
+.viewC,.cActions button,.cNav button,#closeC{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--teal);background:white;border:1px solid #bad2cc;padding:6px 12px;min-height:36px}
+.viewC i{font:italic 17px/1 var(--serif)}
+.viewC:hover,.cActions button:hover,.cNav button:enabled:hover,#closeC:hover{background:#e6f3ed;border-color:#83afa4}
+.family .viewC{margin-top:10px}
+.cCell{width:1%;padding:6px 10px;position:sticky;right:0;background:#fff;border-left:1px solid #e2e9e8}
+th.cCell{background:#eff6f3;font:600 14px "Segoe UI",system-ui,sans-serif}
+tr:nth-child(even) .cCell{background:#fafcfb}
+tr:hover .cCell{background:#f1f9f6}
+#matrixC{width:min(650px,calc(100vw - 30px));padding:0;max-height:90vh;max-height:90dvh;border:1px solid #d3e3df;border-radius:15px;color:var(--ink);background:white;box-shadow:0 16px 60px #0b302c38;overscroll-behavior:contain}
+#matrixC[open]{display:flex;flex-direction:column}
+#matrixC::backdrop{background:rgba(11,38,36,.42)}
+.cHead,.cFoot,.cNav,.cActions{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.cHead{padding:20px 24px 16px;border-bottom:1px solid #dfebe7}
+.cHead h2{font-size:26px;margin-top:3px}
+#cPosition{color:var(--teal);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#closeC{padding:0;width:36px;flex:none;font:23px/1 var(--serif);border-color:transparent}
+#cPanel{padding:20px 24px 19px;overflow:auto;overscroll-behavior:contain;min-height:0}
+#cEquation,#cRestricted,.cMatrixArea,#cVector{font:19px/1.6 "Cambria Math",Cambria,Georgia,serif;overflow-wrap:anywhere}
+#cVector{margin-bottom:5px}
+#cVector i{color:var(--teal)}
+#cEquation i,#cEquation sub,#cSymbol{color:var(--teal)}
+#cRestricted{font-size:16px;color:var(--muted);margin-top:4px}
+#cDisplay{background:#f4f9f7;border:1px solid #dbeae4;border-radius:10px;padding:16px;margin:16px 0 12px}
+.cMatrixArea{overflow:auto;max-height:42vh;outline-offset:2px}
+.cMatrixRow{display:flex;align-items:center;justify-content:center;width:max-content;min-width:100%;gap:13px;padding:4px}
+#cSymbol{white-space:nowrap;font-size:21px}
+#cCells{position:relative;padding:4px 9px}
+#cCells:not(.compact)::before,#cCells:not(.compact)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:7px;border:solid #355f59;border-width:1.5px 0 1.5px 1.5px;pointer-events:none}
+#cCells:not(.compact)::after{left:auto;right:0;transform:rotate(180deg)}
+#cCells table{font-size:19px;line-height:1.45}
+#cCells tr,#cCells tr:hover{background:none}
+#cCells td{border:0;padding:4px 11px;white-space:nowrap}
+#cCells td.dim{color:#78918a}
+#cCells.compact{padding:0;line-height:1.65}
+.cMatrixRow:has(.compact){width:auto;display:block}
+#cDim{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+#cNote,#cStatus{color:var(--muted);font-size:14px;line-height:1.5}
+#cStatus:not(:empty){margin-top:10px;color:var(--teal)}
+.cFoot{border-top:1px solid #dfebe7;padding:15px 24px;flex-wrap:wrap}
+.cNav button{padding:6px 10px;min-width:37px;font-size:17px;line-height:1}
+.cNav button:disabled{color:#95aca6;border-color:#dbe5e1;cursor:default}
+.cActions{margin-left:auto;flex-wrap:wrap}
+#downloadC{background:var(--teal);border-color:var(--teal);color:white}
+#downloadC:hover{background:#064f49}
+@media(max-width:560px){
+  .cFoot,.cHead{padding:12px 14px}
+  .cHead h2{font-size:22px}
+  #cPanel{padding:14px}
+  #cDisplay{padding:10px}
+  .cActions,.cNav{gap:5px}
+  .cActions button,.cNav button{font-size:13px;padding:6px 8px;min-width:30px}
+  .cCell{padding:6px}
+  .viewC{padding:6px 9px}
+  #cCells td{padding:3px 8px}
+  .cMatrixRow{gap:9px}
+}
+
 </style>
 </head>
 <body>
@@ -156,6 +215,35 @@ sub{font-size:.76em;vertical-align:-.22em}
     </section>
   </div>
 </main>
+<dialog id="matrixC" aria-labelledby="cTitle" aria-describedby="cNote">
+  <div class="cHead">
+    <div><p id="cPosition" aria-live="polite"></p><h2 id="cTitle"></h2></div>
+    <button type="button" id="closeC" aria-label="Close matrix" autofocus>×</button>
+  </div>
+  <div id="cPanel">
+    <div id="cVector"></div>
+    <div id="cEquation"></div>
+    <div id="cRestricted" hidden></div>
+    <div id="cDisplay">
+      <div class="cMatrixArea" id="cArea" tabindex="0" role="region" aria-label="Matrix entries">
+        <div class="cMatrixRow"><span id="cSymbol"></span><div id="cCells"></div></div>
+      </div>
+      <p id="cDim"></p>
+    </div>
+    <p id="cNote"></p>
+    <p id="cStatus" role="status"></p>
+  </div>
+  <div class="cFoot">
+    <div class="cNav" id="cNav">
+      <button type="button" id="prevC" aria-label="Previous result" title="Previous result">←</button>
+      <button type="button" id="nextC" aria-label="Next result" title="Next result">→</button>
+    </div>
+    <div class="cActions">
+      <button type="button" id="copyC">Copy matrix</button>
+      <button type="button" id="downloadC">Matrix CSV</button>
+    </div>
+  </div>
+</dialog>
 <script id="core">
 "use strict";
 // An element [a,b,d] denotes (a+bω)/d. Reduction uses arbitrary-size integers.
@@ -541,7 +629,7 @@ function algebra(){
       return decode(s,c,u);
     };
   }
-  return {solve,valueText,zero,one,neg,index,decode};
+  return {solve,valueText,zero,one,neg,index,decode,group,plus,mul};
 }
 
 </script>
@@ -735,11 +823,170 @@ function coefficientRow(s,d,variable){
   return {coefficients,restrictions:[params.join(', ')+' ∈ ℂ ∖ {0}',...conditions]};
 }
 
-function family(s,d){
+// For every c in the selected family R*c=d, hence A*c=A[:,p]*d.
+// Keep numbers in the exact solver field. Do not evaluate display strings.
+function imageFor(s,req,fast){
+  const op=s.general?genAlg:alg;
+  const alphabet=s.general?null:alg.group(s.q);
+  const zero=s.general?new Map():alphabet[0];
+  const parsed=new Map();
+  function entry(i,j){
+    if(!s.general)return alphabet[fast.rows[i][j]];
+    const key=req.rows[i][j];
+    if(!parsed.has(key))parsed.set(key,genAlg.read(key));
+    return parsed.get(key);
+  }
+  const aligned=s.source==='matrices';
+  const keys=s.general?s.target.map(v=>genAlg.key(genAlg.unpack(v))):alphabet.map(v=>v.join(','));
+  const allowed=new Set(keys);
+  let pivots;
+  return function image(d){
+    if(d.length!==s.p.length)throw Error('invalid');
+    pivots??=Array.from({length:s.k},(_,i)=>s.p.map(j=>entry(i,j-1)));
+    const values=pivots.map((row,i)=>{
+      let v=zero;
+      for(let j=0;j<d.length;j++)
+        if(!op.zero(d[j])&&!op.zero(row[j]))v=op.plus(v,op.mul(row[j],d[j]));
+      const key=s.general?op.key(v):v.join(',');
+      if(aligned?key!==keys[i]:!allowed.has(key))throw Error('invalid');
+      return valueText(v);
+    });
+    return {diagonal:!aligned,n:aligned?s.order:s.k,values};
+  };
+}
+function matrixEntry(c,i,j){
+  return c.diagonal?(i===j?c.values[i]:'0'):c.values[i*c.n+j];
+}
+function matrixTextRows(c,sep){
+  const rows=[];
+  for(let i=0;i<c.n;i++){
+    const row=[];
+    for(let j=0;j<c.n;j++)row.push(matrixEntry(c,i,j).replaceAll('−','-'));
+    rows.push(row.join(sep));
+  }
+  return rows.join('\r\n');
+}
+function combination(terms,diag){
+  const lhs=diag?'<i>C</i><sub>diag</sub>':'<i>C</i>';
+  const parts=terms.map((term,i)=>{
+    const x=tag(diag?'D':'X',i+1);
+    // Keep parentheses around a sum or an expression containing a parameter.
+    const compound=/[+−]/.test(term.slice(1));
+    const negative=!compound&&term.startsWith('−');
+    const positive=negative?term.slice(1):term;
+    const factor=compound?'('+term+')':positive==='1'?'':positive;
+    const sign=i?(negative?' − ':' + '):(negative?'−':'');
+    return sign+factor+(factor?' · ':'')+x;
+  });
+  return lhs+' = '+parts.join('');
+}
+const cDialog=$('matrixC');
+let currentC=null;
+function cButton(i,affine){
+  return '<button type="button" class="viewC" data-result="'+i+'" aria-haspopup="dialog" aria-controls="matrixC" aria-label="View C for '+
+    (affine?'family ':'solution ')+(i+1)+'">View <i>C</i></button>';
+}
+function showC(i){
+  if(!data||i<0||i>=data.total)return;
+  const s=data,affine=s.p.length<s.m;
+  let c,row;
+  try{
+    const d=lookup(i);
+    c=s.image(d);
+    row=coefficientRow(s,d,tag);
+  }catch(e){
+    if(cDialog.open)cDialog.close();
+    notice(errors[e.message]||errors.invalid,true);
+    return;
+  }
+  currentC={c,i};
+  $('cTitle').textContent=c.diagonal?'Diagonal representative of C':'Resulting matrix C';
+  $('cPosition').textContent=(affine?'Family ':'Solution ')+fmt(i+1)+' of '+fmt(s.total);
+  $('cVector').innerHTML='<i>c</i> = ('+row.coefficients.join(', ')+')';
+  $('cEquation').innerHTML=combination(row.coefficients,c.diagonal);
+  $('cRestricted').hidden=!affine;
+  $('cRestricted').innerHTML=row.restrictions.join(', &nbsp;');
+  $('cSymbol').innerHTML=c.diagonal?'<i>C</i><sub>diag</sub> = ':'<i>C</i> = ';
+  $('cDim').textContent=c.n+' × '+c.n+(c.diagonal?' · diagonal matrix':' · matches the target Y');
+  const out=$('cCells'),compact=c.diagonal&&c.n>8;
+  out.classList.toggle('compact',compact);
+  out.replaceChildren();
+  if(compact){
+    out.textContent='diag('+c.values.join(', ')+')';
+  }else{
+    const table=document.createElement('table');
+    table.setAttribute('aria-label',c.diagonal?'Diagonal representative of C':'Resulting matrix C');
+    for(let a=0;a<c.n;a++){
+      const tr=table.insertRow();
+      for(let b=0;b<c.n;b++){
+        const td=tr.insertCell();
+        td.textContent=matrixEntry(c,a,b);
+        if(c.diagonal&&a!==b)td.className='dim';
+      }
+    }
+    out.append(table);
+  }
+  const detail=c.diagonal
+    ? 'Each Dⱼ uses column j of A as its diagonal. The entries of Ac appear in the order entered, including repeats. To recover C in the original basis, the full common eigenbasis and multiplicities are needed.'
+    : 'The entries above come from the linear combination of the input matrices Xⱼ in the order entered.';
+  $('cNote').textContent=(affine?'Every admissible choice of parameters in this family gives the same matrix. ':'')+detail;
+  $('cNav').hidden=s.total<=1;
+  $('prevC').disabled=i===0;
+  $('nextC').disabled=i===s.total-1;
+  $('cStatus').textContent='';
+  if(!cDialog.open)cDialog.showModal();
+  $('cPanel').scrollTop=$('cArea').scrollLeft=$('cArea').scrollTop=0;
+}
+$('body').addEventListener('click',e=>{
+  const button=e.target.closest('button[data-result]');
+  if(button)showC(Number(button.dataset.result));
+});
+$('closeC').onclick=()=>cDialog.close();
+cDialog.addEventListener('close',()=>{
+  if(!currentC||!data||cDialog.open)return;
+  const i=currentC.i;
+  currentC=null;
+  const destination=Math.floor(i/pageSize(data));
+  if(destination!==page)showPage(destination);
+  $('body').querySelector('[data-result="'+i+'"]')?.focus();
+});
+$('prevC').onclick=()=>{if(currentC)showC(currentC.i-1)};
+$('nextC').onclick=()=>{if(currentC)showC(currentC.i+1)};
+cDialog.addEventListener('keydown',e=>{
+  if(!currentC||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target===$('cArea'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();showC(currentC.i+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+$('downloadC').onclick=()=>{
+  if(!currentC)return;
+  const {c,i}=currentC;
+  const file=(c.diagonal?'C-diagonal-':'C-')+(i+1)+'.csv';
+  download(new Blob(['\ufeff',matrixTextRows(c,','),'\r\n'],{type:'text/csv;charset=utf-8'}),file);
+  $('cStatus').textContent='Prepared '+file;
+};
+$('copyC').onclick=async()=>{
+  if(!currentC)return;
+  const saved=currentC,text=matrixTextRows(saved.c,'\t');
+  let copied=false;
+  try{await navigator.clipboard.writeText(text);copied=true}
+  catch{
+    if(saved!==currentC)return;
+    const scratch=document.createElement('textarea');
+    scratch.style.cssText='position:fixed;opacity:0;left:0;top:0';
+    cDialog.append(scratch);
+    scratch.value=text;scratch.select();
+    try{copied=document.execCommand('copy')}catch{}
+    scratch.remove();$('copyC').focus();
+  }
+  if(saved===currentC)$('cStatus').textContent=copied?'Matrix copied.':'Use Matrix CSV to save the entries.';
+};
+
+function family(s,d,i){
   const {coefficients,restrictions}=coefficientRow(s,d,tag);
   const lines=coefficients.map((expr,j)=>
     '<div class="line"><span>'+tag('c',j+1)+' =</span><span>'+expr+'</span></div>');
-  return '<div class="family">'+lines.join('')+'<div class="restrictions">'+restrictions.join(', &nbsp;')+'</div></div>';
+  return '<div class="family">'+lines.join('')+'<div class="restrictions">'+restrictions.join(', &nbsp;')+'</div>'+cButton(i,true)+'</div>';
 }
 
 const pageSize=s=>s.m>s.p.length?Math.max(1,Math.floor(12/s.m)):16;
@@ -753,14 +1000,14 @@ function showPage(n){
   const root=$('body');
   if(affine){
     let html='';
-    for(let i=start;i<end;i++)html+=family(s,lookup(i));
+    for(let i=start;i<end;i++)html+=family(s,lookup(i),i);
     root.innerHTML=html;
   }else{
     let html='<div class="table" tabindex="0"><table><thead><tr>';
     for(let j=1;j<=s.m;j++)html+='<th scope="col">'+tag('c',j)+'</th>';
-    html+='</tr></thead><tbody>';
+    html+='<th class="cCell" scope="col">Matrix</th></tr></thead><tbody>';
     for(let i=start;i<end;i++)
-      html+='<tr>'+lookup(i).map(v=>'<td>'+valueText(v)+'</td>').join('')+'</tr>';
+      html+='<tr>'+lookup(i).map(v=>'<td>'+valueText(v)+'</td>').join('')+'<td class="cCell">'+cButton(i,false)+'</td></tr>';
     const offset=root.firstElementChild?.scrollLeft||0;
     root.innerHTML=html+'</tbody></table></div>';
     root.firstElementChild.scrollLeft=offset;
@@ -778,6 +1025,9 @@ function stop(){
 }
 function clearResult(){
   stop();
+  currentC=null;
+  if(cDialog.open)cDialog.close();
+  $('cCells').replaceChildren();
   data=lookup=null;
   resetDownloads();
   result.hidden=true;
@@ -814,7 +1064,10 @@ function display(s){
   meaning.textContent=!s.total?'No choice of nonzero coefficients satisfies every row.':
     name==='family'?'Each family describes infinitely many solutions. The parameters are complex and must satisfy the restrictions shown.':
     s.total===1?'The entries below are the coefficients in input order.':'Each row gives one coefficient vector in input order.';
-  if(s.total){showPage(0);configureDownloads()}
+  if(s.total){
+    meaning.textContent+=s.source==='matrices'?' Select View C to see the resulting matrix.':' Select View C to see the diagonal matrix for the entered rows.';
+    showPage(0);configureDownloads();
+  }
   // Keep the inputs in view when the first few rows fit below them.
   const box=result.getBoundingClientRect();
   const bottom=Math.min(box.bottom,$('body').getBoundingClientRect().top+162);
@@ -1021,6 +1274,7 @@ function solve(){
     if(id!==job)return;
     s.A=rows;s.source=req.mode==='aligned'?'matrices':'joint';
     if(s.source==='matrices')s.order=Math.sqrt(s.k);
+    Object.defineProperty(s,'image',{value:imageFor(s,req,fast)});
     try{display(s)}catch{report({key:'invalid'})}
   }
   if(julia){

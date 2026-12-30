@@ -1,0 +1,6 @@
+problem	full	representatives	homogeneous	kept_zero	tested	repeats	full_ms	orbit_ms
+2_cubic	351	351	0	0	351	29	1.09288	1.04498
+2_quadripotent	180	55	5	3	60	56	0.06501	0.03211
+3_tripotent	8463	4043	131	38	4174	2	19.88185	12.01755
+4_involutive	7458	3648	104	28	3752	2	27.8295	15.30505
+3_quadripotent	88564	29001	351	108	29352	1	61.6333	27.9492
