@@ -4,20 +4,27 @@
 
 Let $A_1,\ldots,A_6\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripotent matrices. We determine all $(c_1,\ldots,c_6)\in(\mathbb C^\times)^6$ for which $c_1A_1+\cdots+c_6A_6$ is tripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_6=\Gamma=\{1,0,-1\}`$.
 
-## Statistics
+## Results
 
-| Quantity | Count |
-| :--- | ---: |
-| One-row equations | 364 |
-| All systems | $2^{364}-1$ |
-| Systems requiring RREF in Algorithm 1 | 3,152,005,017,525 |
-| Intersections | Not counted |
-| Feasible systems | Not enumerated |
-| Groups | Not enumerated |
-| Groups consisting entirely of overdetermined systems | Not enumerated |
-| Groups containing at least one overdetermined system | Not enumerated |
+All positive-dimensional affine families and isolated coefficient vectors have been determined up to the symmetry described in Section 3.5. The grouping of all feasible systems remains incomplete.
 
-The RREF count is $\sum_{k=1}^6\binom{364}{k}$ for a full run of Algorithm 1. Here we solve specified systems individually. The global catalogue has not been enumerated.
+We may permute all seven coordinates of $(c_1,\ldots,c_6,-1)$, including the target coordinate, and change the sign of each coordinate independently. We then normalize the last coordinate to $-1$.
+
+See the catalogues of [affine families](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/v1.0.0/backup/docs/affine_catalogue.md) and [isolated coefficient vectors](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/v1.0.0/backup/docs/tripotent_isolated.md). The [separate count](../supplementary%20material/counts/six_tripotent.jl) covers systems with 122 to 196 rows. The group numbers in that calculation refer only to this range.
+
+## Finding the solutions
+
+Take rows 122, 284, 338, 356, 362 and 364. They form the identity matrix of order 6. Thus, each $c_j$ belongs to $\Gamma$ and is nonzero.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 6_tripotent 122 284 338 356 362 364
+~~~
+
+The program gives the $2^6=64$ solutions of system 2889900674186. They form the set $`\{1,-1\}^6`$.
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -392,15 +399,9 @@ Since $\Gamma=-\Gamma$, opposite rows yield the same condition on the coefficien
 
 Let $S$ be the set of indices $j$ for which $r_j$ or $-r_j$ belongs to the joint support. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
-## ZMC
-
-The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
-
-## NS
-
-A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. The Julia query returns the empty set for each such system.
-
 ## Groups
+
+For example, changing the sign of the last coefficient takes the solutions of system 1 to those of system 3.
 
 The Julia query gives the complete solution set for each specified system. The following one-row systems illustrate the grouping by signed permutations. Global group numbers have not been assigned. The problem identifier is `6_tripotent`.
 
@@ -446,6 +447,45 @@ F(\{1\})=\left\{\left(b-(t_2+\cdots+t_6),t_2,\ldots,t_6\right)\mid b\in\Gamma,\ 
 | $241_{(241)}$ | $(1,-2,-3,-4,-5,6)$ |
 | $243_{(243)}$ | $(1,-2,-3,-4,-5,-6)$ |
 
-## Julia
+## Statistics
+
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Count |
+| :--- | ---: |
+| One-row equations | 364 |
+| All systems | $2^{364}-1$ |
+| Systems requiring RREF in Algorithm 1 | 3,152,005,017,525 |
+| Intersections | Not counted |
+| Feasible systems | Not enumerated |
+| Groups | Not enumerated |
+| Groups consisting entirely of overdetermined systems | Not enumerated |
+| Groups containing at least one overdetermined system | Not enumerated |
+
+The RREF count is $\sum_{k=1}^6\binom{364}{k}$ for a full run of Algorithm 1. Here we solve specified systems individually.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
+
+### NS
+
+A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. The Julia query returns the empty set for each such system.
+
+</details>
+
+## Julia implementation
 
 [query.jl](../julia%20codes/query.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

@@ -4,27 +4,30 @@
 
 Let $A_1,\ldots,A_3\in\mathbb C^{n\times n}$ be nonzero pairwise commuting diagonalizable matrices with $`\sigma(A_i)\subseteq\Lambda_i=\{x_{i,1},x_{i,2},x_{i,3}\}`$ for $1\le i\le 3$. We determine all $(c_1,\ldots,c_3)\in(\mathbb C^\times)^3$ for which $`\sigma(c_1A_1+\cdots+c_3A_3)\subseteq\Gamma=\{g_1,g_2,g_3\}`$. The prescribed sets may properly contain the corresponding spectra.
 
-In the generic case, the input and target roots are algebraically independent over $\mathbb Q$. In Example 3.12, $`\Lambda_1=\{1,2,3\}`$ and $`\Lambda_2=\{10,12,14\}`$ in both cases.
+In the [generic case](#generic-roots), the input and target roots are algebraically independent over $\mathbb Q$. In Example 3.12, $`\Lambda_1=\{1,2,3\}`$ and $`\Lambda_2=\{10,12,14\}`$ in both cases.
 
 | Case | $\Lambda_3$ | $\Gamma$ |
 | :--- | ---: | ---: |
 | [Example 3.12a](#example-312a) | $`\{20,24,28\}`$ | $`\{52,56,60\}`$ |
 | [Example 3.12b](#example-312b) | $`\{-36,-32,-28\}`$ | $`\{-4,0,4\}`$ |
 
-## Statistics
+## Results
 
-| Quantity | Generic roots | Example 3.12a | Example 3.12b |
-| :--- | ---: | ---: | ---: |
-| One-row equations | 27 | 27 | 27 |
-| All systems | 134,217,727 | 134,217,727 | 134,217,727 |
-| Systems solved by RREF | 3,303 | 3,303 | 3,303 |
-| Intersections | 16,902 | 554,375 | 557,346 |
-| Feasible systems | 3,438 | 549,392 | 551,240 |
-| Groups | 3,438 | 6,011 | 5,942 |
-| Groups consisting entirely of overdetermined systems | 162 (4.71%) | 2,783 (46.30%) | 2,672 (44.97%) |
-| Groups containing at least one overdetermined system | 162 (4.71%) | 2,784 (46.32%) | 2,675 (45.02%) |
+For [generic roots](#generic-roots), we obtain 3,438 groups. For the roots in [Example 3.12(a)](#example-312a) and [Example 3.12(b)](#example-312b), we obtain 6,011 and 5,942 groups, respectively. The group numbers refer to the chosen roots.
 
-Both percentages refer to all groups in the corresponding column. The last count includes the preceding one.
+## Finding the solutions
+
+In Example 3.12(b), take rows 3, 5, 6 and 12.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 3_cubic_example_3_12_b 3 5 6 12
+~~~
+
+The solutions of system $8462_{(3,5,6,12)}$ are $(4,2,1)$ and $(-4,-2,-1)$. This system is the representative of Group 4071 in [case (b)](#example-312b).
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -96,36 +99,9 @@ Let $S$ be the set of indices $j$ for which $r_j$ belongs to the joint support. 
 
 </details>
 
-## ZMC
-
-All input roots are nonzero in the cases tabulated above. Hence $\mathrm{ZMC}=\varnothing$.
-
-## NS
-
-**Generic roots**
-
-<details>
-<summary>Infeasible systems for generic roots</summary>
-
-Inclusive ranges of system numbers. The total is 134,214,289.
-
-379, 430, 559, 753, 876, 1051, 1168, 1280, 1436, 1681, 1904, 1974, 2106, 2288, 2451, 2488, 2521, 2655, 2773, 2849, 3084, 3220, 3235, 3261, 3280, 3284, 3303–3498, 3500–3537, 3539–3588, 3590–3600, 3602–3775, 3777–3814, 3816–3865, 3867–3877, 3879–3998, 4000–4014, 4016–4106, 4108–4113, 4115–4213, 4215–4330, 4332–4424, 4426–4541, 4543–4632, 4634–4648, 4650–4740,
-
-4742–4747, 4749–4787, 4789–4904, 4906–4941, 4943–5058, 5060–6088, 6090–6124, 6126–6169, 6171–6178, 6180–6297, 6299–6405, 6407–6512, 6514–6545, 6547–6629, 6631–6644, 6646–6740, 6742–6848, 6850–6931, 6933–7039, 7041–7086, 7088–7119, 7121–7203, 7205–7218, 7220–7257, 7259–7365, 7367–8336, 8338–8435, 8437–8568, 8570–8667, 8669–8746, 8748–8763, 8765–8863, 8865–8871, 8873–8970, 8972–9069, 9071–9142, 9144–9241, 9243–9263, 9265–9280, 9282–9380, 9382–9388, 9390–10305, 10307–10392, 10394–10422, 10424–10455,
-
-10457–10516, 10518–10603, 10605–10633, 10635–10666, 10668–10769, 10771–10782, 10784–10850, 10852–10854, 10856–10927, 10929–11017, 11019–11081, 11083–11171, 11173–12072, 12074–12153, 12155–12180, 12182–12207, 12209–12308, 12310–12389, 12391–12466, 12468–12493, 12495–12556, 12558–12565, 12567–12634, 12636–12715, 12717–13650, 13652–13722, 13724–13822, 13824–13894, 13896–13949, 13951–13963, 13965–14039, 14041–14044, 14046–14886, 14888–14934, 14936–15003, 15005–15024, 15026–15040, 15042–15088, 15090–15157, 15159–15178, 15180–16025, 16027–16070, 16072–16133, 16135–16151, 16153–17898,
-
-17900–17910, 17912–18004, 18006–18016, 18018–18083, 18085–18090, 18092–18154, 18156–18221, 18223–18285, 18287–18292, 18294–18323, 18325–18360, 18362–18568, 18570–18577, 18579–18642, 18644–18713, 18715–18728, 18730–18788, 18790–18844, 18846–18882, 18884–18897, 18899–18927, 18929–19103, 19105–19182, 19184–19234, 19236–19242, 19244–19305, 19307–19351, 19353–19373, 19375–19381, 19383–19530, 19532–19563, 19565–19597, 19599–19630, 19632–19679, 19681–19683, 19685–19720, 19722–19757, 19759–19890, 19892–19917, 19919–19964, 19966–20005, 20007–20014, 20016–20047, 20049–20187, 20189–20233,
-
-20235–20261, 20263–20266, 20268–20367, 20369–20388, 20390–20404, 20406–20425, 20427–20531, 20533–20549, 20551–134217727.
-
-</details>
-
-**Example 3.12**
-
-A system is infeasible if and only if its row index set is contained in none of the listed closures. There are 133,668,335 such systems in the first case and 133,666,487 in the second.
-
 ## Groups
+
+For example, the [table for Example 3.12(b)](../supplementary%20material/data/3_cubic/example_3_12_b.tsv) gives the members of Group 4071 by size. Each of its 521,115 systems has the two solutions given above.
 
 An asterisk indicates that every system in the group is overdetermined. Group numbers refer to the specified roots.
 
@@ -17205,6 +17181,66 @@ In the tables below, $L$ identifies the list of words for the representative. An
 
 </details>
 
-## Julia
+## Statistics
 
-[catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_12.jl](../supplementary%20material/data/3_cubic/example_3_12.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Generic roots | Example 3.12a | Example 3.12b |
+| :--- | ---: | ---: | ---: |
+| One-row equations | 27 | 27 | 27 |
+| All systems | 134,217,727 | 134,217,727 | 134,217,727 |
+| Systems solved by RREF | 3,303 | 3,303 | 3,303 |
+| Intersections | 16,902 | 554,375 | 557,346 |
+| Feasible systems | 3,438 | 549,392 | 551,240 |
+| Groups | 3,438 | 6,011 | 5,942 |
+| Groups consisting entirely of overdetermined systems | 162 (4.71%) | 2,783 (46.30%) | 2,672 (44.97%) |
+| Groups containing at least one overdetermined system | 162 (4.71%) | 2,784 (46.32%) | 2,675 (45.02%) |
+
+Both percentages refer to all groups in the corresponding column. The last count includes the preceding one.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+All input roots are nonzero in the cases tabulated above. Hence $\mathrm{ZMC}=\varnothing$.
+
+### NS
+
+**Generic roots**
+
+<details>
+<summary>Infeasible systems for generic roots</summary>
+
+Inclusive ranges of system numbers. The total is 134,214,289.
+
+379, 430, 559, 753, 876, 1051, 1168, 1280, 1436, 1681, 1904, 1974, 2106, 2288, 2451, 2488, 2521, 2655, 2773, 2849, 3084, 3220, 3235, 3261, 3280, 3284, 3303–3498, 3500–3537, 3539–3588, 3590–3600, 3602–3775, 3777–3814, 3816–3865, 3867–3877, 3879–3998, 4000–4014, 4016–4106, 4108–4113, 4115–4213, 4215–4330, 4332–4424, 4426–4541, 4543–4632, 4634–4648, 4650–4740,
+
+4742–4747, 4749–4787, 4789–4904, 4906–4941, 4943–5058, 5060–6088, 6090–6124, 6126–6169, 6171–6178, 6180–6297, 6299–6405, 6407–6512, 6514–6545, 6547–6629, 6631–6644, 6646–6740, 6742–6848, 6850–6931, 6933–7039, 7041–7086, 7088–7119, 7121–7203, 7205–7218, 7220–7257, 7259–7365, 7367–8336, 8338–8435, 8437–8568, 8570–8667, 8669–8746, 8748–8763, 8765–8863, 8865–8871, 8873–8970, 8972–9069, 9071–9142, 9144–9241, 9243–9263, 9265–9280, 9282–9380, 9382–9388, 9390–10305, 10307–10392, 10394–10422, 10424–10455,
+
+10457–10516, 10518–10603, 10605–10633, 10635–10666, 10668–10769, 10771–10782, 10784–10850, 10852–10854, 10856–10927, 10929–11017, 11019–11081, 11083–11171, 11173–12072, 12074–12153, 12155–12180, 12182–12207, 12209–12308, 12310–12389, 12391–12466, 12468–12493, 12495–12556, 12558–12565, 12567–12634, 12636–12715, 12717–13650, 13652–13722, 13724–13822, 13824–13894, 13896–13949, 13951–13963, 13965–14039, 14041–14044, 14046–14886, 14888–14934, 14936–15003, 15005–15024, 15026–15040, 15042–15088, 15090–15157, 15159–15178, 15180–16025, 16027–16070, 16072–16133, 16135–16151, 16153–17898,
+
+17900–17910, 17912–18004, 18006–18016, 18018–18083, 18085–18090, 18092–18154, 18156–18221, 18223–18285, 18287–18292, 18294–18323, 18325–18360, 18362–18568, 18570–18577, 18579–18642, 18644–18713, 18715–18728, 18730–18788, 18790–18844, 18846–18882, 18884–18897, 18899–18927, 18929–19103, 19105–19182, 19184–19234, 19236–19242, 19244–19305, 19307–19351, 19353–19373, 19375–19381, 19383–19530, 19532–19563, 19565–19597, 19599–19630, 19632–19679, 19681–19683, 19685–19720, 19722–19757, 19759–19890, 19892–19917, 19919–19964, 19966–20005, 20007–20014, 20016–20047, 20049–20187, 20189–20233,
+
+20235–20261, 20263–20266, 20268–20367, 20369–20388, 20390–20404, 20406–20425, 20427–20531, 20533–20549, 20551–134217727.
+
+</details>
+
+**Example 3.12**
+
+A system is infeasible if and only if its row index set is contained in none of the listed closures. There are 133,668,335 such systems in the first case and 133,666,487 in the second.
+
+</details>
+
+## Julia implementation
+
+[query.jl](../julia%20codes/query.jl) · [catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_12.jl](../supplementary%20material/data/3_cubic/example_3_12.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

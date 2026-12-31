@@ -2,9 +2,9 @@
 
 E. Kişi, M. Sarduvan, H. Özdemir, N. Kalaycı. *Special Matrices* **9** (2021), 305–320. [Published paper](https://doi.org/10.1515/spma-2020-0138)
 
-## Our solution
+[Result](#result-of-the-comparison) · [Additional solutions](#additional-solutions-and-supports) · [Counterexamples](#counterexamples) · [Comparison](#comparison) · [Groups](#groups) · [Julia](#julia-implementation)
 
-### Problem
+## Problem
 
 We consider commuting nonzero inputs and nonzero coefficients. C refers to two cubic matrices with three distinct prescribed roots in each list. D, T and V refer to two quadripotent matrices, three tripotent matrices and four involutions, respectively. Each sign change or permutation acts on the corresponding coefficient as well.
 
@@ -16,24 +16,395 @@ For T and V we record a group when an entire solution branch occurs in the state
 | T | tripotent, tripotent, tripotent | tripotent |
 | V | involutive, involutive, involutive, involutive | tripotent |
 
-### Statistics
+## Result of the comparison
 
-C has nine labelled rows and 511 nonempty subsets. The nine singletons and 36 pairs give the first 45 tests. The other 466 subsets require all their row conditions. The numerical counts below concern D, T and V.
+We distinguish the corrections to Theorems 4 and 5 from the solution branches absent from the explicit alternatives of Theorems 6 and 7. In comparing the alternatives we keep the indicated order and signs. We then apply Remark 3 to systems with additional equations.
 
-| Quantity | D | T | V |
+### Corrections to formulas and conditions
+
+**Theorem 4 · C4–C9.** On a single row $(x,y)$ we have $ax+by=h_1$. For $x\ne0$, division by $x$ gives $a+(y/x)b=h_1/x$. The divisor is the first entry of the row under consideration.
+
+**Theorem 4 · Two rows.** For nonzero determinant, the two row equations determine the pair uniquely. The correction table specifies the affected positions for $a$ in C12, C14, C25 and C26, and for $b$ in C17, C28 and C29. In C22 the levels of the second input are 2 and 1, in this order.
+
+The indicated entries require the following corrections for nonzero determinant. Positions refer to the printed coefficient lists.
+
+| Type | Position in the list | Assignments in row order | Correct by the row formula |
 | --- | --- | --- | --- |
-| One-row equations | 5 | 13 | 8 |
-| All systems | 31 | 8,191 | 255 |
-| Systems solved by RREF | 15 | 377 | 162 |
-| Intersections | 10 | 1,701 | 93 |
-| Feasible systems | 15 | 1,899 | 254 |
-| Groups | 4 | 47 | 14 |
-| Groups consisting entirely of overdetermined systems | 0 (0.00%) | 18 (38.30%) | 5 (35.71%) |
-| Groups containing at least one overdetermined system | 0 (0.00%) | 21 (44.68%) | 5 (35.71%) |
+| C12 | 1,2 | $\alpha \beta$, $\alpha \gamma$ | $a$ |
+| C14 | 8 | $\gamma \beta$ | $a$ |
+| C17 | 2,3,6,7,8,9 | $\alpha \beta$, $\alpha \gamma$, $\beta \gamma$, $\gamma \alpha$, $\gamma \beta$, $\gamma \gamma$ | $b$ |
+| C25 | 5 | $\beta \beta$ | $a$ |
+| C26 | 5 | $\beta \beta$ | $a$ |
+| C28 | 1 | $\alpha \alpha$ | $b$ |
+| C29 | 1 | $\alpha \alpha$ | $b$ |
+| C22 | 1–9 | All ordered pairs | The second input must use levels 2 and 1. |
 
-The counts refer to the complete catalogues over $\mathbb C$ before the restrictions of the paper are imposed. Each percentage refers to the groups in the same column.
+**Theorem 5 · D1.** For systems 1 and 2, interchanging the inputs replaces a slope $r$ by $1/r$. The condition for equal inputs in system 3 is unchanged.
 
-### One-row equations
+**Theorem 5 · D2.** In system 6 the listed coefficient pairs agree with the row equations. In the matrix condition printed as (a7), the coefficient of $Q_j$ should be $(-5+i\sqrt{3})/9$. The factor $i$ is missing in the printed expression.
+
+**Examples for Theorem 5.**
+
+In Theorem 5 take $Q_2=I$ and $Q_1=\omega Q_2$. The pair $(-\omega^2,1)$ gives zero. It satisfies $\omega a+b\in\Gamma$ but fails the printed slope condition.
+
+For the item printed as (a7) take $Q_j=I_2$, $Q_k=\mathrm{diag}(\omega,\omega^2)$ and $a=b=-1$. The result is quadripotent, whereas the printed polynomial fails on both nonreal slopes. Its coefficient of $Q_j$ is $(-5+\sqrt3)/9$ in place of $(-5+i\sqrt3)/9$.
+
+### Groups with more equations than unknowns
+
+**T30–T47 \* ‡.** Every system in these 18 groups has more than three equations. No system with at most three equations gives the same complete solution set, up to the permitted transformations.
+
+**V10–V14 \* ‡.** The 92 systems in these five groups have five, six or seven equations in four unknowns. Each individual quadruple already occurs, up to the permitted transformations, in a four-row system of V7. The complete sets require more than four rows.
+
+## Additional solutions and supports
+
+### Systems with additional solutions
+
+For each group, the table identifies the systems for which at least one solution branch is absent from the explicit alternatives of Theorem 6 (T) or Theorem 7 (V). The detailed tables give the missing points and equations.
+
+| Group | Members marked † | System numbers |
+| --- | --- | --- |
+| T4 | 3 of 12 | 46, 59, 74 |
+| T5 | 8 of 12 | All except 20, 30, 32, 41 |
+| T6 | 8 of 12 | All except 52, 54, 67, 69 |
+| T37 | 24 of 24 | All 24 systems |
+| T44 | 4 of 4 | All 4 systems |
+| V5 | 8 of 8 | All 8 systems |
+| V8 | 22 of 24 | All except 95, 96 |
+| V10 | 47 of 48 | All except 170 |
+| V11 | 2 of 8 | 169, 176 |
+| V12 | 15 of 16 | All except 246 |
+| V13 | 6 of 12 | 221, 222, 226, 227, 229, 232 |
+| V14 | 6 of 8 | All except 253, 254 |
+
+**T4 †.** Of the twelve systems in this group, only 46, 59 and 74 have additional branches. For instance, in system 46, the two additional families satisfy $(a+b,c)=(-2,-1)$ or $(a+b,c)=(2,1)$.
+
+**T44 \* † ‡.** Each of the four systems in this group has four equations in three unknowns (\*). The explicit alternatives of Theorem 6 omit the 14 triples of system 551 (†). No system with at most three equations gives this complete set (‡).
+
+Following Remark 3, we intersect the solution sets of systems 131 and 135. Each contains 18 triples. Their intersection consists of the 14 triples of system 551.
+
+$$
+F(\{1,6,8,12\})=F(\{1,6,8\})\cap F(\{1,6,12\}).
+$$
+
+**V11 \* † ‡.** All eight systems have five equations in four unknowns and require more than four equations for their complete solution sets. The dagger concerns only systems 169 and 176.
+
+<details>
+<summary>† T · branches absent from the indicated alternatives</summary>
+
+| Group | Systems | Missing points or equations |
+| --- | --- | --- |
+| T4 | 46 | $`(a+b,c)\in\{(-2,-1),(2,1)\}`$ † |
+| T4 | 74 | $`(a+c,b)\in\{(-2,-1),(2,1)\}`$ † |
+| T4 | 59 | $`(a,b+c)\in\{(-1,-2),(1,2)\}`$ † |
+| T5 | 73 | $`(a+2c,b+c)\in\{(-2,-1),(-1,-1),(1,1),(2,1)\}`$ † |
+| T5 | 24 | $`(a+2c,b-c)\in\{(-2,1),(-1,1),(1,-1),(2,-1)\}`$ † |
+| T5 | 51 | $`(a+c,b+2c)\in\{(-1,-2),(-1,-1),(1,1),(1,2)\}`$ † |
+| T5 | 37 | $`(a+c,b-2c)\in\{(-1,1),(-1,2),(1,-2),(1,-1)\}`$ † |
+| T5 | 43 | $`(a-2c,b+c)\in\{(-2,1),(-1,1),(1,-1),(2,-1)\}`$ † |
+| T5 | 84 | $`(a-2c,b-c)\in\{(-2,-1),(-1,-1),(1,1),(2,1)\}`$ † |
+| T5 | 18 | $`(a-c,b+2c)\in\{(-1,1),(-1,2),(1,-2),(1,-1)\}`$ † |
+| T5 | 64 | $`(a-c,b-2c)\in\{(-1,-2),(-1,-1),(1,1),(1,2)\}`$ † |
+| T6 | 50 | $`(a+c,b+c)\in\{(-1,-2),(1,2)\}`$ † |
+| T6 | 78 | $`(a+c,b+c)\in\{(-2,-1),(2,1)\}`$ † |
+| T6 | 27 | $`(a+c,b-c)\in\{(-1,2),(1,-2)\}`$ † |
+| T6 | 35 | $`(a+c,b-c)\in\{(-2,1),(2,-1)\}`$ † |
+| T6 | 29 | $`(a-c,b+c)\in\{(-1,2),(1,-2)\}`$ † |
+| T6 | 33 | $`(a-c,b+c)\in\{(-2,1),(2,-1)\}`$ † |
+| T6 | 65 | $`(a-c,b-c)\in\{(-1,-2),(1,2)\}`$ † |
+| T6 | 80 | $`(a-c,b-c)\in\{(-2,-1),(2,1)\}`$ † |
+| T37 | 690 | $\pm (1,-2,-3)$ † |
+| T37 | 697 | $\pm (1,-2,3)$ † |
+| T37 | 769 | $\pm (1,-3,-2)$ † |
+| T37 | 517 | $\pm (1,-3,2)$ † |
+| T37 | 528 | $\pm (1,2,-3)$ † |
+| T37 | 815 | $\pm (1,2,3)$ † |
+| T37 | 901 | $\pm (1,3,-2)$ † |
+| T37 | 971 | $\pm (1,3,2)$ † |
+| T37 | 661 | $\pm (2,-1,-3)$ † |
+| T37 | 719 | $\pm (2,-1,3)$ † |
+| T37 | 606 | $\pm (2,-3,-1)$ † |
+| T37 | 411 | $\pm (2,-3,1)$ † |
+| T37 | 501 | $\pm (2,1,-3)$ † |
+| T37 | 835 | $\pm (2,1,3)$ † |
+| T37 | 950 | $\pm (2,3,-1)$ † |
+| T37 | 1027 | $\pm (2,3,1)$ † |
+| T37 | 511 | $\pm (3,-1,-2)$ † |
+| T37 | 842 | $\pm (3,-1,2)$ † |
+| T37 | 432 | $\pm (3,-2,-1)$ † |
+| T37 | 639 | $\pm (3,-2,1)$ † |
+| T37 | 941 | $\pm (3,1,-2)$ † |
+| T37 | 1051 | $\pm (3,1,2)$ † |
+| T37 | 1064 | $\pm (3,2,-1)$ † |
+| T37 | 1083 | $\pm (3,2,1)$ † |
+| T44 | 671 | $\pm (2/3,1/3,1/3), \pm (2/3,1/3,-2/3), \pm (2/3,-2/3,1/3), \pm (1/3,2/3,2/3), \pm (1/3,2/3,-1/3), \pm (1/3,-1/3,2/3), \pm (1/3,-1/3,-1/3)$ † |
+| T44 | 709 | $\pm (2/3,1/3,2/3), \pm (2/3,1/3,-1/3), \pm (2/3,-2/3,-1/3), \pm (1/3,2/3,1/3), \pm (1/3,2/3,-2/3), \pm (1/3,-1/3,1/3), \pm (1/3,-1/3,-2/3)$ † |
+| T44 | 551 | $\pm (2/3,2/3,-1/3), \pm (2/3,-1/3,2/3), \pm (2/3,-1/3,-1/3), \pm (1/3,1/3,1/3), \pm (1/3,1/3,-2/3), \pm (1/3,-2/3,1/3), \pm (1/3,-2/3,-2/3)$ † |
+| T44 | 785 | $\pm (2/3,2/3,1/3), \pm (2/3,-1/3,1/3), \pm (2/3,-1/3,-2/3), \pm (1/3,1/3,2/3), \pm (1/3,1/3,-1/3), \pm (1/3,-2/3,2/3), \pm (1/3,-2/3,-1/3)$ † |
+
+</details>
+
+<details>
+<summary>† V · branches absent from the indicated alternatives</summary>
+
+| Group | Systems | Missing points or equations |
+| --- | --- | --- |
+| V5 | 79 | $`(a+d,b+d,c+d)\in\{(-1,-1,-1),(-1,-1/2,-1/2),(-1/2,-1,-1/2),(-1/2,-1/2,-1),(1/2,1/2,1),(1/2,1,1/2),(1,1/2,1/2),(1,1,1)\}`$ † |
+| V5 | 55 | $`(a+d,b+d,c-d)\in\{(-1,-1,1),(-1,-1/2,1/2),(-1/2,-1,1/2),(-1/2,-1/2,1),(1/2,1/2,-1),(1/2,1,-1/2),(1,1/2,-1/2),(1,1,-1)\}`$ † |
+| V5 | 50 | $`(a+d,b-d,c+d)\in\{(-1,1/2,-1/2),(-1,1,-1),(-1/2,1/2,-1),(-1/2,1,-1/2),(1/2,-1,1/2),(1/2,-1/2,1),(1,-1,1),(1,-1/2,1/2)\}`$ † |
+| V5 | 59 | $`(a+d,b-d,c-d)\in\{(-1,1/2,1/2),(-1,1,1),(-1/2,1/2,1),(-1/2,1,1/2),(1/2,-1,-1/2),(1/2,-1/2,-1),(1,-1,-1),(1,-1/2,-1/2)\}`$ † |
+| V5 | 49 | $`(a-d,b+d,c+d)\in\{(-1,1/2,1/2),(-1,1,1),(-1/2,1/2,1),(-1/2,1,1/2),(1/2,-1,-1/2),(1/2,-1/2,-1),(1,-1,-1),(1,-1/2,-1/2)\}`$ † |
+| V5 | 62 | $`(a-d,b+d,c-d)\in\{(-1,1/2,-1/2),(-1,1,-1),(-1/2,1/2,-1),(-1/2,1,-1/2),(1/2,-1,1/2),(1/2,-1/2,1),(1,-1,1),(1,-1/2,1/2)\}`$ † |
+| V5 | 69 | $`(a-d,b-d,c+d)\in\{(-1,-1,1),(-1,-1/2,1/2),(-1/2,-1,1/2),(-1/2,-1/2,1),(1/2,1/2,-1),(1/2,1,-1/2),(1,1/2,-1/2),(1,1,-1)\}`$ † |
+| V5 | 86 | $`(a-d,b-d,c-d)\in\{(-1,-1,-1),(-1,-1/2,-1/2),(-1/2,-1,-1/2),(-1/2,-1/2,-1),(1/2,1/2,1),(1/2,1,1/2),(1,1/2,1/2),(1,1,1)\}`$ † |
+| V8 | 98 | $\pm (1,-1/2,-1,1/2), \pm (1,-1,-1/2,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1,1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,1/2,-1)$ † |
+| V8 | 101 | $\pm (1,-1/2,-1/2,1), \pm (1,-1,1/2,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1,1), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,1,-1/2)$ † |
+| V8 | 111 | $\pm (1,-1/2,1,-1/2), \pm (1,-1,1/2,1/2), \pm (1/2,1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1/2,1)$ † |
+| V8 | 130 | $\pm (1,-1/2,1,1/2), \pm (1,-1,1/2,-1/2), \pm (1/2,1/2,1,1), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1/2,-1)$ † |
+| V8 | 108 | $\pm (1,-1/2,1/2,-1), \pm (1,-1,-1/2,-1/2), \pm (1/2,1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1,1/2)$ † |
+| V8 | 129 | $\pm (1,-1/2,1/2,1), \pm (1,-1,-1/2,1/2), \pm (1/2,1/2,1,1), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1,-1/2)$ † |
+| V8 | 125 | $\pm (1,1,-1/2,-1/2), \pm (1,1/2,-1,1/2), \pm (1/2,1,1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1,1)$ † |
+| V8 | 126 | $\pm (1,1,-1/2,-1/2), \pm (1,1/2,1/2,-1), \pm (1/2,1,-1,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V8 | 144 | $\pm (1,1,-1/2,1/2), \pm (1,1/2,-1,-1/2), \pm (1/2,1,1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1/2,-1,-1)$ † |
+| V8 | 147 | $\pm (1,1,-1/2,1/2), \pm (1,1/2,1/2,1), \pm (1/2,1,-1,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1,1), \pm (1/2,-1/2,1/2,1/2)$ † |
+| V8 | 154 | $\pm (1,1,1/2,-1/2), \pm (1,1/2,-1/2,-1), \pm (1/2,1,1,1/2), \pm (1/2,-1/2,-1,-1)$ † |
+| V8 | 157 | $\pm (1,1,1/2,-1/2), \pm (1,1/2,1,1/2), \pm (1/2,1,-1/2,-1), \pm (1/2,-1/2,1,1)$ † |
+| V8 | 159 | $\pm (1,1,1/2,1/2), \pm (1,1/2,-1/2,1), \pm (1/2,1,1,-1/2), \pm (1/2,-1/2,-1,1)$ † |
+| V8 | 160 | $\pm (1,1,1/2,1/2), \pm (1,1/2,1,-1/2), \pm (1/2,1,-1/2,1), \pm (1/2,-1/2,1,-1)$ † |
+| V8 | 103 | $\pm (1,1/2,-1,-1/2), \pm (1,-1/2,-1/2,-1), \pm (1/2,1,-1,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,1/2,-1)$ † |
+| V8 | 106 | $\pm (1,1/2,-1,1/2), \pm (1,-1/2,-1/2,1), \pm (1/2,1,-1,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,1/2,1)$ † |
+| V8 | 112 | $\pm (1,1/2,-1/2,-1), \pm (1,-1/2,-1,-1/2), \pm (1/2,1,1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1,1/2)$ † |
+| V8 | 138 | $\pm (1,1/2,-1/2,1), \pm (1,-1/2,-1,1/2), \pm (1/2,1,1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1,-1/2)$ † |
+| V8 | 149 | $\pm (1,1/2,1,-1/2), \pm (1,-1/2,1/2,-1), \pm (1/2,1,1,1/2), \pm (1/2,-1,-1/2,-1)$ † |
+| V8 | 152 | $\pm (1,1/2,1,1/2), \pm (1,-1/2,1/2,1), \pm (1/2,1,1,-1/2), \pm (1/2,-1,-1/2,1)$ † |
+| V8 | 117 | $\pm (1,1/2,1/2,-1), \pm (1,-1/2,1,-1/2), \pm (1/2,1,-1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1,1,1/2)$ † |
+| V8 | 143 | $\pm (1,1/2,1/2,1), \pm (1,-1/2,1,1/2), \pm (1/2,1,-1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1,1,-1/2)$ † |
+| V10 | 163 | $\pm (1,-1,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V10 | 164 | $\pm (1,-1,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V10 | 165 | $\pm (1,-1,1/2,-1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V10 | 166 | $\pm (1,-1,1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V10 | 167 | $\pm (1,-1/2,-1,-1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V10 | 173 | $\pm (1,-1/2,-1,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V10 | 168 | $\pm (1,-1/2,-1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V10 | 177 | $\pm (1,-1/2,-1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V10 | 188 | $\pm (1,-1/2,1,-1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V10 | 203 | $\pm (1,-1/2,1,1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
+| V10 | 184 | $\pm (1,-1/2,1/2,-1), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V10 | 202 | $\pm (1,-1/2,1/2,1), \pm (1/2,-1/2,1/2,1/2)$ † |
+| V10 | 197 | $\pm (1,1,-1/2,-1/2), \pm (1/2,1/2,-1/2,-1/2)$ † |
+| V10 | 212 | $\pm (1,1,-1/2,1/2), \pm (1/2,1/2,-1/2,1/2)$ † |
+| V10 | 217 | $\pm (1,1,1/2,-1/2)$ † |
+| V10 | 218 | $\pm (1,1,1/2,1/2)$ † |
+| V10 | 179 | $\pm (1,1/2,-1,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V10 | 180 | $\pm (1,1/2,-1,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V10 | 189 | $\pm (1,1/2,-1/2,-1), \pm (1/2,1/2,-1/2,-1/2)$ † |
+| V10 | 209 | $\pm (1,1/2,-1/2,1), \pm (1/2,1/2,-1/2,1/2)$ † |
+| V10 | 215 | $\pm (1,1/2,1,-1/2)$ † |
+| V10 | 216 | $\pm (1,1/2,1,1/2)$ † |
+| V10 | 191 | $\pm (1,1/2,1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V10 | 211 | $\pm (1,1/2,1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
+| V10 | 198 | $\pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1,-1/2)$ † |
+| V10 | 199 | $\pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1/2,-1)$ † |
+| V10 | 204 | $\pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1/2,-1,-1)$ † |
+| V10 | 183 | $\pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1,1/2)$ † |
+| V10 | 187 | $\pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1/2,1)$ † |
+| V10 | 194 | $\pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1,1)$ † |
+| V10 | 195 | $\pm (1/2,-1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V10 | 207 | $\pm (1/2,-1/2,1,1), \pm (1/2,-1/2,1/2,1/2)$ † |
+| V10 | 182 | $\pm (1/2,1,-1,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
+| V10 | 181 | $\pm (1/2,1,-1,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V10 | 192 | $\pm (1/2,1,-1/2,-1), \pm (1/2,1/2,-1/2,-1/2)$ † |
+| V10 | 210 | $\pm (1/2,1,-1/2,1), \pm (1/2,1/2,-1/2,1/2)$ † |
+| V10 | 214 | $\pm (1/2,1,1,-1/2)$ † |
+| V10 | 213 | $\pm (1/2,1,1,1/2)$ † |
+| V10 | 190 | $\pm (1/2,1,1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V10 | 208 | $\pm (1/2,1,1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V10 | 171 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,1/2,1)$ † |
+| V10 | 172 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1,1,1/2)$ † |
+| V10 | 174 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,1/2,-1)$ † |
+| V10 | 178 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1,1,-1/2)$ † |
+| V10 | 175 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1,1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V10 | 185 | $\pm (1/2,1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V10 | 201 | $\pm (1/2,1/2,1,1), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V11 | 169 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V11 | 176 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V12 | 240 | $\pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V12 | 235 | $\pm (1/2,-1/2,-1/2,1/2)$ † |
+| V12 | 219 | $\pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V12 | 236 | $\pm (1/2,-1/2,1/2,-1/2)$ † |
+| V12 | 220 | $\pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V12 | 243 | $\pm (1/2,-1/2,1/2,1/2)$ † |
+| V12 | 223 | $\pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V12 | 224 | $\pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V12 | 238 | $\pm (1/2,1/2,-1/2,-1/2)$ † |
+| V12 | 225 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V12 | 228 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
+| V12 | 245 | $\pm (1/2,1/2,-1/2,1/2)$ † |
+| V12 | 230 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V12 | 231 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V12 | 233 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2)$ † |
+| V13 | 221 | $\pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V13 | 222 | $\pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V13 | 226 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
+| V13 | 227 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
+| V13 | 229 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V13 | 232 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
+| V14 | 247 | $\pm (1/2,-1/2,-1/2,-1/2)$ † |
+| V14 | 248 | $\pm (1/2,-1/2,-1/2,1/2)$ † |
+| V14 | 249 | $\pm (1/2,-1/2,1/2,-1/2)$ † |
+| V14 | 250 | $\pm (1/2,-1/2,1/2,1/2)$ † |
+| V14 | 251 | $\pm (1/2,1/2,-1/2,-1/2)$ † |
+| V14 | 252 | $\pm (1/2,1/2,-1/2,1/2)$ † |
+
+</details>
+
+## Counterexamples
+
+**Theorems 6 and 7.**
+
+Each row specifies diagonal inputs. Read their diagonals down the columns of the indicated rows of the problem. The coefficients meet the alternative under the sign and index conventions above. The last column gives a value outside the target. The group refers to the actual solution of that system.
+
+| Item | Group / system | Rows | Coefficients | Failing row | Value |
+| --- | --- | --- | --- | --- | --- |
+| d2 | T8 / 387 | 1,2,3,13 | $(-1/2,1,1/2)$ | 2 | $1/2$ |
+| d3 | T8 / 387 | 1,2,3,13 | $(2,-1,-1)$ | 3 | $2$ |
+| d5 | T5 / 51 | 4,9 | $(2,1,-1)$ | 9 | $2$ |
+| d6 | T8 / 387 | 1,2,3,13 | $(1,1,-1)$ | 2 | $2$ |
+| d7 | T26 / 280 | 4,8,10 | $(-1,-3,2)$ | 8 | $2$ |
+| d8 | T8 / 387 | 1,2,3,13 | $(2,-1,1)$ | 1 | $2$ |
+| d9 | T26 / 280 | 4,8,10 | $(-1,-3,2)$ | 8 | $2$ |
+| d11 | T34 / 7153 | 1,2,3,4,5,7,11,12,13 | $(1,-1/2,-1/2)$ | 2 | $1/2$ |
+| d12 | T39 / 2483 | 1,2,3,8,9,13 | $(3/4,-1/4,1/2)$ | 2 | $1/2$ |
+| d13 | T30 / 2415 | 1,2,3,4,12,13 | $(3/2,-1,-1/2)$ | 2 | $1/2$ |
+| d14 | T34 / 7256 | 1,2,3,5,6,9,10,11,13 | $(1,-1/2,1/2)$ | 2 | $1/2$ |
+| d18 | T30 / 2595 | 1,2,5,6,9,10 | $(1,-1,-1)$ | 6 | $2$ |
+| d19 | T8 / 387 | 1,2,3,13 | $(2,-1,-1)$ | 3 | $2$ |
+| d22 | T39 / 2483 | 1,2,3,8,9,13 | $(3/2,1/2,-1)$ | 2 | $2$ |
+| d23 | T34 / 7571 | 1,4,5,7,8,9,10,11,13 | $(1,1,-2)$ | 7 | $-2$ |
+| d24 | T46 / 3458 | 2,4,6,8,10,12 | $(1/2,1/2,-3/2)$ | 6 | $2$ |
+| d25 | T39 / 3350 | 2,3,7,8,9,13 | $(1/2,1/2,-1)$ | 3 | $2$ |
+| d26 | T30 / 3183 | 2,3,4,5,7,12 | $(1,-1,-2)$ | 3 | $2$ |
+| d27 | T47 / 674 | 2,4,10,12 | $(1/2,1/2,-3/2)$ | 12 | $2$ |
+| d28 | T26 / 280 | 4,8,10 | $(-1,-3,2)$ | 8 | $2$ |
+| d29 | T45 / 2583 | 1,2,4,11,12,13 | $(2,-1,-2)$ | 13 | $-2$ |
+| d30 | T45 / 650 | 2,4,5,13 | $(1,-1,1)$ | 4 | $2$ |
+| d31 | T34 / 7798 | 3,5,6,7,8,9,11,12,13 | $(1,1,-1)$ | 3 | $3$ |
+| e4 | V6 / 93 | 1,2,3,4 | $(2,-1,-1/2,-1/2)$ | 4 | $2$ |
+| e5 | V5 / 79 | 3,5,8 | $(2,1/2,1/2,-1)$ | 8 | $2$ |
+| e8 | V10 / 170 | 1,2,3,6,7 | $(1,1,1/2,1/2)$ | 1 | $3$ |
+| e9 | V14 / 253 | 1,3,4,5,6,7,8 | $(3/4,1/4,1/4,-1/4)$ | 3 | $1/2$ |
+
+## Comparison
+
+| Published result | Page | Group | System | Condition | Solution |
+| --- | --- | --- | --- | --- | --- |
+| Theorem 4 (a1) | 311 | C1 | Edge 11 | Prescribed cubic target. | Single row. |
+| Theorem 4 (a2) | 311 | C2 | Edge 12 | Prescribed cubic target. | Single row. |
+| Theorem 4 (a3) | 311 | C3 | Edge 13 | Prescribed cubic target. | Single row. |
+| Theorem 4 (a4) | 311 | C4 | Edge 21 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
+| Theorem 4 (a5) | 311 | C5 | Edge 22 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
+| Theorem 4 (a6) | 311 | C6 | Edge 23 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
+| Theorem 4 (a7) | 311 | C7 | Edge 31 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
+| Theorem 4 (a8) | 311 | C8 | Edge 32 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
+| Theorem 4 (a9) | 311 | C9 | Edge 33 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
+| Theorem 4 (a10) | 311 | C10 | Edges 11 and 12 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a11) | 311 | C11 | Edges 11 and 13 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a12) | 311 | C12 | Edges 11 and 21 | Prescribed cubic target. | The a component differs in positions 1,2. |
+| Theorem 4 (a13) | 311 | C13 | Edges 11 and 22 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a14) | 311 | C14 | Edges 11 and 23 | Prescribed cubic target. | The a component differs in positions 8. |
+| Theorem 4 (a15) | 311 | C15 | Edges 11 and 31 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a16) | 311 | C16 | Edges 11 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a17) | 311 | C17 | Edges 11 and 33 | Prescribed cubic target. | The b component differs in positions 2,3,6,7,8,9. |
+| Theorem 4 (a18) | 311 | C18 | Edges 12 and 13 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a19) | 312 | C19 | Edges 12 and 21 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a20) | 312 | C20 | Edges 12 and 22 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a21) | 312 | C21 | Edges 12 and 23 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a22) | 312 | C22 | Edges 12 and 31 | Prescribed cubic target. | The coefficients use 12 and 31. The displayed blocks instead duplicate 12 and 33 of (a24). |
+| Theorem 4 (a23) | 312 | C23 | Edges 12 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a24) | 312 | C24 | Edges 12 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a25) | 312 | C25 | Edges 13 and 21 | Prescribed cubic target. | The a component differs in positions 5. |
+| Theorem 4 (a26) | 312 | C26 | Edges 13 and 22 | Prescribed cubic target. | The a component differs in positions 5. |
+| Theorem 4 (a27) | 312 | C27 | Edges 13 and 23 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a28) | 312 | C28 | Edges 13 and 31 | Prescribed cubic target. | The b component differs in positions 1. |
+| Theorem 4 (a29) | 312 | C29 | Edges 13 and 32 | Prescribed cubic target. | The b component differs in positions 1. |
+| Theorem 4 (a30) | 312 | C30 | Edges 13 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a31) | 312 | C31 | Edges 21 and 22 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a32) | 313 | C32 | Edges 21 and 23 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a33) | 313 | C33 | Edges 21 and 31 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a34) | 313 | C34 | Edges 21 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a35) | 313 | C35 | Edges 21 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a36) | 313 | C36 | Edges 22 and 23 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a37) | 313 | C37 | Edges 22 and 31 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a38) | 313 | C38 | Edges 22 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a39) | 313 | C39 | Edges 22 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a40) | 313 | C40 | Edges 23 and 31 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a41) | 313 | C41 | Edges 23 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a42) | 313 | C42 | Edges 23 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a43) | 313 | C43 | Edges 31 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a44) | 313 | C44 | Edges 31 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 4 (a45) | 314 | C45 | Edges 32 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
+| Theorem 5 (b1) | 314–315 | D1 | $3_{(3)}$ | Equal inputs. | The pairs of D1 on the indicated support. |
+| Theorem 5 (b2) | 314–315 | D1 | $2_{(2)}$ | Inverse slope needed. | The pairs of D1 on the indicated support. |
+| Theorem 5 (b3) | 314–315 | D1 | $1_{(1)}$ | Inverse slope needed. | The pairs of D1 on the indicated support. |
+| Theorem 5 (b4) | 314–315 | D2 | 7, 10 | Two slopes. | The pairs of D2 on the indicated support. |
+| Theorem 5 (b5) | 314–315 | D3 | 13, 14 | Axis and slope 1. | The pairs of D3 on the indicated support. |
+| Theorem 5 (b6) | 314–315 | D1 | $3_{(3)}$ | Repeats (b1). | The pairs of D1 on the indicated support. |
+| Theorem 5 (b7) | 314–315 | D2 | $6_{(1,2)}$ | Labelled (a7). The list gives this system. The polynomial lacks a factor $i$. | The pairs of D2 on the indicated support. |
+| Theorem 5 (b8) | 314–315 | D3 | 8, 12 | One axis and a nonreal slope. | The pairs of D3 on the indicated support. |
+| Theorem 5 (b9) | 314–315 | D1 | $2_{(2)}$ | Repeats (b2). | The pairs of D1 on the indicated support. |
+| Theorem 5 (b10) | 314–315 | D3 | 9, 11 | One axis and the other nonreal slope. | The pairs of D3 on the indicated support. |
+| Theorem 5 (b11) | 314–315 | D1 | $1_{(1)}$ | Repeats (b3). | The pairs of D1 on the indicated support. |
+| Theorem 5 (b12) | 314–315 | D4 | $15_{(4,5)}$ | Two axes. | The pairs of D4 on the indicated support. |
+| Theorem 6 (d1) | 316 | T1 | 1 | Allowed rows 1. | Whole set on some support in T1. |
+| Theorem 6 (d2) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T3. Fails on some support. |
+| Theorem 6 (d3) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T2. Fails on some support. |
+| Theorem 6 (d4) | 316 | T5 | 20 | Allowed rows 1,8. | Whole set on some support in T5. |
+| Theorem 6 (d5) | 316 | T5 | 51 | Allowed rows 4,9. | Partial coverage. Fails on some support. |
+| Theorem 6 (d6) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T4. Fails on some support. |
+| Theorem 6 (d7) | 316 | T6, T26 | 50, 52, 78, 280 | Allowed rows 4,8,10. | Partial coverage. Fails on some support. |
+| Theorem 6 (d8) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T7. Fails on some support. |
+| Theorem 6 (d9) | 316 | T6, T26 | 50, 52, 78, 280 | Allowed rows 4,8,10. | Whole set on some support in T6. Fails on some support. |
+| Theorem 6 (d10) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T8. |
+| Theorem 6 (d11) | 316 | T9, T10, T11, T12, T15, T16, T18, T19, T20, T22, T25, T27, T29, T30, T31, T32, T34, T35, T36, T37, T40, T42, T43, T45 | 93, 94, 96, 100, 101, 103, 104, 106, 110, 111, 113, 120, 121, 123, 127–129, 141, 142, 155–159, 161, 165, 166, 168, 170, 174, 176, 178, 183, 184, 195–197, 210–213, 215, 219–221, 227, 229, 240, 242, 255–257, 259, 263, 264, 277, 278, 291–293, 304, 306, 319–321, 355–357, 378, 379, 381, 385, 386, 388, 390, 394–396, 398, 402–404, 415–417, 430–433, 435, 439–441, 443, 447–449, 460–462, 475–477, 479, 483–485, 497, 498, 511–513, 524–526, 539–541, 575–577, 597, 598, 600, 604–606, 608, 612–614, 625–627, 640–642, 644, 648–650, 661–663, 676–678, 689–691, 704–706, 740–742, 762, 764, 768–770, 781–783, 796–798, 809, 811, 824–826, 860–862, 882, 893–895, 908–910, 944–946, 966, 1000–1002, 1022, 1077, 1093, 1095, 1099–1101, 1103, 1107–1109, 1120–1122, 1135–1137, 1139, 1143–1145, 1156–1158, 1171–1173, 1184–1186, 1199–1201, 1235–1237, 1257, 1259, 1263–1265, 1276–1278, 1291–1293, 1304–1306, 1319–1321, 1355–1357, 1377, 1388–1390, 1403–1405, 1439–1441, 1461, 1495–1497, 1517, 1572, 1589, 1593–1595, 1606–1608, 1621–1623, 1634–1636, 1649–1651, 1685–1687, 1707, 1718–1720, 1733–1735, 1769–1771, 1791, 1825–1827, 1847, 1902, 1928–1930, 1943–1945, 1979–1981, 2001, 2035–2037, 2057, 2112, 2161–2163, 2183, 2238, 2308, 2381, 2385–2387, 2398–2400, 2413–2415, 2426–2428, 2441–2443, 2477–2479, 2499, 2510–2512, 2525–2527, 2561–2563, 2583, 2617–2619, 2639, 2694, 2720–2722, 2735–2737, 2771–2773, 2793, 2827–2829, 2849, 2904, 2953–2955, 2975, 3030, 3100, 3182–3184, 3197–3199, 3233–3235, 3255, 3289–3291, 3311, 3366, 3415–3417, 3437, 3492, 3562, 3667–3669, 3689, 3744, 3814, 3940, 4106–4108, 4121–4123, 4157–4159, 4179, 4213–4215, 4235, 4290, 4339–4341, 4361, 4416, 4486, 4591–4593, 4613, 4668, 4738, 4864, 5053–5055, 5075, 5130, 5200, 5326, 5536, 5845–5847, 5867, 5922, 5992, 6118, 6328, 6658, 7153 | Allowed rows 1,2,3,4,5,7,11,12,13. | Whole set on some support in T16. Fails on some support. |
+| Theorem 6 (d12) | 316 | T12, T13, T15, T16, T17, T20, T28, T32, T33, T38, T39, T40, T41 | 97, 98, 107, 108, 143, 147, 151, 162, 163, 198, 202, 206, 243, 247, 251, 382, 383, 418, 422, 426, 463, 467, 471, 581, 628, 632, 636, 746, 866, 1123, 1127, 1131, 1241, 1361, 1691, 2483 | Allowed rows 1,2,3,8,9,13. | Whole set on some support in T17. Fails on some support. |
+| Theorem 6 (d13) | 316 | T9, T10, T11, T12, T18, T22, T25, T30, T35, T37 | 93, 101, 103, 111, 120, 121, 157, 158, 166, 176, 212, 220, 221, 257, 293, 378, 386, 395, 396, 432, 440, 441, 477, 513, 605, 606, 642, 678, 798, 1100, 1101, 1137, 1173, 1293, 1623, 2415 | Allowed rows 1,2,3,4,12,13. | Whole set on some support in T12. Fails on some support. |
+| Theorem 6 (d14) | 316 | T9, T10, T11, T12, T15, T16, T18, T19, T20, T22, T25, T27, T29, T30, T31, T32, T34, T35, T36, T37, T40, T42, T43, T45 | 94, 95, 98–100, 104, 105, 108–110, 122, 127, 129, 132–134, 136, 149, 151, 152, 154, 156, 159, 160, 163–165, 177, 180, 181, 184, 187, 189, 191, 203, 204, 206, 207, 209, 211, 222, 225–227, 229, 233, 236, 248, 251, 252, 254, 256, 296–298, 313, 315, 316, 318, 320, 333, 336, 337, 339, 341, 368, 370, 372, 379, 380, 383–385, 397, 400–402, 404, 407–409, 411, 423, 424, 426, 427, 429, 431, 442, 445–447, 449, 452–454, 456, 468, 469, 471, 472, 474, 476, 516–518, 520, 533, 535, 536, 538, 540, 553, 554, 556, 557, 559, 561, 588, 590, 592, 595, 607, 610–612, 614, 617–619, 621, 633, 634, 636, 637, 639, 641, 681–683, 685, 697, 698, 700, 701, 703, 705, 718, 719, 721, 722, 724, 726, 753, 755, 757, 760, 801–803, 805, 817, 818, 820, 821, 823, 825, 838, 841, 842, 844, 846, 873, 875, 877, 880, 978, 979, 981, 982, 984, 986, 1013, 1015, 1017, 1020, 1048, 1050, 1052, 1055, 1089, 1102, 1105–1107, 1109, 1112–1114, 1116, 1128, 1129, 1131, 1132, 1134, 1136, 1176–1178, 1180, 1192, 1193, 1195, 1196, 1198, 1200, 1213, 1214, 1216, 1217, 1219, 1221, 1248, 1250, 1252, 1255, 1296–1298, 1300, 1312, 1313, 1315, 1316, 1318, 1320, 1333, 1334, 1336, 1337, 1339, 1341, 1368, 1370, 1372, 1375, 1473, 1474, 1476, 1477, 1479, 1481, 1508, 1510, 1512, 1515, 1543, 1545, 1547, 1550, 1584, 1626–1628, 1630, 1642, 1643, 1645, 1646, 1648, 1650, 1663, 1664, 1666, 1667, 1669, 1671, 1698, 1700, 1702, 1705, 1803, 1804, 1806, 1807, 1809, 1811, 1838, 1840, 1842, 1845, 1873, 1875, 1877, 1880, 1914, 2013, 2014, 2016, 2017, 2019, 2021, 2048, 2050, 2052, 2055, 2083, 2085, 2087, 2090, 2124, 2279, 2281, 2283, 2286, 2320, 2355, 2418–2420, 2422, 2434, 2435, 2437, 2438, 2440, 2442, 2455, 2456, 2458, 2459, 2461, 2463, 2490, 2492, 2494, 2497, 2595, 2596, 2598, 2599, 2601, 2603, 2630, 2632, 2634, 2637, 2665, 2667, 2669, 2672, 2706, 2805, 2806, 2808, 2809, 2811, 2813, 2840, 2842, 2844, 2847, 2875, 2877, 2879, 2882, 2916, 3071, 3073, 3075, 3078, 3112, 3147, 3267, 3268, 3270, 3271, 3273, 3275, 3302, 3304, 3306, 3309, 3337, 3339, 3341, 3344, 3378, 3533, 3535, 3537, 3540, 3574, 3609, 3785, 3787, 3789, 3792, 3826, 3861, 4043, 4191, 4192, 4194, 4195, 4197, 4199, 4226, 4228, 4230, 4233, 4261, 4263, 4265, 4268, 4302, 4457, 4459, 4461, 4464, 4498, 4533, 4709, 4711, 4713, 4716, 4750, 4785, 4967, 5171, 5173, 5175, 5178, 5212, 5247, 5429, 5639, 5963, 5965, 5967, 5970, 6004, 6039, 6221, 6431, 6761, 7256 | Allowed rows 1,2,3,5,6,9,10,11,13. | Whole set on some support in T15. Fails on some support. |
+| Theorem 6 (d15) | 316 | T13 | 97 | Allowed rows 1,2,8. | Whole set on some support in T13. |
+| Theorem 6 (d16) | 316 | T9, T11 | 93, 101, 120, 395 | Allowed rows 1,2,4,12. | Whole set on some support in T9. Read $X_i$ as $T_i$. |
+| Theorem 6 (d17) | 316 | T11 | 95 | Allowed rows 1,2,6. | Whole set on some support in T11. |
+| Theorem 6 (d18) | 316 | T9, T10, T11, T12, T18, T22, T25, T30, T35, T37 | 94, 95, 98, 99, 122, 132, 133, 177, 180, 181, 187, 203, 296, 297, 333, 397, 400, 401, 407, 408, 423, 516, 517, 553, 681, 682, 697, 718, 978, 1176, 1177, 1192, 1213, 1473, 1803, 2595 | Allowed rows 1,2,5,6,9,10. | Whole set on some support in T10. Fails on some support. |
+| Theorem 6 (d19) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T14. Fails on some support. |
+| Theorem 6 (d20) | 317 | T21 | 131 | Allowed rows 1,6,8. | Whole set on some support in T21. |
+| Theorem 6 (d21) | 317 | T18 | 124 | Allowed rows 1,5,8. | Whole set on some support in T18. |
+| Theorem 6 (d22) | 317 | T12, T13, T15, T16, T17, T20, T28, T32, T33, T38, T39, T40, T41 | 97, 98, 107, 108, 143, 147, 151, 162, 163, 198, 202, 206, 243, 247, 251, 382, 383, 418, 422, 426, 463, 467, 471, 581, 628, 632, 636, 746, 866, 1123, 1127, 1131, 1241, 1361, 1691, 2483 | Allowed rows 1,2,3,8,9,13. | Whole set on some support in T20. Fails on some support. |
+| Theorem 6 (d23) | 317 | T9, T10, T11, T12, T15, T16, T18, T19, T20, T22, T25, T27, T29, T30, T31, T32, T34, T35, T36, T37, T40, T42, T43, T45 | 113, 116–118, 121, 123, 124, 127, 129, 137–139, 142–145, 147, 149, 151, 152, 154, 156, 259–263, 273–275, 278, 279, 281, 283–285, 287, 288, 290, 292, 301–304, 306–308, 311, 313, 315, 316, 318, 320, 344, 345, 348, 349, 352, 354, 356, 358, 359, 362, 364, 366, 368, 370, 372, 479–483, 485, 493–495, 498–501, 503–505, 507, 508, 510, 512, 521–524, 526–529, 531, 533, 535, 536, 538, 540, 563–565, 567–569, 571, 572, 574, 576, 578, 579, 581, 582, 584, 586, 588, 590, 592, 595, 890–893, 895–898, 900–902, 904, 905, 907, 909, 932–934, 936–938, 940, 941, 943, 945, 947, 948, 950, 951, 953, 955, 957, 959, 961, 964, 988–990, 992–994, 996, 997, 999, 1001, 1003, 1004, 1006, 1007, 1009, 1011, 1013, 1015, 1017, 1020, 1058, 1059, 1062, 1064, 1066, 1068, 1070, 1072, 1075, 1078, 1080, 1082, 1085, 1089, 1385–1388, 1390–1393, 1395–1397, 1399, 1400, 1402, 1404, 1427–1429, 1431–1433, 1435, 1436, 1438, 1440, 1442, 1443, 1445, 1446, 1448, 1450, 1452, 1454, 1456, 1459, 1483–1485, 1487–1489, 1491, 1492, 1494, 1496, 1498, 1499, 1501, 1502, 1504, 1506, 1508, 1510, 1512, 1515, 1553, 1554, 1556, 1557, 1559, 1561, 1563, 1565, 1567, 1570, 1573, 1575, 1577, 1580, 1584, 2149–2151, 2153–2155, 2157, 2158, 2160, 2162, 2164, 2165, 2167, 2168, 2170, 2172, 2174, 2176, 2178, 2181, 2219, 2220, 2222, 2223, 2225, 2227, 2229, 2231, 2233, 2236, 2239, 2241, 2243, 2246, 2250, 2289, 2290, 2292, 2293, 2295, 2297, 2299, 2301, 2303, 2306, 2309, 2311, 2313, 2316, 2320, 2359, 2361, 2363, 2366, 2370, 2375, 2941–2943, 2945–2947, 2949, 2950, 2952, 2954, 2956, 2957, 2959, 2960, 2962, 2964, 2966, 2968, 2970, 2973, 3011, 3012, 3014, 3015, 3017, 3019, 3021, 3023, 3025, 3028, 3031, 3033, 3035, 3038, 3042, 3081, 3082, 3084, 3085, 3087, 3089, 3091, 3093, 3095, 3098, 3101, 3103, 3105, 3108, 3112, 3151, 3153, 3155, 3158, 3162, 3167, 3921, 3922, 3924, 3925, 3927, 3929, 3931, 3933, 3935, 3938, 3941, 3943, 3945, 3948, 3952, 3991, 3993, 3995, 3998, 4002, 4007, 4047, 4049, 4051, 4054, 4058, 4063, 4090, 4845, 4846, 4848, 4849, 4851, 4853, 4855, 4857, 4859, 4862, 4865, 4867, 4869, 4872, 4876, 4915, 4917, 4919, 4922, 4926, 4931, 4971, 4973, 4975, 4978, 4982, 4987, 5014, 5727, 5729, 5731, 5734, 5738, 5743, 5770, 5798, 6519, 6521, 6523, 6526, 6530, 6535, 6562, 6590, 7076, 7571 | Allowed rows 1,4,5,7,8,9,10,11,13. | Whole set on some support in T19. Fails on some support. |
+| Theorem 6 (d24) | 317 | T23, T24, T46, T47 | 169, 171, 173, 186, 190, 199, 201, 208, 267, 269, 271, 282, 289, 329, 338, 363, 652, 654, 656, 665, 667, 674, 714, 716, 723, 748, 918, 920, 927, 952, 1043, 1743, 1745, 1752, 1777, 1868, 2204, 3458 | Allowed rows 2,4,6,8,10,12. | Whole set on some support in T23. Fails on some support. |
+| Theorem 6 (d25) | 317 | T12, T13, T15, T16, T17, T20, T28, T32, T33, T38, T39, T40, T41 | 161–163, 192, 193, 197, 198, 202, 206, 237, 238, 242, 243, 247, 251, 622, 623, 627, 628, 632, 636, 728, 732, 736, 746, 848, 852, 856, 866, 1673, 1677, 1681, 1691, 1886, 2096, 3350 | Allowed rows 2,3,7,8,9,13. | Whole set on some support in T28. Fails on some support. |
+| Theorem 6 (d26) | 317 | T9, T10, T11, T12, T18, T22, T25, T30, T35, T37 | 158, 159, 161, 166, 168, 170, 178, 183, 196, 213, 215, 220, 259, 264, 277, 598, 600, 605, 608, 613, 626, 644, 649, 662, 690, 764, 769, 782, 894, 1589, 1594, 1607, 1635, 1719, 1929, 3183 | Allowed rows 2,3,4,5,7,12. | Whole set on some support in T22. Fails on some support. |
+| Theorem 6 (d27) | 317 | T23, T24, T47 | 173, 208, 289, 674 | Allowed rows 2,4,10,12. | Whole set on some support in T24. Fails on some support. |
+| Theorem 6 (d28) | 317 | T6, T26 | 50, 52, 78, 280 | Allowed rows 4,8,10. | Partial coverage. Fails on some support. |
+| Theorem 6 (d29) | 317 | T9, T10, T11, T18, T19, T22, T25, T27, T35, T36, T37, T42, T45 | 93, 100, 101, 120, 121, 155–157, 174, 176, 210–212, 291–293, 394–396, 430–432, 511–513, 597, 676–678, 762, 966, 1171–1173, 1257, 1461, 1791, 2583 | Allowed rows 1,2,4,11,12,13. | Whole set on some support in T25. Fails on some support. |
+| Theorem 6 (d30) | 317 | T22, T25, T27, T45 | 168, 176, 184, 650 | Allowed rows 2,4,5,13. | Whole set on some support in T27. Fails on some support. |
+| Theorem 6 (d31) | 317 | T9, T10, T11, T12, T15, T16, T18, T19, T20, T22, T25, T27, T29, T30, T31, T32, T34, T35, T36, T37, T40, T42, T43, T45 | 222, 224, 225, 227, 229–231, 235–238, 240, 242, 243, 245–247, 250, 251, 255–257, 294–296, 298, 299, 301, 302, 304, 306, 307, 310, 311, 313–315, 319–323, 325–328, 330, 332, 335, 336, 340–342, 345, 346, 349, 350, 355–357, 359, 360, 365–367, 371–373, 799–801, 803–807, 809, 811, 812, 814–816, 818–820, 824–828, 830–833, 835–837, 840, 841, 845–848, 850–852, 854–856, 860–862, 864–866, 870–872, 876–878, 882, 967, 968, 970–973, 975–977, 979–981, 985–988, 990–992, 994–996, 1000–1002, 1004–1006, 1010–1012, 1016–1018, 1022, 1023, 1025–1027, 1029–1031, 1035–1037, 1039–1041, 1045–1047, 1051–1053, 1057, 1059, 1060, 1065–1067, 1071–1073, 1077, 1081–1083, 1087, 1091, 2002, 2003, 2005–2008, 2010–2012, 2014–2016, 2020–2023, 2025–2027, 2029–2031, 2035–2037, 2039–2041, 2045–2047, 2051–2053, 2057, 2058, 2060–2062, 2064–2066, 2070–2072, 2074–2076, 2080–2082, 2086–2088, 2092, 2094–2096, 2100–2102, 2106–2108, 2112, 2116–2118, 2122, 2126, 2254, 2256–2258, 2260–2262, 2266–2268, 2270–2272, 2276–2278, 2282–2284, 2288, 2290–2292, 2296–2298, 2302–2304, 2308, 2312–2314, 2318, 2322, 2325–2327, 2331–2333, 2337–2339, 2343, 2347–2349, 2353, 2357, 2362–2364, 2368, 2372, 2377, 3760, 3762–3764, 3766–3768, 3772–3774, 3776–3778, 3782–3784, 3788–3790, 3794, 3796–3798, 3802–3804, 3808–3810, 3814, 3818–3820, 3824, 3828, 3831–3833, 3837–3839, 3843–3845, 3849, 3853–3855, 3859, 3863, 3868–3870, 3874, 3878, 3883, 4013–4015, 4019–4021, 4025–4027, 4031, 4035–4037, 4041, 4045, 4050–4052, 4056, 4060, 4065, 4071–4073, 4077, 4081, 4086, 4092, 5609–5611, 5615–5617, 5621–5623, 5627, 5631–5633, 5637, 5641, 5646–5648, 5652, 5656, 5661, 5667–5669, 5673, 5677, 5682, 5688, 5779–5781, 5785, 5789, 5794, 5800, 5807, 7021–7023, 7027, 7031, 7036, 7042, 7049, 7093, 7798 | Allowed rows 3,5,6,7,8,9,11,12,13. | Whole set on some support in T29. Fails on some support. |
+| Theorem 7 (e1) | 318 | V1 | 1 | Allowed rows 1. | Whole set on some support in V1. |
+| Theorem 7 (e2) | 318 | V2 | 15 | Allowed rows 1,8. | Whole set on some support in V2. |
+| Theorem 7 (e3) | 318 | V3 | 11 | Allowed rows 1,4. | Whole set on some support in V3. |
+| Theorem 7 (e4) | 318 | V4, V6 | 37, 38, 43, 58, 93 | Allowed rows 1,2,3,4. | Whole set on some support in V4. Fails on some support. |
+| Theorem 7 (e5) | 318 | V5 | 79 | Allowed rows 3,5,8. | Partial coverage. Fails on some support. |
+| Theorem 7 (e6) | 318 | V4, V6 | 37, 38, 43, 58, 93 | Allowed rows 1,2,3,4. | Whole set on some support in V6. |
+| Theorem 7 (e7) | 318 | V7 | 94 | Allowed rows 1,2,3,5. | Whole set on some support in V7. |
+| Theorem 7 (e8) | 318 | V7, V8, V10 | 95, 96, 105, 115, 170 | Allowed rows 1,2,3,6,7. | Partial coverage. Fails on some support. The identity has fixed indices. |
+| Theorem 7 (e9) | 318 | V7, V8, V9, V10, V11, V12, V13, V14 | 108–112, 114, 115, 117–119, 121–127, 149–152, 154–161, 183–197, 213–218, 234–239, 246, 253 | Allowed rows 1,3,4,5,6,7,8. | Whole set on some support in V9. Fails on some support. |
+| Remark 1 | 309 | All | — | Opposite rows can be identified for a sign-invariant target. | — |
+| Remark 2 | 309 | All | — | Rank is tested on the original rows. | — |
+| Remark 3 | 310 | T30–T47 and V10–V14 | — | Intersect the smaller solution sets. | Intersections of the smaller sets. |
+| Table 3 (1)–(7) | 319 | Problem list | — | Counts systems only up to the number of inputs. | — |
+
+For C10–C45 the comparison of the fractions assumes a nonzero determinant. At determinant zero the original row equations apply. For D the system numbers refer to the ordered coefficient lists. For T and V a match on one support need not extend to all supports satisfying the same identity.
+
+## One-row equations
+
+<details>
+<summary>Show the rows and their equations</summary>
 
 For C let $x_i,y_j$ be the roots in the order used by the authors. Write $ij$ for the joint row $(x_i,y_j)$ and put $`H=\{\alpha,\beta,\gamma\}`$. Only occupied rows impose equations.
 
@@ -98,117 +469,11 @@ Take $`\Gamma=\{1,0,-1\}`$. Opposite rows give the same condition. We retain the
 | 7 | $(1,-1,-1,1)$ | $a-b-c+d\in\Gamma$ |
 | 8 | $(1,-1,-1,-1)$ | $a-b-c-d\in\Gamma$ |
 
-### ZMC
-
-For variable roots, a column is zero precisely when every occupied entry in it is zero. Where a zero input is allowed, delete that column and leave its coefficient arbitrary and nonzero.
-
-The following systems have a zero column. A zero column requires the corresponding input to vanish.
-
-| Catalogue | System | Feasible systems |
-| --- | --- | --- |
-| D | $4_{(4)}$, $5_{(5)}$ | 4, 5 |
-| T | 2, 4–6, 8, 10–13, 28, 31, 34, 47, 48, 55, 56, 58, 61, 63, 70, 79, 86–91, 179, 182, 200, 258, 265, 272, 300, 309, 374–377, 694, 889, 1092 | 2, 4–6, 8, 10–13, 28, 31, 34, 47, 48, 55, 56, 58, 61, 63, 70, 79, 86–91, 182, 265, 300, 309, 375, 377 |
-| V | None | None |
-
-### NS
-
-For C a support is infeasible if every assignment fails the row equations or forces a zero coefficient.
-
-The following systems have no admissible solution.
-
-<details>
-<summary>T · All 6,292 system numbers</summary>
-
-~~~text
-179, 200, 258, 272, 374, 376, 389, 391–393, 399, 405, 406,
-410, 414, 419–421, 425, 428, 436, 438, 444, 451, 455, 458,
-464–466, 478, 487, 489, 491, 492, 502, 506, 509, 514, 515,
-519, 530, 542, 544, 546–550, 552, 555, 558, 560, 562, 566,
-580, 583, 585, 587, 591, 593, 594, 596, 599, 601–603, 609,
-615, 616, 620, 624, 629–631, 635, 638, 643, 645–647, 651, 653,
-655, 657–660, 664, 666, 668–670, 672, 673, 675, 679, 680, 684,
-686–688, 692–696, 699, 702, 707, 708, 710–713, 715, 717, 720, 725,
-727, 729–731, 733–735, 737–739, 743–745, 747, 749–752, 754, 756, 758, 759,
-761, 763, 765–767, 772, 774, 776–778, 780, 784, 786–789, 791–795, 813,
-829, 834, 843, 849, 857, 859, 863, 867–869, 879, 881, 883–889,
-899, 903, 906, 911, 913, 915–917, 919, 921, 922, 924–926, 928–931,
-935, 939, 942, 949, 954, 956, 958, 960, 962, 963, 965,
-969, 974, 983, 1008, 1019, 1021, 1024, 1028, 1032–1034, 1038, 1042,
-1044, 1049, 1054, 1056, 1063, 1074, 1076, 1079, 1084, 1086, 1088,
-1090, 1092, 1094, 1096–1098, 1104, 1110, 1111, 1115, 1118, 1119, 1124–1126,
-1130, 1133, 1138, 1140–1142, 1146–1155, 1159–1170, 1174, 1175, 1179, 1181–1183, 1187–1191,
-1194, 1197, 1202–1212, 1215, 1218, 1220, 1222, 1224–1226, 1228–1230, 1232–1234, 1238–1240,
-1242–1247, 1249, 1251, 1253, 1254, 1256, 1258, 1260–1262, 1267, 1269, 1271–1275,
-1279–1284, 1286–1290, 1294, 1295, 1299, 1301, 1302, 1307–1311, 1322–1324, 1326–1332, 1335,
-1338, 1340, 1342–1346, 1348–1352, 1354, 1358–1360, 1362–1367, 1371, 1373, 1374, 1376,
-1378–1384, 1394, 1398, 1401, 1406, 1408, 1410–1417, 1419–1426, 1430, 1434, 1437,
-1444, 1447, 1449, 1451, 1453, 1455, 1457, 1458, 1460, 1462–1472, 1475,
-1478, 1480, 1482, 1486, 1500, 1503, 1505, 1507, 1511, 1513, 1514,
-1516, 1518–1523, 1525–1542, 1544, 1546, 1548, 1549, 1551, 1552, 1555, 1558,
-1560, 1562, 1566, 1568, 1569, 1571, 1574, 1576, 1578, 1579, 1581–1583,
-1585–1588, 1590–1592, 1596–1605, 1609–1620, 1624, 1625, 1629, 1631–1633, 1637–1641, 1644, 1647,
-1652–1662, 1665, 1668, 1670, 1672, 1674–1676, 1678–1680, 1682–1684, 1688–1690, 1692–1697, 1699,
-1701, 1703, 1704, 1706, 1708–1717, 1721–1732, 1736–1742, 1744, 1746–1751, 1753–1768, 1772–1776,
-1778–1790, 1792–1802, 1805, 1808, 1810, 1812–1824, 1828–1837, 1839, 1841, 1843, 1844,
-1846, 1848–1867, 1869–1872, 1874, 1876, 1878, 1879, 1881–1885, 1887–1901, 1903–1913, 1915–1927,
-1931–1942, 1946, 1948, 1950–1957, 1959–1972, 1974–1978, 1982–2000, 2004, 2009, 2018, 2024,
-2032, 2034, 2038, 2042–2044, 2054, 2056, 2059, 2063, 2067–2069, 2073, 2077–2079,
-2084, 2089, 2091, 2093, 2097–2099, 2103, 2105, 2109–2111, 2113–2115, 2119–2121, 2123,
-2125, 2127–2148, 2152, 2156, 2159, 2166, 2169, 2171, 2173, 2175, 2177,
-2179, 2180, 2182, 2184–2189, 2191–2203, 2205–2218, 2221, 2224, 2226, 2228, 2230,
-2232, 2234, 2235, 2237, 2240, 2242, 2244, 2245, 2247–2249, 2251–2253, 2255,
-2259, 2263–2265, 2269, 2273–2275, 2280, 2285, 2287, 2294, 2305, 2307, 2310,
-2315, 2317, 2319, 2321, 2323, 2324, 2328–2330, 2334–2336, 2340–2342, 2344–2346, 2350–2352,
-2354, 2356, 2358, 2360, 2365, 2367, 2369, 2371, 2373, 2374, 2376,
-2378–2380, 2382–2384, 2388–2397, 2401–2412, 2416, 2417, 2421, 2423–2425, 2429–2433, 2436, 2439,
-2444–2454, 2457, 2460, 2462, 2464–2468, 2470–2476, 2480–2482, 2484–2489, 2491, 2493, 2495,
-2496, 2498, 2500–2509, 2513–2524, 2528–2560, 2564–2582, 2584–2594, 2597, 2600, 2602, 2604–2616,
-2620–2629, 2631, 2633, 2635, 2636, 2638, 2640–2664, 2666, 2668, 2670, 2671,
-2673–2677, 2679–2693, 2695–2705, 2707–2719, 2723–2734, 2738–2740, 2742–2749, 2751–2770, 2774–2792, 2794–2804, 2807,
-2810, 2812, 2814–2824, 2826, 2830–2839, 2843, 2845, 2846, 2848, 2850–2874, 2876,
-2878, 2880, 2881, 2883–2903, 2905–2915, 2917–2940, 2944, 2948, 2951, 2958, 2961,
-2963, 2965, 2967, 2969, 2971, 2972, 2974, 2976–2981, 2983–3010, 3013, 3016,
-3018, 3020, 3022, 3024, 3026, 3027, 3029, 3032, 3034, 3036, 3037,
-3039–3041, 3043–3070, 3072, 3074, 3076, 3077, 3079, 3080, 3083, 3086, 3088,
-3090, 3094, 3096, 3097, 3099, 3102, 3104, 3106, 3107, 3109–3111, 3113–3146,
-3148–3150, 3152, 3154, 3156, 3157, 3159–3161, 3163–3166, 3168–3181, 3185–3196, 3200–3232, 3236–3254,
-3256–3266, 3269, 3272, 3274, 3276–3288, 3292–3301, 3303, 3305, 3307, 3308, 3310,
-3312–3336, 3338, 3340, 3342, 3343, 3345–3349, 3351–3365, 3367–3377, 3379–3414, 3418–3436, 3438–3457,
-3459–3491, 3493–3532, 3534, 3536, 3538, 3539, 3541–3561, 3563–3573, 3575–3608, 3610–3666, 3670–3688,
-3690–3695, 3697–3743, 3745–3759, 3761, 3765, 3769–3771, 3775, 3779–3781, 3786, 3791, 3793,
-3795, 3799–3801, 3805, 3807, 3811–3813, 3815–3817, 3821–3823, 3825, 3827, 3829, 3830,
-3834–3836, 3840–3842, 3846–3848, 3850–3852, 3856–3858, 3860, 3862, 3864–3867, 3871–3873, 3875–3877, 3879–3882,
-3884–3920, 3923, 3926, 3928, 3930, 3932, 3934, 3936, 3937, 3939, 3942,
-3944, 3946, 3947, 3949–3951, 3953–3990, 3992, 3994, 3996, 3997, 3999–4001, 4003–4006,
-4008–4012, 4016–4018, 4022–4024, 4028–4030, 4032–4034, 4038–4040, 4042, 4044, 4046, 4048, 4053,
-4055, 4057, 4059, 4061, 4062, 4064, 4066–4070, 4074–4076, 4078–4080, 4082–4085, 4087–4089,
-4091, 4093–4105, 4109–4120, 4124–4156, 4160–4178, 4180–4190, 4193, 4196, 4198, 4200–4212, 4216–4225,
-4227, 4229, 4231, 4232, 4234, 4236–4260, 4262, 4264, 4266, 4267, 4269–4289,
-4291–4301, 4303–4338, 4342–4360, 4362–4415, 4417–4456, 4458, 4460, 4462, 4463, 4465–4485, 4487–4497,
-4499–4532, 4534–4590, 4594–4612, 4614–4667, 4669–4708, 4710, 4712, 4714, 4715, 4717–4737, 4739–4749,
-4751–4784, 4786–4844, 4847, 4850, 4852, 4854, 4856, 4858, 4860, 4861, 4863,
-4866, 4868, 4870, 4871, 4873–4875, 4877–4914, 4916, 4918, 4920, 4921, 4923–4925,
-4927–4930, 4932–4966, 4968–4970, 4972, 4974, 4976, 4977, 4979–4981, 4983–4986, 4988–5013, 5015–5052,
-5056–5074, 5076–5129, 5131–5170, 5172, 5174, 5176, 5177, 5179–5199, 5201–5211, 5213–5246, 5248–5325,
-5327–5428, 5430–5535, 5537–5608, 5612–5614, 5618–5620, 5624–5626, 5628–5630, 5634–5636, 5638, 5640, 5642–5645,
-5649–5651, 5653–5655, 5657–5660, 5662–5666, 5670–5672, 5674–5676, 5678–5681, 5683–5687, 5689–5726, 5728, 5730,
-5732, 5733, 5735–5737, 5739–5742, 5744–5769, 5771–5778, 5782–5784, 5786–5788, 5790–5793, 5795–5797, 5799,
-5801–5806, 5808–5844, 5848–5866, 5868–5921, 5923–5962, 5964, 5966, 5968, 5969, 5971–5991, 5993–6003,
-6005–6038, 6040–6117, 6119–6220, 6222–6327, 6329–6430, 6432–6518, 6520, 6522, 6524, 6525, 6527–6529,
-6531–6534, 6536–6561, 6563–6589, 6591–6657, 6659–6760, 6762–7020, 7024–7026, 7028–7030, 7032–7035, 7037–7041, 7043–7048,
-7050–7075, 7077–7092, 7094–7152, 7154–7255, 7257–7570, 7572–7797, 7799–8191
-~~~
-
 </details>
 
-| Catalogue | System |
-| --- | --- |
-| D | 16–31 |
-| V | $255_{(1,2,3,4,5,6,7,8)}$ |
+## Groups
 
-### Groups
-
-#### C · Two cubic inputs
+### C · Two cubic inputs
 
 For each assignment take two independent original rows $(x,y)$ and $(x^\prime,y^\prime)$ with assigned values $h_1,h_2$. The corresponding pair is
 
@@ -218,28 +483,15 @@ For each assignment take two independent original rows $(x,y)$ and $(x^\prime,y^
 
 We retain the pair if $ab\ne0$ and all remaining equations hold. At rank one we take the line $ax+by=h_1$ of a nonzero row, subject to consistency and $ab\ne0$. A zero row requires zero output. At rank zero all pairs with $ab\ne0$ satisfy the row equations if every assigned value is zero. The union over the admissible assignments gives the full solution set. The following labels refer to support types for variable roots.
 
-Number the nine cells in row order. C1–C9 denote the singletons and C10–C45 the pairs in lexicographic order. † For C4–C9 the equation is $ax+by=h_1$. Division by a nonzero $x$ gives $h_1/x$ on the right. For three or more rows we impose all remaining equations as in Remark 3. For instance, $X_1=X_2=\mathrm{diag}(1,2,3)$ and $`H=\{1,2,3\}`$ give the line $a+b=1$.
-
-† The indicated entries require the following corrections for nonzero determinant. Positions refer to the printed coefficient lists.
-
-| Type | Position in the list | Assignments in row order | Correct by the row formula |
-| --- | --- | --- | --- |
-| C12 † | 1,2 | $\alpha \beta$, $\alpha \gamma$ | $a$ |
-| C14 † | 8 | $\gamma \beta$ | $a$ |
-| C17 † | 2,3,6,7,8,9 | $\alpha \beta$, $\alpha \gamma$, $\beta \gamma$, $\gamma \alpha$, $\gamma \beta$, $\gamma \gamma$ | $b$ |
-| C25 † | 5 | $\beta \beta$ | $a$ |
-| C26 † | 5 | $\beta \beta$ | $a$ |
-| C28 † | 1 | $\alpha \alpha$ | $b$ |
-| C29 † | 1 | $\alpha \alpha$ | $b$ |
-| C22 † | 1–9 | All ordered pairs | The second input must use levels 2 and 1. |
+Number the nine cells in row order. C1–C9 denote the singletons and C10–C45 the pairs in lexicographic order. For C4–C9 the equation is $ax+by=h_1$. Division by a nonzero $x$ gives $h_1/x$ on the right. For three or more rows we impose all remaining equations as in Remark 3. For instance, $X_1=X_2=\mathrm{diag}(1,2,3)$ and $`H=\{1,2,3\}`$ give the line $a+b=1$.
 
 We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
 
-A dagger † indicates a group with an additional solution, family or support. The affected systems are specified below. A double dagger ‡ marks a complete solution set requiring more rows than coefficients.
+A dagger † indicates a group with an additional solution, family or support. We identify the affected systems in each group. A double dagger ‡ marks a complete solution set requiring more rows than coefficients.
 
-#### D · quadripotent, quadripotent → quadripotent
+### D · quadripotent, quadripotent → quadripotent
 
-##### Group D1 †
+#### Group D1
 
 **Representative** $1_{(1)}$
 
@@ -252,9 +504,9 @@ F(\{1\})=\{(h-\omega t,t)\mid h\in\Gamma,\ t\ne0,\ h\ne\omega t\}.
 | $2_{(2)}$ | $(\omega a,b)$ |
 | $3_{(3)}$ | $(\omega^2 a,b)$ |
 
-† Systems 1 and 2 require the inverse slope when the inputs are interchanged.
+**Correction.** Systems 1 and 2 require the inverse slope when the inputs are interchanged.
 
-##### Group D2 †
+#### Group D2
 
 **Representative** $6_{(1,2)}$
 
@@ -267,9 +519,9 @@ F(\{1,2\})=\left\{\left(\frac{\omega^2 u-\omega v}{\omega^2-\omega},\frac{v-u}{\
 | $7_{(1,3)}$ | $(\omega^2 a,b)$ |
 | $10_{(2,3)}$ | $(\omega a,b)$ |
 
-† The coefficient list for system 6 agrees with the row equations. The printed matrix condition fails on this support.
+**Correction.** The coefficient list for system 6 agrees with the row equations. The printed matrix condition fails on this support.
 
-##### Group D3
+#### Group D3
 
 **Representative** $8_{(1,4)}$
 
@@ -285,7 +537,7 @@ F(\{1,4\})=\{(u,(v-u)/\omega)\mid u\in U,\ v\in\Gamma,\ u\ne v\}.
 | $13_{(3,4)}$ | $(\omega^2 a,b)$ |
 | $14_{(3,5)}$ | $(\omega b,a)$ |
 
-##### Group D4
+#### Group D4
 
 **Representative** $15_{(4,5)}$
 
@@ -293,9 +545,9 @@ F(\{1,4\})=\{(u,(v-u)/\omega)\mid u\in U,\ v\in\Gamma,\ u\ne v\}.
 F(\{4,5\})=U\times U.
 ```
 
-#### T · tripotent, tripotent, tripotent → tripotent
+### T · tripotent, tripotent, tripotent → tripotent
 
-##### Group T1
+#### Group T1
 
 **Representative** $1_{(1)}$
 
@@ -309,7 +561,7 @@ F(\{1\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid a+b+c\in \{1,-1,0\}\}.
 | 7<sub>(7)</sub> | (1,−2,3) |
 | 9<sub>(9)</sub> | (−1,2,3) |
 
-##### Group T2
+#### Group T2
 
 **Representative** $14_{(1,2)}$
 
@@ -319,6 +571,9 @@ F(\{1,2\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(0,1),\ (0,-1
 &\quad (1,-1),\ (-1,1)\bigr\}\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -334,7 +589,9 @@ F(\{1,2\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(0,1),\ (0,-1
 | 77<sub>(8,9)</sub> | (−1,2,3) |
 | 82<sub>(9,10)</sub> | (−3,1,2) |
 
-##### Group T3
+</details>
+
+#### Group T3
 
 **Representative** $15_{(1,3)}$
 
@@ -353,7 +610,9 @@ F(\{1,3\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(1/2,1/2),\ (
 | 42<sub>(3,9)</sub> | (−1,3,2) |
 | 72<sub>(7,9)</sub> | (−1,2,3) |
 
-##### Group T4 †
+#### Group T4 †
+
+† The explicit alternatives of Theorem 6 omit branches for systems 46, 59 and 74.
 
 **Representative** $17_{(1,5)}$
 
@@ -363,6 +622,9 @@ F(\{1,5\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a,b+c)\in \bigl\{(1,0),\ (-1,0
 &\quad (1,-1),\ (-1,1)\bigr\}\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -378,7 +640,11 @@ F(\{1,5\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a,b+c)\in \bigl\{(1,0),\ (-1,0
 | 83<sub>(9,11)</sub> | (−2,1,3) |
 | 85<sub>(9,13)</sub> | (−2,3,1) |
 
-##### Group T5 †
+</details>
+
+#### Group T5 †
+
+† The explicit alternatives of Theorem 6 omit branches for all members except systems 20, 30, 32 and 41.
 
 **Representative** $18_{(1,6)}$
 
@@ -389,6 +655,9 @@ F(\{1,6\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a-c,b+2c)\in \bigl\{(1,0),\ (-
 &\quad (0,0)\bigr\}\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -404,7 +673,11 @@ F(\{1,6\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a-c,b+2c)\in \bigl\{(1,0),\ (-
 | 73<sub>(7,10)</sub> | (2,−1,3) |
 | 84<sub>(9,12)</sub> | (−2,1,3) |
 
-##### Group T6 †
+</details>
+
+#### Group T6 †
+
+† The explicit alternatives of Theorem 6 omit branches for all members except systems 52, 54, 67 and 69.
 
 **Representative** $27_{(2,4)}$
 
@@ -415,6 +688,9 @@ F(\{2,4\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+c,b-c)\in \bigl\{(1,0),\ (-1
 &\quad (0,0)\bigr\}\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -430,7 +706,9 @@ F(\{2,4\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+c,b-c)\in \bigl\{(1,0),\ (-1
 | 78<sub>(8,10)</sub> | (−2,1,3) |
 | 80<sub>(8,12)</sub> | (2,−1,3) |
 
-##### Group T7
+</details>
+
+#### Group T7
 
 **Representative** $36_{(2,13)}$
 
@@ -449,13 +727,16 @@ F(\{2,13\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \bigl\{(1,1),\ (-1,
 | 68<sub>(6,11)</sub> | (−1,3,2) |
 | 81<sub>(8,13)</sub> | (−1,2,3) |
 
-##### Group T8
+#### Group T8
 
 **Representative** $92_{(1,2,3)}$
 
 ```math
 F(\{1,2,3\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1),\ (0,-1)\}\}.
 ```
+
+<details>
+<summary>Show 17 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -477,7 +758,9 @@ F(\{1,2,3\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1),\ (0,-1)\}\
 | 839<sub>(3,6,9,11)</sub> | (−1,3,2) |
 | 1061<sub>(7,8,9,13)</sub> | (−1,2,3) |
 
-##### Group T9
+</details>
+
+#### Group T9
 
 **Representative** $93_{(1,2,4)}$
 
@@ -488,6 +771,9 @@ F(\{1,2,4\})&=\bigl\{(-1,1,1),\ (1,-1,-1),\ (-2,2,1),\ (2,-2,-1),\\
 &\quad (2,-1,-1),\ (-2,1,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -515,7 +801,9 @@ F(\{1,2,4\})&=\bigl\{(-1,1,1),\ (1,-1,-1),\ (-2,2,1),\ (2,-2,-1),\\
 | 1026<sub>(6,7,8,12)</sub> | (2,−1,3) |
 | 1040<sub>(6,8,9,12)</sub> | (−1,2,3) |
 
-##### Group T10
+</details>
+
+#### Group T10
 
 **Representative** $94_{(1,2,5)}$
 
@@ -525,6 +813,9 @@ F(\{1,2,5\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (-1,1,1),\ (1,-1,-1),\\
 &\quad (1,-2,2),\ (-1,2,-2),\ (-1,2,-1),\ (1,-2,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -552,7 +843,9 @@ F(\{1,2,5\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (-1,1,1),\ (1,-1,-1),\\
 | 368<sub>(9,10,11)</sub> | (−3,1,2) |
 | 370<sub>(9,10,13)</sub> | (−3,2,1) |
 
-##### Group T11
+</details>
+
+#### Group T11
 
 **Representative** $95_{(1,2,6)}$
 
@@ -564,6 +857,9 @@ F(\{1,2,6\})&=\bigl\{(2,-2,1),\ (-2,2,-1),\ (1,-1,1),\ (-1,1,-1),\\
 &\quad (-2,3,-1),\ (2,-3,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -591,7 +887,9 @@ F(\{1,2,6\})&=\bigl\{(2,-2,1),\ (-2,2,-1),\ (1,-1,1),\ (-1,1,-1),\\
 | 344<sub>(7,8,10)</sub> | (2,−1,3) |
 | 360<sub>(8,9,12)</sub> | (−2,1,3) |
 
-##### Group T12
+</details>
+
+#### Group T12
 
 **Representative** $96_{(1,2,7)}$
 
@@ -602,6 +900,9 @@ F(\{1,2,7\})&=\bigl\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (-1,1,1),\ (1,-1,-1),\\
 &\quad (3/2,-1/2,-1),\ (-3/2,1/2,1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -629,7 +930,9 @@ F(\{1,2,7\})&=\bigl\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (-1,1,1),\ (1,-1,-1),\\
 | 348<sub>(7,9,10)</sub> | (−3,1,2) |
 | 350<sub>(7,9,12)</sub> | (3,−1,2) |
 
-##### Group T13
+</details>
+
+#### Group T13
 
 **Representative** $97_{(1,2,8)}$
 
@@ -639,6 +942,9 @@ F(\{1,2,8\})&=\bigl\{(1/2,-1/2,1),\ (-1/2,1/2,-1),\ (-1/2,1/2,1),\ (1/2,-1/2,-1)
 &\quad (-1/2,-1/2,2),\ (1/2,1/2,-2),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -654,13 +960,18 @@ F(\{1,2,8\})&=\bigl\{(1/2,-1/2,1),\ (-1/2,1/2,-1),\ (-1/2,1/2,1),\ (1/2,-1/2,-1)
 | 353<sub>(7,10,12)</sub> | (3,−1,2) |
 | 369<sub>(9,10,12)</sub> | (−3,1,2) |
 
-##### Group T14
+</details>
+
+#### Group T14
 
 **Representative** $102_{(1,2,13)}$
 
 ```math
 F(\{1,2,13\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1),\ (0,-1),\ (1,-1),\ (-1,1)\}\}.
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -676,7 +987,9 @@ F(\{1,2,13\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1),\ (0,-1),\
 | 347<sub>(7,8,13)</sub> | (1,−2,3) |
 | 361<sub>(8,9,13)</sub> | (−1,2,3) |
 
-##### Group T15
+</details>
+
+#### Group T15
 
 **Representative** $104_{(1,3,5)}$
 
@@ -687,6 +1000,9 @@ F(\{1,3,5\})&=\bigl\{(1,-1/2,1/2),\ (-1,1/2,-1/2),\ (-1,3/2,1/2),\ (1,-3/2,-1/2)
 &\quad (1,-1/2,-1/2),\ (-1,1/2,1/2),\ (-1,3/2,-1/2),\ (1,-3/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -702,7 +1018,9 @@ F(\{1,3,5\})&=\bigl\{(1,-1/2,1/2),\ (-1,1/2,-1/2),\ (-1,3/2,1/2),\ (1,-3/2,-1/2)
 | 302<sub>(5,7,9)</sub> | (−1,2,3) |
 | 349<sub>(7,9,11)</sub> | (−2,1,3) |
 
-##### Group T16
+</details>
+
+#### Group T16
 
 **Representative** $106_{(1,3,7)}$
 
@@ -719,7 +1037,7 @@ F(\{1,3,7\})&=\bigl\{(-1/2,1,1/2),\ (1/2,-1,-1/2),\ (-1/2,1/2,1),\ (1/2,-1/2,-1)
 | 138<sub>(1,7,9)</sub> | (1,−2,3) |
 | 238<sub>(3,7,9)</sub> | (−1,2,3) |
 
-##### Group T17
+#### Group T17
 
 **Representative** $107_{(1,3,8)}$
 
@@ -740,7 +1058,7 @@ F(\{1,3,8\})&=\bigl\{(3/4,-1/4,1/2),\ (-3/4,1/4,-1/2),\ (1/4,1/4,1/2),\ (-1/4,-1
 | 217<sub>(3,4,9)</sub> | (−1,3,2) |
 | 239<sub>(3,7,10)</sub> | (3,−1,2) |
 
-##### Group T18
+#### Group T18
 
 **Representative** $122_{(1,5,6)}$
 
@@ -751,6 +1069,9 @@ F(\{1,5,6\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (1,-2,2),\ (-1,2,-2),\\
 &\quad (1,-2,1),\ (-1,2,-1),\ (1,-3,2),\ (-1,3,-2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -778,7 +1099,9 @@ F(\{1,5,6\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (1,-2,2),\ (-1,2,-2),\\
 | 371<sub>(9,11,12)</sub> | (−2,1,3) |
 | 373<sub>(9,12,13)</sub> | (−2,3,1) |
 
-##### Group T19
+</details>
+
+#### Group T19
 
 **Representative** $127_{(1,5,11)}$
 
@@ -789,6 +1112,9 @@ F(\{1,5,11\})&=\bigl\{(1,1,-1),\ (-1,-1,1),\ (1,-1,1),\ (-1,1,-1),\\
 &\quad (1,1,-2),\ (-1,-1,2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -804,7 +1130,9 @@ F(\{1,5,11\})&=\bigl\{(1,1,-1),\ (-1,-1,1),\ (1,-1,1),\ (-1,1,-1),\\
 | 356<sub>(7,11,13)</sub> | (3,−1,2) |
 | 372<sub>(9,11,13)</sub> | (−3,1,2) |
 
-##### Group T20
+</details>
+
+#### Group T20
 
 **Representative** $128_{(1,5,12)}$
 
@@ -815,6 +1143,9 @@ F(\{1,5,12\})&=\bigl\{(1,1/2,-1/2),\ (-1,-1/2,1/2),\ (1,-1/2,1/2),\ (-1,1/2,-1/2
 &\quad (-1,1/2,3/2),\ (1,-1/2,-3/2),\ (1,-1/2,-1/2),\ (-1,1/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -830,7 +1161,9 @@ F(\{1,5,12\})&=\bigl\{(1,1/2,-1/2),\ (-1,-1/2,1/2),\ (1,-1/2,1/2),\ (-1,1/2,-1/2
 | 314<sub>(5,9,12)</sub> | (−1,2,3) |
 | 325<sub>(6,7,11)</sub> | (2,−1,3) |
 
-##### Group T21
+</details>
+
+#### Group T21
 
 **Representative** $131_{(1,6,8)}$
 
@@ -843,6 +1176,9 @@ F(\{1,6,8\})&=\bigl\{(2/3,2/3,-1/3),\ (-2/3,-2/3,1/3),\ (1/3,4/3,-2/3),\ (-1/3,-
 &\quad (1/3,-2/3,1/3),\ (-1/3,2/3,-1/3)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -858,7 +1194,9 @@ F(\{1,6,8\})&=\bigl\{(2/3,2/3,-1/3),\ (-2/3,-2/3,1/3),\ (1/3,4/3,-2/3),\ (-1/3,-
 | 286<sub>(4,9,12)</sub> | (−2,3,1) |
 | 324<sub>(6,7,10)</sub> | (2,−3,1) |
 
-##### Group T22
+</details>
+
+#### Group T22
 
 **Representative** $168_{(2,4,5)}$
 
@@ -868,6 +1206,9 @@ F(\{2,4,5\})&=\bigl\{(-1,2,2),\ (1,-2,-2),\ (-1,2,1),\ (1,-2,-1),\\
 &\quad (-1,1,2),\ (1,-1,-2),\ (1,-1,-1),\ (-1,1,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -895,7 +1236,9 @@ F(\{2,4,5\})&=\bigl\{(-1,2,2),\ (1,-2,-2),\ (-1,2,1),\ (1,-2,-1),\\
 | 1045<sub>(6,8,11,12)</sub> | (2,−1,3) |
 | 1047<sub>(6,8,12,13)</sub> | (−2,−3,1) |
 
-##### Group T23
+</details>
+
+#### Group T23
 
 **Representative** $169_{(2,4,6)}$
 
@@ -906,6 +1249,9 @@ F(\{2,4,6\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (1/2,1/2,-1/2),\ (-1/2,-
 &\quad (1/2,-1/2,1/2),\ (-1/2,1/2,-1/2),\ (1/2,-1/2,-1/2),\ (-1/2,1/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -921,7 +1267,9 @@ F(\{2,4,6\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (1/2,1/2,-1/2),\ (-1/2,-
 | 338<sub>(6,10,12)</sub> | (−2,3,1) |
 | 363<sub>(8,10,12)</sub> | (−2,1,3) |
 
-##### Group T24
+</details>
+
+#### Group T24
 
 **Representative** $173_{(2,4,10)}$
 
@@ -940,7 +1288,7 @@ F(\{2,4,10\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (3/2,-1/2,-1/2),\ (-3/2
 | 282<sub>(4,8,12)</sub> | (1,−2,3) |
 | 329<sub>(6,8,10)</sub> | (−1,2,3) |
 
-##### Group T25
+#### Group T25
 
 **Representative** $174_{(2,4,11)}$
 
@@ -951,6 +1299,9 @@ F(\{2,4,11\})&=\bigl\{(2,-1,-1),\ (-2,1,1),\ (2,-1,-2),\ (-2,1,2),\\
 &\quad (-1,1,1),\ (1,-1,-1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -978,7 +1329,9 @@ F(\{2,4,11\})&=\bigl\{(2,-1,-1),\ (-2,1,1),\ (2,-1,-2),\ (-2,1,2),\\
 | 364<sub>(8,10,13)</sub> | (−3,1,2) |
 | 367<sub>(8,12,13)</sub> | (3,−1,2) |
 
-##### Group T26
+</details>
+
+#### Group T26
 
 **Representative** $175_{(2,4,12)}$
 
@@ -995,7 +1348,7 @@ F(\{2,4,12\})&=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+c,b-c)\in \bigl\{(1,0),\ 
 | 280<sub>(4,8,10)</sub> | (1,−2,3) |
 | 331<sub>(6,8,12)</sub> | (−1,2,3) |
 
-##### Group T27
+#### Group T27
 
 **Representative** $184_{(2,5,13)}$
 
@@ -1005,6 +1358,9 @@ F(\{2,5,13\})&=\bigl\{(-1,2,1),\ (1,-2,-1),\ (-1,2,-1),\ (1,-2,1),\\
 &\quad (1,-1,1),\ (-1,1,-1),\ (1,-1,-1),\ (-1,1,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -1020,7 +1376,9 @@ F(\{2,5,13\})&=\bigl\{(-1,2,1),\ (1,-2,-1),\ (-1,2,-1),\ (1,-2,1),\\
 | 341<sub>(6,11,13)</sub> | (−2,3,1) |
 | 366<sub>(8,11,13)</sub> | (−2,1,3) |
 
-##### Group T28
+</details>
+
+#### Group T28
 
 **Representative** $202_{(2,8,13)}$
 
@@ -1036,7 +1394,7 @@ F(\{2,8,13\})&=\bigl\{(1/2,1/2,1),\ (-1/2,-1/2,-1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1
 | 270<sub>(4,6,11)</sub> | (1,3,2) |
 | 317<sub>(5,10,12)</sub> | (3,1,2) |
 
-##### Group T29
+#### Group T29
 
 **Representative** $320_{(5,11,13)}$
 
@@ -1047,7 +1405,9 @@ F(\{5,11,13\})&=\bigl\{(1,1,1),\ (-1,-1,-1),\ (1,1,-1),\ (-1,-1,1),\\
 \end{aligned}
 ```
 
-##### Group T30\* ‡
+#### Group T30\* ‡
+
+\* The systems have four to six equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $378_{(1,2,3,4)}$
 
@@ -1182,7 +1542,9 @@ F(\{1,2,3,4\})=\{(-1,1,1),\ (-2,2,1),\ (1,-1,-1),\ (2,-2,-1)\}.
 
 </details>
 
-##### Group T31\* ‡
+#### Group T31\* ‡
+
+\* The systems have four to six equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $379_{(1,2,3,5)}$
 
@@ -1287,7 +1649,9 @@ F(\{1,2,3,5\})=\{(1,-1,1),\ (-1,1,1),\ (-1,1,-1),\ (1,-1,-1)\}.
 
 </details>
 
-##### Group T32\* ‡
+#### Group T32\* ‡
+
+\* The systems have four to five equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $381_{(1,2,3,7)}$
 
@@ -1338,13 +1702,18 @@ F(\{1,2,3,7\})=\{(-1/2,1/2,1),\ (-1,1,1),\ (1/2,-1/2,-1),\ (1,-1,-1)\}.
 
 </details>
 
-##### Group T33\* ‡
+#### Group T33\* ‡
+
+\* The systems have four to five equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $382_{(1,2,3,8)}$
 
 ```math
 F(\{1,2,3,8\})=\{(1/2,-1/2,1),\ (-1/2,1/2,1),\ (-1/2,1/2,-1),\ (1/2,-1/2,-1)\}.
 ```
+
+<details>
+<summary>Show 17 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -1366,7 +1735,11 @@ F(\{1,2,3,8\})=\{(1/2,-1/2,1),\ (-1/2,1/2,1),\ (-1/2,1/2,-1),\ (1/2,-1/2,-1)\}.
 | 1958<sub>(3,4,6,9,11)</sub> | (−1,3,2) |
 | 2033<sub>(3,5,7,10,12)</sub> | (3,−1,2) |
 
-##### Group T34\* ‡
+</details>
+
+#### Group T34\* ‡
+
+\* The systems have four to nine equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $388_{(1,2,4,5)}$
 
@@ -2249,7 +2622,9 @@ F(\{1,2,4,5\})=\{(-1,1,1),\ (1,-1,-1)\}.
 
 </details>
 
-##### Group T35\* ‡
+#### Group T35\* ‡
+
+\* The systems have four to five equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $394_{(1,2,4,11)}$
 
@@ -2339,7 +2714,9 @@ F(\{1,2,4,11\})&=\bigl\{(-1,1,1),\ (1,-1,-1),\ (-2,1,2),\ (2,-1,-2),\\
 
 </details>
 
-##### Group T36\* ‡
+#### Group T36\* ‡
+
+\* The systems have four equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $404_{(1,2,5,13)}$
 
@@ -2349,6 +2726,9 @@ F(\{1,2,5,13\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (-1,1,1),\ (1,-1,-1),\\
 &\quad (-1,2,-1),\ (1,-2,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2376,7 +2756,11 @@ F(\{1,2,5,13\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (-1,1,1),\ (1,-1,-1),\\
 | 1066<sub>(7,8,11,13)</sub> | (2,−1,3) |
 | 1082<sub>(8,9,11,13)</sub> | (−2,1,3) |
 
-##### Group T37\* † ‡
+</details>
+
+#### Group T37\* † ‡
+
+\* The systems have four equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations. † The explicit alternatives of Theorem 6 omit branches for all 24 systems.
 
 **Representative** $411_{(1,2,6,13)}$
 
@@ -2386,6 +2770,9 @@ F(\{1,2,6,13\})&=\bigl\{(2,-2,1),\ (-2,2,-1),\ (1,-1,1),\ (-1,1,-1),\\
 &\quad (-1,2,-1),\ (1,-2,1),\ (-2,3,-1),\ (2,-3,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2413,13 +2800,20 @@ F(\{1,2,6,13\})&=\bigl\{(2,-2,1),\ (-2,2,-1),\ (1,-1,1),\ (-1,1,-1),\\
 | 1064<sub>(7,8,10,13)</sub> | (2,−1,3) |
 | 1083<sub>(8,9,12,13)</sub> | (−2,1,3) |
 
-##### Group T38\* ‡
+</details>
+
+#### Group T38\* ‡
+
+\* The systems have four to five equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $412_{(1,2,7,8)}$
 
 ```math
 F(\{1,2,7,8\})=\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2447,7 +2841,11 @@ F(\{1,2,7,8\})=\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
 | 2190<sub>(4,6,7,9,11)</sub> | (−1,3,2) |
 | 2300<sub>(5,7,9,10,12)</sub> | (−3,1,2) |
 
-##### Group T39\* ‡
+</details>
+
+#### Group T39\* ‡
+
+\* The systems have four to six equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $413_{(1,2,7,9)}$
 
@@ -2510,7 +2908,9 @@ F(\{1,2,7,9\})=\{(1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
 
 </details>
 
-##### Group T40\* ‡
+#### Group T40\* ‡
+
+\* The systems have four equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $417_{(1,2,7,13)}$
 
@@ -2520,6 +2920,9 @@ F(\{1,2,7,13\})&=\bigl\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (-1,1,1),\ (1,-1,-1),\\
 &\quad (3/2,-1/2,-1),\ (-3/2,1/2,1),\ (1/2,1/2,-1),\ (-1/2,-1/2,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2547,7 +2950,11 @@ F(\{1,2,7,13\})&=\bigl\{(-1/2,1/2,1),\ (1/2,-1/2,-1),\ (-1,1,1),\ (1,-1,-1),\\
 | 995<sub>(5,7,9,12)</sub> | (3,−1,2) |
 | 1029<sub>(6,7,9,11)</sub> | (−1,3,2) |
 
-##### Group T41\* ‡
+</details>
+
+#### Group T41\* ‡
+
+\* The systems have four equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $422_{(1,2,8,13)}$
 
@@ -2557,6 +2964,9 @@ F(\{1,2,8,13\})&=\bigl\{(1/2,-1/2,1),\ (-1/2,1/2,-1),\ (-1/2,1/2,1),\ (1/2,-1/2,
 &\quad (1/2,1/2,-1),\ (-1/2,-1/2,1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2572,7 +2982,11 @@ F(\{1,2,8,13\})&=\bigl\{(1/2,-1/2,1),\ (-1/2,1/2,-1),\ (-1/2,1/2,1),\ (1/2,-1/2,
 | 998<sub>(5,7,10,12)</sub> | (3,−1,2) |
 | 1014<sub>(5,9,10,12)</sub> | (−3,1,2) |
 
-##### Group T42\* ‡
+</details>
+
+#### Group T42\* ‡
+
+\* The systems have four equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $520_{(1,5,6,13)}$
 
@@ -2582,6 +2996,9 @@ F(\{1,5,6,13\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (-1,3,-1),\ (1,-3,1),\\
 &\quad (1,-2,1),\ (-1,2,-1)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2597,7 +3014,11 @@ F(\{1,5,6,13\})&=\bigl\{(1,-1,1),\ (-1,1,-1),\ (-1,3,-1),\ (1,-3,1),\\
 | 1075<sub>(7,10,11,13)</sub> | (2,−1,3) |
 | 1091<sub>(9,11,12,13)</sub> | (−2,1,3) |
 
-##### Group T43\* ‡
+</details>
+
+#### Group T43\* ‡
+
+\* The systems have four equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $540_{(1,5,11,13)}$
 
@@ -2614,7 +3035,9 @@ F(\{1,5,11,13\})&=\bigl\{(1,1,-1),\ (-1,-1,1),\ (1,-1,1),\ (-1,1,-1),\\
 | 1001<sub>(5,7,11,13)</sub> | (1,−2,3) |
 | 1017<sub>(5,9,11,13)</sub> | (−1,2,3) |
 
-##### Group T44\* † ‡
+#### Group T44\* † ‡
+
+\* The systems have four equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations. † The explicit alternatives of Theorem 6 omit branches for all 4 systems. In system 551, [Remark 3](#systems-with-additional-solutions) gives 14 triples by intersecting the two sets of 18 triples for systems 131 and 135.
 
 **Representative** $551_{(1,6,8,12)}$
 
@@ -2633,7 +3056,9 @@ F(\{1,6,8,12\})&=\bigl\{(2/3,2/3,-1/3),\ (-2/3,-2/3,1/3),\ (2/3,-1/3,2/3),\ (-2/
 | 709<sub>(2,6,7,10)</sub> | (1,−2,3) |
 | 785<sub>(3,4,8,10)</sub> | (−1,−2,3) |
 
-##### Group T45\* ‡
+#### Group T45\* ‡
+
+\* The systems have four to six equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $648_{(2,4,5,11)}$
 
@@ -2744,7 +3169,9 @@ F(\{2,4,5,11\})=\{(-1,1,2),\ (1,-1,-2),\ (1,-1,-1),\ (-1,1,1)\}.
 
 </details>
 
-##### Group T46\* ‡
+#### Group T46\* ‡
+
+\* The systems have four to six equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $652_{(2,4,6,8)}$
 
@@ -2754,6 +3181,9 @@ F(\{2,4,6,8\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (1/2,1/2,-1/2),\ (-1/2
 &\quad (1/2,-1/2,1/2),\ (-1/2,1/2,-1/2),\ (1/2,-1/2,-1/2),\ (-1/2,1/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 9 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2767,7 +3197,11 @@ F(\{2,4,6,8\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (1/2,1/2,-1/2),\ (-1/2
 | 2204<sub>(4,6,8,10,12)</sub> | (1,2,3) |
 | 3458<sub>(2,4,6,8,10,12)</sub> | (1,2,3) |
 
-##### Group T47\* ‡
+</details>
+
+#### Group T47\* ‡
+
+\* The systems have four equations in three unknowns. ‡ The complete solution set requires more than three equations, even up to the permitted transformations.
 
 **Representative** $654_{(2,4,6,10)}$
 
@@ -2778,6 +3212,9 @@ F(\{2,4,6,10\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (1/2,1/2,-1/2),\ (-1/
 &\quad (1/2,-1/2,-1/2),\ (-1/2,1/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2793,15 +3230,20 @@ F(\{2,4,6,10\})&=\bigl\{(1/2,1/2,1/2),\ (-1/2,-1/2,-1/2),\ (1/2,1/2,-1/2),\ (-1/
 | 952<sub>(4,8,10,12)</sub> | (2,−1,3) |
 | 1043<sub>(6,8,10,12)</sub> | (−2,1,3) |
 
-#### V · involutive, involutive, involutive, involutive → tripotent
+</details>
 
-##### Group V1
+### V · involutive, involutive, involutive, involutive → tripotent
+
+#### Group V1
 
 **Representative** $1_{(1)}$
 
 ```math
 F(\{1\})=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid a+b+c+d\in \{1,-1,0\}\}.
 ```
+
+<details>
+<summary>Show 7 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2813,7 +3255,9 @@ F(\{1\})=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid a+b+c+d\in \{1,-1,0\}\}.
 | 7<sub>(7)</sub> | (1,−2,−3,4) |
 | 8<sub>(8)</sub> | (−1,2,3,4) |
 
-##### Group V2
+</details>
+
+#### Group V2
 
 **Representative** $9_{(1,2)}$
 
@@ -2823,6 +3267,9 @@ F(\{1,2\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a+b+c,d)\in \bigl\{(1/2,1/2)
 &\quad (1/2,-1/2),\ (-1/2,1/2)\bigr\}\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 15 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2842,7 +3289,9 @@ F(\{1,2\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a+b+c,d)\in \bigl\{(1/2,1/2)
 | 35<sub>(6,8)</sub> | (−1,2,4,3) |
 | 36<sub>(7,8)</sub> | (−1,2,3,4) |
 
-##### Group V3
+</details>
+
+#### Group V3
 
 **Representative** $11_{(1,4)}$
 
@@ -2853,6 +3302,9 @@ F(\{1,4\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a+b,c+d)\in \bigl\{(1,0),\ (
 &\quad (0,0)\bigr\}\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2868,7 +3320,9 @@ F(\{1,4\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a+b,c+d)\in \bigl\{(1,0),\ (
 | 33<sub>(5,8)</sub> | (−1,2,3,4) |
 | 34<sub>(6,7)</sub> | (−1,2,−3,4) |
 
-##### Group V4
+</details>
+
+#### Group V4
 
 **Representative** $37_{(1,2,3)}$
 
@@ -2936,7 +3390,9 @@ F(\{1,2,3\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a+b,c,d)\in \bigl\{(0,1/2,
 
 </details>
 
-##### Group V5 †
+#### Group V5 †
+
+† The explicit alternatives of Theorem 7 omit branches for all 8 systems.
 
 **Representative** $49_{(1,4,6)}$
 
@@ -2954,6 +3410,9 @@ F(\{1,4,6\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a-d,b+d,c+d)\in \bigl\{(1,
 \end{aligned}
 ```
 
+<details>
+<summary>Show 7 other systems and their transformations</summary>
+
 | Member | $\tau$ |
 | --- | --- |
 | 50<sub>(1,4,7)</sub> | (−1,−2,3,4) |
@@ -2964,7 +3423,9 @@ F(\{1,4,6\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a-d,b+d,c+d)\in \bigl\{(1,
 | 79<sub>(3,5,8)</sub> | (−1,2,3,4) |
 | 86<sub>(4,6,7)</sub> | (1,−2,−3,4) |
 
-##### Group V6
+</details>
+
+#### Group V6
 
 **Representative** $93_{(1,2,3,4)}$
 
@@ -2974,6 +3435,9 @@ F(\{1,2,3,4\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a+b,c,d)\in \bigl\{(0,1/
 &\quad (0,-1/2,1/2)\bigr\}\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -2989,7 +3453,9 @@ F(\{1,2,3,4\})&=\{(a,b,c,d)\in(\mathbb C^\times)^4\mid (a+b,c,d)\in \bigl\{(0,1/
 | 153<sub>(3,4,7,8)</sub> | (−1,3,2,4) |
 | 162<sub>(5,6,7,8)</sub> | (−1,2,3,4) |
 
-##### Group V7
+</details>
+
+#### Group V7
 
 **Representative** $94_{(1,2,3,5)}$
 
@@ -3045,7 +3511,9 @@ F(\{1,2,3,5\})&=\bigl\{(-1/2,1/2,1/2,1/2),\ (1/2,-1/2,-1/2,-1/2),\ (-1,1,1/2,1/2
 
 </details>
 
-##### Group V8 †
+#### Group V8 †
+
+† The explicit alternatives of Theorem 7 omit branches for all members except systems 95 and 96.
 
 **Representative** $95_{(1,2,3,6)}$
 
@@ -3059,6 +3527,9 @@ F(\{1,2,3,6\})&=\bigl\{(1/2,-1/2,1/2,1/2),\ (-1/2,1/2,-1/2,-1/2),\ (-1/2,1/2,1/2
 &\quad (1,-1,-1/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 23 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -3086,7 +3557,9 @@ F(\{1,2,3,6\})&=\bigl\{(1/2,-1/2,1/2,1/2),\ (-1/2,1/2,-1/2,-1/2),\ (-1/2,1/2,1/2
 | 159<sub>(4,5,6,8)</sub> | (−1,2,−4,3) |
 | 160<sub>(4,5,7,8)</sub> | (1,−2,−3,4) |
 
-##### Group V9
+</details>
+
+#### Group V9
 
 **Representative** $121_{(1,4,6,7)}$
 
@@ -3115,7 +3588,9 @@ F(\{1,4,6,7\})&=\bigl\{(3/4,1/4,1/4,-1/4),\ (-3/4,-1/4,-1/4,1/4),\ (1/2,1/2,1/2,
 | --- | --- |
 | 134<sub>(2,3,5,8)</sub> | (−1,2,3,4) |
 
-##### Group V10\* † ‡
+#### Group V10\* † ‡
+
+\* The systems have five equations in four unknowns. ‡ The complete solution set requires more than four equations, even up to the permitted transformations. † The explicit alternatives of Theorem 7 omit branches for all members except system 170.
 
 **Representative** $163_{(1,2,3,4,5)}$
 
@@ -3182,7 +3657,9 @@ F(\{1,2,3,4,5\})&=\bigl\{(-1/2,1/2,1/2,1/2),\ (-1,1,1/2,1/2),\ (1/2,-1/2,-1/2,-1
 
 </details>
 
-##### Group V11\* † ‡
+#### Group V11\* † ‡
+
+\* The systems have five equations in four unknowns. ‡ The complete solution set requires more than four equations, even up to the permitted transformations. † The explicit alternatives of Theorem 7 omit branches for systems 169 and 176.
 
 **Representative** $169_{(1,2,3,5,8)}$
 
@@ -3192,6 +3669,9 @@ F(\{1,2,3,5,8\})&=\bigl\{(1/2,1/2,-1/2,-1/2),\ (-1/2,-1/2,1/2,1/2),\ (1/2,-1/2,1
 &\quad (-1/2,1/2,-1/2,1/2),\ (-1/2,1/2,1/2,-1/2),\ (1/2,-1/2,-1/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 7 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -3203,7 +3683,11 @@ F(\{1,2,3,5,8\})&=\bigl\{(1/2,1/2,-1/2,-1/2),\ (-1/2,-1/2,1/2,1/2),\ (1/2,-1/2,1
 | 205<sub>(2,3,5,6,8)</sub> | (−1,2,−3,4) |
 | 206<sub>(2,3,5,7,8)</sub> | (1,−2,−3,4) |
 
-##### Group V12\* † ‡
+</details>
+
+#### Group V12\* † ‡
+
+\* The systems have six equations in four unknowns. ‡ The complete solution set requires more than four equations, even up to the permitted transformations. † The explicit alternatives of Theorem 7 omit branches for all members except system 246.
 
 **Representative** $219_{(1,2,3,4,5,6)}$
 
@@ -3213,6 +3697,9 @@ F(\{1,2,3,4,5,6\})&=\bigl\{(-1/2,1/2,1/2,1/2),\ (1/2,-1/2,-1/2,-1/2),\ (-1/2,1/2
 &\quad (1/2,-1/2,-1/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 15 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -3232,7 +3719,11 @@ F(\{1,2,3,4,5,6\})&=\bigl\{(-1/2,1/2,1/2,1/2),\ (1/2,-1/2,-1/2,-1/2),\ (-1/2,1/2
 | 245<sub>(2,4,5,6,7,8)</sub> | (−1,2,4,3) |
 | 246<sub>(3,4,5,6,7,8)</sub> | (−1,2,3,4) |
 
-##### Group V13\* † ‡
+</details>
+
+#### Group V13\* † ‡
+
+\* The systems have six equations in four unknowns. ‡ The complete solution set requires more than four equations, even up to the permitted transformations. † The explicit alternatives of Theorem 7 omit branches for systems 221, 222, 226, 227, 229 and 232.
 
 **Representative** $221_{(1,2,3,4,5,8)}$
 
@@ -3242,6 +3733,9 @@ F(\{1,2,3,4,5,8\})&=\bigl\{(1/2,-1/2,1/2,-1/2),\ (-1/2,1/2,1/2,-1/2),\ (-1/2,1/2
 &\quad (1/2,-1/2,-1/2,1/2)\bigr\}.
 \end{aligned}
 ```
+
+<details>
+<summary>Show 11 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -3257,13 +3751,20 @@ F(\{1,2,3,4,5,8\})&=\bigl\{(1/2,-1/2,1/2,-1/2),\ (-1/2,1/2,1/2,-1/2),\ (-1/2,1/2
 | 242<sub>(2,3,4,5,7,8)</sub> | (−1,−3,2,4) |
 | 244<sub>(2,3,5,6,7,8)</sub> | (−1,2,−3,4) |
 
-##### Group V14\* † ‡
+</details>
+
+#### Group V14\* † ‡
+
+\* The systems have seven equations in four unknowns. ‡ The complete solution set requires more than four equations, even up to the permitted transformations. † The explicit alternatives of Theorem 7 omit branches for all members except systems 253 and 254.
 
 **Representative** $247_{(1,2,3,4,5,6,7)}$
 
 ```math
 F(\{1,2,3,4,5,6,7\})=\{(-1/2,1/2,1/2,1/2),\ (1/2,-1/2,-1/2,-1/2)\}.
 ```
+
+<details>
+<summary>Show 7 other systems and their transformations</summary>
 
 | Member | $\tau$ |
 | --- | --- |
@@ -3275,333 +3776,141 @@ F(\{1,2,3,4,5,6,7\})=\{(-1/2,1/2,1/2,1/2),\ (1/2,-1/2,-1/2,-1/2)\}.
 | 253<sub>(1,3,4,5,6,7,8)</sub> | (1,−2,−3,4) |
 | 254<sub>(2,3,4,5,6,7,8)</sub> | (−1,2,3,4) |
 
-### Additional solutions and supports †
+</details>
 
-† In T44 the 14 triples of system $551_{(1,6,8,12)}$ form the intersection of the two 18-element sets for $131_{(1,6,8)}$ and $135_{(1,6,12)}$. The printed alternatives do not supply a complete branch on system 551.
-
-‡ In V the 92 systems with more than four rows give five further complete sets up to symmetry. Each individual quadruple already occurs on a four-row member of V7 up to the prescribed transformations. The following lists concern the explicit alternatives of Theorems 6 and 7.
+## Statistics, ZMC and NS
 
 <details>
-<summary>† T · branches absent from the indicated alternatives</summary>
+<summary>Show the counts, systems with zero columns and systems with no solution</summary>
 
-| Group | Systems | Missing points or equations |
+### Statistics
+
+C has nine labelled rows and 511 nonempty subsets. The nine singletons and 36 pairs give the first 45 tests. The other 466 subsets require all their row conditions. The numerical counts below concern D, T and V.
+
+| Quantity | D | T | V |
+| --- | --- | --- | --- |
+| One-row equations | 5 | 13 | 8 |
+| All systems | 31 | 8,191 | 255 |
+| Systems solved by RREF | 15 | 377 | 162 |
+| Intersections | 10 | 1,701 | 93 |
+| Feasible systems | 15 | 1,899 | 254 |
+| Groups | 4 | 47 | 14 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) | 18 (38.30%) | 5 (35.71%) |
+| Groups containing at least one overdetermined system | 0 (0.00%) | 21 (44.68%) | 5 (35.71%) |
+
+The counts refer to the complete catalogues over $\mathbb C$ before the restrictions of the paper are imposed. Each percentage refers to the groups in the same column.
+
+### ZMC
+
+For variable roots, a column is zero precisely when every occupied entry in it is zero. Where a zero input is allowed, delete that column and leave its coefficient arbitrary and nonzero.
+
+The following systems have a zero column. A zero column requires the corresponding input to vanish.
+
+| Catalogue | System | Feasible systems |
 | --- | --- | --- |
-| T4 | 46 | $`(a+b,c)\in\{(-2,-1),(2,1)\}`$ † |
-| T4 | 74 | $`(a+c,b)\in\{(-2,-1),(2,1)\}`$ † |
-| T4 | 59 | $`(a,b+c)\in\{(-1,-2),(1,2)\}`$ † |
-| T5 | 73 | $`(a+2c,b+c)\in\{(-2,-1),(-1,-1),(1,1),(2,1)\}`$ † |
-| T5 | 24 | $`(a+2c,b-c)\in\{(-2,1),(-1,1),(1,-1),(2,-1)\}`$ † |
-| T5 | 51 | $`(a+c,b+2c)\in\{(-1,-2),(-1,-1),(1,1),(1,2)\}`$ † |
-| T5 | 37 | $`(a+c,b-2c)\in\{(-1,1),(-1,2),(1,-2),(1,-1)\}`$ † |
-| T5 | 43 | $`(a-2c,b+c)\in\{(-2,1),(-1,1),(1,-1),(2,-1)\}`$ † |
-| T5 | 84 | $`(a-2c,b-c)\in\{(-2,-1),(-1,-1),(1,1),(2,1)\}`$ † |
-| T5 | 18 | $`(a-c,b+2c)\in\{(-1,1),(-1,2),(1,-2),(1,-1)\}`$ † |
-| T5 | 64 | $`(a-c,b-2c)\in\{(-1,-2),(-1,-1),(1,1),(1,2)\}`$ † |
-| T6 | 50 | $`(a+c,b+c)\in\{(-1,-2),(1,2)\}`$ † |
-| T6 | 78 | $`(a+c,b+c)\in\{(-2,-1),(2,1)\}`$ † |
-| T6 | 27 | $`(a+c,b-c)\in\{(-1,2),(1,-2)\}`$ † |
-| T6 | 35 | $`(a+c,b-c)\in\{(-2,1),(2,-1)\}`$ † |
-| T6 | 29 | $`(a-c,b+c)\in\{(-1,2),(1,-2)\}`$ † |
-| T6 | 33 | $`(a-c,b+c)\in\{(-2,1),(2,-1)\}`$ † |
-| T6 | 65 | $`(a-c,b-c)\in\{(-1,-2),(1,2)\}`$ † |
-| T6 | 80 | $`(a-c,b-c)\in\{(-2,-1),(2,1)\}`$ † |
-| T37 | 690 | $\pm (1,-2,-3)$ † |
-| T37 | 697 | $\pm (1,-2,3)$ † |
-| T37 | 769 | $\pm (1,-3,-2)$ † |
-| T37 | 517 | $\pm (1,-3,2)$ † |
-| T37 | 528 | $\pm (1,2,-3)$ † |
-| T37 | 815 | $\pm (1,2,3)$ † |
-| T37 | 901 | $\pm (1,3,-2)$ † |
-| T37 | 971 | $\pm (1,3,2)$ † |
-| T37 | 661 | $\pm (2,-1,-3)$ † |
-| T37 | 719 | $\pm (2,-1,3)$ † |
-| T37 | 606 | $\pm (2,-3,-1)$ † |
-| T37 | 411 | $\pm (2,-3,1)$ † |
-| T37 | 501 | $\pm (2,1,-3)$ † |
-| T37 | 835 | $\pm (2,1,3)$ † |
-| T37 | 950 | $\pm (2,3,-1)$ † |
-| T37 | 1027 | $\pm (2,3,1)$ † |
-| T37 | 511 | $\pm (3,-1,-2)$ † |
-| T37 | 842 | $\pm (3,-1,2)$ † |
-| T37 | 432 | $\pm (3,-2,-1)$ † |
-| T37 | 639 | $\pm (3,-2,1)$ † |
-| T37 | 941 | $\pm (3,1,-2)$ † |
-| T37 | 1051 | $\pm (3,1,2)$ † |
-| T37 | 1064 | $\pm (3,2,-1)$ † |
-| T37 | 1083 | $\pm (3,2,1)$ † |
-| T44 | 671 | $\pm (2/3,1/3,1/3), \pm (2/3,1/3,-2/3), \pm (2/3,-2/3,1/3), \pm (1/3,2/3,2/3), \pm (1/3,2/3,-1/3), \pm (1/3,-1/3,2/3), \pm (1/3,-1/3,-1/3)$ † |
-| T44 | 709 | $\pm (2/3,1/3,2/3), \pm (2/3,1/3,-1/3), \pm (2/3,-2/3,-1/3), \pm (1/3,2/3,1/3), \pm (1/3,2/3,-2/3), \pm (1/3,-1/3,1/3), \pm (1/3,-1/3,-2/3)$ † |
-| T44 | 551 | $\pm (2/3,2/3,-1/3), \pm (2/3,-1/3,2/3), \pm (2/3,-1/3,-1/3), \pm (1/3,1/3,1/3), \pm (1/3,1/3,-2/3), \pm (1/3,-2/3,1/3), \pm (1/3,-2/3,-2/3)$ † |
-| T44 | 785 | $\pm (2/3,2/3,1/3), \pm (2/3,-1/3,1/3), \pm (2/3,-1/3,-2/3), \pm (1/3,1/3,2/3), \pm (1/3,1/3,-1/3), \pm (1/3,-2/3,2/3), \pm (1/3,-2/3,-1/3)$ † |
+| D | $4_{(4)}$, $5_{(5)}$ | 4, 5 |
+| T | 2, 4–6, 8, 10–13, 28, 31, 34, 47, 48, 55, 56, 58, 61, 63, 70, 79, 86–91, 179, 182, 200, 258, 265, 272, 300, 309, 374–377, 694, 889, 1092 | 2, 4–6, 8, 10–13, 28, 31, 34, 47, 48, 55, 56, 58, 61, 63, 70, 79, 86–91, 182, 265, 300, 309, 375, 377 |
+| V | None | None |
 
-</details>
+### NS
+
+For C a support is infeasible if every assignment fails the row equations or forces a zero coefficient.
+
+The following systems have no admissible solution.
 
 <details>
-<summary>† V · branches absent from the indicated alternatives</summary>
+<summary>T · All 6,292 system numbers</summary>
 
-| Group | Systems | Missing points or equations |
-| --- | --- | --- |
-| V5 | 79 | $`(a+d,b+d,c+d)\in\{(-1,-1,-1),(-1,-1/2,-1/2),(-1/2,-1,-1/2),(-1/2,-1/2,-1),(1/2,1/2,1),(1/2,1,1/2),(1,1/2,1/2),(1,1,1)\}`$ † |
-| V5 | 55 | $`(a+d,b+d,c-d)\in\{(-1,-1,1),(-1,-1/2,1/2),(-1/2,-1,1/2),(-1/2,-1/2,1),(1/2,1/2,-1),(1/2,1,-1/2),(1,1/2,-1/2),(1,1,-1)\}`$ † |
-| V5 | 50 | $`(a+d,b-d,c+d)\in\{(-1,1/2,-1/2),(-1,1,-1),(-1/2,1/2,-1),(-1/2,1,-1/2),(1/2,-1,1/2),(1/2,-1/2,1),(1,-1,1),(1,-1/2,1/2)\}`$ † |
-| V5 | 59 | $`(a+d,b-d,c-d)\in\{(-1,1/2,1/2),(-1,1,1),(-1/2,1/2,1),(-1/2,1,1/2),(1/2,-1,-1/2),(1/2,-1/2,-1),(1,-1,-1),(1,-1/2,-1/2)\}`$ † |
-| V5 | 49 | $`(a-d,b+d,c+d)\in\{(-1,1/2,1/2),(-1,1,1),(-1/2,1/2,1),(-1/2,1,1/2),(1/2,-1,-1/2),(1/2,-1/2,-1),(1,-1,-1),(1,-1/2,-1/2)\}`$ † |
-| V5 | 62 | $`(a-d,b+d,c-d)\in\{(-1,1/2,-1/2),(-1,1,-1),(-1/2,1/2,-1),(-1/2,1,-1/2),(1/2,-1,1/2),(1/2,-1/2,1),(1,-1,1),(1,-1/2,1/2)\}`$ † |
-| V5 | 69 | $`(a-d,b-d,c+d)\in\{(-1,-1,1),(-1,-1/2,1/2),(-1/2,-1,1/2),(-1/2,-1/2,1),(1/2,1/2,-1),(1/2,1,-1/2),(1,1/2,-1/2),(1,1,-1)\}`$ † |
-| V5 | 86 | $`(a-d,b-d,c-d)\in\{(-1,-1,-1),(-1,-1/2,-1/2),(-1/2,-1,-1/2),(-1/2,-1/2,-1),(1/2,1/2,1),(1/2,1,1/2),(1,1/2,1/2),(1,1,1)\}`$ † |
-| V8 | 98 | $\pm (1,-1/2,-1,1/2), \pm (1,-1,-1/2,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1,1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,1/2,-1)$ † |
-| V8 | 101 | $\pm (1,-1/2,-1/2,1), \pm (1,-1,1/2,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1,1), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,1,-1/2)$ † |
-| V8 | 111 | $\pm (1,-1/2,1,-1/2), \pm (1,-1,1/2,1/2), \pm (1/2,1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1/2,1)$ † |
-| V8 | 130 | $\pm (1,-1/2,1,1/2), \pm (1,-1,1/2,-1/2), \pm (1/2,1/2,1,1), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1/2,-1)$ † |
-| V8 | 108 | $\pm (1,-1/2,1/2,-1), \pm (1,-1,-1/2,-1/2), \pm (1/2,1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1,1/2)$ † |
-| V8 | 129 | $\pm (1,-1/2,1/2,1), \pm (1,-1,-1/2,1/2), \pm (1/2,1/2,1,1), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1,-1/2)$ † |
-| V8 | 125 | $\pm (1,1,-1/2,-1/2), \pm (1,1/2,-1,1/2), \pm (1/2,1,1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1,1)$ † |
-| V8 | 126 | $\pm (1,1,-1/2,-1/2), \pm (1,1/2,1/2,-1), \pm (1/2,1,-1,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V8 | 144 | $\pm (1,1,-1/2,1/2), \pm (1,1/2,-1,-1/2), \pm (1/2,1,1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1/2,-1,-1)$ † |
-| V8 | 147 | $\pm (1,1,-1/2,1/2), \pm (1,1/2,1/2,1), \pm (1/2,1,-1,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1,1), \pm (1/2,-1/2,1/2,1/2)$ † |
-| V8 | 154 | $\pm (1,1,1/2,-1/2), \pm (1,1/2,-1/2,-1), \pm (1/2,1,1,1/2), \pm (1/2,-1/2,-1,-1)$ † |
-| V8 | 157 | $\pm (1,1,1/2,-1/2), \pm (1,1/2,1,1/2), \pm (1/2,1,-1/2,-1), \pm (1/2,-1/2,1,1)$ † |
-| V8 | 159 | $\pm (1,1,1/2,1/2), \pm (1,1/2,-1/2,1), \pm (1/2,1,1,-1/2), \pm (1/2,-1/2,-1,1)$ † |
-| V8 | 160 | $\pm (1,1,1/2,1/2), \pm (1,1/2,1,-1/2), \pm (1/2,1,-1/2,1), \pm (1/2,-1/2,1,-1)$ † |
-| V8 | 103 | $\pm (1,1/2,-1,-1/2), \pm (1,-1/2,-1/2,-1), \pm (1/2,1,-1,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,1/2,-1)$ † |
-| V8 | 106 | $\pm (1,1/2,-1,1/2), \pm (1,-1/2,-1/2,1), \pm (1/2,1,-1,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,1/2,1)$ † |
-| V8 | 112 | $\pm (1,1/2,-1/2,-1), \pm (1,-1/2,-1,-1/2), \pm (1/2,1,1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1,1/2)$ † |
-| V8 | 138 | $\pm (1,1/2,-1/2,1), \pm (1,-1/2,-1,1/2), \pm (1/2,1,1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1,-1/2)$ † |
-| V8 | 149 | $\pm (1,1/2,1,-1/2), \pm (1,-1/2,1/2,-1), \pm (1/2,1,1,1/2), \pm (1/2,-1,-1/2,-1)$ † |
-| V8 | 152 | $\pm (1,1/2,1,1/2), \pm (1,-1/2,1/2,1), \pm (1/2,1,1,-1/2), \pm (1/2,-1,-1/2,1)$ † |
-| V8 | 117 | $\pm (1,1/2,1/2,-1), \pm (1,-1/2,1,-1/2), \pm (1/2,1,-1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1,1,1/2)$ † |
-| V8 | 143 | $\pm (1,1/2,1/2,1), \pm (1,-1/2,1,1/2), \pm (1/2,1,-1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1,1,-1/2)$ † |
-| V10 | 163 | $\pm (1,-1,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V10 | 164 | $\pm (1,-1,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V10 | 165 | $\pm (1,-1,1/2,-1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V10 | 166 | $\pm (1,-1,1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V10 | 167 | $\pm (1,-1/2,-1,-1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V10 | 173 | $\pm (1,-1/2,-1,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V10 | 168 | $\pm (1,-1/2,-1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V10 | 177 | $\pm (1,-1/2,-1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V10 | 188 | $\pm (1,-1/2,1,-1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V10 | 203 | $\pm (1,-1/2,1,1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
-| V10 | 184 | $\pm (1,-1/2,1/2,-1), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V10 | 202 | $\pm (1,-1/2,1/2,1), \pm (1/2,-1/2,1/2,1/2)$ † |
-| V10 | 197 | $\pm (1,1,-1/2,-1/2), \pm (1/2,1/2,-1/2,-1/2)$ † |
-| V10 | 212 | $\pm (1,1,-1/2,1/2), \pm (1/2,1/2,-1/2,1/2)$ † |
-| V10 | 217 | $\pm (1,1,1/2,-1/2)$ † |
-| V10 | 218 | $\pm (1,1,1/2,1/2)$ † |
-| V10 | 179 | $\pm (1,1/2,-1,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V10 | 180 | $\pm (1,1/2,-1,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V10 | 189 | $\pm (1,1/2,-1/2,-1), \pm (1/2,1/2,-1/2,-1/2)$ † |
-| V10 | 209 | $\pm (1,1/2,-1/2,1), \pm (1/2,1/2,-1/2,1/2)$ † |
-| V10 | 215 | $\pm (1,1/2,1,-1/2)$ † |
-| V10 | 216 | $\pm (1,1/2,1,1/2)$ † |
-| V10 | 191 | $\pm (1,1/2,1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V10 | 211 | $\pm (1,1/2,1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
-| V10 | 198 | $\pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1,-1/2)$ † |
-| V10 | 199 | $\pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,-1/2,-1)$ † |
-| V10 | 204 | $\pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1/2,-1,-1)$ † |
-| V10 | 183 | $\pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1,1/2)$ † |
-| V10 | 187 | $\pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,-1/2,1)$ † |
-| V10 | 194 | $\pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1,1)$ † |
-| V10 | 195 | $\pm (1/2,-1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V10 | 207 | $\pm (1/2,-1/2,1,1), \pm (1/2,-1/2,1/2,1/2)$ † |
-| V10 | 182 | $\pm (1/2,1,-1,-1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
-| V10 | 181 | $\pm (1/2,1,-1,1/2), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V10 | 192 | $\pm (1/2,1,-1/2,-1), \pm (1/2,1/2,-1/2,-1/2)$ † |
-| V10 | 210 | $\pm (1/2,1,-1/2,1), \pm (1/2,1/2,-1/2,1/2)$ † |
-| V10 | 214 | $\pm (1/2,1,1,-1/2)$ † |
-| V10 | 213 | $\pm (1/2,1,1,1/2)$ † |
-| V10 | 190 | $\pm (1/2,1,1/2,-1), \pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V10 | 208 | $\pm (1/2,1,1/2,1), \pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V10 | 171 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1,1/2,1)$ † |
-| V10 | 172 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1,1,1/2)$ † |
-| V10 | 174 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2), \pm (1/2,-1,1/2,-1)$ † |
-| V10 | 178 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1,1,-1/2)$ † |
-| V10 | 175 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1,1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V10 | 185 | $\pm (1/2,1/2,1,-1), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V10 | 201 | $\pm (1/2,1/2,1,1), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V11 | 169 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V11 | 176 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V12 | 240 | $\pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V12 | 235 | $\pm (1/2,-1/2,-1/2,1/2)$ † |
-| V12 | 219 | $\pm (1/2,-1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V12 | 236 | $\pm (1/2,-1/2,1/2,-1/2)$ † |
-| V12 | 220 | $\pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V12 | 243 | $\pm (1/2,-1/2,1/2,1/2)$ † |
-| V12 | 223 | $\pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V12 | 224 | $\pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V12 | 238 | $\pm (1/2,1/2,-1/2,-1/2)$ † |
-| V12 | 225 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V12 | 228 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
-| V12 | 245 | $\pm (1/2,1/2,-1/2,1/2)$ † |
-| V12 | 230 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V12 | 231 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V12 | 233 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,1/2,-1/2,-1/2)$ † |
-| V13 | 221 | $\pm (1/2,-1/2,1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V13 | 222 | $\pm (1/2,-1/2,1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V13 | 226 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,-1/2,1/2)$ † |
-| V13 | 227 | $\pm (1/2,1/2,-1/2,-1/2), \pm (1/2,-1/2,1/2,-1/2)$ † |
-| V13 | 229 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V13 | 232 | $\pm (1/2,1/2,-1/2,1/2), \pm (1/2,-1/2,1/2,1/2)$ † |
-| V14 | 247 | $\pm (1/2,-1/2,-1/2,-1/2)$ † |
-| V14 | 248 | $\pm (1/2,-1/2,-1/2,1/2)$ † |
-| V14 | 249 | $\pm (1/2,-1/2,1/2,-1/2)$ † |
-| V14 | 250 | $\pm (1/2,-1/2,1/2,1/2)$ † |
-| V14 | 251 | $\pm (1/2,1/2,-1/2,-1/2)$ † |
-| V14 | 252 | $\pm (1/2,1/2,-1/2,1/2)$ † |
+~~~text
+179, 200, 258, 272, 374, 376, 389, 391–393, 399, 405, 406,
+410, 414, 419–421, 425, 428, 436, 438, 444, 451, 455, 458,
+464–466, 478, 487, 489, 491, 492, 502, 506, 509, 514, 515,
+519, 530, 542, 544, 546–550, 552, 555, 558, 560, 562, 566,
+580, 583, 585, 587, 591, 593, 594, 596, 599, 601–603, 609,
+615, 616, 620, 624, 629–631, 635, 638, 643, 645–647, 651, 653,
+655, 657–660, 664, 666, 668–670, 672, 673, 675, 679, 680, 684,
+686–688, 692–696, 699, 702, 707, 708, 710–713, 715, 717, 720, 725,
+727, 729–731, 733–735, 737–739, 743–745, 747, 749–752, 754, 756, 758, 759,
+761, 763, 765–767, 772, 774, 776–778, 780, 784, 786–789, 791–795, 813,
+829, 834, 843, 849, 857, 859, 863, 867–869, 879, 881, 883–889,
+899, 903, 906, 911, 913, 915–917, 919, 921, 922, 924–926, 928–931,
+935, 939, 942, 949, 954, 956, 958, 960, 962, 963, 965,
+969, 974, 983, 1008, 1019, 1021, 1024, 1028, 1032–1034, 1038, 1042,
+1044, 1049, 1054, 1056, 1063, 1074, 1076, 1079, 1084, 1086, 1088,
+1090, 1092, 1094, 1096–1098, 1104, 1110, 1111, 1115, 1118, 1119, 1124–1126,
+1130, 1133, 1138, 1140–1142, 1146–1155, 1159–1170, 1174, 1175, 1179, 1181–1183, 1187–1191,
+1194, 1197, 1202–1212, 1215, 1218, 1220, 1222, 1224–1226, 1228–1230, 1232–1234, 1238–1240,
+1242–1247, 1249, 1251, 1253, 1254, 1256, 1258, 1260–1262, 1267, 1269, 1271–1275,
+1279–1284, 1286–1290, 1294, 1295, 1299, 1301, 1302, 1307–1311, 1322–1324, 1326–1332, 1335,
+1338, 1340, 1342–1346, 1348–1352, 1354, 1358–1360, 1362–1367, 1371, 1373, 1374, 1376,
+1378–1384, 1394, 1398, 1401, 1406, 1408, 1410–1417, 1419–1426, 1430, 1434, 1437,
+1444, 1447, 1449, 1451, 1453, 1455, 1457, 1458, 1460, 1462–1472, 1475,
+1478, 1480, 1482, 1486, 1500, 1503, 1505, 1507, 1511, 1513, 1514,
+1516, 1518–1523, 1525–1542, 1544, 1546, 1548, 1549, 1551, 1552, 1555, 1558,
+1560, 1562, 1566, 1568, 1569, 1571, 1574, 1576, 1578, 1579, 1581–1583,
+1585–1588, 1590–1592, 1596–1605, 1609–1620, 1624, 1625, 1629, 1631–1633, 1637–1641, 1644, 1647,
+1652–1662, 1665, 1668, 1670, 1672, 1674–1676, 1678–1680, 1682–1684, 1688–1690, 1692–1697, 1699,
+1701, 1703, 1704, 1706, 1708–1717, 1721–1732, 1736–1742, 1744, 1746–1751, 1753–1768, 1772–1776,
+1778–1790, 1792–1802, 1805, 1808, 1810, 1812–1824, 1828–1837, 1839, 1841, 1843, 1844,
+1846, 1848–1867, 1869–1872, 1874, 1876, 1878, 1879, 1881–1885, 1887–1901, 1903–1913, 1915–1927,
+1931–1942, 1946, 1948, 1950–1957, 1959–1972, 1974–1978, 1982–2000, 2004, 2009, 2018, 2024,
+2032, 2034, 2038, 2042–2044, 2054, 2056, 2059, 2063, 2067–2069, 2073, 2077–2079,
+2084, 2089, 2091, 2093, 2097–2099, 2103, 2105, 2109–2111, 2113–2115, 2119–2121, 2123,
+2125, 2127–2148, 2152, 2156, 2159, 2166, 2169, 2171, 2173, 2175, 2177,
+2179, 2180, 2182, 2184–2189, 2191–2203, 2205–2218, 2221, 2224, 2226, 2228, 2230,
+2232, 2234, 2235, 2237, 2240, 2242, 2244, 2245, 2247–2249, 2251–2253, 2255,
+2259, 2263–2265, 2269, 2273–2275, 2280, 2285, 2287, 2294, 2305, 2307, 2310,
+2315, 2317, 2319, 2321, 2323, 2324, 2328–2330, 2334–2336, 2340–2342, 2344–2346, 2350–2352,
+2354, 2356, 2358, 2360, 2365, 2367, 2369, 2371, 2373, 2374, 2376,
+2378–2380, 2382–2384, 2388–2397, 2401–2412, 2416, 2417, 2421, 2423–2425, 2429–2433, 2436, 2439,
+2444–2454, 2457, 2460, 2462, 2464–2468, 2470–2476, 2480–2482, 2484–2489, 2491, 2493, 2495,
+2496, 2498, 2500–2509, 2513–2524, 2528–2560, 2564–2582, 2584–2594, 2597, 2600, 2602, 2604–2616,
+2620–2629, 2631, 2633, 2635, 2636, 2638, 2640–2664, 2666, 2668, 2670, 2671,
+2673–2677, 2679–2693, 2695–2705, 2707–2719, 2723–2734, 2738–2740, 2742–2749, 2751–2770, 2774–2792, 2794–2804, 2807,
+2810, 2812, 2814–2824, 2826, 2830–2839, 2843, 2845, 2846, 2848, 2850–2874, 2876,
+2878, 2880, 2881, 2883–2903, 2905–2915, 2917–2940, 2944, 2948, 2951, 2958, 2961,
+2963, 2965, 2967, 2969, 2971, 2972, 2974, 2976–2981, 2983–3010, 3013, 3016,
+3018, 3020, 3022, 3024, 3026, 3027, 3029, 3032, 3034, 3036, 3037,
+3039–3041, 3043–3070, 3072, 3074, 3076, 3077, 3079, 3080, 3083, 3086, 3088,
+3090, 3094, 3096, 3097, 3099, 3102, 3104, 3106, 3107, 3109–3111, 3113–3146,
+3148–3150, 3152, 3154, 3156, 3157, 3159–3161, 3163–3166, 3168–3181, 3185–3196, 3200–3232, 3236–3254,
+3256–3266, 3269, 3272, 3274, 3276–3288, 3292–3301, 3303, 3305, 3307, 3308, 3310,
+3312–3336, 3338, 3340, 3342, 3343, 3345–3349, 3351–3365, 3367–3377, 3379–3414, 3418–3436, 3438–3457,
+3459–3491, 3493–3532, 3534, 3536, 3538, 3539, 3541–3561, 3563–3573, 3575–3608, 3610–3666, 3670–3688,
+3690–3695, 3697–3743, 3745–3759, 3761, 3765, 3769–3771, 3775, 3779–3781, 3786, 3791, 3793,
+3795, 3799–3801, 3805, 3807, 3811–3813, 3815–3817, 3821–3823, 3825, 3827, 3829, 3830,
+3834–3836, 3840–3842, 3846–3848, 3850–3852, 3856–3858, 3860, 3862, 3864–3867, 3871–3873, 3875–3877, 3879–3882,
+3884–3920, 3923, 3926, 3928, 3930, 3932, 3934, 3936, 3937, 3939, 3942,
+3944, 3946, 3947, 3949–3951, 3953–3990, 3992, 3994, 3996, 3997, 3999–4001, 4003–4006,
+4008–4012, 4016–4018, 4022–4024, 4028–4030, 4032–4034, 4038–4040, 4042, 4044, 4046, 4048, 4053,
+4055, 4057, 4059, 4061, 4062, 4064, 4066–4070, 4074–4076, 4078–4080, 4082–4085, 4087–4089,
+4091, 4093–4105, 4109–4120, 4124–4156, 4160–4178, 4180–4190, 4193, 4196, 4198, 4200–4212, 4216–4225,
+4227, 4229, 4231, 4232, 4234, 4236–4260, 4262, 4264, 4266, 4267, 4269–4289,
+4291–4301, 4303–4338, 4342–4360, 4362–4415, 4417–4456, 4458, 4460, 4462, 4463, 4465–4485, 4487–4497,
+4499–4532, 4534–4590, 4594–4612, 4614–4667, 4669–4708, 4710, 4712, 4714, 4715, 4717–4737, 4739–4749,
+4751–4784, 4786–4844, 4847, 4850, 4852, 4854, 4856, 4858, 4860, 4861, 4863,
+4866, 4868, 4870, 4871, 4873–4875, 4877–4914, 4916, 4918, 4920, 4921, 4923–4925,
+4927–4930, 4932–4966, 4968–4970, 4972, 4974, 4976, 4977, 4979–4981, 4983–4986, 4988–5013, 5015–5052,
+5056–5074, 5076–5129, 5131–5170, 5172, 5174, 5176, 5177, 5179–5199, 5201–5211, 5213–5246, 5248–5325,
+5327–5428, 5430–5535, 5537–5608, 5612–5614, 5618–5620, 5624–5626, 5628–5630, 5634–5636, 5638, 5640, 5642–5645,
+5649–5651, 5653–5655, 5657–5660, 5662–5666, 5670–5672, 5674–5676, 5678–5681, 5683–5687, 5689–5726, 5728, 5730,
+5732, 5733, 5735–5737, 5739–5742, 5744–5769, 5771–5778, 5782–5784, 5786–5788, 5790–5793, 5795–5797, 5799,
+5801–5806, 5808–5844, 5848–5866, 5868–5921, 5923–5962, 5964, 5966, 5968, 5969, 5971–5991, 5993–6003,
+6005–6038, 6040–6117, 6119–6220, 6222–6327, 6329–6430, 6432–6518, 6520, 6522, 6524, 6525, 6527–6529,
+6531–6534, 6536–6561, 6563–6589, 6591–6657, 6659–6760, 6762–7020, 7024–7026, 7028–7030, 7032–7035, 7037–7041, 7043–7048,
+7050–7075, 7077–7092, 7094–7152, 7154–7255, 7257–7570, 7572–7797, 7799–8191
+~~~
 
 </details>
 
-## Comparison
-
-| Published result | Page | Group | System | Condition | Solution |
-| --- | --- | --- | --- | --- | --- |
-| Theorem 4 (a1) | 311 | C1 | Edge 11 | Prescribed cubic target. | Single row. |
-| Theorem 4 (a2) | 311 | C2 | Edge 12 | Prescribed cubic target. | Single row. |
-| Theorem 4 (a3) | 311 | C3 | Edge 13 | Prescribed cubic target. | Single row. |
-| Theorem 4 (a4) | 311 | C4 | Edge 21 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
-| Theorem 4 (a5) | 311 | C5 | Edge 22 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
-| Theorem 4 (a6) | 311 | C6 | Edge 23 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
-| Theorem 4 (a7) | 311 | C7 | Edge 31 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
-| Theorem 4 (a8) | 311 | C8 | Edge 32 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
-| Theorem 4 (a9) | 311 | C9 | Edge 33 | Prescribed cubic target. | The right side must be divided by the actual first entry, not $\alpha_1$. |
-| Theorem 4 (a10) | 311 | C10 | Edges 11 and 12 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a11) | 311 | C11 | Edges 11 and 13 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a12) | 311 | C12 | Edges 11 and 21 | Prescribed cubic target. | The a component differs in positions 1,2. |
-| Theorem 4 (a13) | 311 | C13 | Edges 11 and 22 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a14) | 311 | C14 | Edges 11 and 23 | Prescribed cubic target. | The a component differs in positions 8. |
-| Theorem 4 (a15) | 311 | C15 | Edges 11 and 31 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a16) | 311 | C16 | Edges 11 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a17) | 311 | C17 | Edges 11 and 33 | Prescribed cubic target. | The b component differs in positions 2,3,6,7,8,9. |
-| Theorem 4 (a18) | 311 | C18 | Edges 12 and 13 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a19) | 312 | C19 | Edges 12 and 21 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a20) | 312 | C20 | Edges 12 and 22 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a21) | 312 | C21 | Edges 12 and 23 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a22) | 312 | C22 | Edges 12 and 31 | Prescribed cubic target. | The coefficients use 12 and 31. The displayed blocks instead duplicate 12 and 33 of (a24). |
-| Theorem 4 (a23) | 312 | C23 | Edges 12 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a24) | 312 | C24 | Edges 12 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a25) | 312 | C25 | Edges 13 and 21 | Prescribed cubic target. | The a component differs in positions 5. |
-| Theorem 4 (a26) | 312 | C26 | Edges 13 and 22 | Prescribed cubic target. | The a component differs in positions 5. |
-| Theorem 4 (a27) | 312 | C27 | Edges 13 and 23 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a28) | 312 | C28 | Edges 13 and 31 | Prescribed cubic target. | The b component differs in positions 1. |
-| Theorem 4 (a29) | 312 | C29 | Edges 13 and 32 | Prescribed cubic target. | The b component differs in positions 1. |
-| Theorem 4 (a30) | 312 | C30 | Edges 13 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a31) | 312 | C31 | Edges 21 and 22 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a32) | 313 | C32 | Edges 21 and 23 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a33) | 313 | C33 | Edges 21 and 31 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a34) | 313 | C34 | Edges 21 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a35) | 313 | C35 | Edges 21 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a36) | 313 | C36 | Edges 22 and 23 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a37) | 313 | C37 | Edges 22 and 31 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a38) | 313 | C38 | Edges 22 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a39) | 313 | C39 | Edges 22 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a40) | 313 | C40 | Edges 23 and 31 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a41) | 313 | C41 | Edges 23 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a42) | 313 | C42 | Edges 23 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a43) | 313 | C43 | Edges 31 and 32 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a44) | 313 | C44 | Edges 31 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 4 (a45) | 314 | C45 | Edges 32 and 33 | Prescribed cubic target. | Both components agree for every assignment with nonzero determinant. |
-| Theorem 5 (b1) | 314–315 | D1 | $3_{(3)}$ | Equal inputs. | The pairs of D1 on the indicated support. |
-| Theorem 5 (b2) | 314–315 | D1 | $2_{(2)}$ | Inverse slope needed. | The pairs of D1 on the indicated support. |
-| Theorem 5 (b3) | 314–315 | D1 | $1_{(1)}$ | Inverse slope needed. | The pairs of D1 on the indicated support. |
-| Theorem 5 (b4) | 314–315 | D2 | 7, 10 | Two slopes. | The pairs of D2 on the indicated support. |
-| Theorem 5 (b5) | 314–315 | D3 | 13, 14 | Axis and slope 1. | The pairs of D3 on the indicated support. |
-| Theorem 5 (b6) | 314–315 | D1 | $3_{(3)}$ | Repeats (b1). | The pairs of D1 on the indicated support. |
-| Theorem 5 (b7) | 314–315 | D2 | $6_{(1,2)}$ | Labelled (a7). The list gives this system. The polynomial lacks a factor $i$. | The pairs of D2 on the indicated support. |
-| Theorem 5 (b8) | 314–315 | D3 | 8, 12 | One axis and a nonreal slope. | The pairs of D3 on the indicated support. |
-| Theorem 5 (b9) | 314–315 | D1 | $2_{(2)}$ | Repeats (b2). | The pairs of D1 on the indicated support. |
-| Theorem 5 (b10) | 314–315 | D3 | 9, 11 | One axis and the other nonreal slope. | The pairs of D3 on the indicated support. |
-| Theorem 5 (b11) | 314–315 | D1 | $1_{(1)}$ | Repeats (b3). | The pairs of D1 on the indicated support. |
-| Theorem 5 (b12) | 314–315 | D4 | $15_{(4,5)}$ | Two axes. | The pairs of D4 on the indicated support. |
-| Theorem 6 (d1) | 316 | T1 | 1 | Allowed rows 1. | Whole set on some support in T1. |
-| Theorem 6 (d2) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T3. Fails on some support. |
-| Theorem 6 (d3) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T2. Fails on some support. |
-| Theorem 6 (d4) | 316 | T5 | 20 | Allowed rows 1,8. | Whole set on some support in T5. |
-| Theorem 6 (d5) | 316 | T5 | 51 | Allowed rows 4,9. | Partial coverage. Fails on some support. |
-| Theorem 6 (d6) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T4. Fails on some support. |
-| Theorem 6 (d7) | 316 | T6, T26 | 50, 52, 78, 280 | Allowed rows 4,8,10. | Partial coverage. Fails on some support. |
-| Theorem 6 (d8) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T7. Fails on some support. |
-| Theorem 6 (d9) | 316 | T6, T26 | 50, 52, 78, 280 | Allowed rows 4,8,10. | Whole set on some support in T6. Fails on some support. |
-| Theorem 6 (d10) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T8. |
-| Theorem 6 (d11) | 316 | T9, T10, T11, T12, T15, T16, T18, T19, T20, T22, T25, T27, T29, T30, T31, T32, T34, T35, T36, T37, T40, T42, T43, T45 | 93, 94, 96, 100, 101, 103, 104, 106, 110, 111, 113, 120, 121, 123, 127–129, 141, 142, 155–159, 161, 165, 166, 168, 170, 174, 176, 178, 183, 184, 195–197, 210–213, 215, 219–221, 227, 229, 240, 242, 255–257, 259, 263, 264, 277, 278, 291–293, 304, 306, 319–321, 355–357, 378, 379, 381, 385, 386, 388, 390, 394–396, 398, 402–404, 415–417, 430–433, 435, 439–441, 443, 447–449, 460–462, 475–477, 479, 483–485, 497, 498, 511–513, 524–526, 539–541, 575–577, 597, 598, 600, 604–606, 608, 612–614, 625–627, 640–642, 644, 648–650, 661–663, 676–678, 689–691, 704–706, 740–742, 762, 764, 768–770, 781–783, 796–798, 809, 811, 824–826, 860–862, 882, 893–895, 908–910, 944–946, 966, 1000–1002, 1022, 1077, 1093, 1095, 1099–1101, 1103, 1107–1109, 1120–1122, 1135–1137, 1139, 1143–1145, 1156–1158, 1171–1173, 1184–1186, 1199–1201, 1235–1237, 1257, 1259, 1263–1265, 1276–1278, 1291–1293, 1304–1306, 1319–1321, 1355–1357, 1377, 1388–1390, 1403–1405, 1439–1441, 1461, 1495–1497, 1517, 1572, 1589, 1593–1595, 1606–1608, 1621–1623, 1634–1636, 1649–1651, 1685–1687, 1707, 1718–1720, 1733–1735, 1769–1771, 1791, 1825–1827, 1847, 1902, 1928–1930, 1943–1945, 1979–1981, 2001, 2035–2037, 2057, 2112, 2161–2163, 2183, 2238, 2308, 2381, 2385–2387, 2398–2400, 2413–2415, 2426–2428, 2441–2443, 2477–2479, 2499, 2510–2512, 2525–2527, 2561–2563, 2583, 2617–2619, 2639, 2694, 2720–2722, 2735–2737, 2771–2773, 2793, 2827–2829, 2849, 2904, 2953–2955, 2975, 3030, 3100, 3182–3184, 3197–3199, 3233–3235, 3255, 3289–3291, 3311, 3366, 3415–3417, 3437, 3492, 3562, 3667–3669, 3689, 3744, 3814, 3940, 4106–4108, 4121–4123, 4157–4159, 4179, 4213–4215, 4235, 4290, 4339–4341, 4361, 4416, 4486, 4591–4593, 4613, 4668, 4738, 4864, 5053–5055, 5075, 5130, 5200, 5326, 5536, 5845–5847, 5867, 5922, 5992, 6118, 6328, 6658, 7153 | Allowed rows 1,2,3,4,5,7,11,12,13. | Whole set on some support in T16. Fails on some support. |
-| Theorem 6 (d12) | 316 | T12, T13, T15, T16, T17, T20, T28, T32, T33, T38, T39, T40, T41 | 97, 98, 107, 108, 143, 147, 151, 162, 163, 198, 202, 206, 243, 247, 251, 382, 383, 418, 422, 426, 463, 467, 471, 581, 628, 632, 636, 746, 866, 1123, 1127, 1131, 1241, 1361, 1691, 2483 | Allowed rows 1,2,3,8,9,13. | Whole set on some support in T17. Fails on some support. |
-| Theorem 6 (d13) | 316 | T9, T10, T11, T12, T18, T22, T25, T30, T35, T37 | 93, 101, 103, 111, 120, 121, 157, 158, 166, 176, 212, 220, 221, 257, 293, 378, 386, 395, 396, 432, 440, 441, 477, 513, 605, 606, 642, 678, 798, 1100, 1101, 1137, 1173, 1293, 1623, 2415 | Allowed rows 1,2,3,4,12,13. | Whole set on some support in T12. Fails on some support. |
-| Theorem 6 (d14) | 316 | T9, T10, T11, T12, T15, T16, T18, T19, T20, T22, T25, T27, T29, T30, T31, T32, T34, T35, T36, T37, T40, T42, T43, T45 | 94, 95, 98–100, 104, 105, 108–110, 122, 127, 129, 132–134, 136, 149, 151, 152, 154, 156, 159, 160, 163–165, 177, 180, 181, 184, 187, 189, 191, 203, 204, 206, 207, 209, 211, 222, 225–227, 229, 233, 236, 248, 251, 252, 254, 256, 296–298, 313, 315, 316, 318, 320, 333, 336, 337, 339, 341, 368, 370, 372, 379, 380, 383–385, 397, 400–402, 404, 407–409, 411, 423, 424, 426, 427, 429, 431, 442, 445–447, 449, 452–454, 456, 468, 469, 471, 472, 474, 476, 516–518, 520, 533, 535, 536, 538, 540, 553, 554, 556, 557, 559, 561, 588, 590, 592, 595, 607, 610–612, 614, 617–619, 621, 633, 634, 636, 637, 639, 641, 681–683, 685, 697, 698, 700, 701, 703, 705, 718, 719, 721, 722, 724, 726, 753, 755, 757, 760, 801–803, 805, 817, 818, 820, 821, 823, 825, 838, 841, 842, 844, 846, 873, 875, 877, 880, 978, 979, 981, 982, 984, 986, 1013, 1015, 1017, 1020, 1048, 1050, 1052, 1055, 1089, 1102, 1105–1107, 1109, 1112–1114, 1116, 1128, 1129, 1131, 1132, 1134, 1136, 1176–1178, 1180, 1192, 1193, 1195, 1196, 1198, 1200, 1213, 1214, 1216, 1217, 1219, 1221, 1248, 1250, 1252, 1255, 1296–1298, 1300, 1312, 1313, 1315, 1316, 1318, 1320, 1333, 1334, 1336, 1337, 1339, 1341, 1368, 1370, 1372, 1375, 1473, 1474, 1476, 1477, 1479, 1481, 1508, 1510, 1512, 1515, 1543, 1545, 1547, 1550, 1584, 1626–1628, 1630, 1642, 1643, 1645, 1646, 1648, 1650, 1663, 1664, 1666, 1667, 1669, 1671, 1698, 1700, 1702, 1705, 1803, 1804, 1806, 1807, 1809, 1811, 1838, 1840, 1842, 1845, 1873, 1875, 1877, 1880, 1914, 2013, 2014, 2016, 2017, 2019, 2021, 2048, 2050, 2052, 2055, 2083, 2085, 2087, 2090, 2124, 2279, 2281, 2283, 2286, 2320, 2355, 2418–2420, 2422, 2434, 2435, 2437, 2438, 2440, 2442, 2455, 2456, 2458, 2459, 2461, 2463, 2490, 2492, 2494, 2497, 2595, 2596, 2598, 2599, 2601, 2603, 2630, 2632, 2634, 2637, 2665, 2667, 2669, 2672, 2706, 2805, 2806, 2808, 2809, 2811, 2813, 2840, 2842, 2844, 2847, 2875, 2877, 2879, 2882, 2916, 3071, 3073, 3075, 3078, 3112, 3147, 3267, 3268, 3270, 3271, 3273, 3275, 3302, 3304, 3306, 3309, 3337, 3339, 3341, 3344, 3378, 3533, 3535, 3537, 3540, 3574, 3609, 3785, 3787, 3789, 3792, 3826, 3861, 4043, 4191, 4192, 4194, 4195, 4197, 4199, 4226, 4228, 4230, 4233, 4261, 4263, 4265, 4268, 4302, 4457, 4459, 4461, 4464, 4498, 4533, 4709, 4711, 4713, 4716, 4750, 4785, 4967, 5171, 5173, 5175, 5178, 5212, 5247, 5429, 5639, 5963, 5965, 5967, 5970, 6004, 6039, 6221, 6431, 6761, 7256 | Allowed rows 1,2,3,5,6,9,10,11,13. | Whole set on some support in T15. Fails on some support. |
-| Theorem 6 (d15) | 316 | T13 | 97 | Allowed rows 1,2,8. | Whole set on some support in T13. |
-| Theorem 6 (d16) | 316 | T9, T11 | 93, 101, 120, 395 | Allowed rows 1,2,4,12. | Whole set on some support in T9. Read $X_i$ as $T_i$. |
-| Theorem 6 (d17) | 316 | T11 | 95 | Allowed rows 1,2,6. | Whole set on some support in T11. |
-| Theorem 6 (d18) | 316 | T9, T10, T11, T12, T18, T22, T25, T30, T35, T37 | 94, 95, 98, 99, 122, 132, 133, 177, 180, 181, 187, 203, 296, 297, 333, 397, 400, 401, 407, 408, 423, 516, 517, 553, 681, 682, 697, 718, 978, 1176, 1177, 1192, 1213, 1473, 1803, 2595 | Allowed rows 1,2,5,6,9,10. | Whole set on some support in T10. Fails on some support. |
-| Theorem 6 (d19) | 316 | T2, T3, T4, T7, T8, T14 | 14, 15, 25, 26, 36, 46, 92, 102, 112, 167, 387 | Allowed rows 1,2,3,13. | Whole set on some support in T14. Fails on some support. |
-| Theorem 6 (d20) | 317 | T21 | 131 | Allowed rows 1,6,8. | Whole set on some support in T21. |
-| Theorem 6 (d21) | 317 | T18 | 124 | Allowed rows 1,5,8. | Whole set on some support in T18. |
-| Theorem 6 (d22) | 317 | T12, T13, T15, T16, T17, T20, T28, T32, T33, T38, T39, T40, T41 | 97, 98, 107, 108, 143, 147, 151, 162, 163, 198, 202, 206, 243, 247, 251, 382, 383, 418, 422, 426, 463, 467, 471, 581, 628, 632, 636, 746, 866, 1123, 1127, 1131, 1241, 1361, 1691, 2483 | Allowed rows 1,2,3,8,9,13. | Whole set on some support in T20. Fails on some support. |
-| Theorem 6 (d23) | 317 | T9, T10, T11, T12, T15, T16, T18, T19, T20, T22, T25, T27, T29, T30, T31, T32, T34, T35, T36, T37, T40, T42, T43, T45 | 113, 116–118, 121, 123, 124, 127, 129, 137–139, 142–145, 147, 149, 151, 152, 154, 156, 259–263, 273–275, 278, 279, 281, 283–285, 287, 288, 290, 292, 301–304, 306–308, 311, 313, 315, 316, 318, 320, 344, 345, 348, 349, 352, 354, 356, 358, 359, 362, 364, 366, 368, 370, 372, 479–483, 485, 493–495, 498–501, 503–505, 507, 508, 510, 512, 521–524, 526–529, 531, 533, 535, 536, 538, 540, 563–565, 567–569, 571, 572, 574, 576, 578, 579, 581, 582, 584, 586, 588, 590, 592, 595, 890–893, 895–898, 900–902, 904, 905, 907, 909, 932–934, 936–938, 940, 941, 943, 945, 947, 948, 950, 951, 953, 955, 957, 959, 961, 964, 988–990, 992–994, 996, 997, 999, 1001, 1003, 1004, 1006, 1007, 1009, 1011, 1013, 1015, 1017, 1020, 1058, 1059, 1062, 1064, 1066, 1068, 1070, 1072, 1075, 1078, 1080, 1082, 1085, 1089, 1385–1388, 1390–1393, 1395–1397, 1399, 1400, 1402, 1404, 1427–1429, 1431–1433, 1435, 1436, 1438, 1440, 1442, 1443, 1445, 1446, 1448, 1450, 1452, 1454, 1456, 1459, 1483–1485, 1487–1489, 1491, 1492, 1494, 1496, 1498, 1499, 1501, 1502, 1504, 1506, 1508, 1510, 1512, 1515, 1553, 1554, 1556, 1557, 1559, 1561, 1563, 1565, 1567, 1570, 1573, 1575, 1577, 1580, 1584, 2149–2151, 2153–2155, 2157, 2158, 2160, 2162, 2164, 2165, 2167, 2168, 2170, 2172, 2174, 2176, 2178, 2181, 2219, 2220, 2222, 2223, 2225, 2227, 2229, 2231, 2233, 2236, 2239, 2241, 2243, 2246, 2250, 2289, 2290, 2292, 2293, 2295, 2297, 2299, 2301, 2303, 2306, 2309, 2311, 2313, 2316, 2320, 2359, 2361, 2363, 2366, 2370, 2375, 2941–2943, 2945–2947, 2949, 2950, 2952, 2954, 2956, 2957, 2959, 2960, 2962, 2964, 2966, 2968, 2970, 2973, 3011, 3012, 3014, 3015, 3017, 3019, 3021, 3023, 3025, 3028, 3031, 3033, 3035, 3038, 3042, 3081, 3082, 3084, 3085, 3087, 3089, 3091, 3093, 3095, 3098, 3101, 3103, 3105, 3108, 3112, 3151, 3153, 3155, 3158, 3162, 3167, 3921, 3922, 3924, 3925, 3927, 3929, 3931, 3933, 3935, 3938, 3941, 3943, 3945, 3948, 3952, 3991, 3993, 3995, 3998, 4002, 4007, 4047, 4049, 4051, 4054, 4058, 4063, 4090, 4845, 4846, 4848, 4849, 4851, 4853, 4855, 4857, 4859, 4862, 4865, 4867, 4869, 4872, 4876, 4915, 4917, 4919, 4922, 4926, 4931, 4971, 4973, 4975, 4978, 4982, 4987, 5014, 5727, 5729, 5731, 5734, 5738, 5743, 5770, 5798, 6519, 6521, 6523, 6526, 6530, 6535, 6562, 6590, 7076, 7571 | Allowed rows 1,4,5,7,8,9,10,11,13. | Whole set on some support in T19. Fails on some support. |
-| Theorem 6 (d24) | 317 | T23, T24, T46, T47 | 169, 171, 173, 186, 190, 199, 201, 208, 267, 269, 271, 282, 289, 329, 338, 363, 652, 654, 656, 665, 667, 674, 714, 716, 723, 748, 918, 920, 927, 952, 1043, 1743, 1745, 1752, 1777, 1868, 2204, 3458 | Allowed rows 2,4,6,8,10,12. | Whole set on some support in T23. Fails on some support. |
-| Theorem 6 (d25) | 317 | T12, T13, T15, T16, T17, T20, T28, T32, T33, T38, T39, T40, T41 | 161–163, 192, 193, 197, 198, 202, 206, 237, 238, 242, 243, 247, 251, 622, 623, 627, 628, 632, 636, 728, 732, 736, 746, 848, 852, 856, 866, 1673, 1677, 1681, 1691, 1886, 2096, 3350 | Allowed rows 2,3,7,8,9,13. | Whole set on some support in T28. Fails on some support. |
-| Theorem 6 (d26) | 317 | T9, T10, T11, T12, T18, T22, T25, T30, T35, T37 | 158, 159, 161, 166, 168, 170, 178, 183, 196, 213, 215, 220, 259, 264, 277, 598, 600, 605, 608, 613, 626, 644, 649, 662, 690, 764, 769, 782, 894, 1589, 1594, 1607, 1635, 1719, 1929, 3183 | Allowed rows 2,3,4,5,7,12. | Whole set on some support in T22. Fails on some support. |
-| Theorem 6 (d27) | 317 | T23, T24, T47 | 173, 208, 289, 674 | Allowed rows 2,4,10,12. | Whole set on some support in T24. Fails on some support. |
-| Theorem 6 (d28) | 317 | T6, T26 | 50, 52, 78, 280 | Allowed rows 4,8,10. | Partial coverage. Fails on some support. |
-| Theorem 6 (d29) | 317 | T9, T10, T11, T18, T19, T22, T25, T27, T35, T36, T37, T42, T45 | 93, 100, 101, 120, 121, 155–157, 174, 176, 210–212, 291–293, 394–396, 430–432, 511–513, 597, 676–678, 762, 966, 1171–1173, 1257, 1461, 1791, 2583 | Allowed rows 1,2,4,11,12,13. | Whole set on some support in T25. Fails on some support. |
-| Theorem 6 (d30) | 317 | T22, T25, T27, T45 | 168, 176, 184, 650 | Allowed rows 2,4,5,13. | Whole set on some support in T27. Fails on some support. |
-| Theorem 6 (d31) | 317 | T9, T10, T11, T12, T15, T16, T18, T19, T20, T22, T25, T27, T29, T30, T31, T32, T34, T35, T36, T37, T40, T42, T43, T45 | 222, 224, 225, 227, 229–231, 235–238, 240, 242, 243, 245–247, 250, 251, 255–257, 294–296, 298, 299, 301, 302, 304, 306, 307, 310, 311, 313–315, 319–323, 325–328, 330, 332, 335, 336, 340–342, 345, 346, 349, 350, 355–357, 359, 360, 365–367, 371–373, 799–801, 803–807, 809, 811, 812, 814–816, 818–820, 824–828, 830–833, 835–837, 840, 841, 845–848, 850–852, 854–856, 860–862, 864–866, 870–872, 876–878, 882, 967, 968, 970–973, 975–977, 979–981, 985–988, 990–992, 994–996, 1000–1002, 1004–1006, 1010–1012, 1016–1018, 1022, 1023, 1025–1027, 1029–1031, 1035–1037, 1039–1041, 1045–1047, 1051–1053, 1057, 1059, 1060, 1065–1067, 1071–1073, 1077, 1081–1083, 1087, 1091, 2002, 2003, 2005–2008, 2010–2012, 2014–2016, 2020–2023, 2025–2027, 2029–2031, 2035–2037, 2039–2041, 2045–2047, 2051–2053, 2057, 2058, 2060–2062, 2064–2066, 2070–2072, 2074–2076, 2080–2082, 2086–2088, 2092, 2094–2096, 2100–2102, 2106–2108, 2112, 2116–2118, 2122, 2126, 2254, 2256–2258, 2260–2262, 2266–2268, 2270–2272, 2276–2278, 2282–2284, 2288, 2290–2292, 2296–2298, 2302–2304, 2308, 2312–2314, 2318, 2322, 2325–2327, 2331–2333, 2337–2339, 2343, 2347–2349, 2353, 2357, 2362–2364, 2368, 2372, 2377, 3760, 3762–3764, 3766–3768, 3772–3774, 3776–3778, 3782–3784, 3788–3790, 3794, 3796–3798, 3802–3804, 3808–3810, 3814, 3818–3820, 3824, 3828, 3831–3833, 3837–3839, 3843–3845, 3849, 3853–3855, 3859, 3863, 3868–3870, 3874, 3878, 3883, 4013–4015, 4019–4021, 4025–4027, 4031, 4035–4037, 4041, 4045, 4050–4052, 4056, 4060, 4065, 4071–4073, 4077, 4081, 4086, 4092, 5609–5611, 5615–5617, 5621–5623, 5627, 5631–5633, 5637, 5641, 5646–5648, 5652, 5656, 5661, 5667–5669, 5673, 5677, 5682, 5688, 5779–5781, 5785, 5789, 5794, 5800, 5807, 7021–7023, 7027, 7031, 7036, 7042, 7049, 7093, 7798 | Allowed rows 3,5,6,7,8,9,11,12,13. | Whole set on some support in T29. Fails on some support. |
-| Theorem 7 (e1) | 318 | V1 | 1 | Allowed rows 1. | Whole set on some support in V1. |
-| Theorem 7 (e2) | 318 | V2 | 15 | Allowed rows 1,8. | Whole set on some support in V2. |
-| Theorem 7 (e3) | 318 | V3 | 11 | Allowed rows 1,4. | Whole set on some support in V3. |
-| Theorem 7 (e4) | 318 | V4, V6 | 37, 38, 43, 58, 93 | Allowed rows 1,2,3,4. | Whole set on some support in V4. Fails on some support. |
-| Theorem 7 (e5) | 318 | V5 | 79 | Allowed rows 3,5,8. | Partial coverage. Fails on some support. |
-| Theorem 7 (e6) | 318 | V4, V6 | 37, 38, 43, 58, 93 | Allowed rows 1,2,3,4. | Whole set on some support in V6. |
-| Theorem 7 (e7) | 318 | V7 | 94 | Allowed rows 1,2,3,5. | Whole set on some support in V7. |
-| Theorem 7 (e8) | 318 | V7, V8, V10 | 95, 96, 105, 115, 170 | Allowed rows 1,2,3,6,7. | Partial coverage. Fails on some support. The identity has fixed indices. |
-| Theorem 7 (e9) | 318 | V7, V8, V9, V10, V11, V12, V13, V14 | 108–112, 114, 115, 117–119, 121–127, 149–152, 154–161, 183–197, 213–218, 234–239, 246, 253 | Allowed rows 1,3,4,5,6,7,8. | Whole set on some support in V9. Fails on some support. |
-| Remark 1 | 309 | All | — | Opposite rows can be identified for a sign-invariant target. | — |
-| Remark 2 | 309 | All | — | Rank is tested on the original rows. | — |
-| Remark 3 | 310 | T30–T47 and V10–V14 | — | Intersect the smaller solution sets. | Intersections of the smaller sets. |
-| Table 3 (1)–(7) | 319 | Problem list | — | Counts systems only up to the number of inputs. | — |
-
-For C10–C45 the comparison of the fractions assumes a nonzero determinant. At determinant zero the original row equations apply. For D the system numbers refer to the ordered coefficient lists. For T and V a match on one support need not extend to all supports satisfying the same identity.
-
-## Counterexample
-
-In Theorem 5 take $Q_2=I$ and $Q_1=\omega Q_2$. The pair $(-\omega^2,1)$ gives zero. It satisfies $\omega a+b\in\Gamma$ but fails the printed slope condition.
-
-For the item printed as (a7) take $Q_j=I_2$, $Q_k=\mathrm{diag}(\omega,\omega^2)$ and $a=b=-1$. The result is quadripotent, whereas the printed polynomial fails on both nonreal slopes. Its coefficient of $Q_j$ is $(-5+\sqrt3)/9$ in place of $(-5+i\sqrt3)/9$.
-
-<details>
-<summary>Counterexamples in the indicated orientation</summary>
-
-Each row specifies diagonal inputs. Read their diagonals down the columns of the indicated rows of the problem. The coefficients meet the alternative under the sign and index conventions above. The last column gives a value outside the target. The group refers to the actual solution of that system.
-
-| Item | Group / system | Rows | Coefficients | Failing row | Value |
-| --- | --- | --- | --- | --- | --- |
-| d2 | T8 / 387 | 1,2,3,13 | $(-1/2,1,1/2)$ | 2 | $1/2$ |
-| d3 | T8 / 387 | 1,2,3,13 | $(2,-1,-1)$ | 3 | $2$ |
-| d5 | T5 / 51 | 4,9 | $(2,1,-1)$ | 9 | $2$ |
-| d6 | T8 / 387 | 1,2,3,13 | $(1,1,-1)$ | 2 | $2$ |
-| d7 | T26 / 280 | 4,8,10 | $(-1,-3,2)$ | 8 | $2$ |
-| d8 | T8 / 387 | 1,2,3,13 | $(2,-1,1)$ | 1 | $2$ |
-| d9 | T26 / 280 | 4,8,10 | $(-1,-3,2)$ | 8 | $2$ |
-| d11 | T34 / 7153 | 1,2,3,4,5,7,11,12,13 | $(1,-1/2,-1/2)$ | 2 | $1/2$ |
-| d12 | T39 / 2483 | 1,2,3,8,9,13 | $(3/4,-1/4,1/2)$ | 2 | $1/2$ |
-| d13 | T30 / 2415 | 1,2,3,4,12,13 | $(3/2,-1,-1/2)$ | 2 | $1/2$ |
-| d14 | T34 / 7256 | 1,2,3,5,6,9,10,11,13 | $(1,-1/2,1/2)$ | 2 | $1/2$ |
-| d18 | T30 / 2595 | 1,2,5,6,9,10 | $(1,-1,-1)$ | 6 | $2$ |
-| d19 | T8 / 387 | 1,2,3,13 | $(2,-1,-1)$ | 3 | $2$ |
-| d22 | T39 / 2483 | 1,2,3,8,9,13 | $(3/2,1/2,-1)$ | 2 | $2$ |
-| d23 | T34 / 7571 | 1,4,5,7,8,9,10,11,13 | $(1,1,-2)$ | 7 | $-2$ |
-| d24 | T46 / 3458 | 2,4,6,8,10,12 | $(1/2,1/2,-3/2)$ | 6 | $2$ |
-| d25 | T39 / 3350 | 2,3,7,8,9,13 | $(1/2,1/2,-1)$ | 3 | $2$ |
-| d26 | T30 / 3183 | 2,3,4,5,7,12 | $(1,-1,-2)$ | 3 | $2$ |
-| d27 | T47 / 674 | 2,4,10,12 | $(1/2,1/2,-3/2)$ | 12 | $2$ |
-| d28 | T26 / 280 | 4,8,10 | $(-1,-3,2)$ | 8 | $2$ |
-| d29 | T45 / 2583 | 1,2,4,11,12,13 | $(2,-1,-2)$ | 13 | $-2$ |
-| d30 | T45 / 650 | 2,4,5,13 | $(1,-1,1)$ | 4 | $2$ |
-| d31 | T34 / 7798 | 3,5,6,7,8,9,11,12,13 | $(1,1,-1)$ | 3 | $3$ |
-| e4 | V6 / 93 | 1,2,3,4 | $(2,-1,-1/2,-1/2)$ | 4 | $2$ |
-| e5 | V5 / 79 | 3,5,8 | $(2,1/2,1/2,-1)$ | 8 | $2$ |
-| e8 | V10 / 170 | 1,2,3,6,7 | $(1,1,1/2,1/2)$ | 1 | $3$ |
-| e9 | V14 / 253 | 1,3,4,5,6,7,8 | $(3/4,1/4,1/4,-1/4)$ | 3 | $1/2$ |
+| Catalogue | System |
+| --- | --- |
+| D | 16–31 |
+| V | $255_{(1,2,3,4,5,6,7,8)}$ |
 
 </details>
 
-## Julia
+## Julia implementation
 
 [catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/julia%20codes/catalogue.jl)
 

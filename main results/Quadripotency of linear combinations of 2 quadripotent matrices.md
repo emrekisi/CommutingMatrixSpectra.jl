@@ -4,20 +4,23 @@
 
 Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting quadripotent matrices. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $c_1A_1+c_2A_2$ is quadripotent. For this purpose, we take $`\Lambda_1=\Lambda_2=\Gamma=\{\omega,\omega^2,1,0\}`$, where $\omega=e^{2\pi i/3}$.
 
-## Statistics
+## Results
 
-| Quantity | Count |
-| :--- | ---: |
-| One-row equations | 5 |
-| All systems | 31 |
-| Systems solved by RREF | 15 |
-| Intersections | 10 |
-| Feasible systems | 15 |
-| Groups | 4 |
-| Groups consisting entirely of overdetermined systems | 0 (0.00%) |
-| Groups containing at least one overdetermined system | 0 (0.00%) |
+Of the 15 feasible systems, two have a zero column. The remaining 13 systems form four groups. Every feasible system has at most two equations.
 
-Both percentages refer to all groups. The last count includes the preceding one.
+## Finding the solutions
+
+Rows 4 and 5 give $c_1\in\Gamma$ and $c_2\in\Gamma$. Since both coefficients are nonzero, each can take the values $1,\omega,\omega^2$.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 2_quadripotent 4 5
+~~~
+
+The program gives the nine admissible pairs for system $15_{(4,5)}$, the representative of [Group 4](#group-4).
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -33,15 +36,9 @@ Put $`U=\{1,\omega,\omega^2\}`$. Since $u\Gamma=\Gamma$ for every $u\in U$, the 
 
 Let $S$ be the set of indices $j$ for which $ur_j$ belongs to the joint support for some $u\in U$. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
-## ZMC
-
-The systems with a zero column are $4_{(4)}$ and $5_{(5)}$. Both are feasible, but they require $A_2=0$ and $A_1=0$, respectively.
-
-## NS
-
-Systems 16–31 have no admissible solution.
-
 ## Groups
+
+In Group 1, the representative is system 1. Multiplying its first coefficient by $\omega$ gives the solutions of system 2.
 
 The 13 feasible systems with no zero column form four groups.
 
@@ -106,6 +103,45 @@ The admissible coefficient vectors are
 - $(\omega,-1-\omega)$, $(\omega,\omega)$, $(\omega,1)$,
 - $(1,-1-\omega)$, $(1,\omega)$, $(1,1)$.
 
-## Julia
+## Statistics
 
-[catalogue.jl](../julia%20codes/catalogue.jl)
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Count |
+| :--- | ---: |
+| One-row equations | 5 |
+| All systems | 31 |
+| Systems solved by RREF | 15 |
+| Intersections | 10 |
+| Feasible systems | 15 |
+| Groups | 4 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) |
+| Groups containing at least one overdetermined system | 0 (0.00%) |
+
+Both percentages refer to all groups. The last count includes the preceding one.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+The systems with a zero column are $4_{(4)}$ and $5_{(5)}$. Both are feasible, but they require $A_2=0$ and $A_1=0$, respectively.
+
+### NS
+
+Systems 16–31 have no admissible solution.
+
+</details>
+
+## Julia implementation
+
+[query.jl](../julia%20codes/query.jl) · [catalogue.jl](../julia%20codes/catalogue.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

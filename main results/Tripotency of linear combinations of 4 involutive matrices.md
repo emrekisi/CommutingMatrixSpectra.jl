@@ -4,20 +4,23 @@
 
 Let $A_1,\ldots,A_4\in\mathbb C^{n\times n}$ be pairwise commuting involutions. We determine all $(c_1,\ldots,c_4)\in(\mathbb C^\times)^4$ for which $c_1A_1+\cdots+c_4A_4$ is tripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_4=\{1,-1\}`$ and $`\Gamma=\{1,0,-1\}`$.
 
-## Statistics
+## Results
 
-| Quantity | Count |
-| :--- | ---: |
-| One-row equations | 8 |
-| All systems | 255 |
-| Systems solved by RREF | 162 |
-| Intersections | 93 |
-| Feasible systems | 254 |
-| Groups | 14 |
-| Groups consisting entirely of overdetermined systems | 5 (35.71%) |
-| Groups containing at least one overdetermined system | 5 (35.71%) |
+The linear combination is tripotent for some choice of nonzero coefficients if and only if at least one of the eight row representatives is absent. The 254 feasible systems form 14 groups. In five of these groups, every system is overdetermined.
 
-Both percentages refer to all groups. The last count includes the preceding one.
+## Finding the solutions
+
+Suppose that only row 8 is absent. Then the joint eigenvalue rows give system $247_{(1,2,3,4,5,6,7)}$.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 4_involutive 1 2 3 4 5 6 7
+~~~
+
+The program gives the two solutions $\pm\frac12(-1,1,1,1)$. This system represents [Group 14](#group-14).
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -36,15 +39,9 @@ Since $\Gamma=-\Gamma$, opposite rows yield the same condition on the coefficien
 
 Let $S$ be the set of indices $j$ for which $r_j$ or $-r_j$ belongs to the joint support. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
-## ZMC
-
-Every entry of each row is nonzero. Hence $\mathrm{ZMC}=\varnothing$.
-
-## NS
-
-The only system with no admissible solution is $255_{(1,2,3,4,5,6,7,8)}$.
-
 ## Groups
+
+The eight systems obtained by omitting one row form Group 14. For example, $\tau=(-1,-2,-3,4)$ takes the solutions of system 247 to those of system 248.
 
 All 254 feasible systems occur in the following 14 groups.
 
@@ -539,6 +536,45 @@ F(\{1,2,3,4,5,6,7\})=\{(-1/2,1/2,1/2,1/2),\,(1/2,-1/2,-1/2,-1/2)\}.
 | $253_{(1,3,4,5,6,7,8)}$ | $(1,-2,-3,4)$ |
 | $254_{(2,3,4,5,6,7,8)}$ | $(-1,2,3,4)$ |
 
-## Julia
+## Statistics
 
-[catalogue.jl](../julia%20codes/catalogue.jl)
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Count |
+| :--- | ---: |
+| One-row equations | 8 |
+| All systems | 255 |
+| Systems solved by RREF | 162 |
+| Intersections | 93 |
+| Feasible systems | 254 |
+| Groups | 14 |
+| Groups consisting entirely of overdetermined systems | 5 (35.71%) |
+| Groups containing at least one overdetermined system | 5 (35.71%) |
+
+Both percentages refer to all groups. The last count includes the preceding one.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+Every entry of each row is nonzero. Hence $\mathrm{ZMC}=\varnothing$.
+
+### NS
+
+The only system with no admissible solution is $255_{(1,2,3,4,5,6,7,8)}$.
+
+</details>
+
+## Julia implementation
+
+[query.jl](../julia%20codes/query.jl) · [catalogue.jl](../julia%20codes/catalogue.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

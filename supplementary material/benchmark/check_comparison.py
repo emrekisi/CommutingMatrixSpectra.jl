@@ -1,98 +1,176 @@
-# Recalculate the two tables from the recorded trials and sample timings.
+"""Verify the stored measurements, or repeat the Julia runs in a new directory."""
+import argparse
 import csv
-from decimal import Decimal, ROUND_HALF_UP
 from collections import defaultdict
-from math import comb, log2
+from math import comb, isclose
 from pathlib import Path
 from statistics import median
+import subprocess
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / 'data' / 'benchmark'
+MIB = 2**20
+LARGE = {'4_tripotent', '4_quadripotent'}
+LABELS = {
+    '2_cubic': 'Two cubic matrices (numerical)',
+    '2_cubic_example_3_5': 'Two cubic matrices (Example 3.5)',
+    '2_cubic_generic': 'Two cubic matrices (generic)',
+    '3_cubic_generic': 'Three cubic matrices (generic)',
+    '3_cubic_example_3_12_a': 'Three cubic matrices (Example 3.12, first case)',
+    '3_cubic_example_3_12_b': 'Three cubic matrices (Example 3.12, second case)',
+    '3_quadratic_generic': 'Three quadratic matrices (generic)',
+    '4_quadratic_generic': 'Four quadratic matrices (generic)',
+    '2_quadripotent': 'Two quadripotents',
+    '3_quadripotent': 'Three quadripotents',
+    '4_quadripotent': 'Four quadripotents',
+    '2_tripotent': 'Two tripotents',
+    '3_tripotent': 'Three tripotents',
+    '4_tripotent': 'Four tripotents',
+    '4_involutive': 'Four involutions',
+}
+# The original runs alternated the order of A1 and A2.
+ORDER = ['3_cubic_generic', '3_cubic_example_3_12_b', '4_quadratic_generic',
+         '3_cubic_example_3_12_a', '4_quadripotent', '4_tripotent',
+         '3_quadripotent', '3_tripotent', '4_involutive', '2_cubic',
+         '2_cubic_example_3_5', '2_cubic_generic', '3_quadratic_generic',
+         '2_quadripotent', '2_tripotent']
 
 
-def read(path):
-    with path.open(encoding='utf-8-sig', newline='') as f:
+def read(file):
+    with file.open(encoding='utf-8-sig', newline='') as f:
         return list(csv.DictReader(f, delimiter='\t'))
 
 
-def forecast(name, search='depth'):
-    # Return projected seconds, minimum member bytes and intersection sample size.
-    shape = {'4_tripotent': (40, 'four_tripotents'),
-             '4_quadripotent': (85, 'four_quadripotents')}
-    n, column = shape[name]
-    counts = {int(r['k']): int(r[column]) for r in read(DATA / 'workload.tsv') if int(r[column])}
-    model = {int(row['k']): {k: float(v) for k, v in row.items() if v and k != 'problem'}
-             for row in read(DATA / 'comparison_model.tsv') if row['problem'] == name}
-    assert set(counts) == set(model)
-    for k, row in model.items():
-        assert row.get('feasible', counts[k]) == counts[k]
-        if k >= 5:
-            assert row['previous_feasible'] == counts[k - 1]
-
-    def middle(k, key):
-        return median(model[k][f'{key}{i}_s'] for i in (1, 2, 3))
-
-    elapsed = model[4].get('elapsed_s')
-    if elapsed is None:
-        elapsed = model[3]['elapsed_s'] + comb(n, 4) * middle(4, 'direct') / 1152 + middle(4, 'insert')
-    elapsed += middle(5, 'insert')
-    probes = (8, 11, 14)
-    lookup = median(model[k]['ns22_s'] for k in probes)
-    lookup20 = median(model[k]['ns20_s'] for k in probes)
-    writing = median(model[k]['file_s'] / model[k]['buffer_s'] for k in probes)
-    gaps = median(model[k]['gap_s'] for k in probes)
-    rate = {k: middle(k, 'batch') / row['sample'] for k, row in model.items() if k >= 5}
-    scale = median(model[k]['long_s'] / model[k]['long_count'] / rate[k] for k in (10, 12, 14))
-    for k, unit in rate.items():
-        row, total, prev = model[k], counts[k], counts[k - 1]
-        factor = prev / row['parents']
-        evaluated = total + (row['passed'] - row['nonempty']) * factor
-        extra_checks = max(0, row['checks'] - (k - 2) * row['nonempty'])
-        checks = (k - 2) * total + extra_checks * factor
-        depth = max(16, log2(sum(counts[j] for j in range(1, k + 1))))
-        elapsed += unit * evaluated * (scale if k >= 8 else 1) + prev * row['merge_s']
-        if search == 'depth':
-            elapsed += checks * lookup * depth / 22
-        elif search == 'constant':
-            elapsed += checks * lookup
-        elif search == 'slope':
-            elapsed += checks * (lookup + (depth - 22) * (lookup - lookup20) / 2)
-        else:
-            raise ValueError(search)
-        elapsed += total * (row['buffer_s'] * writing + gaps)
-    storage = sum((40 + 8 * k) * f for k, f in counts.items())
-    sample = sum(int(model[k]['sample']) for k in rate)
-    return elapsed, storage, sample
+def save(path, rows):
+    with path.open('x', encoding='utf-8', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter='\t')
+        writer.writeheader()
+        writer.writerows(rows)
 
 
-def measurements():
-    runs = defaultdict(list)
-    groups = {}
+def summarize(raw):
+    by_case = defaultdict(list)
+    earlier = defaultdict(list)
+    for row in raw:
+        by_case[row['problem'], row['method']].append(row)
     for row in read(DATA / 'comparison_trials.tsv'):
-        name = row['problem']
-        assert groups.setdefault(name, row['groups']) == row['groups']
-        runs[name, row['method']].append(row)
-    assert len(groups) == 15 and len(runs) == 28
+        earlier[row['problem'], row['method']].append(row)
+    assert by_case.keys() == earlier.keys() and len(by_case) == 28
+    common = {r['problem']: r for r in read(DATA / 'verification.tsv')}
+    large = {r['problem']: r for r in read(DATA / 'archive_verification.tsv')}
+    assert set(common) == set(LABELS) - LARGE and set(large) == LARGE
+    assert sum(int(v['groups']) for v in common.values()) == 18420
+    stats = {}
+    for name in LABELS:
+        for method in ('A1', 'A2'):
+            key = name, method
+            if method == 'A1' and name in LARGE:
+                continue
+            rows = by_case[key]
+            assert [int(r['trial']) for r in rows] == list(range(11)), key
+            assert all(isclose(float(r['total_s']), float(r['core_s']) + float(r['maps_s']))
+                       and float(r['core_s']) > 0 and float(r['maps_s']) >= 0
+                       and int(r['peak_after_maps']) >= int(r['peak_after_core']) for r in rows)
+            assert len({(r['groups'], r['systems'], r['maps'], r['group_hash']) for r in rows}) == 1
+            r0 = rows[0]
+            v = (large if name in LARGE else common)[name]
+            field = ('A1_member_actions' if method == 'A1' else 'A2_closure_maps') + '_including_identity'
+            assert v['status'] == 'PASS' and v['systems'] == r0['systems'] and v['groups'] == r0['groups']
+            assert v['maps' if name in LARGE else field] == r0['maps'], key
+            old = earlier[key]
+            assert len(old) == 3 and all(r['groups'] == r0['groups'] for r in old)
+            trials = rows[1:]
 
-    def mem(value):
-        return f"{Decimal(value).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP):,.1f}"
+            def vals(col):
+                return [float(r[col]) for r in trials]
 
-    def summarize(name, method):
-        t = runs[name, method]
-        assert sorted(r['trial'] for r in t) == ['1', '2', '3']
-        assert len({(r['output_SHA256'], r['output_bytes']) for r in t}) == 1
-        return median(float(r['elapsed_s']) for r in t), max(int(r['peak_RSS_bytes']) for r in t) / 2**20
+            times = [float(r['core_s']) + float(r['maps_s']) for r in trials]
+            jit = [float(r['compile_s']) + float(r['maps_compile_s']) for r in trials]
+            stats[key] = dict(
+                problem=name, method=method, groups=int(r0['groups']), systems=int(r0['systems']),
+                maps=int(r0['maps']), old_s=median(float(r['elapsed_s']) for r in old),
+                old_peak_MiB=max(int(r['peak_RSS_bytes']) for r in old)/MIB,
+                core_s=median(vals('core_s')), maps_s=median(vals('maps_s')), total_s=median(times),
+                min_core_s=min(vals('core_s')), max_core_s=max(vals('core_s')),
+                min_total_s=min(times), max_total_s=max(times),
+                process_peak_MiB=max(int(r['peak_after_maps']) for r in rows)/MIB,
+                core_alloc_MiB=median(vals('core_bytes'))/MIB, maps_alloc_MiB=median(vals('maps_bytes'))/MIB,
+                total_alloc_MiB=median(int(r['core_bytes']) + int(r['maps_bytes']) for r in trials)/MIB,
+                core_gc_s=median(vals('gc_s')), jit_trials=sum(t > 0 for t in jit),
+                max_jit_s=max(jit), digest=r0['group_hash'])
+        if name in common:
+            assert stats[name, 'A1']['digest'] == stats[name, 'A2']['digest']
+    return stats
 
-    for name, number in groups.items():
-        t2, m2 = summarize(name, 'A2')
-        if (name, 'A1') in runs:
-            t1, m1 = summarize(name, 'A1')
-            a, b, ratio = f'{t1:.2f}', mem(m1), f'{t1 / t2:.2f}×'
-        else:
-            t1, storage, sample = forecast(name)
-            assert sample == {'4_tripotent': 46342, '4_quadripotent': 42831}[name]
-            a, b, ratio = f'{t1:,.0f}*', f'≥{storage // 2**20:,}†', f'{t1 / t2:,.0f}×*'
-        yield f'| {name} | {int(number):,} | {a} | {t2:.2f} | {b} | {mem(m2)} | {ratio} |'
+
+def table(page, header):
+    body = page.split(header, 1)[1].splitlines()[2:]
+    rows = []
+    for s in body:
+        if not s.startswith('|'):
+            break
+        rows.append([col.strip() for col in s.strip('|').split('|')])
+    return rows
+
+
+def check_value(text, value):
+    if value is None:
+        assert text == '—'
+        return
+    digits = len(text.partition('.')[2])
+    assert abs(float(text.replace(',', '')) - value) <= 0.5000001 * 10**(-digits), (text, value)
+
+
+def verify_table2(page):
+    stats = summarize(read(DATA / 'trials.tsv'))
+    summary = read(DATA / 'summary.tsv')
+    assert len(summary) == len(stats) == 28
+    for row, expected in zip(summary, stats.values()):
+        assert row.keys() == expected.keys()
+        for key, value in expected.items():
+            assert row[key] == str(value), (row['problem'], key, row[key], value)
+    for v in read(DATA / 'archive_verification.tsv'):
+        assert v['group_hash'] == stats[v['problem'], 'A2']['digest']
+    main = table(page, '| Problem | Groups | A1 (ms)')
+    stages = table(page, '| Problem | Algorithm | Computation (ms)')
+    assert len(main) == 15 and len(stages) == 28
+    faster = smaller = 0
+    for (name, label), row in zip(LABELS.items(), main):
+        a = stats.get((name, 'A1'))
+        b = stats[name, 'A2']
+        assert row[:2] == [label, f"{b['groups']:,}"] and len(row) == 7
+        if a:
+            faster += b['total_s'] < a['total_s']
+            smaller += b['process_peak_MiB'] < a['process_peak_MiB']
+        values = [a and 1000*a['total_s'], 1000*b['total_s'], a and a['process_peak_MiB'],
+                  b['process_peak_MiB'], a and a['total_s']/b['total_s']]
+        for text, value in zip(row[2:], values):
+            check_value(text, value)
+    assert (faster, smaller) == (8, 11)
+    for row, ((case, method), r) in zip(stages, stats.items()):
+        assert row[:2] == [LABELS[case], method] and len(row) == 5
+        for text, value in zip(row[2:], [1000*r['core_s'], 1000*r['maps_s'], r['total_alloc_MiB']]):
+            check_value(text, value)
+    print('Verified Table 2, the 28 stage summaries and the group counts in both verification records.')
+
+
+def verify_levels(page):
+    rows = read(DATA / 'stopping_levels.tsv')
+    display = table(page.split('## Stopping levels')[1], '| Problem |')
+    assert len(rows) == len(display) == 16
+    labels = dict(LABELS, **{'2_cubic_numerical': LABELS['2_cubic'], '3_idempotent': 'Three idempotents',
+                            '5_tripotent': 'Five tripotents', '6_tripotent': 'Six tripotents',
+                            '5_quadripotent': 'Five quadripotents'})
+    for r, line in zip(rows, display):
+        n, k = int(r['N']), int(r['k'])
+        assert int(r['systems_omitted']) == sum(comb(n, j) for j in range(k + 1, n + 1))
+        evidence = {'level_run': 'Direct run', 'level_counts': 'Level counts',
+                    'extremal_count': 'Extremal count'}[r['evidence']]
+        assert line == [labels[r['problem']], r['N'], r['k'], r['n_k'], r['largest_feasible_size'], evidence], line
+    for field in ('four_tripotents', 'four_quadripotents'):
+        bound = sum((40 + 8*int(r['k']))*int(r[field]) for r in read(DATA / 'workload.tsv'))
+        assert f'{bound / 2**30:.2f} GiB' in page
+    print('Verified the 16 stopping levels, omitted counts and storage bounds.')
 
 
 def catalogues():
@@ -112,38 +190,43 @@ def catalogues():
     yield f'| Five quadripotents | {a:.2f} | {b:.2f} | {a+b:.2f} | {m/2**20:,.1f} |'
 
 
-def check_scope():
-    stopping = read(DATA / 'stopping_levels.tsv')
-    names = {r['problem'] for r in stopping}
-    names.remove('2_cubic_numerical')
-    names.add('2_cubic')
-    runs = read(DATA / 'comparison_trials.tsv')
-    timing = {r['problem'] for r in runs}
-    assert len(names) == len(stopping) == 16
-    assert len(timing) == 15 and len(names & timing) == 12
-    assert names - timing == {'3_idempotent', '5_tripotent', '6_tripotent', '5_quadripotent'}
-    assert timing - names == {'2_cubic_example_3_5', '3_cubic_example_3_12_a', '3_cubic_example_3_12_b'}
-    for row in stopping:
-        n, k = int(row['N']), int(row['k'])
-        assert int(row['systems_omitted']) == sum(comb(n, j) for j in range(k + 1, n + 1))
-    print('Verified omitted counts for 16 stopping levels, with 12 cases in common with Table 2.')
+def repeat(output, julia):
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    raw = []
+    for i, name in enumerate(ORDER):
+        for method in (('A2', 'A1') if i % 2 else ('A1', 'A2')):
+            if name in LARGE and method == 'A1':
+                continue
+            dest = output / f'{name}_{method}.tsv'
+            subprocess.run([julia, '--startup-file=no', '--history-file=no', '-t', '4,0',
+                            str(HERE / 'measure.jl'), name, method, str(dest)], check=True)
+            raw.extend(read(dest))
+    raw.sort(key=lambda r: (list(LABELS).index(r['problem']), r['method'], int(r['trial'])))
+    stats = summarize(raw)
+    save(output / 'trials.tsv', raw)
+    save(output / 'summary.tsv', list(stats.values()))
+    print('New measurements written to', output)
 
 
-def check_sensitivity(page):
-    for name in ('4_tripotent', '4_quadripotent'):
-        hours = [forecast(name, cost)[0] / 3600 for cost in ('constant', 'depth', 'slope')]
-        lo, central, hi = hours
-        span = f'{lo:.2f}–{hi:.2f}'
-        if not (lo <= central <= hi and span in page and f'{central:.2f}' in page):
-            raise ValueError(f'Check the time estimates for {name}.')
-        print(f'{name}: {central:.2f} hours, search sensitivity {span} hours.')
+def main():
+    if not __debug__:
+        raise RuntimeError('Run Python with assertions enabled.')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repeat', type=Path, metavar='NEW_DIRECTORY',
+                        help='run all 28 measurements and save the results in a new directory')
+    parser.add_argument('--julia', default='julia', help='path to Julia 1.12.1')
+    args = parser.parse_args()
+    if args.repeat:
+        repeat(args.repeat, args.julia)
+        return
+    page = (HERE / 'README.md').read_text(encoding='utf-8')
+    verify_table2(page)
+    for line in catalogues():
+        assert line in page, line
+    print('Verified Table 3 against the recorded stage times and memory peaks.')
+    verify_levels(page)
 
 
 if __name__ == '__main__':
-    page = (HERE / 'README.md').read_text(encoding='utf-8')
-    check_scope()
-    check_sensitivity(page)
-    for line in [*measurements(), *catalogues()]:
-        print(line)
-        if line not in page:
-            raise ValueError('Published table differs from the calculated row.')
+    main()

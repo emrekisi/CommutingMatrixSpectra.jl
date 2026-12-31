@@ -4,22 +4,23 @@
 
 Let $A_1,\ldots,A_4\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripotent matrices. We determine all $(c_1,\ldots,c_4)\in(\mathbb C^\times)^4$ for which $c_1A_1+\cdots+c_4A_4$ is tripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_4=\Gamma=\{1,0,-1\}`$.
 
-## Statistics
+## Results
 
-| Quantity | Count |
-| :--- | ---: |
-| One-row equations | 40 |
-| All systems | 1,099,511,627,775 |
-| Systems requiring RREF in Algorithm 1 | 102,090 |
-| Intersections | 279,243,797 |
-| Feasible systems | 279,192,024 |
-| Groups | 3,005 |
-| Groups consisting entirely of overdetermined systems | 2,264 (75.34%) |
-| Groups containing at least one overdetermined system | 2,334 (77.67%) |
+The 279,184,496 feasible systems with no zero column form 3,005 groups. In 2,264 of these groups, every system is overdetermined. We give the representative and the solution set of each group.
 
-Both percentages refer to all groups. The last count includes the preceding one.
+## Finding the solutions
 
-Algorithm 2 gives the groups and the numbers of feasible systems. The operation counts for Algorithm 1 are obtained from the closures. For $k>4$, a system requires an intersection precisely when all its $(k-1)$-row subsystems are feasible.
+Take rows 1, 2, 4, 10 and 15.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 4_tripotent 1 2 4 10 15
+~~~
+
+The two solutions of system $102926_{(1,2,4,10,15)}$ are $\pm(-1,1,1,-1)$. The system represents Group 794. The word `0122` in the group table specifies the right-hand side $(0,1,-1,-1)^{\mathsf T}$ for the first four rows. Its negative gives the second solution.
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -70,15 +71,9 @@ Since $\Gamma=-\Gamma$, opposite rows yield the same condition on the coefficien
 
 Let $S$ be the set of indices $j$ for which $r_j$ or $-r_j$ belongs to the joint support. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
-## ZMC
-
-The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
-
-## NS
-
-A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. There are $`1\,099\,232\,435\,751`$ such systems. The Julia query returns the empty set for each such system.
-
 ## Groups
+
+In Group 1, the representative consists of row 1. The words `0` and `1` give the three possible values $0,1,-1$ of $c_1+c_2+c_3+c_4$ after allowing both signs.
 
 The 279,184,496 feasible systems with no zero column form 3,005 groups. An asterisk indicates that every system in the group is overdetermined.
 
@@ -3345,6 +3340,47 @@ The union of these sets, subject to $c_i\ne0$ for every $i$, is the full solutio
 
 The Julia query gives the full solution set for any specified system. When a collection of systems is supplied to `group_queries`, the group numbers refer to that collection.
 
-## Julia
+## Statistics
+
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Count |
+| :--- | ---: |
+| One-row equations | 40 |
+| All systems | 1,099,511,627,775 |
+| Systems requiring RREF in Algorithm 1 | 102,090 |
+| Intersections | 279,243,797 |
+| Feasible systems | 279,192,024 |
+| Groups | 3,005 |
+| Groups consisting entirely of overdetermined systems | 2,264 (75.34%) |
+| Groups containing at least one overdetermined system | 2,334 (77.67%) |
+
+Both percentages refer to all groups. The last count includes the preceding one.
+
+Algorithm 2 gives the groups and the numbers of feasible systems. The operation counts for Algorithm 1 are obtained from the closures. For $k>4$, a system requires an intersection precisely when all its $(k-1)$-row subsystems are feasible.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
+
+### NS
+
+A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. There are $`1\,099\,232\,435\,751`$ such systems. The Julia query returns the empty set for each such system.
+
+</details>
+
+## Julia implementation
 
 [query.jl](../julia%20codes/query.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

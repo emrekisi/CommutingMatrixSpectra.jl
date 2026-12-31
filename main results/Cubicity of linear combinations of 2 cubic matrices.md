@@ -4,22 +4,25 @@
 
 Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting diagonalizable matrices with $`\sigma(A_i)\subseteq\Lambda_i=\{x_{i,1},x_{i,2},x_{i,3}\}`$ for $1\le i\le 2$. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $`\sigma(c_1A_1+c_2A_2)\subseteq\Gamma=\{g_1,g_2,g_3\}`$. The prescribed sets may properly contain the corresponding spectra.
 
-In the generic case, the input and target roots are algebraically independent over $\mathbb Q$. In [Example 3.5](#example-35), we take $`\Lambda_1=\{1,2,3\}`$, $`\Lambda_2=\{10,11,12\}`$ and $`\Gamma=\{12,13,14\}`$. The [rank conditions](#arbitrary-roots) apply to arbitrary prescribed roots.
+In the [generic case](#generic-roots), the input and target roots are algebraically independent over $\mathbb Q$. In [Example 3.5](#example-35), we take $`\Lambda_1=\{1,2,3\}`$, $`\Lambda_2=\{10,11,12\}`$ and $`\Gamma=\{12,13,14\}`$. The [rank conditions](#arbitrary-roots) apply to arbitrary prescribed roots.
 
-## Statistics
+## Results
 
-| Quantity | Generic roots | Example 3.5 |
-| :--- | ---: | ---: |
-| One-row equations | 9 | 9 |
-| All systems | 511 | 511 |
-| Systems solved by RREF | 45 | 45 |
-| Intersections | 84 | 149 |
-| Feasible systems | 45 | 155 |
-| Groups | 45 | 59 |
-| Groups consisting entirely of overdetermined systems | 0 (0.00%) | 14 (23.73%) |
-| Groups containing at least one overdetermined system | 0 (0.00%) | 14 (23.73%) |
+For [generic roots](#generic-roots), 45 of the 511 systems are feasible and each forms a group. In [Example 3.5](#example-35), the 155 feasible systems form 59 groups. For [arbitrary roots](#arbitrary-roots), we give rank conditions for all 511 systems.
 
-Both percentages refer to all groups in the corresponding column. The last count includes the preceding one.
+## Finding the solutions
+
+In Example 3.5, take all joint eigenvalue pairs except $(1,10)$ and $(3,12)$. The corresponding rows are 2 through 8.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 2_cubic_example_3_5 2 3 4 5 6 7 8
+~~~
+
+The only admissible pair for system $494_{(2,3,4,5,6,7,8)}$ is $(1,1)$. This system belongs to [Group 52](#groups-with-several-systems).
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -50,25 +53,9 @@ Let $S$ be the set of indices $j$ for which $r_j$ belongs to the joint support. 
 
 </details>
 
-## ZMC
-
-All input roots are nonzero in the cases tabulated above. Hence $\mathrm{ZMC}=\varnothing$. For arbitrary roots, the [rank conditions](#arbitrary-roots) include the zero-column test.
-
-## NS
-
-**Generic roots**
-
-Inclusive ranges of system numbers. The total is 466.
-
-46–511.
-
-**Example 3.5**
-
-There are 356 systems with no admissible pair. Ranges include both endpoints.
-
-48–52, 54–60, 62–66, 68–69, 71–73, 79, 88, 91, 93–94, 99, 103, 108–109, 116, 118–119, 122, 124–125, 127–128, 131–185, 190, 194, 197, 199–200, 204, 207, 209–210, 213, 215–216, 218–220, 224, 227, 229–230, 233, 235–236, 238–240, 243, 245–246, 248–250, 252–325, 329, 332, 334–335, 338, 340–341, 343–345, 348, 350–351, 353–355, 357–360, 363, 365–366, 368–370, 372–375, 377–437, 440, 442–443, 445–447, 449–452, 454–458, 460–493, 495–511.
-
 ## Groups
+
+For example, in [Example 3.5](#example-35), systems 75 and 494 have the same unique solution and belong to Group 52.
 
 An asterisk indicates that every system in the group is overdetermined. Group numbers refer to the specified roots.
 
@@ -1598,6 +1585,55 @@ For arbitrary roots, use the row indices in the second column and the rank test 
 
 </details>
 
-## Julia
+## Statistics
 
-[catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_5.jl](../supplementary%20material/data/2_cubic/example_3_5.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Generic roots | Example 3.5 |
+| :--- | ---: | ---: |
+| One-row equations | 9 | 9 |
+| All systems | 511 | 511 |
+| Systems solved by RREF | 45 | 45 |
+| Intersections | 84 | 149 |
+| Feasible systems | 45 | 155 |
+| Groups | 45 | 59 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) | 14 (23.73%) |
+| Groups containing at least one overdetermined system | 0 (0.00%) | 14 (23.73%) |
+
+Both percentages refer to all groups in the corresponding column. The last count includes the preceding one.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+All input roots are nonzero in the cases tabulated above. Hence $\mathrm{ZMC}=\varnothing$. For arbitrary roots, the [rank conditions](#arbitrary-roots) include the zero-column test.
+
+### NS
+
+**Generic roots**
+
+Inclusive ranges of system numbers. The total is 466.
+
+46–511.
+
+**Example 3.5**
+
+There are 356 systems with no admissible pair. Ranges include both endpoints.
+
+48–52, 54–60, 62–66, 68–69, 71–73, 79, 88, 91, 93–94, 99, 103, 108–109, 116, 118–119, 122, 124–125, 127–128, 131–185, 190, 194, 197, 199–200, 204, 207, 209–210, 213, 215–216, 218–220, 224, 227, 229–230, 233, 235–236, 238–240, 243, 245–246, 248–250, 252–325, 329, 332, 334–335, 338, 340–341, 343–345, 348, 350–351, 353–355, 357–360, 363, 365–366, 368–370, 372–375, 377–437, 440, 442–443, 445–447, 449–452, 454–458, 460–493, 495–511.
+
+</details>
+
+## Julia implementation
+
+[query.jl](../julia%20codes/query.jl) · [catalogue.jl](../julia%20codes/catalogue.jl) · [example_3_5.jl](../supplementary%20material/data/2_cubic/example_3_5.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

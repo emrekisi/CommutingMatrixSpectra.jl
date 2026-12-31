@@ -2,28 +2,60 @@
 
 O. M. Baksalary, J. Benítez. *Linear Algebra and its Applications* **424** (2007), 320–337. [Published paper](https://doi.org/10.1016/j.laa.2007.02.016)
 
-## Our solution
+[Result](#result-of-the-comparison) · [Comparison](#comparison) · [Groups](#groups) · [Julia](#julia-implementation)
 
-### Problem
+## Problem
 
 Let $P_1,P_2,P_3$ be nonzero pairwise commuting idempotent matrices. We determine all nonzero coefficients $a,b,c$ for which $aP_1+bP_2+cP_3$ is idempotent. For the alternatives indexed by $i,j,k$ in Theorem 1, we permute the coefficients together with the matrices. The 63 feasible systems with no zero column give 97 affine branches, including points.
 
-### Statistics
+## Result of the comparison
 
-| Quantity | Count |
-| --- | --- |
-| One-row equations | 7 |
-| All systems | 127 |
-| Systems solved by RREF | 63 |
-| Intersections | 26 |
-| Feasible systems | 78 |
-| Groups | 13 |
-| Groups consisting entirely of overdetermined systems | 0 (0.00%) |
-| Groups containing at least one overdetermined system | 1 (7.69%) |
+We recover the alternatives of Theorem 1 by permuting the coefficients together with the corresponding matrices. Theorems 2–5 require noncommuting inputs.
 
-The counts refer to the complete catalogue over $\mathbb C$ before the restrictions of the paper are imposed. Both percentages refer to all groups.
+## Comparison
 
-### One-row equations
+| Published result | Page | Group | System | Condition | Solution |
+| --- | --- | --- | --- | --- | --- |
+| Theorem 1 (a) | 322–323 | G1, G2, G3, G4, G5, G6, G7, G8, G9, G12 | 1, 8–14, 16, 18, 20, 21, 23, 29–43, 46–48, 50, 52–55, 57, 59–61, 66–68, 70, 72–75, 77, 79–81, 89, 91, 94, 104, 106, 109 | All input permutations in the order $i,j,k$. | $(-1,1,1)$ |
+| Theorem 1 (b) | 322–323 | G4, G5, G12 | 14, 16, 18, 20, 21, 23, 46–48, 52, 54, 57 | All input permutations in the order $i,j,k$. | $(-1,2,1)$ |
+| Theorem 1 (c) | 322–323 | G4, G11 | 14, 16, 20, 45 | All input permutations in the order $i,j,k$. | $(\pm1/2,1/2,1/2)$ |
+| Theorem 1 (d) | 322–323 | G4, G10 | 14, 16, 20, 44, 51, 58 | All input permutations in the order $i,j,k$. | $(1,-1,-1)$ |
+| Theorem 1 (e) | 322–323 | G1, G3, G9 | 1, 10, 12, 13, 39, 40, 43 | All input permutations in the order $i,j,k$. | $(1,-2,1)$ |
+| Theorem 1 (f) | 322–323 | G1, G2, G4, G6 | 1, 8, 9, 11, 14, 16, 20, 29, 31, 35 | All input permutations in the order $i,j,k$. | $(2,-1,-1)$ |
+| Theorem 1 (g) | 322–323 | G1, G3 | 1, 10, 12, 13 | All input permutations in the order $i,j,k$. | $a=1,\ b+c=-1$ |
+| Theorem 1 (h) | 322–323 | G1, G2, G3, G5, G8 | 1, 8–13, 18, 21, 23, 33, 36, 38 | All input permutations in the order $i,j,k$. | $a+c=0,\ b=1$ |
+| Theorem 1 (i) | 322–323 | G1, G2 | 1, 8, 9, 11 | All input permutations in the order $i,j,k$. | $a+c=1,\ b=-1$ |
+| Theorem 1 (j) | 322–323 | G5 | $18_{(2,7)}$, $21_{(3,6)}$, $23_{(4,5)}$ | All input permutations in the order $i,j,k$. | $a=1,\ b+c=1$ |
+| Theorem 1 (k) | 322–323 | G4 | $14_{(2,3)}$, $16_{(2,5)}$, $20_{(3,5)}$ | All input permutations in the order $i,j,k$. | $`a+b,a+c\in\{0,1\}`$ |
+| Theorem 1 (l) | 322–323 | G13 | $62_{(4,6,7)}$ | Pairwise commutation. | $(1,1,1)$ |
+| Theorem 1 (m) | 322–323 | G1 | $1_{(1)}$ | Pairwise commutation. | $`a+b+c\in\{0,1\}`$ |
+| Theorem 2 (a) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (b) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (c) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (d) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (e) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (f) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (g) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (h) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (i) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (j) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 (k) | 328 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 3 (a) | 332 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 3 (b) | 332 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 3 (c) | 332 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 3 (d) | 332 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 4 (a) | 335 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 4 (b) | 335 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 4 (c) | 335 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 4 (d) | 335 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 4 (e) | 335 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 5 (a) | 336 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 5 (b) | 336 | Outside scope | — | A noncommuting pair is required. | — |
+
+## One-row equations
+
+<details>
+<summary>Show the rows and their equations</summary>
 
 Let $S$ consist of the indices of the joint eigenvalue rows that occur, after the indicated normalization. We write $F(S)$ for the set of all coefficient tuples with nonzero entries satisfying the equations indexed by $S$.
 
@@ -39,27 +71,13 @@ Take $`\Gamma=\{1,0\}`$. The zero row imposes no condition.
 | 6 | $(0,1,0)$ | $b\in\Gamma$ |
 | 7 | $(0,0,1)$ | $c\in\Gamma$ |
 
-### ZMC
+</details>
 
-The following systems have a zero column. A zero column requires the corresponding input to vanish.
+## Groups
 
-| Catalogue | System | Feasible systems |
-| --- | --- | --- |
-| G | 2–7, 15, 17, 19, 22, 24–28, 49, 56, 63 | 2–7, 15, 17, 19, 22, 24–28 |
+In the comparison table G denotes a group of this catalogue. We list all feasible systems with no zero column. The map $\tau$ takes the solution set of the representative onto that of the member.
 
-### NS
-
-The following systems have no admissible solution.
-
-| Catalogue | System |
-| --- | --- |
-| G | 49, 56, 63–65, 69, 71, 76, 78, 82–88, 90, 92, 93, 95–103, 105, 107, 108, 110–127 |
-
-### Groups
-
-In the comparison table G denotes a group of this catalogue. We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
-
-#### Group 1
+### Group 1
 
 **Representative** $1_{(1)}$
 
@@ -67,7 +85,7 @@ In the comparison table G denotes a group of this catalogue. We list all feasibl
 F(\{1\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid a+b+c\in \{1,0\}\}.
 ```
 
-#### Group 2
+### Group 2
 
 **Representative** $8_{(1,2)}$
 
@@ -80,7 +98,7 @@ F(\{1,2\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1),\ (1,-1)\}\}.
 | $9_{(1,3)}$ | $(1,3,2)$ |
 | $11_{(1,5)}$ | $(3,1,2)$ |
 
-#### Group 3
+### Group 3
 
 **Representative** $10_{(1,4)}$
 
@@ -93,7 +111,7 @@ F(\{1,4\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a,b+c)\in \{(1,0),\ (1,-1)\}\}.
 | $12_{(1,6)}$ | $(2,1,3)$ |
 | $13_{(1,7)}$ | $(2,3,1)$ |
 
-#### Group 4
+### Group 4
 
 **Representative** $14_{(2,3)}$
 
@@ -106,7 +124,7 @@ F(\{2,3\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+c,b-c)\in \{(1,0),\ (0,1),\ (
 | $16_{(2,5)}$ | $(2,1,3)$ |
 | $20_{(3,5)}$ | $(2,3,1)$ |
 
-#### Group 5
+### Group 5
 
 **Representative** $18_{(2,7)}$
 
@@ -119,7 +137,7 @@ F(\{2,7\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(1,1),\ (0,1)\}\}.
 | $21_{(3,6)}$ | $(1,3,2)$ |
 | $23_{(4,5)}$ | $(3,1,2)$ |
 
-#### Group 6
+### Group 6
 
 **Representative** $29_{(1,2,3)}$
 
@@ -132,7 +150,9 @@ F(\{1,2,3\})=\{(-1,1,1),\ (2,-1,-1)\}.
 | $31_{(1,2,5)}$ | $(2,1,3)$ |
 | $35_{(1,3,5)}$ | $(2,3,1)$ |
 
-#### Group 7
+### Group 7
+
+Group 7 contains systems with three, four and five equations in three unknowns. Only the last two cases are overdetermined.
 
 **Representative** $30_{(1,2,4)}$
 
@@ -177,7 +197,7 @@ F(\{1,2,4\})=\{(1,-1,1)\}.
 
 </details>
 
-#### Group 8
+### Group 8
 
 **Representative** $33_{(1,2,7)}$
 
@@ -190,7 +210,7 @@ F(\{1,2,7\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1)\}\}.
 | $36_{(1,3,6)}$ | $(1,3,2)$ |
 | $38_{(1,4,5)}$ | $(3,1,2)$ |
 
-#### Group 9
+### Group 9
 
 **Representative** $39_{(1,4,6)}$
 
@@ -203,7 +223,7 @@ F(\{1,4,6\})=\{(1,1,-1),\ (1,1,-2)\}.
 | $40_{(1,4,7)}$ | $(1,3,2)$ |
 | $43_{(1,6,7)}$ | $(3,1,2)$ |
 
-#### Group 10
+### Group 10
 
 **Representative** $44_{(2,3,4)}$
 
@@ -216,7 +236,7 @@ F(\{2,3,4\})=\{(1,-1,-1)\}.
 | $51_{(2,5,6)}$ | $(2,1,3)$ |
 | $58_{(3,5,7)}$ | $(2,3,1)$ |
 
-#### Group 11
+### Group 11
 
 **Representative** $45_{(2,3,5)}$
 
@@ -224,7 +244,7 @@ F(\{2,3,4\})=\{(1,-1,-1)\}.
 F(\{2,3,5\})=\{(1/2,1/2,1/2),\ (1/2,1/2,-1/2),\ (1/2,-1/2,1/2),\ (-1/2,1/2,1/2)\}.
 ```
 
-#### Group 12
+### Group 12
 
 **Representative** $46_{(2,3,6)}$
 
@@ -240,7 +260,7 @@ F(\{2,3,6\})=\{(-1,1,2),\ (-1,1,1)\}.
 | $54_{(3,4,5)}$ | $(2,3,1)$ |
 | $57_{(3,5,6)}$ | $(3,2,1)$ |
 
-#### Group 13
+### Group 13
 
 **Representative** $62_{(4,6,7)}$
 
@@ -248,47 +268,45 @@ F(\{2,3,6\})=\{(-1,1,2),\ (-1,1,1)\}.
 F(\{4,6,7\})=\{(1,1,1)\}.
 ```
 
-## Comparison
+## Statistics, ZMC and NS
 
-| Published result | Page | Group | System | Condition | Solution |
-| --- | --- | --- | --- | --- | --- |
-| Theorem 1 (a) | 322–323 | G1, G2, G3, G4, G5, G6, G7, G8, G9, G12 | 1, 8–14, 16, 18, 20, 21, 23, 29–43, 46–48, 50, 52–55, 57, 59–61, 66–68, 70, 72–75, 77, 79–81, 89, 91, 94, 104, 106, 109 | All input permutations in the order $i,j,k$. | $(-1,1,1)$ |
-| Theorem 1 (b) | 322–323 | G4, G5, G12 | 14, 16, 18, 20, 21, 23, 46–48, 52, 54, 57 | All input permutations in the order $i,j,k$. | $(-1,2,1)$ |
-| Theorem 1 (c) | 322–323 | G4, G11 | 14, 16, 20, 45 | All input permutations in the order $i,j,k$. | $(\pm1/2,1/2,1/2)$ |
-| Theorem 1 (d) | 322–323 | G4, G10 | 14, 16, 20, 44, 51, 58 | All input permutations in the order $i,j,k$. | $(1,-1,-1)$ |
-| Theorem 1 (e) | 322–323 | G1, G3, G9 | 1, 10, 12, 13, 39, 40, 43 | All input permutations in the order $i,j,k$. | $(1,-2,1)$ |
-| Theorem 1 (f) | 322–323 | G1, G2, G4, G6 | 1, 8, 9, 11, 14, 16, 20, 29, 31, 35 | All input permutations in the order $i,j,k$. | $(2,-1,-1)$ |
-| Theorem 1 (g) | 322–323 | G1, G3 | 1, 10, 12, 13 | All input permutations in the order $i,j,k$. | $a=1,\ b+c=-1$ |
-| Theorem 1 (h) | 322–323 | G1, G2, G3, G5, G8 | 1, 8–13, 18, 21, 23, 33, 36, 38 | All input permutations in the order $i,j,k$. | $a+c=0,\ b=1$ |
-| Theorem 1 (i) | 322–323 | G1, G2 | 1, 8, 9, 11 | All input permutations in the order $i,j,k$. | $a+c=1,\ b=-1$ |
-| Theorem 1 (j) | 322–323 | G5 | $18_{(2,7)}$, $21_{(3,6)}$, $23_{(4,5)}$ | All input permutations in the order $i,j,k$. | $a=1,\ b+c=1$ |
-| Theorem 1 (k) | 322–323 | G4 | $14_{(2,3)}$, $16_{(2,5)}$, $20_{(3,5)}$ | All input permutations in the order $i,j,k$. | $`a+b,a+c\in\{0,1\}`$ |
-| Theorem 1 (l) | 322–323 | G13 | $62_{(4,6,7)}$ | Pairwise commutation. | $(1,1,1)$ |
-| Theorem 1 (m) | 322–323 | G1 | $1_{(1)}$ | Pairwise commutation. | $`a+b+c\in\{0,1\}`$ |
-| Theorem 2 (a) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (b) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (c) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (d) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (e) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (f) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (g) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (h) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (i) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (j) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 (k) | 328 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 3 (a) | 332 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 3 (b) | 332 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 3 (c) | 332 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 3 (d) | 332 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 4 (a) | 335 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 4 (b) | 335 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 4 (c) | 335 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 4 (d) | 335 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 4 (e) | 335 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 5 (a) | 336 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 5 (b) | 336 | Outside scope | — | A noncommuting pair is required. | — |
+<details>
+<summary>Show the counts, systems with zero columns and systems with no solution</summary>
 
-## Julia
+### Statistics
+
+| Quantity | Count |
+| --- | --- |
+| One-row equations | 7 |
+| All systems | 127 |
+| Systems solved by RREF | 63 |
+| Intersections | 26 |
+| Feasible systems | 78 |
+| Groups | 13 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) |
+| Groups containing at least one overdetermined system | 1 (7.69%) |
+
+The counts refer to the complete catalogue over $\mathbb C$ before the restrictions of the paper are imposed. Both percentages refer to all groups.
+
+### ZMC
+
+The following systems have a zero column. A zero column requires the corresponding input to vanish.
+
+| Catalogue | System | Feasible systems |
+| --- | --- | --- |
+| G | 2–7, 15, 17, 19, 22, 24–28, 49, 56, 63 | 2–7, 15, 17, 19, 22, 24–28 |
+
+### NS
+
+The following systems have no admissible solution.
+
+| Catalogue | System |
+| --- | --- |
+| G | 49, 56, 63–65, 69, 71, 76, 78, 82–88, 90, 92, 93, 95–103, 105, 107, 108, 110–127 |
+
+</details>
+
+## Julia implementation
 
 [catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/julia%20codes/catalogue.jl)
 

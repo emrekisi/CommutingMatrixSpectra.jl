@@ -4,20 +4,23 @@
 
 Let $A_1,A_2\in\mathbb C^{n\times n}$ be nonzero commuting tripotent matrices. We determine all $(c_1,c_2)\in(\mathbb C^\times)^2$ for which $c_1A_1+c_2A_2$ is tripotent. For this purpose, we take $`\Lambda_1=\Lambda_2=\Gamma=\{1,0,-1\}`$.
 
-## Statistics
+## Results
 
-| Quantity | Count |
-|:---|---:|
-| One-row equations | 4 |
-| All systems | 15 |
-| Systems solved by RREF | 10 |
-| Intersections | 4 |
-| Feasible systems | 12 |
-| Groups | 5 |
-| Groups consisting entirely of overdetermined systems | 1 (20.00%) |
-| Groups containing at least one overdetermined system | 1 (20.00%) |
+Of the 12 feasible systems, two have a zero column. The remaining ten systems form five groups. Only Group 5 contains systems with more than two equations.
 
-Both percentages refer to the five groups. Only Group 5 contains overdetermined systems, and both of its members have three equations.
+## Finding the solutions
+
+For rows 1 and 2, we require $c_1+c_2\in\Gamma$ and $c_1\in\Gamma$.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 2_tripotent 1 2
+~~~
+
+System $5_{(1,2)}$ represents [Group 2](#group-2). Its four solutions are $(-1,1)$, $(-1,2)$, $(1,-2)$ and $(1,-1)$.
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -34,19 +37,9 @@ Let $S$ be the set of indices $j$ for which $r_j$ or $-r_j$ belongs to $\mathcal
 
 For instance, $5_{(1,2)}$ denotes system 5, consisting of equations 1 and 2.
 
-## ZMC
-
-The systems with a zero column are $2_{(2)}$ and $4_{(4)}$. Both are feasible, but they require $A_2=0$ and $A_1=0$, respectively.
-
-## NS
-
-The following systems have no admissible solution.
-
-```math
-11_{(1,2,3)},\qquad 13_{(1,3,4)},\qquad 15_{(1,2,3,4)}.
-```
-
 ## Groups
+
+In Group 2, the transformation $\tau=(-2,1)$ takes the solution $(1,-2)$ of system 5 to the solution $(2,1)$ of system 10.
 
 The 10 feasible systems with no zero column form five groups. An asterisk indicates that every system in the group is overdetermined.
 
@@ -110,6 +103,49 @@ F(\{1,2,4\})=\{(-1,1),\,(1,-1)\}.
 |:---|:---:|
 | $14_{(2,3,4)}$ | $(-1,2)$ |
 
-## Julia
+## Statistics
 
-[catalogue.jl](../julia%20codes/catalogue.jl)
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Count |
+|:---|---:|
+| One-row equations | 4 |
+| All systems | 15 |
+| Systems solved by RREF | 10 |
+| Intersections | 4 |
+| Feasible systems | 12 |
+| Groups | 5 |
+| Groups consisting entirely of overdetermined systems | 1 (20.00%) |
+| Groups containing at least one overdetermined system | 1 (20.00%) |
+
+Both percentages refer to the five groups. Only Group 5 contains overdetermined systems, and both of its members have three equations.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+The systems with a zero column are $2_{(2)}$ and $4_{(4)}$. Both are feasible, but they require $A_2=0$ and $A_1=0$, respectively.
+
+### NS
+
+The following systems have no admissible solution.
+
+```math
+11_{(1,2,3)},\qquad 13_{(1,3,4)},\qquad 15_{(1,2,3,4)}.
+```
+
+</details>
+
+## Julia implementation
+
+[query.jl](../julia%20codes/query.jl) · [catalogue.jl](../julia%20codes/catalogue.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

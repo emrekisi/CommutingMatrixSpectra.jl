@@ -1,0 +1,14 @@
+problem	groups	systems	RHS_columns	A1_member_actions_including_identity	A2_closure_maps_including_identity	status
+2_cubic	47	47	299	47	47	PASS
+2_cubic_example_3_5	59	155	326	155	59	PASS
+2_cubic_generic	45	45	297	45	45	PASS
+2_quadripotent	4	13	31	13	13	PASS
+2_tripotent	5	10	17	10	10	PASS
+3_cubic_example_3_12_a	6011	549392	80491	549392	6011	PASS
+3_cubic_example_3_12_b	5942	551240	80377	551240	5942	PASS
+3_cubic_generic	3438	3438	65529	3438	3438	PASS
+3_quadratic_generic	98	98	324	98	98	PASS
+3_quadripotent	98	14737	1792	14737	3325	PASS
+3_tripotent	47	1866	372	1866	549	PASS
+4_involutive	14	254	173	254	254	PASS
+4_quadratic_generic	2612	3572	15064	3572	2612	PASS

@@ -2,9 +2,9 @@
 
 T. Petik, H. Özdemir, B. T. Gökmen. *Turkish Journal of Mathematics* **46** (2022), 3373–3390. [Published paper](https://doi.org/10.55730/1300-0098.3338)
 
-## Our solution
+[Result](#result-of-the-comparison) · [Additional solutions](#additional-solutions-and-supports) · [Counterexamples](#counterexamples) · [Comparison](#comparison) · [Groups](#groups) · [Julia](#julia-implementation)
 
-### Problem
+## Problem
 
 Let $A_1$ be cubic and $A_2$ quadratic, with $A_1A_2=A_2A_1$. We determine the nonzero pairs $(a,b)$ for which $aA_1+bA_2$ satisfies the prescribed quadratic equation. The definitions on p. 3374 allow absent roots. Catalogue P uses $(b,a)$ in the order idempotent, tripotent. The comparison gives the coefficients in the paper’s order $(a,b)$. Catalogues B, I and V refer to Corollaries 2.10, 2.11 and 2.12. In Theorem 2.7 we keep the original root order unless an interchange is specified.
 
@@ -15,575 +15,36 @@ Let $A_1$ be cubic and $A_2$ quadratic, with $A_1A_2=A_2A_1$. We determine the n
 | I | tripotent, involutive | idempotent |
 | V | involutive, involutive | idempotent |
 
-### Statistics
+## Result of the comparison
 
-C has six labelled rows and 63 nonempty subsets. With distinct targets, 45 subsets pass the degree and cycle restrictions before the scalar equations are imposed. There are 6, 15, 18 and 6 such subsets of sizes one to four, respectively. The numerical counts below concern the fixed specializations.
+The prescribed roots need not all occur as eigenvalues. We first consider a fixed order of the roots in Theorem 2.7.
 
-| Quantity | P | B | I | V |
-| --- | --- | --- | --- | --- |
-| One-row equations | 5 | 3 | 6 | 4 |
-| All systems | 31 | 7 | 63 | 15 |
-| Systems solved by RREF | 15 | 6 | 21 | 10 |
-| Intersections | 7 | 1 | 17 | 5 |
-| Feasible systems | 16 | 6 | 28 | 14 |
-| Groups | 9 | 3 | 22 | 10 |
-| Groups consisting entirely of overdetermined systems | 0 (0.00%) | 0 (0.00%) | 4 (18.18%) | 3 (30.00%) |
-| Groups containing at least one overdetermined system | 2 (22.22%) | 0 (0.00%) | 8 (36.36%) | 3 (30.00%) |
+## Additional solutions and supports
 
-The counts refer to the complete catalogues over $\mathbb C$ before the restrictions of the paper are imposed. Each percentage refers to the groups in the same column.
+**C2 † · Rows 31 and 32.** For the ordered roots $(1,2,4)$ and $(1,0)$, take $A_1=4I_2$, $A_2=\mathrm{diag}(0,1)$ and target $`\{4,5\}`$. We require $`4a,4a+b\in\{4,5\}`$. Since $b\ne0$, these two values must be distinct. They give $(1,1)$ and $(5/4,-1)$. Neither pair satisfies the additional tests in (a13)–(a15) for this order.
 
-### One-row equations
+For the full cubic spectrum both quadratic levels must occur. Up to reordering, the two supports are $11,21,32$ and $12,21,31,32$.
 
-For C let $x_i,y_j$ be the roots in the order used by the authors. Write $ij$ for the joint row $(x_i,y_j)$ and put $`H=\{h,\ell\}`$. Only occupied rows impose equations.
+**I1–I4 † · Corollary 2.11.** The published list includes the lines on which the occupied row has value zero. Setting its value equal to 1 gives the following additional lines. In each case $ab\ne0$.
 
-| Edge | Joint row | Equation |
+| Group | System | Additional line |
 | --- | --- | --- |
-| 11 | $(x_1,y_1)$ | $a x_1+b y_1\in H$ |
-| 12 | $(x_1,y_2)$ | $a x_1+b y_2\in H$ |
-| 21 | $(x_2,y_1)$ | $a x_2+b y_1\in H$ |
-| 22 | $(x_2,y_2)$ | $a x_2+b y_2\in H$ |
-| 31 | $(x_3,y_1)$ | $a x_3+b y_1\in H$ |
-| 32 | $(x_3,y_2)$ | $a x_3+b y_2\in H$ |
+| I1 | 1 | $a+b=1$ |
+| I2 | 2 | $a-b=1$ |
+| I3 | 5 | $-a+b=1$ |
+| I4 | 6 | $-a-b=1$ |
 
-Let $S$ consist of the indices of the joint eigenvalue rows that occur, after the indicated normalization. We write $F(S)$ for the set of all coefficient tuples with nonzero entries satisfying the equations indexed by $S$.
+If $A_1=0$ and $A_2=\epsilon I$ with $\epsilon=\pm1$, then $b=\epsilon$ and $a$ is arbitrary and nonzero. A nonscalar involution alone cannot give an idempotent.
 
-#### P · idempotent, tripotent → idempotent
+### Tests for the indicated inputs
 
-Take $`\Gamma=\{1,0\}`$. The zero row imposes no condition. The equations and the pairs in the P groups use the order $(b,a)$.
+For C2, only (a13)–(a15) can admit rows 31 and 32. At $(1,1)$, $(c_1,c_2,c_3,c_4)=(-6,0,-6,0)$, and neither choice of $i$ satisfies the extra equation in (a13) or (a14). At $(5/4,-1)$ the vector is $(-105/16,0,-75/8,0)$ with the same failure. Part (a15) also requires the equation of (a14).
 
-| $j$ | $r_j$ | Equation |
-| --- | --- | --- |
-| 1 | $(1,1)$ | $b+a\in\Gamma$ |
-| 2 | $(1,0)$ | $b\in\Gamma$ |
-| 3 | $(1,-1)$ | $b-a\in\Gamma$ |
-| 4 | $(0,1)$ | $a\in\Gamma$ |
-| 5 | $(0,-1)$ | $-a\in\Gamma$ |
+In Corollary 2.11, $(3,-2)$ gives $I$ on system 1 and lies outside the printed list.
 
-#### B · idempotent, idempotent → idempotent
+## Counterexamples
 
-Take $`\Gamma=\{1,0\}`$. The zero row imposes no condition.
-
-| $j$ | $r_j$ | Equation |
-| --- | --- | --- |
-| 1 | $(1,1)$ | $a+b\in\Gamma$ |
-| 2 | $(1,0)$ | $a\in\Gamma$ |
-| 3 | $(0,1)$ | $b\in\Gamma$ |
-
-#### I · tripotent, involutive → idempotent
-
-Take $`\Gamma=\{1,0\}`$.
-
-| $j$ | $r_j$ | Equation |
-| --- | --- | --- |
-| 1 | $(1,1)$ | $a+b\in\Gamma$ |
-| 2 | $(1,-1)$ | $a-b\in\Gamma$ |
-| 3 | $(0,1)$ | $b\in\Gamma$ |
-| 4 | $(0,-1)$ | $-b\in\Gamma$ |
-| 5 | $(-1,1)$ | $-a+b\in\Gamma$ |
-| 6 | $(-1,-1)$ | $-a-b\in\Gamma$ |
-
-#### V · involutive, involutive → idempotent
-
-Take $`\Gamma=\{1,0\}`$.
-
-| $j$ | $r_j$ | Equation |
-| --- | --- | --- |
-| 1 | $(1,1)$ | $a+b\in\Gamma$ |
-| 2 | $(1,-1)$ | $a-b\in\Gamma$ |
-| 3 | $(-1,1)$ | $-a+b\in\Gamma$ |
-| 4 | $(-1,-1)$ | $-a-b\in\Gamma$ |
-
-### ZMC
-
-For variable roots, a column is zero precisely when every occupied entry in it is zero. Where a zero input is allowed, delete that column and leave its coefficient arbitrary and nonzero.
-
-The following systems have a zero column. A zero column requires the corresponding input to vanish.
-
-| Catalogue | System | Feasible systems |
-| --- | --- | --- |
-| P | $2_{(2)}$, $4_{(4)}$, $5_{(5)}$, $15_{(4,5)}$ | 2, 4, 5 |
-| B | $2_{(2)}$, $3_{(3)}$ | 2, 3 |
-| I | $3_{(3)}$, $4_{(4)}$, $16_{(3,4)}$ | 3, 4 |
-| V | None | None |
-
-### NS
-
-For a two-point target adjacent edges must have different values. A vertex of degree three is impossible. Along a path, successive scaled roots on the same side differ by the same nonzero step, so a cycle is impossible. For a repeated target only a matching remains. We discard every assignment inconsistent with the row equations or forcing a zero coefficient.
-
-The following systems have no admissible solution.
-
-| Catalogue | System |
-| --- | --- |
-| P | 15–17, 19–21, 23–31 |
-| B | $7_{(1,2,3)}$ |
-| I | 16, 22, 23, 26, 27, 29, 32, 34, 36, 38–63 |
-| V | $15_{(1,2,3,4)}$ |
-
-### Groups
-
-#### C · One cubic and one quadratic input
-
-For each assignment take two independent original rows $(x,y)$ and $(x^\prime,y^\prime)$ with assigned values $h_1,h_2$. The corresponding pair is
-
-```math
-(a,b)=\frac{(h_1y^\prime-h_2y,\ xh_2-x^\prime h_1)}{xy^\prime-x^\prime y}.
-```
-
-We retain the pair if $ab\ne0$ and all remaining equations hold. At rank one we take the line $ax+by=h_1$ of a nonzero row, subject to consistency and $ab\ne0$. A zero row requires zero output. At rank zero all pairs with $ab\ne0$ satisfy the row equations if every assigned value is zero. The union over the admissible assignments gives the full solution set. The following labels refer to support types for variable roots.
-
-For distinct targets we alternate the two values along each path. A matching permits independent choices. C0 records the zero-row specialization.
-
-| Local type | Support | Assignments and restrictions |
-| --- | --- | --- |
-| C0 | Only a zero row | All pairs if zero belongs to the target. |
-| C1 | One edge | Either target. |
-| C2 | Two edges | Both targets independently, unequal on adjacent edges. |
-| C3 | Three edges | A path of length three or a two-edge path and a separate edge. |
-| C4 | Four edges | A single alternating path. |
-
-| Type | Occupied edges | Ordered root lists | Target | All coefficient pairs |
-| --- | --- | --- | --- | --- |
-| C2 † | 31,32 | $(1,2,4)$ and $(1,0)$ | $`\{4,5\}`$ | $(1,1),(5/4,-1)$ |
-
-We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
-
-A dagger † indicates a group with an additional solution, family or support. The affected systems are specified below.
-
-#### P · idempotent, tripotent → idempotent
-
-##### Group P1
-
-**Representative** $1_{(1)}$
-
-```math
-F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
-```
-
-##### Group P2
-
-**Representative** $3_{(3)}$
-
-```math
-F(\{3\})=\{(h+t,t)\mid h\in \Gamma,\ t\ne0,\ h+t\ne0\}.
-```
-
-##### Group P3
-
-**Representative** $6_{(1,2)}$
-
-```math
-F(\{1,2\})=\{(1,-1)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $12_{(2,5)}$ | $(1,2)$ |
-| $18_{(1,2,5)}$ | $(1,2)$ |
-
-##### Group P4
-
-**Representative** $7_{(1,3)}$
-
-```math
-F(\{1,3\})=\{(1/2,1/2),\ (1/2,-1/2)\}.
-```
-
-##### Group P5
-
-**Representative** $8_{(1,4)}$
-
-```math
-F(\{1,4\})=\{(-1,1)\}.
-```
-
-##### Group P6
-
-**Representative** $9_{(1,5)}$
-
-```math
-F(\{1,5\})=\{(2,-1),\ (1,-1)\}.
-```
-
-##### Group P7
-
-**Representative** $10_{(2,3)}$
-
-```math
-F(\{2,3\})=\{(1,1)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $11_{(2,4)}$ | $(1,2)$ |
-| $22_{(2,3,4)}$ | $(1,2)$ |
-
-##### Group P8
-
-**Representative** $13_{(3,4)}$
-
-```math
-F(\{3,4\})=\{(2,1),\ (1,1)\}.
-```
-
-##### Group P9
-
-**Representative** $14_{(3,5)}$
-
-```math
-F(\{3,5\})=\{(-1,-1)\}.
-```
-
-#### B · idempotent, idempotent → idempotent
-
-For this comparison we retain systems 4–6.
-
-##### Group B1
-
-**Representative** $1_{(1)}$
-
-```math
-F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
-```
-
-The paper’s assumptions exclude this group.
-
-##### Group B2
-
-**Representative** $4_{(1,2)}$
-
-```math
-F(\{1,2\})=\{(1,-1)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $5_{(1,3)}$ | $(2,1)$ |
-
-##### Group B3
-
-**Representative** $6_{(2,3)}$
-
-```math
-F(\{2,3\})=\{(1,1)\}.
-```
-
-#### I · tripotent, involutive → idempotent
-
-##### Group I1 †
-
-**Representative** $1_{(1)}$
-
-```math
-F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
-```
-
-† The line on which the row value is 1 is additional. The cancellation line already occurs in the published list.
-
-##### Group I2 †
-
-**Representative** $2_{(2)}$
-
-```math
-F(\{2\})=\{(h+t,t)\mid h\in \Gamma,\ t\ne0,\ h+t\ne0\}.
-```
-
-† The line on which the row value is 1 is additional. The cancellation line already occurs in the published list.
-
-##### Group I3 †
-
-**Representative** $5_{(5)}$
-
-```math
-F(\{5\})=\{(h+t,t)\mid h\in \{-1,0\},\ t\ne0,\ h+t\ne0\}.
-```
-
-† The line on which the row value is 1 is additional. The cancellation line already occurs in the published list.
-
-##### Group I4 †
-
-**Representative** $6_{(6)}$
-
-```math
-F(\{6\})=\{(h-t,t)\mid h\in \{-1,0\},\ t\ne0,\ h-t\ne0\}.
-```
-
-† The line on which the row value is 1 is additional. The cancellation line already occurs in the published list.
-
-##### Group I5
-
-**Representative** $7_{(1,2)}$
-
-```math
-F(\{1,2\})=\{(1/2,1/2),\ (1/2,-1/2)\}.
-```
-
-##### Group I6
-
-**Representative** $8_{(1,3)}$
-
-```math
-F(\{1,3\})=\{(-1,1)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $28_{(1,3,6)}$ | $(1,2)$ |
-
-##### Group I7
-
-**Representative** $9_{(1,4)}$
-
-```math
-F(\{1,4\})=\{(2,-1),\ (1,-1)\}.
-```
-
-##### Group I8
-
-**Representative** $10_{(1,5)}$
-
-```math
-F(\{1,5\})=\{(1/2,1/2),\ (-1/2,1/2)\}.
-```
-
-##### Group I9
-
-**Representative** $11_{(1,6)}$
-
-```math
-F(\{1,6\})=\{(-t,t)\mid t\in\mathbb C^\times\}.
-```
-
-##### Group I10
-
-**Representative** $12_{(2,3)}$
-
-```math
-F(\{2,3\})=\{(2,1),\ (1,1)\}.
-```
-
-##### Group I11
-
-**Representative** $13_{(2,4)}$
-
-```math
-F(\{2,4\})=\{(-1,-1)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $35_{(2,4,5)}$ | $(1,2)$ |
-
-##### Group I12
-
-**Representative** $14_{(2,5)}$
-
-```math
-F(\{2,5\})=\{(t,t)\mid t\in\mathbb C^\times\}.
-```
-
-##### Group I13
-
-**Representative** $15_{(2,6)}$
-
-```math
-F(\{2,6\})=\{(1/2,-1/2),\ (-1/2,-1/2)\}.
-```
-
-##### Group I14
-
-**Representative** $17_{(3,5)}$
-
-```math
-F(\{3,5\})=\{(1,1)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $33_{(2,3,5)}$ | $(1,2)$ |
-
-##### Group I15
-
-**Representative** $18_{(3,6)}$
-
-```math
-F(\{3,6\})=\{(-2,1),\ (-1,1)\}.
-```
-
-##### Group I16
-
-**Representative** $19_{(4,5)}$
-
-```math
-F(\{4,5\})=\{(-2,-1),\ (-1,-1)\}.
-```
-
-##### Group I17
-
-**Representative** $20_{(4,6)}$
-
-```math
-F(\{4,6\})=\{(1,-1)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $30_{(1,4,6)}$ | $(1,2)$ |
-
-##### Group I18
-
-**Representative** $21_{(5,6)}$
-
-```math
-F(\{5,6\})=\{(-1/2,1/2),\ (-1/2,-1/2)\}.
-```
-
-##### Group I19\*
-
-**Representative** $24_{(1,2,5)}$
-
-```math
-F(\{1,2,5\})=\{(1/2,1/2)\}.
-```
-
-##### Group I20\*
-
-**Representative** $25_{(1,2,6)}$
-
-```math
-F(\{1,2,6\})=\{(1/2,-1/2)\}.
-```
-
-##### Group I21\*
-
-**Representative** $31_{(1,5,6)}$
-
-```math
-F(\{1,5,6\})=\{(-1/2,1/2)\}.
-```
-
-##### Group I22\*
-
-**Representative** $37_{(2,5,6)}$
-
-```math
-F(\{2,5,6\})=\{(-1/2,-1/2)\}.
-```
-
-#### V · involutive, involutive → idempotent
-
-For this comparison we retain systems 5, 6, 9–14.
-
-##### Group V1
-
-**Representative** $1_{(1)}$
-
-```math
-F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
-```
-
-The paper’s assumptions exclude this group.
-
-##### Group V2
-
-**Representative** $2_{(2)}$
-
-```math
-F(\{2\})=\{(h+t,t)\mid h\in \Gamma,\ t\ne0,\ h+t\ne0\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $3_{(3)}$ | $(2,1)$ |
-
-The paper’s assumptions exclude this group.
-
-##### Group V3
-
-**Representative** $4_{(4)}$
-
-```math
-F(\{4\})=\{(h-t,t)\mid h\in \{-1,0\},\ t\ne0,\ h-t\ne0\}.
-```
-
-The paper’s assumptions exclude this group.
-
-##### Group V4
-
-**Representative** $5_{(1,2)}$
-
-```math
-F(\{1,2\})=\{(1/2,1/2),\ (1/2,-1/2)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $6_{(1,3)}$ | $(2,1)$ |
-
-##### Group V5
-
-**Representative** $7_{(1,4)}$
-
-```math
-F(\{1,4\})=\{(-t,t)\mid t\in\mathbb C^\times\}.
-```
-
-The paper’s assumptions exclude this group.
-
-##### Group V6
-
-**Representative** $8_{(2,3)}$
-
-```math
-F(\{2,3\})=\{(t,t)\mid t\in\mathbb C^\times\}.
-```
-
-The paper’s assumptions exclude this group.
-
-##### Group V7
-
-**Representative** $9_{(2,4)}$
-
-```math
-F(\{2,4\})=\{(1/2,-1/2),\ (-1/2,-1/2)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $10_{(3,4)}$ | $(2,1)$ |
-
-##### Group V8\*
-
-**Representative** $11_{(1,2,3)}$
-
-```math
-F(\{1,2,3\})=\{(1/2,1/2)\}.
-```
-
-##### Group V9\*
-
-**Representative** $12_{(1,2,4)}$
-
-```math
-F(\{1,2,4\})=\{(1/2,-1/2)\}.
-```
-
-| Member | $\tau$ |
-| --- | --- |
-| $13_{(1,3,4)}$ | $(2,1)$ |
-
-##### Group V10\*
-
-**Representative** $14_{(2,3,4)}$
-
-```math
-F(\{2,3,4\})=\{(-1/2,-1/2)\}.
-```
-
-### Additional solutions and supports †
-
-† For C2 with the two edges 31 and 32, the scalar example above gives two further pairs in the prescribed root order. For the full cubic spectrum both quadratic levels must occur. Up to reordering, the two supports are $11,21,32$ and $12,21,31,32$.
-
-† In Corollary 2.11, systems 1, 2, 5 and 6 of I have a further line on which the occupied row takes the value 1. The cancellation lines already occur in the paper. If the tripotent is zero and the involution is $\epsilon I$, then $b=\epsilon$ and $a$ is arbitrary and nonzero. A nonscalar involution alone cannot give an idempotent.
+In Corollary 2.11(a6), take $a_1=a_2=1$, $A_1=\mathrm{diag}(1,1,0,-1)$ and $A_2=\mathrm{diag}(1,-1,1,1)$. The matrices commute and satisfy $A_1^3=A_1$ and $A_2^2=I_4$. We have $A_1+A_2=I_4+A_1A_2=\mathrm{diag}(2,0,1,0)$, which is not idempotent. In (e2) take $A_1=-I$ and $A_2=I$. The resulting matrix is $-I$.
 
 ## Comparison
 
@@ -708,13 +169,607 @@ F(\{2,3,4\})=\{(-1/2,-1/2)\}.
 
 The sets in Theorem 2.7 are maximal for the stated matrix conditions. Some of their blocks may be absent. The comparison for Corollaries 2.8–2.12 uses the original coefficient order.
 
-## Counterexample
+## One-row equations
 
-With ordered roots $(1,2,4)$ and $(1,0)$ take $A_1=4I_2$, $A_2=\mathrm{diag}(0,1)$ and target $`\{4,5\}`$. The equations are $`4a,4a+b\in\{4,5\}`$. They give exactly the two marked pairs. Both require rows 31 and 32. Only (a13)–(a15) can admit these two rows. At $(1,1)$, $(c_1,c_2,c_3,c_4)=(-6,0,-6,0)$, and neither choice of $i$ satisfies the extra equation in (a13) or (a14). At $(5/4,-1)$ the vector is $(-105/16,0,-75/8,0)$ with the same failure. Part (a15) also requires the equation of (a14).
+<details>
+<summary>Show the rows and their equations</summary>
 
-In Corollary 2.11(a6), take $a_1=a_2=1$, $A_1=\mathrm{diag}(1,1,0,-1)$ and $A_2=\mathrm{diag}(1,-1,1,1)$. The matrices commute and satisfy $A_1^3=A_1$ and $A_2^2=I_4$. We have $A_1+A_2=I_4+A_1A_2=\mathrm{diag}(2,0,1,0)$, which is not idempotent. In (e2) take $A_1=-I$ and $A_2=I$. The resulting matrix is $-I$. Conversely, $(3,-2)$ gives $I$ on system 1 and lies outside the printed list.
+For C let $x_i,y_j$ be the roots in the order used by the authors. Write $ij$ for the joint row $(x_i,y_j)$ and put $`H=\{h,\ell\}`$. Only occupied rows impose equations.
 
-## Julia
+| Edge | Joint row | Equation |
+| --- | --- | --- |
+| 11 | $(x_1,y_1)$ | $a x_1+b y_1\in H$ |
+| 12 | $(x_1,y_2)$ | $a x_1+b y_2\in H$ |
+| 21 | $(x_2,y_1)$ | $a x_2+b y_1\in H$ |
+| 22 | $(x_2,y_2)$ | $a x_2+b y_2\in H$ |
+| 31 | $(x_3,y_1)$ | $a x_3+b y_1\in H$ |
+| 32 | $(x_3,y_2)$ | $a x_3+b y_2\in H$ |
+
+Let $S$ consist of the indices of the joint eigenvalue rows that occur, after the indicated normalization. We write $F(S)$ for the set of all coefficient tuples with nonzero entries satisfying the equations indexed by $S$.
+
+#### P · idempotent, tripotent → idempotent
+
+Take $`\Gamma=\{1,0\}`$. The zero row imposes no condition. The equations and the pairs in the P groups use the order $(b,a)$.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $b+a\in\Gamma$ |
+| 2 | $(1,0)$ | $b\in\Gamma$ |
+| 3 | $(1,-1)$ | $b-a\in\Gamma$ |
+| 4 | $(0,1)$ | $a\in\Gamma$ |
+| 5 | $(0,-1)$ | $-a\in\Gamma$ |
+
+#### B · idempotent, idempotent → idempotent
+
+Take $`\Gamma=\{1,0\}`$. The zero row imposes no condition.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,0)$ | $a\in\Gamma$ |
+| 3 | $(0,1)$ | $b\in\Gamma$ |
+
+#### I · tripotent, involutive → idempotent
+
+Take $`\Gamma=\{1,0\}`$.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,-1)$ | $a-b\in\Gamma$ |
+| 3 | $(0,1)$ | $b\in\Gamma$ |
+| 4 | $(0,-1)$ | $-b\in\Gamma$ |
+| 5 | $(-1,1)$ | $-a+b\in\Gamma$ |
+| 6 | $(-1,-1)$ | $-a-b\in\Gamma$ |
+
+#### V · involutive, involutive → idempotent
+
+Take $`\Gamma=\{1,0\}`$.
+
+| $j$ | $r_j$ | Equation |
+| --- | --- | --- |
+| 1 | $(1,1)$ | $a+b\in\Gamma$ |
+| 2 | $(1,-1)$ | $a-b\in\Gamma$ |
+| 3 | $(-1,1)$ | $-a+b\in\Gamma$ |
+| 4 | $(-1,-1)$ | $-a-b\in\Gamma$ |
+
+</details>
+
+## Groups
+
+### C · One cubic and one quadratic input
+
+For each assignment take two independent original rows $(x,y)$ and $(x^\prime,y^\prime)$ with assigned values $h_1,h_2$. The corresponding pair is
+
+```math
+(a,b)=\frac{(h_1y^\prime-h_2y,\ xh_2-x^\prime h_1)}{xy^\prime-x^\prime y}.
+```
+
+We retain the pair if $ab\ne0$ and all remaining equations hold. At rank one we take the line $ax+by=h_1$ of a nonzero row, subject to consistency and $ab\ne0$. A zero row requires zero output. At rank zero all pairs with $ab\ne0$ satisfy the row equations if every assigned value is zero. The union over the admissible assignments gives the full solution set. The following labels refer to support types for variable roots.
+
+For distinct targets we alternate the two values along each path. A matching permits independent choices. C0 records the zero-row specialization.
+
+| Local type | Support | Assignments and restrictions |
+| --- | --- | --- |
+| C0 | Only a zero row | All pairs if zero belongs to the target. |
+| C1 | One edge | Either target. |
+| C2 | Two edges | Both targets independently, unequal on adjacent edges. |
+| C3 | Three edges | A path of length three or a two-edge path and a separate edge. |
+| C4 | Four edges | A single alternating path. |
+
+| Type | Occupied edges | Ordered root lists | Target | All coefficient pairs |
+| --- | --- | --- | --- | --- |
+| C2 † | 31,32 | $(1,2,4)$ and $(1,0)$ | $`\{4,5\}`$ | $(1,1),(5/4,-1)$ |
+
+† With this order of the roots, both pairs fail the additional conditions in Theorem 2.7(a13)–(a15).
+
+We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
+
+A dagger † indicates a group with an additional solution, family or support. We identify the affected systems in each group.
+
+### P · idempotent, tripotent → idempotent
+
+#### Group P1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+#### Group P2
+
+**Representative** $3_{(3)}$
+
+```math
+F(\{3\})=\{(h+t,t)\mid h\in \Gamma,\ t\ne0,\ h+t\ne0\}.
+```
+
+#### Group P3
+
+**Representative** $6_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(1,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $12_{(2,5)}$ | $(1,2)$ |
+| $18_{(1,2,5)}$ | $(1,2)$ |
+
+#### Group P4
+
+**Representative** $7_{(1,3)}$
+
+```math
+F(\{1,3\})=\{(1/2,1/2),\ (1/2,-1/2)\}.
+```
+
+#### Group P5
+
+**Representative** $8_{(1,4)}$
+
+```math
+F(\{1,4\})=\{(-1,1)\}.
+```
+
+#### Group P6
+
+**Representative** $9_{(1,5)}$
+
+```math
+F(\{1,5\})=\{(2,-1),\ (1,-1)\}.
+```
+
+#### Group P7
+
+**Representative** $10_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(1,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $11_{(2,4)}$ | $(1,2)$ |
+| $22_{(2,3,4)}$ | $(1,2)$ |
+
+#### Group P8
+
+**Representative** $13_{(3,4)}$
+
+```math
+F(\{3,4\})=\{(2,1),\ (1,1)\}.
+```
+
+#### Group P9
+
+**Representative** $14_{(3,5)}$
+
+```math
+F(\{3,5\})=\{(-1,-1)\}.
+```
+
+### B · idempotent, idempotent → idempotent
+
+For this comparison we retain systems 4–6.
+
+#### Group B1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+The paper’s assumptions exclude this group.
+
+#### Group B2
+
+**Representative** $4_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(1,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $5_{(1,3)}$ | $(2,1)$ |
+
+#### Group B3
+
+**Representative** $6_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(1,1)\}.
+```
+
+### I · tripotent, involutive → idempotent
+
+#### Group I1 †
+
+† For system 1, Corollary 2.11 omits the line $a+b=1$.
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+The published list includes the cancellation line.
+
+#### Group I2 †
+
+† For system 2, Corollary 2.11 omits the line $a-b=1$.
+
+**Representative** $2_{(2)}$
+
+```math
+F(\{2\})=\{(h+t,t)\mid h\in \Gamma,\ t\ne0,\ h+t\ne0\}.
+```
+
+The published list includes the cancellation line.
+
+#### Group I3 †
+
+† For system 5, Corollary 2.11 omits the line $-a+b=1$.
+
+**Representative** $5_{(5)}$
+
+```math
+F(\{5\})=\{(h+t,t)\mid h\in \{-1,0\},\ t\ne0,\ h+t\ne0\}.
+```
+
+The published list includes the cancellation line.
+
+#### Group I4 †
+
+† For system 6, Corollary 2.11 omits the line $-a-b=1$.
+
+**Representative** $6_{(6)}$
+
+```math
+F(\{6\})=\{(h-t,t)\mid h\in \{-1,0\},\ t\ne0,\ h-t\ne0\}.
+```
+
+The published list includes the cancellation line.
+
+#### Group I5
+
+**Representative** $7_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(1/2,1/2),\ (1/2,-1/2)\}.
+```
+
+#### Group I6
+
+**Representative** $8_{(1,3)}$
+
+```math
+F(\{1,3\})=\{(-1,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $28_{(1,3,6)}$ | $(1,2)$ |
+
+#### Group I7
+
+**Representative** $9_{(1,4)}$
+
+```math
+F(\{1,4\})=\{(2,-1),\ (1,-1)\}.
+```
+
+#### Group I8
+
+**Representative** $10_{(1,5)}$
+
+```math
+F(\{1,5\})=\{(1/2,1/2),\ (-1/2,1/2)\}.
+```
+
+#### Group I9
+
+**Representative** $11_{(1,6)}$
+
+```math
+F(\{1,6\})=\{(-t,t)\mid t\in\mathbb C^\times\}.
+```
+
+#### Group I10
+
+**Representative** $12_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(2,1),\ (1,1)\}.
+```
+
+#### Group I11
+
+**Representative** $13_{(2,4)}$
+
+```math
+F(\{2,4\})=\{(-1,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $35_{(2,4,5)}$ | $(1,2)$ |
+
+#### Group I12
+
+**Representative** $14_{(2,5)}$
+
+```math
+F(\{2,5\})=\{(t,t)\mid t\in\mathbb C^\times\}.
+```
+
+#### Group I13
+
+**Representative** $15_{(2,6)}$
+
+```math
+F(\{2,6\})=\{(1/2,-1/2),\ (-1/2,-1/2)\}.
+```
+
+#### Group I14
+
+**Representative** $17_{(3,5)}$
+
+```math
+F(\{3,5\})=\{(1,1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $33_{(2,3,5)}$ | $(1,2)$ |
+
+#### Group I15
+
+**Representative** $18_{(3,6)}$
+
+```math
+F(\{3,6\})=\{(-2,1),\ (-1,1)\}.
+```
+
+#### Group I16
+
+**Representative** $19_{(4,5)}$
+
+```math
+F(\{4,5\})=\{(-2,-1),\ (-1,-1)\}.
+```
+
+#### Group I17
+
+**Representative** $20_{(4,6)}$
+
+```math
+F(\{4,6\})=\{(1,-1)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $30_{(1,4,6)}$ | $(1,2)$ |
+
+#### Group I18
+
+**Representative** $21_{(5,6)}$
+
+```math
+F(\{5,6\})=\{(-1/2,1/2),\ (-1/2,-1/2)\}.
+```
+
+#### Group I19\*
+
+**I19–I22 and V8–V10 \*.** Systems 24, 25, 31 and 37 in I and systems 11–14 in V have three equations in two unknowns. The corresponding pairs occur in Corollaries 2.11 and 2.12, respectively.
+
+**Representative** $24_{(1,2,5)}$
+
+```math
+F(\{1,2,5\})=\{(1/2,1/2)\}.
+```
+
+#### Group I20\*
+
+\* System 25 has three equations in two unknowns. The listed pairs occur in Corollary 2.11.
+
+**Representative** $25_{(1,2,6)}$
+
+```math
+F(\{1,2,6\})=\{(1/2,-1/2)\}.
+```
+
+#### Group I21\*
+
+\* System 31 has three equations in two unknowns. The listed pairs occur in Corollary 2.11.
+
+**Representative** $31_{(1,5,6)}$
+
+```math
+F(\{1,5,6\})=\{(-1/2,1/2)\}.
+```
+
+#### Group I22\*
+
+\* System 37 has three equations in two unknowns. The listed pairs occur in Corollary 2.11.
+
+**Representative** $37_{(2,5,6)}$
+
+```math
+F(\{2,5,6\})=\{(-1/2,-1/2)\}.
+```
+
+### V · involutive, involutive → idempotent
+
+For this comparison we retain systems 5, 6, 9–14.
+
+#### Group V1
+
+**Representative** $1_{(1)}$
+
+```math
+F(\{1\})=\{(h-t,t)\mid h\in \Gamma,\ t\ne0,\ h-t\ne0\}.
+```
+
+The paper’s assumptions exclude this group.
+
+#### Group V2
+
+**Representative** $2_{(2)}$
+
+```math
+F(\{2\})=\{(h+t,t)\mid h\in \Gamma,\ t\ne0,\ h+t\ne0\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $3_{(3)}$ | $(2,1)$ |
+
+The paper’s assumptions exclude this group.
+
+#### Group V3
+
+**Representative** $4_{(4)}$
+
+```math
+F(\{4\})=\{(h-t,t)\mid h\in \{-1,0\},\ t\ne0,\ h-t\ne0\}.
+```
+
+The paper’s assumptions exclude this group.
+
+#### Group V4
+
+**Representative** $5_{(1,2)}$
+
+```math
+F(\{1,2\})=\{(1/2,1/2),\ (1/2,-1/2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $6_{(1,3)}$ | $(2,1)$ |
+
+#### Group V5
+
+**Representative** $7_{(1,4)}$
+
+```math
+F(\{1,4\})=\{(-t,t)\mid t\in\mathbb C^\times\}.
+```
+
+The paper’s assumptions exclude this group.
+
+#### Group V6
+
+**Representative** $8_{(2,3)}$
+
+```math
+F(\{2,3\})=\{(t,t)\mid t\in\mathbb C^\times\}.
+```
+
+The paper’s assumptions exclude this group.
+
+#### Group V7
+
+**Representative** $9_{(2,4)}$
+
+```math
+F(\{2,4\})=\{(1/2,-1/2),\ (-1/2,-1/2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $10_{(3,4)}$ | $(2,1)$ |
+
+#### Group V8\*
+
+\* System 11 has three equations in two unknowns. The listed pairs occur in Corollary 2.12.
+
+**Representative** $11_{(1,2,3)}$
+
+```math
+F(\{1,2,3\})=\{(1/2,1/2)\}.
+```
+
+#### Group V9\*
+
+\* Systems 12 and 13 have three equations in two unknowns. The listed pairs occur in Corollary 2.12.
+
+**Representative** $12_{(1,2,4)}$
+
+```math
+F(\{1,2,4\})=\{(1/2,-1/2)\}.
+```
+
+| Member | $\tau$ |
+| --- | --- |
+| $13_{(1,3,4)}$ | $(2,1)$ |
+
+#### Group V10\*
+
+\* System 14 has three equations in two unknowns. The listed pairs occur in Corollary 2.12.
+
+**Representative** $14_{(2,3,4)}$
+
+```math
+F(\{2,3,4\})=\{(-1/2,-1/2)\}.
+```
+
+## Statistics, ZMC and NS
+
+<details>
+<summary>Show the counts, systems with zero columns and systems with no solution</summary>
+
+### Statistics
+
+C has six labelled rows and 63 nonempty subsets. With distinct targets, 45 subsets pass the degree and cycle restrictions before the scalar equations are imposed. There are 6, 15, 18 and 6 such subsets of sizes one to four, respectively. The numerical counts below concern the fixed specializations.
+
+| Quantity | P | B | I | V |
+| --- | --- | --- | --- | --- |
+| One-row equations | 5 | 3 | 6 | 4 |
+| All systems | 31 | 7 | 63 | 15 |
+| Systems solved by RREF | 15 | 6 | 21 | 10 |
+| Intersections | 7 | 1 | 17 | 5 |
+| Feasible systems | 16 | 6 | 28 | 14 |
+| Groups | 9 | 3 | 22 | 10 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) | 0 (0.00%) | 4 (18.18%) | 3 (30.00%) |
+| Groups containing at least one overdetermined system | 2 (22.22%) | 0 (0.00%) | 8 (36.36%) | 3 (30.00%) |
+
+The counts refer to the complete catalogues over $\mathbb C$ before the restrictions of the paper are imposed. Each percentage refers to the groups in the same column.
+
+### ZMC
+
+For variable roots, a column is zero precisely when every occupied entry in it is zero. Where a zero input is allowed, delete that column and leave its coefficient arbitrary and nonzero.
+
+The following systems have a zero column. A zero column requires the corresponding input to vanish.
+
+| Catalogue | System | Feasible systems |
+| --- | --- | --- |
+| P | $2_{(2)}$, $4_{(4)}$, $5_{(5)}$, $15_{(4,5)}$ | 2, 4, 5 |
+| B | $2_{(2)}$, $3_{(3)}$ | 2, 3 |
+| I | $3_{(3)}$, $4_{(4)}$, $16_{(3,4)}$ | 3, 4 |
+| V | None | None |
+
+### NS
+
+For a two-point target adjacent edges must have different values. A vertex of degree three is impossible. Along a path, successive scaled roots on the same side differ by the same nonzero step, so a cycle is impossible. For a repeated target only a matching remains. We discard every assignment inconsistent with the row equations or forcing a zero coefficient.
+
+The following systems have no admissible solution.
+
+| Catalogue | System |
+| --- | --- |
+| P | 15–17, 19–21, 23–31 |
+| B | $7_{(1,2,3)}$ |
+| I | 16, 22, 23, 26, 27, 29, 32, 34, 36, 38–63 |
+| V | $15_{(1,2,3,4)}$ |
+
+</details>
+
+## Julia implementation
 
 [catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/julia%20codes/catalogue.jl)
 

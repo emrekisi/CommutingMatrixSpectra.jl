@@ -2,24 +2,33 @@
 
 ## Problem
 
+We assume that the input and target roots are algebraically independent over $\mathbb Q$.
+
 Let $A_1,\ldots,A_3\in\mathbb C^{n\times n}$ be nonzero pairwise commuting diagonalizable matrices with $`\sigma(A_i)\subseteq\Lambda_i=\{x_{i,1},x_{i,2}\}`$ for $1\le i\le 3$. We determine all $(c_1,\ldots,c_3)\in(\mathbb C^\times)^3$ for which $`\sigma(c_1A_1+\cdots+c_3A_3)\subseteq\Gamma=\{g_1,g_2\}`$. The prescribed sets may properly contain the corresponding spectra.
 
-The input and target roots are algebraically independent over $\mathbb Q$.
+## Results
 
-## Statistics
+For generic roots, 98 of the 255 systems are feasible. Each feasible system forms a group. Six systems have more than three equations.
 
-| Quantity | Count |
-| :--- | ---: |
-| One-row equations | 8 |
-| All systems | 255 |
-| Systems solved by RREF | 92 |
-| Intersections | 70 |
-| Feasible systems | 98 |
-| Groups | 98 |
-| Groups consisting entirely of overdetermined systems | 6 (6.12%) |
-| Groups containing at least one overdetermined system | 6 (6.12%) |
+## Finding the solutions
 
-Both percentages refer to all groups. The last count includes the preceding one.
+For row 1, let $c_j=t_j$ for $2\leq j\leq 3$. The two possible right-hand sides give the two families
+
+```math
+c_1=\frac{g_a-\sum_{j=2}^{3}x_{j,1}t_j}{x_{1,1}},\qquad a=1,2.
+```
+
+We retain the values of the parameters for which all three coefficients are nonzero.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 3_quadratic 1
+~~~
+
+For the generic problem, Julia uses the integer substitution described in Section 2.5. The two families in the output correspond to $a=1$ and $a=2$ in the above formula.
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -38,17 +47,9 @@ The following table gives the rows in the prescribed order. Each row corresponds
 
 Let $S$ be the set of indices $j$ for which $r_j$ belongs to the joint support. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
-## ZMC
-
-All input roots are nonzero. Hence $\mathrm{ZMC}=\varnothing$.
-
-## NS
-
-Inclusive ranges of system numbers. The total is 157.
-
-93–106, 108–115, 117–119, 121–134, 136–138, 140–147, 149–255.
-
 ## Groups
+
+In Group 1, $B=P=1$ and $L=1$. The words `1` and `2` in list 1 give the two families obtained above.
 
 An asterisk indicates that every system in the group is overdetermined.
 
@@ -677,6 +678,47 @@ $B=123,\quad P=123,\quad L=5$.
 
 $B=123,\quad P=123,\quad L=5$.
 
-## Julia
+## Statistics
 
-[catalogue.jl](../julia%20codes/catalogue.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Count |
+| :--- | ---: |
+| One-row equations | 8 |
+| All systems | 255 |
+| Systems solved by RREF | 92 |
+| Intersections | 70 |
+| Feasible systems | 98 |
+| Groups | 98 |
+| Groups consisting entirely of overdetermined systems | 6 (6.12%) |
+| Groups containing at least one overdetermined system | 6 (6.12%) |
+
+Both percentages refer to all groups. The last count includes the preceding one.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+All input roots are nonzero. Hence $\mathrm{ZMC}=\varnothing$.
+
+### NS
+
+Inclusive ranges of system numbers. The total is 157.
+
+93–106, 108–115, 117–119, 121–134, 136–138, 140–147, 149–255.
+
+</details>
+
+## Julia implementation
+
+[query.jl](../julia%20codes/query.jl) · [catalogue.jl](../julia%20codes/catalogue.jl) · [stopping_levels.jl](../supplementary%20material/benchmark/stopping_levels.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Exact coefficient vectors and affine families for a specified set of joint eigenvalue rows.">
-<title>Coefficient solver · CommutingMatrixSpectra.jl</title>
+<meta name="description" content="Find all nonzero coefficients for a set of joint eigenvalue rows or a prescribed target matrix.">
+<title>Coefficient Solver · CommutingMatrixSpectra.jl</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309625c'/%3E%3Cpath d='M11 7H7v18h4M21 7h4v18h-4' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;--ink:#172f30;--teal:#006961;--line:#c3d2cf;--muted:#506665;--paper:#f6f8f6;--serif:Georgia,"Times New Roman",serif;--mono:Consolas,"Liberation Mono",monospace}
@@ -13,7 +13,10 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:772px;margin:0 auto;padding:0 24px 64px}
-header{padding:27px 1px 21px;display:flex}
+header{padding:27px 1px 21px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.guide{color:var(--teal);display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-underline-offset:4px;text-decoration:none}
+.guide:hover{text-decoration:underline}
+.guide svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
 .brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-size:18px;letter-spacing:-.45px;font-weight:650}
 .brand svg{width:33px;height:33px;stroke-linecap:round;stroke-linejoin:round}
 .brand em{color:var(--teal);font-style:normal}
@@ -21,9 +24,21 @@ header{padding:27px 1px 21px;display:flex}
 h1,h2,p{margin:0}
 h1,h2{font-family:var(--serif);font-weight:400;line-height:1.18}
 h1{font-size:36px;letter-spacing:-1px}
-.intro{color:var(--muted);margin-top:7px}
-.intro i,.intro sub,.hint i{font-family:var(--serif);font-size:1.1em}
-.intro sub{font-size:.82em;line-height:0;font-style:italic}
+.tabs{display:flex;align-items:stretch;border-bottom:1px solid #dce6e2;margin:14px 0 17px;gap:22px}
+.tabs button{border-radius:0;background:transparent;color:var(--muted);font-weight:600;line-height:1.4;padding:9px 2px 11px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--teal)}
+.tabs button[aria-selected=true]{border-color:var(--teal);color:var(--teal)}
+.intro{color:var(--muted)}
+.intro i,.hint i{font-family:var(--serif);font-size:1.1em}
+.equation{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 19px;font:20px/1.45 "Cambria Math",Cambria,Georgia,serif;color:var(--ink);margin-top:5px}
+.equation i{font-style:italic}
+.equation sub,.equation sup{line-height:0}
+.equation span{white-space:nowrap}
+.formActions{display:grid;grid-template-columns:auto auto 1fr;gap:9px}
+.formActions button:not(#go){background:white;border:1px solid var(--line);color:var(--teal);padding:8px 15px;font-size:15px;font-weight:600}
+.formActions button:not(#go):hover{background:#eff6f5;border-color:#94b4ad}
+#zeroNote{margin:12px 0;padding:10px 14px;background:#eef6f3;border-left:3px solid var(--teal);color:var(--ink);font-size:14px}
+#zeroNote p+p{margin-top:8px}
 form{display:grid;gap:21px;grid-template-columns:minmax(0,1fr);margin-top:25px}
 .leftHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #align{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:14px;font-weight:550;color:var(--teal);background:white;border:1px solid var(--line)}
@@ -32,8 +47,10 @@ form{display:grid;gap:21px;grid-template-columns:minmax(0,1fr);margin-top:25px}
 label{display:block;font-size:16px;font-weight:600;letter-spacing:-.15px}
 label i,.math{font:19px/1 var(--serif);margin-left:2px;color:var(--teal)}
 label i{font-style:italic}
+label .math i{margin-left:0}
+label .math sub{font-size:.8em}
 .hint{font-size:14px;line-height:1.55;color:var(--muted);margin:3px 0 9px}
-.hint.syntax,#matrixHelp{margin:8px 0 0}
+.hint.syntax{margin:8px 0 0}
 code{font: .97em var(--mono);color:#065950;background:#eff5f2;border-radius:4px;white-space:nowrap;padding:2px 4px}
 .matrix{position:relative}
 .matrix::before,.matrix::after{content:"";position:absolute;top:16px;bottom:16px;left:15px;width:7px;border:1.5px solid #97b1ac;border-right:0;pointer-events:none}
@@ -88,6 +105,10 @@ sub{font-size:.76em;vertical-align:-.22em}
  .brand svg{width:28px;height:28px}
  .paper{padding:21px 0 0;background:none;border:none;box-shadow:none}
  h1{font-size:30px}
+ .tabs{gap:14px;margin-top:10px}
+ .tabs button{font-size:14px;padding:9px 0}
+ .equation{font-size:18px;gap:1px 13px}
+ .guide{font-size:13px;gap:4px}
  form{gap:19px;margin-top:21px}
  textarea{font-size:16px}
  .hint{font-size:14px}
@@ -95,6 +116,15 @@ sub{font-size:.76em;vertical-align:-.22em}
  #paging{gap:0}
  #range{font-size:13px;padding:0 3px}
  #exports button{padding:8px 10px}
+}
+
+@media(max-width:420px){
+ .brand{font-size:14px;gap:5px}
+ .brand svg{width:24px;height:24px}
+ .guide svg{display:none}
+ .formActions{grid-template-columns:3fr 2fr}
+ #go{grid-column:1/-1}
+ .tabs button{flex:1}
 }
 
 /* Each row opens its own exact combination. */
@@ -165,14 +195,23 @@ tr:hover .cCell{background:#f1f9f6}
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" stroke="none" fill="#006961"/><path stroke="white" stroke-width="1.6" d="M10 7H6v18h4M22 7h4v18h-4"/><g fill="white" stroke="none"><circle cx="12" cy="12" r="1.7"/><circle cx="20" cy="12" r="1.7"/><circle cx="12" cy="20" r="1.7"/><circle cx="20" cy="20" r="1.7"/></g><circle cx="16" cy="16" r="1.8" fill="#95ead1" stroke="none"/></svg>
       <span>CommutingMatrix<em>Spectra.jl</em></span>
     </a>
+    <a class="guide" href="https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q7 3 2 4v12q5-1 8 1 3-2 8-1V4q-5-1-8 1v12"/></svg>User Guide
+    </a>
   </header>
   <div class="paper">
-    <h1>Coefficient solver</h1>
-    <p class="intro" id="intro">Find all vectors <i>c</i> such that every entry of <i>Ac</i> belongs to Γ and <i>c</i><sub>j</sub> ≠ 0 for every <i>j</i>.</p>
+    <h1>Coefficient Solver</h1>
+    <div class="tabs" role="tablist" aria-label="Problem type">
+      <button type="button" role="tab" id="jointTab" aria-selected="true" aria-controls="problemPanel">Joint Eigenvalue Rows</button>
+      <button type="button" role="tab" id="matrixTab" aria-selected="false" aria-controls="problemPanel" tabindex="-1">Matrix Equality</button>
+    </div>
+    <div id="problemPanel" role="tabpanel" aria-labelledby="jointTab">
+    <p class="intro">Find all coefficient vectors <i>c</i> such that</p>
+    <div class="equation" id="equation"><span><i>Bc</i> ∈ Γ<sup><i>k</i></sup>,</span><span><i>c</i><sub><i>j</i></sub> ≠ 0,</span><span><i>j</i> = 1, …, <i>m</i>.</span></div>
     <form id="solver" autocomplete="off" novalidate>
       <div>
         <div class="leftHead">
-          <label for="input">Left-hand side <i id="leftSymbol" aria-hidden="true">A</i></label>
+          <label for="input" id="leftLabel">Joint eigenvalue rows <i>B</i></label>
           <button type="button" id="align" title="Align columns" aria-controls="input">
             <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h4m-2 5h2m-4 5h4m4-10h6m-4 5h4m-6 5h6"/></svg>Align
           </button>
@@ -180,18 +219,21 @@ tr:hover .cCell{background:#f1f9f6}
         <p class="hint" id="leftHelp">Enter one joint eigenvalue row per line. Separate entries with spaces or commas.</p>
         <div class="matrix">
           <textarea id="input" rows="4" wrap="off" autocapitalize="off" spellcheck="false" required
-            aria-describedby="leftHelp notation" placeholder="1   1   1&#10;1   0  -1&#10;1  -1   0&#10;0   1  -1"></textarea>
+            aria-describedby="leftHelp notation" placeholder="1  1  1  1  1   1&#10;1  1  1  1  1   0&#10;1  1  1  1  1  -1"></textarea>
         </div>
         <p class="hint syntax" id="notation">Use <code>i</code> for the imaginary unit, <code>sqrt(11)</code> for √11 and <code>w</code> for ω = (−1 + i√3)/2. Both fields accept expressions such as <code>2+3i</code>, <code>7/9</code> and <code>1/sqrt(11)</code>.</p>
       </div>
       <div>
-        <label for="target">Target <span class="math" id="targetSymbol" aria-hidden="true">Γ</span></label>
-        <p class="hint" id="targetHelp">List the allowed eigenvalues, separated by commas. They need not all occur.</p>
+        <label for="target" id="targetLabel">Allowed eigenvalues <span class="math">Γ</span></label>
+        <p class="hint" id="targetHelp">Enter the allowed eigenvalues separated by commas. They need not all occur.</p>
         <textarea id="target" rows="1" autocapitalize="off" spellcheck="false" required
-          aria-describedby="targetHelp notation matrixHelp" placeholder="0, 1, -1" enterkeyhint="go"></textarea>
-        <p class="hint" id="matrixHelp">To match a specific matrix, paste it here and separate the input matrices above with a blank line.</p>
+          aria-describedby="targetHelp notation" placeholder="0, 1, -1" enterkeyhint="go"></textarea>
       </div>
-      <button id="go" type="submit">Solve</button>
+      <div class="formActions">
+        <button type="button" id="loadExample">Load Example</button>
+        <button type="button" id="clear">Clear</button>
+        <button id="go" type="submit">Solve</button>
+      </div>
     </form>
     <section id="result" aria-labelledby="title" hidden>
       <div class="resultHead">
@@ -201,6 +243,7 @@ tr:hover .cCell{background:#f1f9f6}
           <button type="button" id="json" aria-label="Download JSON"><svg aria-hidden="true"><use href="#down"/></svg><span>JSON</span></button>
         </div>
       </div>
+      <div id="zeroNote" role="status" hidden></div>
       <p class="hint" id="meaning" hidden></p>
       <p class="hint" id="exportNote" hidden></p>
       <p class="hint" id="exportStatus" role="status" hidden></p>
@@ -213,6 +256,7 @@ tr:hover .cCell{background:#f1f9f6}
         <button id="last" aria-label="Last page">»</button>
       </nav>
     </section>
+    </div>
   </div>
 </main>
 <dialog id="matrixC" aria-labelledby="cTitle" aria-describedby="cNote">
@@ -644,8 +688,10 @@ const input=$('input'),target=$('target'),go=$('go'),result=$('result');
 let data,lookup,page=0,busy=false,job=0,worker,controller;
 
 const errors={
-  left:'Enter the left-hand side.',
-  target:'Enter the allowed target values.',
+  left:'Enter the joint eigenvalue rows.',
+  target:'Enter the allowed eigenvalues.',
+  matrices:'Enter the input matrices.',
+  matrixTarget:'Enter the target matrix.',
   shape:'Enter 1–512 rows with 1–64 entries in each row.',
   mismatch:'Use square matrices of the same size, up to 22 × 22. Separate input matrices with a blank line.',
   entry:'Check the expression.',
@@ -711,42 +757,71 @@ function alignColumns(){
 }
 $('align').addEventListener('click',alignColumns);
 
-// A list denotes allowed eigenvalues. A square array in Target instead
-// specifies the entries of Y in the same order as the blocks on the left.
-function targetValues(right){
-  const braced=right.startsWith('{')&&right.endsWith('}');
-  const g=rowsOf(braced?right.slice(1,-1).trim():right);
-  const matrix=!braced&&(/^\[\s*\[/.test(right)||(g.length>1&&g.some(row=>row.length>1)));
-  return {g,matrix};
-}
-
+// The active tab determines the problem type, including for a 1 × 1 target.
+// Retain each tab's entries independently, but never reuse an earlier result.
+const tabs=[$('jointTab'),$('matrixTab')];
+const examples=[
+  [input.placeholder,target.placeholder],
+  ['1  2\n0  1\n\n0  1\n1  0',' 1  1\n-1  1']
+];
+const storedInputs=[['',''],['','']];
 const matrixText={
-  intro:'Find all vectors <i>c</i> satisfying ∑ <i>c</i><sub>j</sub> <i>X</i><sub>j</sub> = <i>Y</i> with <i>c</i><sub>j</sub> ≠ 0 for every <i>j</i>.',
-  leftSymbol:'Xⱼ',
-  leftHelp:'Enter square matrices of the same size. Leave one blank line between matrices.',
-  targetSymbol:'Y',
-  targetHelp:'Each entry of the linear combination must equal the corresponding entry of this matrix.',
-  matrixHelp:'Use Shift+Enter for a new row. For a set of eigenvalues, enter a single comma-separated list.'
+  equation:'<span><i>c</i><sub>1</sub><i>X</i><sub>1</sub> + ⋯ + <i>c</i><sub><i>m</i></sub><i>X</i><sub><i>m</i></sub> = <i>Y</i>,</span><span><i>c</i><sub><i>j</i></sub> ≠ 0.</span>',
+  leftLabel:'Input matrices <span class="math"><i>X</i><sub>1</sub>, …, <i>X</i><sub><i>m</i></sub></span>',
+  leftHelp:'Enter square matrices of the same order. Leave one blank line between consecutive matrices.',
+  targetLabel:'Target matrix <i>Y</i>',
+  targetHelp:'Enter one row per line. Separate entries with spaces or commas.'
 };
-const setText=Object.fromEntries(Object.keys(matrixText).map(id=>[id,$(id).innerHTML]));
-let showingMatrix=false;
-function updateHints(){
-  const {matrix}=targetValues(target.value.trim());
-  if(matrix===showingMatrix)return;
-  showingMatrix=matrix;
-  for(const [id,html] of Object.entries(matrix?matrixText:setText))$(id).innerHTML=html;
-  input.placeholder=matrix?'1  2\n0  1\n\n0  1\n1  0':'1   1   1\n1   0  -1\n1  -1   0\n0   1  -1';
-  input.rows=matrix?5:4;
+const jointText=Object.fromEntries(Object.keys(matrixText).map(id=>[id,$(id).innerHTML]));
+let modeIndex=0;
+function setInputs([left,right]){
+  clearResult();
+  input.value=left;
+  target.value=right;
+  for(const field of [input,target])field.scrollTop=field.scrollLeft=0;
+  fitTarget();
 }
+function selectTab(index){
+  if(index===modeIndex)return;
+  storedInputs[modeIndex]=[input.value,target.value];
+  modeIndex=index;
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-selected',String(i===index));
+    tab.tabIndex=i===index?0:-1;
+  });
+  $('problemPanel').setAttribute('aria-labelledby',tabs[index].id);
+  for(const [id,html] of Object.entries(index?matrixText:jointText))$(id).innerHTML=html;
+  [input.placeholder,target.placeholder]=examples[index];
+  input.rows=index?5:4;
+  target.rows=index?2:1;
+  target.enterKeyHint=index?'enter':'go';
+  target.wrap=index?'off':'soft';
+  setInputs(storedInputs[index]);
+}
+tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>selectTab(index));
+  tab.addEventListener('keydown',event=>{
+    const key=event.key;
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(key))return;
+    event.preventDefault();
+    const next=key==='Home'?0:key==='End'?1:1-index;
+    selectTab(next);
+    tabs[next].focus();
+  });
+});
+$('loadExample').onclick=()=>setInputs(examples[modeIndex]);
+$('clear').onclick=()=>{setInputs(['','']);input.focus()};
 
 function request(){
   const left=input.value.trim(),right=target.value.trim();
-  if(!left)throw {key:'left',field:input};
-  if(!right)throw {key:'target',field:target};
+  const matrix=modeIndex===1;
+  if(!left)throw {key:matrix?'matrices':'left',field:input};
+  if(!right)throw {key:matrix?'matrixTarget':'target',field:target};
   if(left.length>131072||right.length>65536)throw {key:'size'};
 
-  const {g,matrix}=targetValues(right);
-  if(!g.length||g.some(r=>!r.length))throw {key:'target',field:target};
+  const braced=!matrix&&right.startsWith('{')&&right.endsWith('}');
+  const g=rowsOf(braced?right.slice(1,-1).trim():right);
+  if(!g.length||g.some(r=>!r.length))throw {key:matrix?'matrixTarget':'target',field:target};
   let rows;
   if(matrix){
     const n=g.length;
@@ -927,7 +1002,7 @@ function showC(i){
     out.append(table);
   }
   const detail=c.diagonal
-    ? 'Each Dⱼ uses column j of A as its diagonal. The entries of Ac appear in the order entered, including repeats. To recover C in the original basis, the full common eigenbasis and multiplicities are needed.'
+    ? 'Each Dⱼ uses column j of B as its diagonal. The entries of Bc appear in the order entered, including repeats. To recover C in the original basis, the full common eigenbasis and multiplicities are needed.'
     : 'The entries above come from the linear combination of the input matrices Xⱼ in the order entered.';
   $('cNote').textContent=(affine?'Every admissible choice of parameters in this family gives the same matrix. ':'')+detail;
   $('cNav').hidden=s.total<=1;
@@ -1035,6 +1110,8 @@ function clearResult(){
   $('paging').hidden=true;
   $('title').className='';
   $('title').textContent='';
+  $('zeroNote').hidden=true;
+  $('zeroNote').replaceChildren();
   for(const field of [input,target])field.removeAttribute('aria-invalid');
 }
 function report(e){
@@ -1051,7 +1128,24 @@ function report(e){
   result.hidden=false;
   $('title').textContent=message;
 }
-function display(s){
+function showZeroColumns(s,fast){
+  if(s.source!=='joint')return;
+  // The general solver has already tested the entries using exact arithmetic.
+  // In the accelerated searches, the first symbol of either alphabet is zero.
+  const columns=fast
+    ? Array.from({length:s.m},(_,j)=>j+1).filter(j=>fast.rows.every(row=>row[j-1]===0))
+    : s.zcols;
+  if(!columns?.length)return;
+  const note=$('zeroNote');
+  for(const j of columns){
+    const line=document.createElement('p');
+    line.innerHTML='Column '+j+' of <i>B</i> is zero. If the system is feasible, '+tag('c',j)+
+      ' may take any nonzero value. If the rows of <i>B</i> constitute the full joint support, then '+tag('A',j)+' = 0.';
+    note.append(line);
+  }
+  note.hidden=false;
+}
+function display(s,fast){
   lookup=s.general?genAlg.index(s):alg.index(s);
   data=s;
   stop();
@@ -1059,6 +1153,7 @@ function display(s){
   result.hidden=false;
   $('title').textContent=!s.total?'No solution':s.total===1?'1 '+name:
     fmt(s.total)+(name==='family'?' families':' solutions');
+  showZeroColumns(s,fast);
   const meaning=$('meaning');
   meaning.hidden=false;
   meaning.textContent=!s.total?'No choice of nonzero coefficients satisfies every row.':
@@ -1275,7 +1370,7 @@ function solve(){
     s.A=rows;s.source=req.mode==='aligned'?'matrices':'joint';
     if(s.source==='matrices')s.order=Math.sqrt(s.k);
     Object.defineProperty(s,'image',{value:imageFor(s,req,fast)});
-    try{display(s)}catch{report({key:'invalid'})}
+    try{display(s,fast)}catch{report({key:'invalid'})}
   }
   if(julia){
     controller=new AbortController();
@@ -1312,17 +1407,17 @@ $('solver').addEventListener('submit',e=>{e.preventDefault();solve()});
 for(const field of [input,target]){
   field.addEventListener('input',()=>{
     if(!result.hidden||busy||field.hasAttribute('aria-invalid'))clearResult();
-    if(field===target){updateHints();fitTarget()}
+    if(field===target)fitTarget();
   });
   field.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&!e.isComposing&&(e.ctrlKey||e.metaKey||field===target&&!e.shiftKey)){
+    if(e.key==='Enter'&&!e.isComposing&&(e.ctrlKey||e.metaKey||field===target&&modeIndex===0&&!e.shiftKey)){
       e.preventDefault();
       if(!e.repeat&&!busy)solve();
     }
   });
 }
 window.addEventListener('resize',fitTarget);
-window.addEventListener('pageshow',()=>{updateHints();fitTarget()});
+window.addEventListener('pageshow',fitTarget);
 $('first').onclick=()=>showPage(0);
 $('prev').onclick=()=>showPage(page-1);
 $('next').onclick=()=>showPage(page+1);

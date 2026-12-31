@@ -4,22 +4,27 @@
 
 Let $A_1,\ldots,A_4\in\mathbb C^{n\times n}$ be nonzero pairwise commuting quadripotent matrices. We determine all $(c_1,\ldots,c_4)\in(\mathbb C^\times)^4$ for which $c_1A_1+\cdots+c_4A_4$ is quadripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_4=\Gamma=\{\omega,\omega^2,1,0\}`$, where $\omega=e^{2\pi i/3}$.
 
-## Statistics
+## Results
 
-| Quantity | Count |
-| :--- | ---: |
-| One-row equations | 85 |
-| All systems | $2^{85}-1$ |
-| Systems requiring RREF in Algorithm 1 | 2,127,210 |
-| Intersections | 7,288,887,666 |
-| Feasible systems | 7,257,071,937 |
-| Groups | 33,841 |
-| Groups consisting entirely of overdetermined systems | 30,351 (89.69%) |
-| Groups containing at least one overdetermined system | 30,397 (89.82%) |
+The 7,257,012,907 feasible systems with no zero column form 33,841 groups. The [group tables](#complete-catalogue) give a representative and its solution set for each group.
 
-Both percentages refer to all groups. The last count includes the preceding one.
+## Finding the solutions
 
-Algorithm 2 gives the groups and the numbers of feasible systems. The operation counts for Algorithm 1 are obtained from the closures. For $k>4$, a system requires an intersection precisely when all its $(k-1)$-row subsystems are feasible.
+### Find a system
+
+To find the group containing the system with rows 1, 2, 5, 32 and 60, run the following command from the repository root.
+
+~~~sh
+julia "supplementary material/data/4_quadripotent/lookup.jl" rows 1 2 5 32 60
+~~~
+
+System $2135528_{(1,2,5,32,60)}$ is the representative of [Group 4029](#group-4029). Its three solutions are $u(-1,-1,-\omega,\omega^2)$, where $u=1,\omega,\omega^2$.
+
+The lookup accepts a system number or a list of row indices. For each feasible system with no zero column, it gives the global group number, representative, closure, transformation and solution set. The system with all 24 rows in its closure belongs to the same group.
+
+The Julia query also gives the solution set of a specified system. The group numbers returned by `group_queries` refer only to the requested collection.
+
+[Complete catalogue](#complete-catalogue) · [One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -115,15 +120,9 @@ Put $`U=\{1,\omega,\omega^2\}`$. Since $u\Gamma=\Gamma$ for every $u\in U$, the 
 
 Let $S$ be the set of indices $j$ for which $ur_j$ belongs to the joint support for some $u\in U$. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
-## ZMC
-
-The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
-
-## NS
-
-A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. There are $`38\,685\,626\,227\,668\,126\,333\,525\,694`$ such systems. The Julia query returns the empty set for each such system.
-
 ## Groups
+
+For instance, the word `1` in Group 1 gives the right-hand sides $1,\omega,\omega^2$. The word `0` gives the remaining right-hand side.
 
 The 7,257,012,907 feasible systems with no zero column form 33,841 groups. An asterisk marks a range in which every group consists entirely of overdetermined systems.
 
@@ -238,12 +237,47 @@ u(-1,-1,-\omega,\omega^2),\qquad u\in U.
 
 This group contains 1,733,398,596 systems, of which 108 have 24 rows. System 536911137099194819346 consists of all the rows in the closure of the representative and has precisely the same solutions.
 
-### Find a system
+## Statistics
 
-The lookup accepts a system number or a list of row indices. For each feasible system with no zero column, it gives the global group number, representative, closure, transformation and solution set. For instance, the indices $1,2,5,32,60$ select the representative of Group 4029. The system with all 24 rows in its closure belongs to the same group.
+<details>
+<summary>System counts and group statistics</summary>
 
-The Julia query also gives the solution set of a specified system. The group numbers returned by `group_queries` refer only to the requested collection.
+| Quantity | Count |
+| :--- | ---: |
+| One-row equations | 85 |
+| All systems | $2^{85}-1$ |
+| Systems requiring RREF in Algorithm 1 | 2,127,210 |
+| Intersections | 7,288,887,666 |
+| Feasible systems | 7,257,071,937 |
+| Groups | 33,841 |
+| Groups consisting entirely of overdetermined systems | 30,351 (89.69%) |
+| Groups containing at least one overdetermined system | 30,397 (89.82%) |
 
-## Julia
+Both percentages refer to all groups. The last count includes the preceding one.
+
+Algorithm 2 gives the groups and the numbers of feasible systems. The operation counts for Algorithm 1 are obtained from the closures. For $k>4$, a system requires an intersection precisely when all its $(k-1)$-row subsystems are feasible.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
+
+### NS
+
+A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. There are $`38\,685\,626\,227\,668\,126\,333\,525\,694`$ such systems. The Julia query returns the empty set for each such system.
+
+</details>
+
+## Julia implementation
 
 [lookup.jl](../supplementary%20material/data/4_quadripotent/lookup.jl) · [query.jl](../julia%20codes/query.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

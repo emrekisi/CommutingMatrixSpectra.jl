@@ -4,20 +4,27 @@
 
 Let $A_1,\ldots,A_5\in\mathbb C^{n\times n}$ be nonzero pairwise commuting quadripotent matrices. We determine all $(c_1,\ldots,c_5)\in(\mathbb C^\times)^5$ for which $c_1A_1+\cdots+c_5A_5$ is quadripotent. For this purpose, we take $`\Lambda_1=\cdots=\Lambda_5=\Gamma=\{\omega,\omega^2,1,0\}`$, where $\omega=e^{2\pi i/3}$.
 
-## Statistics
+## Results
 
-| Quantity | Count |
-| :--- | ---: |
-| One-row equations | 341 |
-| All systems | $2^{341}-1$ |
-| Systems requiring RREF in Algorithm 1 | 37,867,824,599 |
-| Intersections | Not counted |
-| Feasible systems | Not enumerated |
-| Groups | Not enumerated |
-| Groups consisting entirely of overdetermined systems | Not enumerated |
-| Groups containing at least one overdetermined system | Not enumerated |
+All positive-dimensional affine families and isolated coefficient vectors have been determined up to the symmetry described in Section 3.5. The grouping of all feasible systems remains incomplete.
 
-The RREF count is $\sum_{k=1}^5\binom{341}{k}$ for a full run of Algorithm 1. Here we solve specified systems individually. The global catalogue has not been enumerated.
+We may permute all six coordinates of $(c_1,\ldots,c_5,-1)$, including the target coordinate, and multiply each coordinate by a power of $\omega$. We then normalize the last coordinate to $-1$.
+
+The [catalogue documentation](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/v1.0.0/backup/docs/quadripotent_catalogues.md) gives the counts and the programs for computing the representatives.
+
+## Finding the solutions
+
+Take rows 256, 320, 336, 340 and 341. They form the identity matrix of order 5. Thus, each $c_j$ belongs to $\Gamma$ and is nonzero.
+
+Run the following command from the `julia codes` directory.
+
+~~~sh
+julia query.jl 5_quadripotent 256 320 336 340 341
+~~~
+
+The program gives the $3^5=243$ solutions of system 37835017087. They form the set $`\{1,\omega,\omega^2\}^5`$.
+
+[One-row equations](#one-row-equations) · [Groups](#groups) · [Statistics](#statistics) · [ZMC and NS](#zmc-and-ns) · [Julia implementation](#julia-implementation)
 
 ## One-row equations
 
@@ -369,15 +376,9 @@ Put $`U=\{1,\omega,\omega^2\}`$. Since $u\Gamma=\Gamma$ for every $u\in U$, the 
 
 Let $S$ be the set of indices $j$ for which $ur_j$ belongs to the joint support for some $u\in U$. The required condition holds if and only if the equations indexed by $S$ hold simultaneously. We denote the set of admissible coefficient vectors by $F(S)$.
 
-## ZMC
-
-The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
-
-## NS
-
-A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. The Julia query returns the empty set for each such system.
-
 ## Groups
+
+For example, multiplying the last coefficient of a solution of system 1 by $\omega^2$ gives a solution of system 2.
 
 The Julia query gives the complete solution set for each specified system. The following one-row systems illustrate the grouping by permutations and powers of $\omega$. Global group numbers have not been assigned. The problem identifier is `5_quadripotent`. See the [results index](README.md#groups-and-transformations) for the notation.
 
@@ -477,6 +478,45 @@ F(\{1\})=\left\{\left(b-\omega(t_2+\cdots+t_5),t_2,\ldots,t_5\right)\mid b\in\Ga
 
 </details>
 
-## Julia
+## Statistics
+
+<details>
+<summary>System counts and group statistics</summary>
+
+| Quantity | Count |
+| :--- | ---: |
+| One-row equations | 341 |
+| All systems | $2^{341}-1$ |
+| Systems requiring RREF in Algorithm 1 | 37,867,824,599 |
+| Intersections | Not counted |
+| Feasible systems | Not enumerated |
+| Groups | Not enumerated |
+| Groups consisting entirely of overdetermined systems | Not enumerated |
+| Groups containing at least one overdetermined system | Not enumerated |
+
+The RREF count is $\sum_{k=1}^5\binom{341}{k}$ for a full run of Algorithm 1. Here we solve specified systems individually.
+
+</details>
+
+## ZMC and NS
+
+<details>
+<summary>Systems with a zero column and systems with no admissible solution</summary>
+
+See the [definitions of ZMC and NS](README.md#zmc-and-ns). The two sets may intersect.
+
+### ZMC
+
+The system indexed by $S$ has a zero column if and only if some coordinate vanishes in every row $r_j$ with $j\in S$. Such a system cannot represent nonzero input matrices.
+
+### NS
+
+A system belongs to $\mathrm{NS}$ if and only if $F(S)=\varnothing$. The Julia query returns the empty set for each such system.
+
+</details>
+
+## Julia implementation
 
 [query.jl](../julia%20codes/query.jl)
+
+[Main Results](README.md) · [Julia Implementation](../julia%20codes/README.md) · [Interactive Solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)

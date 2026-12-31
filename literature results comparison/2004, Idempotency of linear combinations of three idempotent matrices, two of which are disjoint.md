@@ -2,28 +2,51 @@
 
 O. M. Baksalary. *Linear Algebra and its Applications* **388** (2004), 67–78. [Published paper](https://doi.org/10.1016/S0024-3795(02)00545-1)
 
-## Our solution
+[Result](#result-of-the-comparison) · [Comparison](#comparison) · [Groups](#groups) · [Julia](#julia-implementation)
 
-### Problem
+## Problem
 
 Let $P_1,P_2,P_3$ be nonzero pairwise commuting idempotent matrices with $P_2P_3=0$. We determine all nonzero coefficients $a,b,c$ for which $aP_1+bP_2+cP_3$ is idempotent. The disjointness condition excludes rows 1 and 5. In Theorem 3 we also impose the stated Hermitian difference conditions.
 
-### Statistics
+## Result of the comparison
 
-| Quantity | Count |
-| --- | --- |
-| One-row equations | 7 |
-| All systems | 127 |
-| Systems solved by RREF | 63 |
-| Intersections | 26 |
-| Feasible systems | 78 |
-| Groups | 13 |
-| Groups consisting entirely of overdetermined systems | 0 (0.00%) |
-| Groups containing at least one overdetermined system | 1 (7.69%) |
+We recover the commuting cases in Theorems 1–3. Since $P_2P_3=0$, rows 1 and 5 cannot occur. For Theorem 3 we also impose the conditions on the Hermitian differences.
 
-The counts refer to the complete catalogue over $\mathbb C$ before the restrictions of the paper are imposed. Both percentages refer to all groups.
+## Comparison
 
-### One-row equations
+| Published result | Page | Group | System | Condition | Solution |
+| --- | --- | --- | --- | --- | --- |
+| Theorem 1 (a1) / 3 (i) | 68–69 / 76 | G13 | $62_{(4,6,7)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(1,1,1)$ |
+| Theorem 1 (a2) / 3 (ii) | 68–69 / 76 | G5, G7 | $18_{(2,7)}$, $50_{(2,4,7)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(1,-1,1)$ |
+| Theorem 1 (a3) / 3 (iii) | 68–69 / 76 | G5, G7 | $21_{(3,6)}$, $55_{(3,4,6)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(1,1,-1)$ |
+| Theorem 1 (a4) / 3 (iv) | 68–69 / 76 | G4, G10 | $14_{(2,3)}$, $44_{(2,3,4)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(1,-1,-1)$ |
+| Theorem 1 (a5) / 3 (v) | 68–69 / 76 | G4, G5, G7, G12 | 14, 18, 21, 46, 47, 53, 59, 89 | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(-1,1,1)$ |
+| Theorem 1 (a6) | 68–69 | G4, G5, G12 | $14_{(2,3)}$, $21_{(3,6)}$, $46_{(2,3,6)}$ | $P_2P_3=0$. | $(-1,1,1),(-1,1,2)$ |
+| Theorem 1 (a7) | 68–69 | G4, G5, G12 | $14_{(2,3)}$, $18_{(2,7)}$, $47_{(2,3,7)}$ | $P_2P_3=0$. | $(-1,1,1),(-1,2,1)$ |
+| Theorem 1 (a8) | 68–69 | G5 | $18_{(2,7)}$ | $P_2P_3=0$. | $a+b=0,1$ and $c=1$ |
+| Theorem 1 (a9) | 68–69 | G5 | $21_{(3,6)}$ | $P_2P_3=0$. | $a+c=0,1$ and $b=1$ |
+| Theorem 1 (a10) | 68–69 | G4 | $14_{(2,3)}$ | $P_2P_3=0$. | $a+b,a+c$ independently 0 or 1 |
+| 1 (b1) | 69 | Outside scope | — | A noncommuting pair is required. | — |
+| 1 (b2) | 69 | Outside scope | — | A noncommuting pair is required. | — |
+| 1 (b3) | 69 | Outside scope | — | A noncommuting pair is required. | — |
+| 1 (c1) | 69 | Outside scope | — | A noncommuting pair is required. | — |
+| 1 (c2) | 69 | Outside scope | — | A noncommuting pair is required. | — |
+| 1 (c3) | 69 | Outside scope | — | A noncommuting pair is required. | — |
+| 1 (d1) | 69 | Outside scope | — | A noncommuting pair is required. | — |
+| 1 (d2) | 69 | Outside scope | — | A noncommuting pair is required. | — |
+| Theorem 2 | 75 | All retained groups | 14, 18, 21, 44, 46, 47, 50, 53, 55, 59, 62, 89 | $P_1(P_2+P_3)$ is idempotent in either order. | — |
+| Theorem 3 (vi) | 76 | G4, G12 | $14_{(2,3)}$, $46_{(2,3,6)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(-1,1,2)$ |
+| Theorem 3 (vii) | 76 | G4, G12 | $14_{(2,3)}$, $47_{(2,3,7)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(-1,2,1)$ |
+| Theorem 3 (viii) | 76 | G4, G5 | $14_{(2,3)}$, $18_{(2,7)}$, $21_{(3,6)}$ | $C=P_2+P_3$ | Impose the indicated value of $C$ on $F(S)$. |
+| Theorem 3 (ix) | 76 | G4, G5 | $14_{(2,3)}$, $21_{(3,6)}$ | $C=P_2$ | Impose the indicated value of $C$ on $F(S)$. |
+| Theorem 3 (x) | 76 | G4, G5 | $14_{(2,3)}$, $18_{(2,7)}$ | $C=P_3$ | Impose the indicated value of $C$ on $F(S)$. |
+| Theorem 3 (xi) | 76 | G4 | $14_{(2,3)}$ | $C=0$ | Impose the indicated value of $C$ on $F(S)$. |
+| Theorem 3 (xii) | 76 | G4, G5, G7, G12 | 14, 18, 21, 46, 47, 50, 53, 55, 59, 89 | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $a+b+c=1$, (2.5) |
+
+## One-row equations
+
+<details>
+<summary>Show the rows and their equations</summary>
 
 Let $S$ consist of the indices of the joint eigenvalue rows that occur, after the indicated normalization. We write $F(S)$ for the set of all coefficient tuples with nonzero entries satisfying the equations indexed by $S$.
 
@@ -39,29 +62,15 @@ Take $`\Gamma=\{1,0\}`$. The zero row imposes no condition.
 | 6 | $(0,1,0)$ | $b\in\Gamma$ |
 | 7 | $(0,0,1)$ | $c\in\Gamma$ |
 
-### ZMC
+</details>
 
-The following systems have a zero column. A zero column requires the corresponding input to vanish.
+## Groups
 
-| Catalogue | System | Feasible systems |
-| --- | --- | --- |
-| G | 2–7, 15, 17, 19, 22, 24–28, 49, 56, 63 | 2–7, 15, 17, 19, 22, 24–28 |
-
-### NS
-
-The following systems have no admissible solution.
-
-| Catalogue | System |
-| --- | --- |
-| G | 49, 56, 63–65, 69, 71, 76, 78, 82–88, 90, 92, 93, 95–103, 105, 107, 108, 110–127 |
-
-### Groups
-
-In the comparison table G denotes a group of this catalogue. We list all feasible systems with no zero column. An asterisk indicates that every system in the group is overdetermined. The map $\tau$ takes the solution set of the representative onto that of the member.
+In the comparison table G denotes a group of this catalogue. We list all feasible systems with no zero column. The map $\tau$ takes the solution set of the representative onto that of the member.
 
 For this comparison we retain systems 14, 18, 21, 44, 46, 47, 50, 53, 55, 59, 62, 89.
 
-#### Group 1
+### Group 1
 
 **Representative** $1_{(1)}$
 
@@ -71,7 +80,7 @@ F(\{1\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid a+b+c\in \{1,0\}\}.
 
 The paper’s assumptions exclude this group.
 
-#### Group 2
+### Group 2
 
 **Representative** $8_{(1,2)}$
 
@@ -86,7 +95,7 @@ F(\{1,2\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1),\ (1,-1)\}\}.
 
 The paper’s assumptions exclude this group.
 
-#### Group 3
+### Group 3
 
 **Representative** $10_{(1,4)}$
 
@@ -101,7 +110,7 @@ F(\{1,4\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a,b+c)\in \{(1,0),\ (1,-1)\}\}.
 
 The paper’s assumptions exclude this group.
 
-#### Group 4
+### Group 4
 
 **Representative** $14_{(2,3)}$
 
@@ -116,7 +125,7 @@ F(\{2,3\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+c,b-c)\in \{(1,0),\ (0,1),\ (
 
 Systems retained in this group — 14.
 
-#### Group 5
+### Group 5
 
 **Representative** $18_{(2,7)}$
 
@@ -131,7 +140,7 @@ F(\{2,7\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(1,1),\ (0,1)\}\}.
 
 Systems retained in this group — 18, 21.
 
-#### Group 6
+### Group 6
 
 **Representative** $29_{(1,2,3)}$
 
@@ -146,7 +155,9 @@ F(\{1,2,3\})=\{(-1,1,1),\ (2,-1,-1)\}.
 
 The paper’s assumptions exclude this group.
 
-#### Group 7
+### Group 7
+
+In the full catalogue, some members of Group 7 have more than three equations. The group also contains three-equation systems and hence carries no asterisk.
 
 **Representative** $30_{(1,2,4)}$
 
@@ -193,7 +204,7 @@ F(\{1,2,4\})=\{(1,-1,1)\}.
 
 Systems retained in this group — 50, 53, 55, 59, 89.
 
-#### Group 8
+### Group 8
 
 **Representative** $33_{(1,2,7)}$
 
@@ -208,7 +219,7 @@ F(\{1,2,7\})=\{(a,b,c)\in(\mathbb C^\times)^3\mid (a+b,c)\in \{(0,1)\}\}.
 
 The paper’s assumptions exclude this group.
 
-#### Group 9
+### Group 9
 
 **Representative** $39_{(1,4,6)}$
 
@@ -223,7 +234,7 @@ F(\{1,4,6\})=\{(1,1,-1),\ (1,1,-2)\}.
 
 The paper’s assumptions exclude this group.
 
-#### Group 10
+### Group 10
 
 **Representative** $44_{(2,3,4)}$
 
@@ -238,7 +249,7 @@ F(\{2,3,4\})=\{(1,-1,-1)\}.
 
 Systems retained in this group — 44.
 
-#### Group 11
+### Group 11
 
 **Representative** $45_{(2,3,5)}$
 
@@ -248,7 +259,7 @@ F(\{2,3,5\})=\{(1/2,1/2,1/2),\ (1/2,1/2,-1/2),\ (1/2,-1/2,1/2),\ (-1/2,1/2,1/2)\
 
 The paper’s assumptions exclude this group.
 
-#### Group 12
+### Group 12
 
 **Representative** $46_{(2,3,6)}$
 
@@ -266,7 +277,7 @@ F(\{2,3,6\})=\{(-1,1,2),\ (-1,1,1)\}.
 
 Systems retained in this group — 46, 47.
 
-#### Group 13
+### Group 13
 
 **Representative** $62_{(4,6,7)}$
 
@@ -274,38 +285,45 @@ Systems retained in this group — 46, 47.
 F(\{4,6,7\})=\{(1,1,1)\}.
 ```
 
-## Comparison
+## Statistics, ZMC and NS
 
-| Published result | Page | Group | System | Condition | Solution |
-| --- | --- | --- | --- | --- | --- |
-| Theorem 1 (a1) / 3 (i) | 68–69 / 76 | G13 | $62_{(4,6,7)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(1,1,1)$ |
-| Theorem 1 (a2) / 3 (ii) | 68–69 / 76 | G5, G7 | $18_{(2,7)}$, $50_{(2,4,7)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(1,-1,1)$ |
-| Theorem 1 (a3) / 3 (iii) | 68–69 / 76 | G5, G7 | $21_{(3,6)}$, $55_{(3,4,6)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(1,1,-1)$ |
-| Theorem 1 (a4) / 3 (iv) | 68–69 / 76 | G4, G10 | $14_{(2,3)}$, $44_{(2,3,4)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(1,-1,-1)$ |
-| Theorem 1 (a5) / 3 (v) | 68–69 / 76 | G4, G5, G7, G12 | 14, 18, 21, 46, 47, 53, 59, 89 | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(-1,1,1)$ |
-| Theorem 1 (a6) | 68–69 | G4, G5, G12 | $14_{(2,3)}$, $21_{(3,6)}$, $46_{(2,3,6)}$ | $P_2P_3=0$. | $(-1,1,1),(-1,1,2)$ |
-| Theorem 1 (a7) | 68–69 | G4, G5, G12 | $14_{(2,3)}$, $18_{(2,7)}$, $47_{(2,3,7)}$ | $P_2P_3=0$. | $(-1,1,1),(-1,2,1)$ |
-| Theorem 1 (a8) | 68–69 | G5 | $18_{(2,7)}$ | $P_2P_3=0$. | $a+b=0,1$ and $c=1$ |
-| Theorem 1 (a9) | 68–69 | G5 | $21_{(3,6)}$ | $P_2P_3=0$. | $a+c=0,1$ and $b=1$ |
-| Theorem 1 (a10) | 68–69 | G4 | $14_{(2,3)}$ | $P_2P_3=0$. | $a+b,a+c$ independently 0 or 1 |
-| 1 (b1) | 69 | Outside scope | — | A noncommuting pair is required. | — |
-| 1 (b2) | 69 | Outside scope | — | A noncommuting pair is required. | — |
-| 1 (b3) | 69 | Outside scope | — | A noncommuting pair is required. | — |
-| 1 (c1) | 69 | Outside scope | — | A noncommuting pair is required. | — |
-| 1 (c2) | 69 | Outside scope | — | A noncommuting pair is required. | — |
-| 1 (c3) | 69 | Outside scope | — | A noncommuting pair is required. | — |
-| 1 (d1) | 69 | Outside scope | — | A noncommuting pair is required. | — |
-| 1 (d2) | 69 | Outside scope | — | A noncommuting pair is required. | — |
-| Theorem 2 | 75 | All retained groups | 14, 18, 21, 44, 46, 47, 50, 53, 55, 59, 62, 89 | $P_1(P_2+P_3)$ is idempotent in either order. | — |
-| Theorem 3 (vi) | 76 | G4, G12 | $14_{(2,3)}$, $46_{(2,3,6)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(-1,1,2)$ |
-| Theorem 3 (vii) | 76 | G4, G12 | $14_{(2,3)}$, $47_{(2,3,7)}$ | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $(-1,2,1)$ |
-| Theorem 3 (viii) | 76 | G4, G5 | $14_{(2,3)}$, $18_{(2,7)}$, $21_{(3,6)}$ | $C=P_2+P_3$ | Impose the indicated value of $C$ on $F(S)$. |
-| Theorem 3 (ix) | 76 | G4, G5 | $14_{(2,3)}$, $21_{(3,6)}$ | $C=P_2$ | Impose the indicated value of $C$ on $F(S)$. |
-| Theorem 3 (x) | 76 | G4, G5 | $14_{(2,3)}$, $18_{(2,7)}$ | $C=P_3$ | Impose the indicated value of $C$ on $F(S)$. |
-| Theorem 3 (xi) | 76 | G4 | $14_{(2,3)}$ | $C=0$ | Impose the indicated value of $C$ on $F(S)$. |
-| Theorem 3 (xii) | 76 | G4, G5, G7, G12 | 14, 18, 21, 46, 47, 50, 53, 55, 59, 89 | $P_2P_3=0$ and the Hermitian difference conditions of Theorem 3. | $a+b+c=1$, (2.5) |
+<details>
+<summary>Show the counts, systems with zero columns and systems with no solution</summary>
 
-## Julia
+### Statistics
+
+| Quantity | Count |
+| --- | --- |
+| One-row equations | 7 |
+| All systems | 127 |
+| Systems solved by RREF | 63 |
+| Intersections | 26 |
+| Feasible systems | 78 |
+| Groups | 13 |
+| Groups consisting entirely of overdetermined systems | 0 (0.00%) |
+| Groups containing at least one overdetermined system | 1 (7.69%) |
+
+The counts refer to the complete catalogue over $\mathbb C$ before the restrictions of the paper are imposed. Both percentages refer to all groups.
+
+### ZMC
+
+The following systems have a zero column. A zero column requires the corresponding input to vanish.
+
+| Catalogue | System | Feasible systems |
+| --- | --- | --- |
+| G | 2–7, 15, 17, 19, 22, 24–28, 49, 56, 63 | 2–7, 15, 17, 19, 22, 24–28 |
+
+### NS
+
+The following systems have no admissible solution.
+
+| Catalogue | System |
+| --- | --- |
+| G | 49, 56, 63–65, 69, 71, 76, 78, 82–88, 90, 92, 93, 95–103, 105, 107, 108, 110–127 |
+
+</details>
+
+## Julia implementation
 
 [catalogue.jl](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/julia%20codes/catalogue.jl)
 

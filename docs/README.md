@@ -1,48 +1,176 @@
-# CommutingMatrixSpectra.jl
+# Interactive Solver — User Guide
 
-**[Interactive solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)**
+**[Open the interactive solver](https://emrekisi.github.io/CommutingMatrixSpectra.jl/)**
 
-Find all nonzero coefficients for a prescribed spectrum or target matrix. The solver runs in your browser and requires no installation or GitHub account.
+The solver determines the admissible coefficients for a prescribed set of allowed eigenvalues or a given target matrix. It runs in a web browser and requires no installation or GitHub account.
 
-## Viewing the resulting matrix
+In both cases, all coefficients must be nonzero.
 
-Select **View C** beside a coefficient vector or a family to inspect the coefficients, their linear combination and the resulting matrix. For a family, every admissible choice of the parameters yields the same matrix. Use the arrows to move between solutions, **Copy matrix** to copy the entries or **Matrix CSV** to save them.
+## 1. Joint Eigenvalue Rows
 
-- **Joint eigenvalue rows.** Enter one row per line and list the allowed eigenvalues under **Target**. Let $B$ be the matrix of the entered rows, in order and with repetitions. For each coefficient vector $c$, **View C** displays $C_{\mathrm{diag}}=\operatorname{diag}(Bc)$. If the rows of $B$ correspond in order to the columns of a common eigenbasis matrix $Q$, the linear combination in the original basis is $C=QC_{\mathrm{diag}}Q^{-1}$.
-- **Matrix equality.** Enter square matrices of the same size, separated by a blank line. Paste the target matrix under **Target**. The solver computes the linear combination in the original basis and checks it against the target.
+Let $B$ be a $k\times m$ matrix whose rows are the joint eigenvalue tuples of the input matrices. For a finite set $\Gamma$, we determine all vectors $c$ satisfying
 
-## Six tripotents in Section 3.5
+$$
+Bc\in\Gamma^k,\qquad c_j\ne0,\quad j=1,\ldots,m.
+$$
 
-For the example in the paper, enter the following rows and set **Target** to `0, 1, -1`.
+1. Select **Joint Eigenvalue Rows**.
+2. Enter one joint eigenvalue row per line.
+3. Enter the allowed eigenvalues separated by commas.
+4. Select **Solve**.
 
-```text
-1 1 1 1 1  1
-1 1 1 1 1  0
-1 1 1 1 1 -1
-```
+The allowed eigenvalues need not all occur.
 
-The two families have the form
+### Example 1. Six tripotent matrices
+
+Select **Load Example** to reproduce the example in Section 3.5 of the paper.
+
+**Joint eigenvalue rows**
+
+~~~text
+1  1  1  1  1   1
+1  1  1  1  1   0
+1  1  1  1  1  -1
+~~~
+
+**Allowed eigenvalues**
+
+~~~text
+0, 1, -1
+~~~
+
+The solver gives two families of solutions,
 
 $$
 c=(-t_1-t_2-t_3-t_4,t_1,t_2,t_3,t_4,\varepsilon)^{\mathsf T},
-\qquad \varepsilon\in\{-1,1\}.
 $$
 
-All four parameters and their sum must be nonzero. Since $Bc=(\varepsilon,0,-\varepsilon)^{\mathsf T}$, the two choices of sign give `diag(1, 0, -1)` and `diag(-1, 0, 1)`, independently of the parameters.
+where $`\varepsilon\in\{-1,1\}`$ and
 
-## Input and search limits
+$$
+t_1,t_2,t_3,t_4\in\mathbb C^\times,\qquad t_1+t_2+t_3+t_4\ne0.
+$$
+
+The corresponding diagonal matrices are
+
+$$
+\mathrm{diag}(1,0,-1)\quad\text{and}\quad\mathrm{diag}(-1,0,1).
+$$
+
+## 2. Matrix Equality
+
+For given square matrices $X_1,\ldots,X_m$ and $Y$ of the same order, we determine all coefficients satisfying
+
+$$
+c_1X_1+\cdots+c_mX_m=Y,\qquad c_j\ne0.
+$$
+
+1. Select **Matrix Equality**.
+2. Enter the input matrices, leaving one blank line between consecutive matrices.
+3. Enter the target matrix.
+4. Select **Solve**.
+
+### Example 2. Two input matrices
+
+Select **Load Example** or enter the following matrices.
+
+**Input matrices**
+
+~~~text
+1  2
+0  1
+
+0  1
+1  0
+~~~
+
+**Target matrix**
+
+~~~text
+ 1  1
+-1  1
+~~~
+
+The unique solution is $c_1=1$ and $c_2=-1$, since
+
+$$
+\begin{bmatrix}
+1&2\\
+0&1
+\end{bmatrix}
+-
+\begin{bmatrix}
+0&1\\
+1&0
+\end{bmatrix}
+=
+\begin{bmatrix}
+1&1\\
+-1&1
+\end{bmatrix}.
+$$
+
+## 3. Entering numbers
+
+The following notation can be used in both modes.
+
+| Number | Input |
+|---|---|
+| $-3$ | `-3` |
+| $\frac79$ | `7/9` |
+| $i$ | `i` |
+| $2+3i$ | `2+3i` |
+| $\sqrt{11}$ | `sqrt(11)` |
+| $\frac1{\sqrt{11}}$ | `1/sqrt(11)` |
+| $\omega=\frac{-1+i\sqrt3}{2}$ | `w` |
+
+Use **Align** to align the columns and **Clear** to remove the entries.
+
+## 4. Viewing and saving the results
+
+The solver returns coefficient vectors or parametric families together with the restrictions on the parameters.
+
+For each vector or family, select **View C** to display the coefficients, the linear combination and the resulting matrix.
+
+- **Joint Eigenvalue Rows.** The displayed matrix is $C_{\mathrm{diag}}=\mathrm{diag}(Bc)$. The order and repetitions of the entered rows are preserved. If $Q$ is the corresponding common eigenbasis matrix, then $C=QC_{\mathrm{diag}}Q^{-1}$.
+- **Matrix Equality.** The solver displays the linear combination of the input matrices and verifies that $C=Y$.
+
+Every admissible choice of the parameters in a given family yields the same matrix.
+
+| Option | Function |
+|---|---|
+| View C | Displays the resulting matrix. |
+| Copy matrix | Copies the matrix entries. |
+| Matrix CSV | Downloads the displayed matrix. |
+| CSV | Downloads the coefficient vectors or families and their restrictions. |
+| JSON | Downloads the solution set in JSON format. |
+| Page CSV | Downloads only the current page of results. |
+| Full JSON | Downloads the complete solution set in compact form. |
+
+If column $j$ of $B$ is zero, then $c_j$ may take any nonzero value whenever the system is feasible. If the entered rows constitute the full joint support, then $A_j=0$.
+
+## 5. Input and search limits
 
 | Mode | Input limit |
 |---|---|
-| Joint eigenvalue rows | Up to 512 rows and 64 columns |
-| Matrix equality | Up to 64 input matrices of the same order, at most 22, and one target matrix |
+| Joint Eigenvalue Rows | 512 rows and 64 columns |
+| Matrix Equality | 64 input matrices of order at most 22 and one target matrix |
 
-The input and target fields allow up to 131,072 and 65,536 characters, respectively. These limits apply to the current web implementation.
+The computational cost of solving a prescribed system depends on its rank. Reaching a computational limit does not imply that the system has no solution.
 
-For a $k\times m$ matrix $B$ of rank $r$ and an allowed set $\Gamma$, there are $|\Gamma|^r$ candidate right-hand sides on a row basis. The general spectral search allows up to 67,108,864 such assignments and checks a 45-second time budget every 8,192 search nodes. It can discard partial assignments before reaching the last row. A prescribed matrix equality has only one right-hand side.
+<details>
+<summary>Technical details</summary>
 
-For the full tripotent or quadripotent target, the solver uses a separate symmetry-based search when all entries are recognized in the same alphabet and $\min(k,m)$ is at most 16 or 13, respectively. The general search budget does not apply to these two specialized searches. The solver handles one prescribed system independently of the enumeration of all feasible systems.
+The input and target fields allow up to 131,072 and 65,536 characters, respectively.
 
-## Manuscript resources
+Let $r=\mathrm{rank}(B)$. The number of candidate right-hand sides on a row basis is $|\Gamma|^r$. The general spectral search allows up to 67,108,864 assignments and checks a 45-second time limit every 8,192 search nodes.
 
-[Julia implementation](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/julia%20codes/README.md) · [Main results](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/main%20results/README.md) · [Benchmarks](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/supplementary%20material/benchmark/README.md)
+For the full tripotent and quadripotent targets, separate symmetry-based searches are used when all entries are recognized in the corresponding set and $\min(k,m)$ is at most 16 and 13, respectively. The general search budget does not apply to these searches.
+
+A prescribed matrix equality has only one right-hand side.
+
+</details>
+
+## Related resources
+
+[Julia Implementation](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/julia%20codes/README.md) · [Main Results](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/main%20results/README.md) · [Computational Results](https://github.com/emrekisi/CommutingMatrixSpectra.jl/blob/main/supplementary%20material/benchmark/README.md)
