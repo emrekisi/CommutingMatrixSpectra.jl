@@ -1,4 +1,4 @@
-"""Independent verification of all 104729 T7 witnesses, Q5 bound and growth examples."""
+"""Check the 104729 T7 witnesses, a fixed-vector Q5 example and balanced digits."""
 from pathlib import Path
 from fractions import Fraction as F
 from itertools import product
@@ -43,13 +43,14 @@ def verify():
     print("Independent exact check of all",len(V),"T7 systems, determinants and solutions passed.")
     win=P("T7_scaling.tsv").read_text().splitlines()[1].split('\t');batch([win])
     assert 1+sum(abs(F(z)) for z in win[1].split(','))==1820
-    print("Scaling factor 1820. M14 >=",1820*454)
+    print("T7 scaling factor = 1820. Example lower bound for M14 =",1820*454)
     x=[(-30,-3),(-2,-10),(10,12),(-14,-19),(5,7)]
     def E(t,s):
         return tuple(t[k]-sum(mul(i,j)[k] for i,j in zip(s,x)) for k in range(2))
     n,y,t,s=max((norm(E(t,s)),E(t,s),t,s) for s in product(D,repeat=5) for t in D)
     assert n==4617 and y==(63,-9)
-    print("Q5 scale",y,"squared norm",n,"delta",t,"s",s)
+    print("Q5 fixed-vector example",y,"squared modulus",n,"delta",t,"s",s)
+    print("For the global maximum in Proposition 4.7, run verify_scale.py or verify_scale5.jl.")
     sums={tuple(sum(v[j] for v in r) for j in (0,1)) for r in product(D,repeat=3)}
     assert all(x in sums for x in product((-1,0,1),repeat=2))
     print("All nine balanced Eisenstein digits occur in D+D+D.")

@@ -2,9 +2,9 @@
 
 ## Algorithms 1 and 2
 
-We compared 15 problems using Julia 1.12.1 on 64-bit Windows with four computation threads, an Intel Core i9-11900KF and 31.89 GiB of physical memory. For each completed computation we report the median elapsed time and largest peak resident memory of three fresh Julia processes. Each timer covers row construction through closing the output file, including any compilation in this interval. Julia startup and source loading precede the timer. The generic cases use integer substitution and exclude the derivation of symbolic expressions.
+Table 2 in Section 3.5 covers 15 problems. We ran the comparison using Julia 1.12.1 on 64-bit Windows with four computation threads, an Intel Core i9-11900KF and 31.89 GiB of physical memory. For each completed computation we report the median elapsed time and largest peak resident memory of three fresh Julia processes. Each timer covers row construction through closing the output file, including any compilation in this interval. Julia startup and source loading precede the timer. The generic cases use integer substitution and exclude the derivation of symbolic expressions.
 
-[Algorithm 1](../../julia%20codes/algorithm1.jl) lists group members and transformations. [Algorithm 2](algorithm2/README.md) reports counts by system size for each orbit of closures. The time ratios include both methods' respective output costs. For the 13 problems completed by both algorithms, the groups and the counts by system size within each group agreed.
+[Algorithm 1](../../julia%20codes/algorithm1.jl) lists group members and transformations. [Algorithm 2](algorithm2/README.md) reports counts by system size for each orbit of closures. Algorithm 2 computes the transformations for the distinct closures in each orbit on demand. Calls to `closure_maps` are therefore excluded from its timings. Each measured time includes the cost of writing the corresponding output. For the 13 problems completed by both algorithms, the groups and the counts by system size within each group agreed.
 
 | Problem | Groups | A1 (s) | A2 (s) | A1 (MiB) | A2 (MiB) | A1/A2 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -28,7 +28,7 @@ Groups exclude systems with zero columns. Ratios use unrounded times. The [84 in
 
 \* marks a projected time or a ratio based on that projection. The complete Algorithm 1 runs for four tripotents and four quadripotents were infeasible on the available machine. The estimates assume sufficient memory and disk space at comparable processor speed.
 
-**†** marks a storage lower bound rounded down to whole MiB. For each feasible system with k equations, the 64-bit implementation requires a 24-byte member record, a 16-byte integer body and 8k bytes of row indices. Summing (40 + 8k) over the [feasible systems](../data/benchmark/workload.tsv), including zero-column systems, gives at least 36.20 and 878.22 GiB, respectively. These bounds exclude NS and other structures. Only completed runs have measured process peaks in the table.
+**†** marks a storage lower bound rounded down to whole MiB. For each feasible system with $k$ equations, the 64-bit implementation requires a 24-byte member record, a 16-byte integer body and $8k$ bytes of row indices. As in Section 2.3, $n_k$ counts [all feasible systems of size $k$](../data/benchmark/workload.tsv), including those with a zero column. The lower bound $\sum_{k=1}^N (40+8k)n_k$ bytes is approximately 36.20 GiB for four tripotents and 878.22 GiB for four quadripotents. These bounds exclude NS and other structures. Only completed runs have measured process peaks in the table.
 
 ### Time estimates by level
 
@@ -36,11 +36,11 @@ The [sample timings](../data/benchmark/comparison_model.tsv) give cumulative obs
 
 At each level k ≥ 5 we sampled up to 3,500 feasible parents, weighting groups by their sizes at level k − 1. Algorithm 2 supplied the sampling frame and exact counts. We timed Algorithm 1 on up to 3,456 distinct candidates per level, with three trials per sample. The totals were 46,342 and 42,831 sampled intersections. The projection scales the costs of processing, registration and output separately. Repeated batches at levels 10, 12 and 14 calibrate processing from level eight onward. File writes and NS queries were sampled at levels 8, 11 and 14.
 
-The central model scales the cost of a binary search in a synthetic NS index of 2²² keys by its estimated depth, using cumulative feasible counts as a proxy for index size. It gives 5.14 and 43.52 hours. Varying only the search model gave 5.12–5.25 and 38.11–56.34 hours. These ranges describe sensitivity to that assumption. Memory pressure and sustained disk throughput remain uncertain.
+The central model scales the cost of a binary search in a synthetic NS index of 2²² keys by its estimated depth, using cumulative feasible counts as a proxy for index size. It gives 5.14 and 43.52 hours. Varying only the search model gave 5.12–5.25 and 38.11–56.34 hours. The lower estimate uses the measured lookup time for 2²² keys at every level. The upper estimate extrapolates linearly in the search depth from measurements for 2²⁰ and 2²² keys. The ranges describe sensitivity to the lookup model. Memory pressure and sustained disk throughput remain uncertain.
 
 ### Coefficient catalogues without grouping
 
-The earlier implementation computed positive-dimensional affine families and isolated coefficient vectors up to symmetry. It did not enumerate all feasible systems for either problem.
+Table 3 reports the time and peak memory needed by the earlier implementation to compute positive-dimensional affine families and isolated coefficient vectors up to symmetry. It did not enumerate all feasible systems for either problem.
 
 | Problem | Affine families (s) | Isolated vectors (s) | Total (s) | Peak (MiB) |
 |---|---:|---:|---:|---:|
@@ -51,7 +51,7 @@ The two stages ran consecutively in separate processes. Total time includes Juli
 
 ### Reproducing the tables
 
-Run these commands from the repository root. The first uses the Python standard library to recompute the numerical summaries from the stored observations and compare them with this page. The remaining commands illustrate one fresh run of each algorithm. Use new output paths for each repetition.
+Run these commands from the repository root. The first uses the Python standard library to recompute the numerical summaries and the sensitivity ranges from the stored observations and compare them with this page. It also checks the problem lists and the numbers of systems omitted above the 16 stopping levels. The remaining commands illustrate one fresh run of each algorithm. Use new output paths for each repetition.
 
 ~~~sh
 python "supplementary material/benchmark/check_comparison.py"
@@ -107,6 +107,8 @@ The second scenario allows the NS record to fragment. At level k, at most min(bi
 Only H is a combinatorial bound. Both RAM figures are modelled scenarios. Wider integer endpoints, the group index, output of zero-column systems, allocation and garbage collection can change the actual peak. The level-three timing covers direct RREF. Larger intersections and output throughput can change the time per member. The full four-input catalogues were not written in these pilot runs.
 
 ## Stopping levels
+
+The 16 problems here and the 15 in Table 2 have 12 cases in common. The label `2_cubic_numerical` here denotes `2_cubic` in the timing table. Only the stopping list includes three idempotents, five and six tripotents and five quadripotents. Only the timing table includes Example 3.5 and both cases of Example 3.12.
 
 The [table data](../data/benchmark/stopping_levels.tsv) give the exact integers for the stopping criterion (Lemma 2.4). The column `systems_omitted` counts the systems at sizes above $k$. Rows marked `level_run` report the last level reached by the current solver. Rows marked `level_counts` apply the same test to the [four-input level counts](../data/benchmark/workload.tsv) and the [five-tripotent counts](../data/5_tripotent/levels.tsv). The two `extremal_count` rows use the largest feasible supports. The columns `largest_feasible_size` and `feasible_at_largest_size` give the largest feasible size and the number of systems of that size.
 

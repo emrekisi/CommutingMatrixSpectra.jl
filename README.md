@@ -4,7 +4,7 @@
 
 Find exact coefficients for a prescribed spectrum or target matrix in your browser. Select **View C** to see the matrix for each coefficient vector or family. You can copy the matrix or download it as a CSV file. The [solver guide](docs/README.md) includes the example with six tripotents from Section 3.5.
 
-Exact coefficient sets for linear combinations of commuting diagonalizable complex matrices with prescribed spectral alphabets. This repository accompanies *Prescribed spectra of linear combinations of commuting diagonalizable matrices*.
+This repository accompanies *Algorithms for determining admissible coefficients in linear combinations of commuting diagonalizable matrices*. For pairwise commuting diagonalizable complex matrices, we determine all tuples of nonzero coefficients for which the spectrum of the linear combination lies in a prescribed finite set.
 
 | Directory | Contents |
 |---|---|
@@ -13,7 +13,16 @@ Exact coefficient sets for linear combinations of commuting diagonalizable compl
 | [main results](main%20results/README.md) | Numbered equations and coefficient sets for all 14 problems, with catalogues and exact Julia queries. |
 | [literature results comparison](literature%20results%20comparison/README.md) | Twenty publications with solution sets, theorem-by-theorem comparisons and counterexamples for the commuting problems. |
 
-The [comparison tables](supplementary%20material/benchmark/README.md) cover 15 problems for Algorithms 1 and 2. For four tripotents and four quadripotents, the times for Algorithm 1 are estimates and the storage figures are lower bounds. The coefficient catalogues for six tripotents and five quadripotents were computed without grouping the systems.
+## Guide to the paper
+
+- **Section 2.** [Algorithm 1](julia%20codes/algorithm1.jl) enumerates feasible systems. [Algorithm 2](julia%20codes/algorithm2.jl) counts their members by group and system size using closures. See the [implementation notes](julia%20codes/README.md) for supported cases and how to recover the transformations.
+- **Sections 3.1–3.3.** The [14 catalogues](main%20results/README.md) give the equations and solution sets or instructions for solving a specified system. Separate counts distinguish feasible systems with and without zero columns.
+- **Section 3.4.** The [literature comparisons](literature%20results%20comparison/README.md) cover 20 papers. For seven we recover all admissible coefficients in the cases considered. For the other 13 we obtain further tuples, families or joint supports relative to the published lists. Table 1 illustrates nine of these comparisons.
+- **Section 4.** The [verification programs and run logs](supplementary%20material/coordinate-patterns/README.md) cover coefficient values in isolated solutions and the scaling factors in Propositions 4.4 and 4.7.
+
+### Section 3.5. Computational results and limitations
+
+The [comparison tables](supplementary%20material/benchmark/README.md) cover 15 problems for Algorithms 1 and 2. In the 13 cases completed by both, the groups and counts agreed, and Algorithm 2 used less time and peak memory. For four tripotents and four quadripotents, the times for Algorithm 1 are estimates and the storage figures are lower bounds. The coefficient catalogues for six tripotents and five quadripotents were computed without grouping the systems.
 
 ## Four principal problems
 
@@ -26,7 +35,7 @@ The [comparison tables](supplementary%20material/benchmark/README.md) cover 15 p
 
 The [full results index](main%20results/README.md) also covers the generic cubic and quadratic cases, two, four, five and six tripotents, and three, four and five quadripotents. The [Julia query](julia%20codes/query.jl) returns the full coefficient set for specified row numbers, including parameter restrictions. The [six-tripotent](main%20results/Tripotency%20of%20linear%20combinations%20of%206%20tripotent%20matrices.md) and [five-quadripotent](main%20results/Quadripotency%20of%20linear%20combinations%20of%205%20quadripotent%20matrices.md) files give one list of equations each.
 
-Remark 3 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138) proposed intersecting square-subsystem solutions. The present implementation completes the enumeration level by level. In a system with $k$ equations the two subsystems omit rows $k$ and $k-1$, respectively. Singular and feasible zero-column systems participate in the intermediate calculations.
+Remark 3 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138) proposed intersecting square-subsystem solutions. The present implementation completes the enumeration level by level. For $k>m$, where $m$ is the number of inputs, the two subsystems omit rows $k$ and $k-1$, respectively. Singular and feasible zero-column systems participate in the intermediate calculations.
 
 ## Signed permutations in the tripotent catalogues
 

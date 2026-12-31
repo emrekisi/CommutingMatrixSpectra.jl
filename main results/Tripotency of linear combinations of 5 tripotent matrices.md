@@ -13,11 +13,14 @@ Let $A_1,\ldots,A_5\in\mathbb C^{n\times n}$ be nonzero pairwise commuting tripo
 | Systems requiring RREF in Algorithm 1 | 207,583,365 |
 | Intersections | At least 18,892,714,736,371,005,277,806 |
 | Feasible systems | 18,892,714,736,370,551,799,757 |
+| Feasible systems with no zero column | 18,892,714,736,369,155,858,512 |
 | Groups | 4,972,981 |
 | Groups consisting entirely of overdetermined systems | 4,861,106 (97.75%) |
 | Groups containing at least one overdetermined system | 4,868,388 (97.90%) |
 
 Both percentages refer to all groups. The last count includes the preceding one.
+
+The [separate counting program](../supplementary%20material/counts/five_tripotent.jl) produces the [counts by size](../supplementary%20material/data/5_tripotent/levels.tsv). For $j$ tripotents let $f_j$ count all feasible systems, including those with a zero column. Requiring a specified set of $5-j$ columns to vanish leaves the $j$-input problem. By inclusion and exclusion, the count for nonzero inputs in Section 3.3 is $f_5-5f_4+10f_3-10f_2+5f_1$, where $f_1=1$. See the [counts for smaller problems](README.md#counting-feasible-systems).
 
 For systems with fewer than five rows, we solve one system in each orbit under signed permutations. For $k\geq 5$, we fix five rows and count the feasible $k$-row systems containing them. On summing over all choices of the five rows, we count each such system $\binom{k}{5}$ times. For feasible systems with no zero column, we count the orbits of their closures under signed permutations. By Theorem 2.5, each such orbit corresponds to precisely one group.
 

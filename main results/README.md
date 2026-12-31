@@ -1,6 +1,6 @@
 # Main results
 
-Each of the 14 problems has its own file. All row numbers and system numbers refer to the selected file. The first four entries follow Theorems 4–7 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138). The remaining entries cover the other cases in the [stopping table](../supplementary%20material/data/benchmark/stopping_levels.tsv).
+Each of the 14 problems has its own file. All row numbers and system numbers refer to the selected file. The first four entries follow Theorems 4–7 of the [2021 paper](https://doi.org/10.1515/spma-2020-0138). The [stopping levels](../supplementary%20material/benchmark/README.md#stopping-levels) and [performance comparison](../supplementary%20material/benchmark/README.md#algorithms-1-and-2) use separate lists of test cases. One catalogue may include several choices of roots.
 
 ## Catalogues
 
@@ -17,7 +17,23 @@ Each of the 14 problems has its own file. All row numbers and system numbers ref
 | [Three quadripotents](Quadripotency%20of%20linear%20combinations%20of%203%20quadripotent%20matrices.md) | 14,737 feasible systems with no zero column form 98 groups. Of these, 56 contain only overdetermined systems. |
 | [Four quadripotents](Quadripotency%20of%20linear%20combinations%20of%204%20quadripotent%20matrices.md) | 7,257,012,907 feasible systems with no zero column form 33,841 groups. Of these, 30,351 contain only overdetermined systems. [Look up a group](Quadripotency%20of%20linear%20combinations%20of%204%20quadripotent%20matrices.md#find-a-system) by system number or by indices of the 85 equations. |
 
-Each catalogue gives the one-row equations, ZMC, NS and the coefficient sets. The generic tables give the full families by an inverse submatrix formula and lists of admissible right-hand sides. Their counts assume algebraic independence of the input and target roots.
+The generic tables give the full families by an inverse submatrix formula and lists of admissible right-hand sides. For three quadratic inputs, the overdetermined case of Theorem 3.6(ii) applies when the six input roots and the two target roots are algebraically independent over $\mathbb Q$. For the generic three-cubic problem, each feasible system equals its closure and only the identity transformation is allowed. This yields 3,438 separate groups.
+
+## Counting feasible systems
+
+The counts $n_k$ in Sections 2.3 and 3.5 include feasible systems with a zero column. Such systems can be used in intermediate intersections. The final groups for nonzero input matrices count only systems with no zero column.
+
+| Inputs | All feasible systems | With no zero column | Groups for nonzero inputs |
+|---|---:|---:|---:|
+| Two tripotents | 12 | 10 | 5 |
+| Three tripotents | 1,899 | 1,866 | 47 |
+| Four tripotents | 279,192,024 | 279,184,496 | 3,005 |
+| Five tripotents | 18,892,714,736,370,551,799,757 | 18,892,714,736,369,155,858,512 | 4,972,981 |
+| Two quadripotents | 15 | 13 | 4 |
+| Three quadripotents | 14,779 | 14,737 | 98 |
+| Four quadripotents | 7,257,071,937 | 7,257,012,907 | 33,841 |
+
+The [five-tripotent program](../supplementary%20material/counts/five_tripotent.jl) gives the counts by size for Section 3.3. For six tripotents and five quadripotents, the [coefficient catalogues](../supplementary%20material/benchmark/README.md#coefficient-catalogues-without-grouping) cover affine families and isolated vectors up to symmetry. The full grouping remains open.
 
 ## Solutions by row number
 
@@ -26,7 +42,7 @@ The files below list each one-row equation once. Use the [Julia query](../julia%
 | Problem | Equations | Output |
 |---|---:|---|
 | [Four tripotents](Tripotency%20of%20linear%20combinations%20of%204%20tripotent%20matrices.md) | 40 | [All 3,005 representatives](Tripotency%20of%20linear%20combinations%20of%204%20tripotent%20matrices.md#groups), their coefficient sets and solutions by row number. |
-| [Five tripotents](Tripotency%20of%20linear%20combinations%20of%205%20tripotent%20matrices.md) | 121 | Individual solutions or groups within a requested collection. |
+| [Five tripotents](Tripotency%20of%20linear%20combinations%20of%205%20tripotent%20matrices.md) | 121 | [Counts by size](../supplementary%20material/data/5_tripotent/levels.tsv), individual solutions or groups within a requested collection. |
 | [Six tripotents](Tripotency%20of%20linear%20combinations%20of%206%20tripotent%20matrices.md) | 364 | All vectors or parametric families for the supplied rows. |
 | [Five quadripotents](Quadripotency%20of%20linear%20combinations%20of%205%20quadripotent%20matrices.md) | 341 | All vectors or parametric families for the supplied rows. |
 

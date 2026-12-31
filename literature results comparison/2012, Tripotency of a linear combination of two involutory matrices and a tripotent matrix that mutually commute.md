@@ -374,7 +374,9 @@ F(\{1,2,4,6\})=\{(1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
 
 ### Additional solutions and supports †
 
-† In S2 the missing branches occur on systems 7, 12, 19 and 21. In S6 only cancellation remains on 22 and 41. For equal first inputs put $a+b=0$ and for opposite first inputs put $a-b=0$, with $c=\pm1$ in either case. None of the 18 supports in S11–S14 is covered by the printed alternatives and the additions in the corrigendum.
+† In S2 the missing branches occur on systems 7, 12, 19 and 21. In S6 only cancellation remains on 22 and 41. For equal first inputs put $a+b=0$ and for opposite first inputs put $a-b=0$, with $c=\pm1$ in either case. The 18 reduced systems in Groups S11–S14 remain uncovered after the corrigendum.
+
+In Table 1 of the paper, the count refers to reduced systems. Opposite joint eigenvalue rows impose the same tripotency condition and are represented by a single row. Groups S11, S12, S13 and S14 contain 4, 2, 4 and 8 such systems, respectively.
 
 ## Comparison
 
@@ -401,7 +403,7 @@ F(\{1,2,4,6\})=\{(1/2,1/2,-1),\ (-1/2,-1/2,1)\}.
 | 2.3 (m′) | 2099 | S2, S6 | $19_{(4,5)}$, $21_{(5,6)}$, $41_{(4,5,6)}$ | The third input is singular and nonzero. | Partial on 19,21. Fails on 41. |
 | 2.3 (n′) | 2099 | S2 | $7_{(1,2)}$ | The third input is singular and nonzero. | Four of six branches. |
 | 2.3 (o′) | 2099 | S2 | $12_{(2,3)}$ | The third input is singular and nonzero. | Four of six branches. |
-| No applicable matrix alternative | 2098–2099 | S6, S11–S14 | 22 and all members of S11–S14 | † No listed alternative on these supports. | All branches of $F(S)$. |
+| No applicable matrix alternative | 2098–2099 | S6, S11–S14 | 22 and all members of S11–S14 | † No listed alternative covers these reduced systems. | All branches of $F(S)$. |
 
 The additions in the table refer to the 2015 corrigendum. In particular, the four further triples on system 35 belong to the corrigendum.
 
@@ -409,7 +411,7 @@ The additions in the table refer to the 2015 corrigendum. In particular, the fou
 
 On system 41 of S take the three diagonal matrices whose joint rows are 4, 5 and 6. The triple $(2,1,-1)$ satisfies (m′) but gives the values $0,1,2$.
 
-On system 42 the rows are 1, 2, 3 and 4. The triple $(1,-1,-1)$ gives $-1,0,1,1$. Neither the printed alternatives nor the additions of the corrigendum cover this support.
+On system 42 the rows are 1, 2, 3 and 4. The triple $(1,-1,-1)$ gives $-1,0,1,1$. Neither the printed alternatives nor the additions of the corrigendum cover this reduced system.
 
 If the moduli in (a) are read literally over $\mathbb C$, take system 5 of V and $a=b=i/4$, $c=1/2$. The value on row 1 is $(1+i)/2$, which is outside the target.
 

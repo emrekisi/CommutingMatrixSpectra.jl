@@ -15,7 +15,7 @@ def read(path):
         return list(csv.DictReader(f, delimiter='\t'))
 
 
-def forecast(name):
+def forecast(name, search='depth'):
     # Return projected seconds, minimum member bytes and intersection sample size.
     shape = {'4_tripotent': (40, 'four_tripotents'),
              '4_quadripotent': (85, 'four_quadripotents')}
@@ -38,6 +38,7 @@ def forecast(name):
     elapsed += middle(5, 'insert')
     probes = (8, 11, 14)
     lookup = median(model[k]['ns22_s'] for k in probes)
+    lookup20 = median(model[k]['ns20_s'] for k in probes)
     writing = median(model[k]['file_s'] / model[k]['buffer_s'] for k in probes)
     gaps = median(model[k]['gap_s'] for k in probes)
     rate = {k: middle(k, 'batch') / row['sample'] for k, row in model.items() if k >= 5}
@@ -50,7 +51,14 @@ def forecast(name):
         checks = (k - 2) * total + extra_checks * factor
         depth = max(16, log2(sum(counts[j] for j in range(1, k + 1))))
         elapsed += unit * evaluated * (scale if k >= 8 else 1) + prev * row['merge_s']
-        elapsed += checks * lookup * depth / 22
+        if search == 'depth':
+            elapsed += checks * lookup * depth / 22
+        elif search == 'constant':
+            elapsed += checks * lookup
+        elif search == 'slope':
+            elapsed += checks * (lookup + (depth - 22) * (lookup - lookup20) / 2)
+        else:
+            raise ValueError(search)
         elapsed += total * (row['buffer_s'] * writing + gaps)
     storage = sum((40 + 8 * k) * f for k, f in counts.items())
     sample = sum(int(model[k]['sample']) for k in rate)
@@ -105,8 +113,37 @@ def catalogues():
     yield f'| Five quadripotents | {a:.2f} | {b:.2f} | {a+b:.2f} | {m/2**20:,.1f} |'
 
 
+def check_scope():
+    stopping = read(DATA / 'stopping_levels.tsv')
+    names = {r['problem'] for r in stopping}
+    names.remove('2_cubic_numerical')
+    names.add('2_cubic')
+    runs = read(DATA / 'comparison_trials.tsv')
+    timing = {r['problem'] for r in runs}
+    assert len(names) == len(stopping) == 16
+    assert len(timing) == 15 and len(names & timing) == 12
+    assert names - timing == {'3_idempotent', '5_tripotent', '6_tripotent', '5_quadripotent'}
+    assert timing - names == {'2_cubic_example_3_5', '3_cubic_example_3_12_a', '3_cubic_example_3_12_b'}
+    for row in stopping:
+        n, k = int(row['N']), int(row['k'])
+        assert int(row['systems_omitted']) == sum(comb(n, j) for j in range(k + 1, n + 1))
+    print('Verified omitted counts for 16 stopping levels, with 12 cases in common with Table 2.')
+
+
+def check_sensitivity(page):
+    for name in ('4_tripotent', '4_quadripotent'):
+        hours = [forecast(name, cost)[0] / 3600 for cost in ('constant', 'depth', 'slope')]
+        lo, central, hi = hours
+        span = f'{lo:.2f}–{hi:.2f}'
+        if not (lo <= central <= hi and span in page and f'{central:.2f}' in page):
+            raise ValueError(f'Check the time estimates for {name}.')
+        print(f'{name}: {central:.2f} hours, search sensitivity {span} hours.')
+
+
 if __name__ == '__main__':
     page = (HERE / 'README.md').read_text(encoding='utf-8')
+    check_scope()
+    check_sensitivity(page)
     for line in [*measurements(), *catalogues()]:
         print(line)
         if line not in page:

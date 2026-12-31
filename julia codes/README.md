@@ -26,8 +26,17 @@ using .SpectralCatalogue
 a = algorithm1("2_tripotent")
 z = algorithm2("2_tripotent")
 groups = catalogue_groups(z)
+maps = closure_maps(z, groups[1].index)
 ~~~
 
 [Algorithm 1](algorithm1.jl) determines the coefficient sets. [Algorithm 2](algorithm2.jl) groups systems by their closures. The shared routines and Markdown output are in [catalogue.jl](catalogue.jl).
 
-The repository also contains the supplementary programs, data tables and measurements in a separate directory.
+For a feasible system, a basis of its row space gives a set of compatible right-hand sides. Intersecting the corresponding sets for the remaining rows gives the closures in Steps 6 and 7 of Algorithm 2. Step 8 recovers all closures in the resulting orbits. The proof following Algorithm 2 in Section 2.4 explains why these are precisely the closures of feasible systems.
+
+Each entry of `groups` gives the least-numbered representative, its solution set and the member counts by size. Use its internal `index` with `closure_maps` to obtain one transformation for each distinct closure in the orbit. The [timings in Table 2](../supplementary%20material/benchmark/README.md) exclude this on-demand calculation.
+
+## Supported problems
+
+The names accepted by `algorithm2` are listed in `CASES` in [algorithm2.jl](algorithm2.jl). These are the 15 comparison problems, with three additional names for generic cases. The 14 entries printed by `run.jl --list` identify the main catalogue problems. Several choices of roots can correspond to one catalogue.
+
+The current implementation of Algorithm 2 supports at most four input matrices, 127 reduced rows, 127 right-hand-side orbit representatives per row basis and 32 rows in a closure. The [five-tripotent enumeration](../supplementary%20material/counts/five_tripotent.jl) in Section 3.3 uses a separate program. To solve one specified system, use [query.jl](query.jl) or the [interactive solver](../docs/README.md).

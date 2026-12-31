@@ -2,6 +2,8 @@
 
 We compare 20 papers with our results for commuting matrices. Each page gives the problem, our solution and a table matching the published alternatives with the corresponding groups and systems. A counterexample is included when a printed implication fails under the stated assumptions.
 
+Section 3.4 uses the two lists below. Table 1 illustrates nine of the 13 comparisons in the second list. The remaining four comparisons are available here with their full calculations. The first example in Table 1 is over a field of characteristic two. The other eight are over the complex numbers.
+
 The first list contains the papers for which we recover all valid commuting solutions within the indicated scope. A sufficient condition in one of these papers may still admit a spurious pair. The second list contains the papers for which we obtain a further coefficient tuple, family or support relative to the specified statement. Each comparison is confined to that statement and its hypotheses.
 
 ## All valid commuting solutions recovered (7)
@@ -27,7 +29,7 @@ A dagger † identifies the affected output. Its explanation specifies which pub
 | 2008 | [On linear combinations of two commuting hypergeneralized projectors](2008%2C%20On%20linear%20combinations%20of%20two%20commuting%20hypergeneralized%20projectors.md) | Theorem 3(vi). Both slope values nonzero with a nonnormal product. |
 | 2008 | [On linear combinations of two tripotent, idempotent, and involutive matrices](2008%2C%20On%20linear%20combinations%20of%20two%20tripotent%2C%20idempotent%2C%20and%20involutive%20matrices.md) | Theorem 2.5(a). Coincident identities, allowed in 2.5. |
 | 2012 | [Properties of the combinations of commutative idempotents](2012%2C%20Properties%20of%20the%20combinations%20of%20commutative%20idempotents.md) | Theorems 2.3 and 2.4. Disjoint inputs and an ordered triple. The ordered branches of 2.4 are compared separately. |
-| 2012 | [Tripotency of a linear combination of two involutory matrices and a tripotent matrix that mutually commute](2012%2C%20Tripotency%20of%20a%20linear%20combination%20of%20two%20involutory%20matrices%20and%20a%20tripotent%20matrix%20that%20mutually%20commute.md) | Theorem 2.3, including the 2015 corrigendum. Cancellation and additional supports. |
+| 2012 | [Tripotency of a linear combination of two involutory matrices and a tripotent matrix that mutually commute](2012%2C%20Tripotency%20of%20a%20linear%20combination%20of%20two%20involutory%20matrices%20and%20a%20tripotent%20matrix%20that%20mutually%20commute.md) | Theorem 2.3, including the 2015 corrigendum. Cancellation and 18 additional reduced systems in Groups S11–S14. |
 | 2014 | [On some linear combinations of commuting involutive and idempotent matrices](2014%2C%20On%20some%20linear%20combinations%20of%20commuting%20involutive%20and%20idempotent%20matrices.md) | Theorems 3.3–3.5. Absent spectral blocks, including complementary idempotents. |
 | 2015 | [Generalized quadraticity of linear combination of two generalized quadratic matrices](2015%2C%20Generalized%20quadraticity%20of%20linear%20combination%20of%20two%20generalized%20quadratic%20matrices.md) | Corollary 2.5. Equal idempotents and zero inputs. |
 | 2015 | [On the idempotency, involution and nilpotency of a linear combination of two matrices](2015%2C%20On%20the%20idempotency%2C%20involution%20and%20nilpotency%20of%20a%20linear%20combination%20of%20two%20matrices.md) | Theorem 2.4. Half coefficients when the tripotent is invertible. |

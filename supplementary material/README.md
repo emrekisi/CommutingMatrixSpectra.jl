@@ -6,14 +6,14 @@ The [Julia solver](../julia%20codes/README.md) runs independently of these files
 
 | Result | Programs and data |
 |---|---|
-| Stopping levels | [Exact counts](data/benchmark/stopping_levels.tsv) and [calculation](benchmark/stopping_levels.jl) |
+| Stopping levels for 16 test problems (Lemma 2.4) | [Exact counts](data/benchmark/stopping_levels.tsv) and [calculation](benchmark/stopping_levels.jl) |
 | Example 3.5 | [Two cubic matrices](data/2_cubic/example_3_5.jl) |
 | Example 3.12 | [Lookup](data/3_cubic/example_3_12.jl) and tables for [case (a)](data/3_cubic/example_3_12_a.tsv) and [case (b)](data/3_cubic/example_3_12_b.tsv) |
 | Four quadripotents | [Lookup by group, system or row indices](data/4_quadripotent/lookup.jl) and [group tables](data/4_quadripotent/groups) |
 | Five tripotents | [Enumeration](counts/five_tripotent.jl) and [counts by size](data/5_tripotent/levels.tsv) |
 | Six tripotents | [Enumeration for 122 through 196 rows](counts/six_tripotent.jl) |
-| Measurements | [Algorithms 1 and 2, estimates and coefficient catalogues](benchmark/README.md) |
-| Isolated coordinates and scaling | [Programs and instructions](coordinate-patterns/README.md) |
+| Tables 2 and 3 (Section 3.5) | [Algorithms 1 and 2, estimates and coefficient catalogues](benchmark/README.md) |
+| Tables 4 and 5 and the scaling factors (Section 4) | [Programs, instructions and run logs](coordinate-patterns/README.md) |
 
 ## Selected commands
 
