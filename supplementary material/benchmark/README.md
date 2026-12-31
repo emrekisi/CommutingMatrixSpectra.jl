@@ -47,7 +47,7 @@ Table 3 reports the time and peak memory needed by the earlier implementation to
 | Six tripotents | 57.75 | 80.87 | 138.62 | 1,491.6 |
 | Five quadripotents | 79.68 | 56.06 | 135.74 | 589.7 |
 
-The two stages ran consecutively in separate processes. Total time includes Julia startup. Peak memory is the larger of the two peaks. For six tripotents, both the [affine stage](../../backup/results/affine_catalogue_benchmarks.tsv) and [isolated stage](../../backup/docs/tripotent_isolated.md) used one thread. For [five quadripotents](../../backup/results/quadripotent_benchmarks.tsv), the stages used one and two threads, respectively, with 2.45 GiB of temporary disk space in the second stage.
+The two stages ran consecutively in separate processes. Total time includes Julia startup. Peak memory is the larger of the two peaks. For six tripotents, both the [affine stage](../data/benchmark/affine_catalogue_benchmarks.tsv) and [isolated stage](../data/benchmark/tripotent_isolated.md) used one thread. For [five quadripotents](../data/benchmark/quadripotent_benchmarks.tsv), the stages used one and two threads, respectively, with 2.45 GiB of temporary disk space in the second stage.
 
 ### Reproducing the tables
 

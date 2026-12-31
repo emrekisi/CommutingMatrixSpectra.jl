@@ -4,14 +4,8 @@
 include(joinpath(@__DIR__, "..", "..", "julia codes", "catalogue.jl"))
 using .SpectralCatalogue
 
-# Accept the repository layout and the local author-review layout.
-const ARCHIVE = let
-    root = normpath(joinpath(@__DIR__, "..", ".."))
-    paths = [joinpath(root, "backup", "results"),
-             joinpath(root, "..", "backup", "main2_julia", "results"),
-             joinpath(@__DIR__, "reference")]
-    get(ENV, "LAA_REFERENCE_DIR", paths[something(findfirst(isdir, paths), 1)])
-end
+# The reference counts are distributed with the benchmark data.
+const ARCHIVE = get(ENV, "LAA_REFERENCE_DIR", normpath(joinpath(@__DIR__, "..", "data", "benchmark")))
 const U = (one(Eis), ω, ω^2)
 const D = (zero(Eis), U...)
 const SIGNED_UNITS = (U..., map(-, U)...)
@@ -191,7 +185,7 @@ function main()
     emit("2_tripotent", direct(problem("2_tripotent"; with_units=true)))
     emit("3_tripotent", direct(problem("3_tripotent"; with_units=true), "three-trip"))
     emit("4_tripotent", census(40, workload, 2; reference="four-trip"))
-    five_counts = if haskey(ENV, "LAA_REFERENCE_DIR")
+    five_counts = if haskey(ENV, "LAA_REFERENCE_DIR") && isfile(joinpath(ARCHIVE, "five_tripotent_feasible.tsv"))
         joinpath(ARCHIVE, "five_tripotent_feasible.tsv")
     else
         joinpath(@__DIR__, "..", "data", "5_tripotent", "levels.tsv")

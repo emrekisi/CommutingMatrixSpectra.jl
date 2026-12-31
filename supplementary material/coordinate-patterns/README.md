@@ -1,13 +1,13 @@
 # Coefficient values in isolated solutions
 
-The scripts reproduce the finite calculations in Section 4. Use Julia 1.12.1 and Python with NumPy. Each run writes data in its working directory. The initial six-input tripotent records and four-input quadripotent bases are read from the versioned archive in the same checkout. The problem catalogues used in Section 3 are linked from [main results](../../main%20results/README.md).
+The scripts reproduce the finite calculations in Section 4. Use Julia 1.12.1 and Python with NumPy. Each run writes data in its working directory. The initial six-input tripotent records and four-input quadripotent bases are read from the [input data](../data/results) in the same checkout. The problem catalogues used in Section 3 are linked from [main results](../../main%20results/README.md).
 
 From a checkout of the main branch, run these commands in a fresh working directory. In the PowerShell example, set the first path to the checkout. The four-column quadripotent computation generates the five-input coordinate list. The second Python computation derives and compares it independently.
 
 ~~~powershell
 $repo = 'C:\path\to\CommutingMatrixSpectra.jl'
 $src = Join-Path $repo 'supplementary material/coordinate-patterns'
-$env:LAA_SRC = Join-Path $repo 'backup'
+$env:LAA_SRC = Join-Path $repo 'supplementary material/data'
 python "$src/prepare_inputs.py"
 julia --startup-file=no -t 8,0 "$src/trip.jl"
 julia --startup-file=no -t 8,0 "$src/witness7.jl"
@@ -39,7 +39,7 @@ Adjoining or deleting a zero entry of a normal vector leaves $D_y$ unchanged. Ac
 
 ## Five quadripotent matrices (Proposition 4.7)
 
-To check the maximum of $|1-s^{\mathsf T}u|$, run the following commands from the working directory used above. Keep the same `$src` and `$env:LAA_SRC` settings. The Python check reads `Q4_bases.tsv` prepared by `prepare_inputs.py` or reconstructs it from the archived four-matrix bases if the file is absent. Run Python with assertions enabled.
+To check the maximum of $|1-s^{\mathsf T}u|$, run the following commands from the working directory used above. Keep the same `$src` and `$env:LAA_SRC` settings. The Python check reads `Q4_bases.tsv` prepared by `prepare_inputs.py` or reconstructs it from the four-matrix bases if the file is absent. Run Python with assertions enabled.
 
 ~~~powershell
 julia --startup-file=no "$src/verify_scale5.jl"

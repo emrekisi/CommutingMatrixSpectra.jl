@@ -96,17 +96,16 @@ def measurements():
 
 
 def catalogues():
-    backup = HERE.parents[1] / 'backup'
-    trip = next(r for r in read(backup / 'results/affine_catalogue_benchmarks.tsv')
+    trip = next(r for r in read(DATA / 'affine_catalogue_benchmarks.tsv')
                 if r['inputs'] == '6' and r['spectrum'] == 'tripotent')
-    line = next(r for r in (backup / 'docs/tripotent_isolated.md').read_text(encoding='utf-8').splitlines()
+    line = next(r for r in (DATA / 'tripotent_isolated.md').read_text(encoding='utf-8').splitlines()
                 if r.startswith('| 6 | 344 |'))
     fields = line.strip('| ').split('|')
     a = float(trip['launch_to_exit_seconds'])
     b = float(fields[-2])
     m = max(int(trip['windows_peak_working_set_bytes']), int(fields[-1].replace(',', '')))
     yield f'| Six tripotents | {a:.2f} | {b:.2f} | {a+b:.2f} | {m/2**20:,.1f} |'
-    stages = [list(r.values()) for r in read(backup / 'results/quadripotent_benchmarks.tsv')]
+    stages = [list(r.values()) for r in read(DATA / 'quadripotent_benchmarks.tsv')]
     stages = [r for r in stages if r[0] == '5' and r[1] in ('affine_catalogue_ranks_0_to_4', 'isolated_catalogue_rank_5')]
     a, b = (float(r[3]) for r in sorted(stages))
     m = max(int(r[4]) for r in stages)

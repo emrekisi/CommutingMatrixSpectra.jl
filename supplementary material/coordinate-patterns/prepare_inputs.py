@@ -6,7 +6,7 @@ import json
 import os
 import shutil
 
-archive = Path(os.environ.get("LAA_SRC", Path(__file__).resolve().parents[2] / "backup"))
+archive = Path(os.environ.get("LAA_SRC", Path(__file__).resolve().parents[1] / "data"))
 source = archive / "results" / "tripotent_isolated_m6"
 manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
 payload = bytearray()
